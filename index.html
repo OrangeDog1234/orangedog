@@ -22676,6 +22676,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     try { const s = await window.firebaseGetDocs(window.firebaseQuery(DM(), window.firebaseWhere('kind', '==', 'acctLimit'))); let best = null; s.forEach((d) => { const x = d.data(); if (x && low(x.sender) === OWNER && (!best || (x.ms || 0) > best.ms)) best = { on: x.on !== false, ms: x.ms || 0 }; }); return best ? best.on : true; } catch (e) { return true; }
   }
   window.odAccountLimit = async function (name) {
+    return ''; /* the 3-accounts-per-device limit is turned off */
     try {
       if (low(name) === OWNER) return '';
       if (!(await limitOn())) return '';
@@ -22691,6 +22692,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   };
   window.odAccountCreated = function (name) { try { addDM({ kind: 'acctCreate', chatId: '__reset__', sender: name, name: name, fp: fingerprint(), dev: devId(), ms: Date.now() }); } catch (e) {} };
   function addLimitSection() {
+    return; /* limit removed */
     const m = document.getElementById('abuseModal'); if (!m || !isOwner() || document.getElementById('odLimitSec')) return;
     const wrap = m.querySelector('.op-agrid'); if (!wrap) return;
     const sec = el('div', 'op-asec'); sec.id = 'odLimitSec';
@@ -25631,8 +25633,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const BOTS = {
     easy: { name: 'Easy Bot', reward: 2000000, rars: ['Common', 'Uncommon'], lv: [1, 2], inc: 0.75, think: 2600, sp: 0, trophies: 5 },
     medium: { name: 'Medium Bot', reward: 3000000, rars: ['Rare', 'Epic', 'Legendary'], lv: [3, 6], inc: 1, think: 1800, sp: 0.4, trophies: 10 },
-    hard: { name: 'Hard Bot', reward: 10000000, rars: ['Mythical'], lv: [9, 11], inc: 1.35, think: 1000, sp: 1, traits: [3, 6], trophies: 50 },
-    ultra: { name: 'Ultra Hard Bot', reward: 0, rars: ['Secret', 'Seasons', 'Exotic', 'Mythical'], lv: [11, 11], inc: 1.6, think: 650, sp: 1, allTraits: true, best: true, cost: 250, trophies: 150 }
+    hard: { name: 'Hard Bot', reward: 10000000, rars: ['Mythical'], lv: [9, 11], inc: 2.5, think: 450, smart: 1, start: 700, cost: 225, sp: 1, traits: [5, 8], trophies: 50 },
+    ultra: { name: 'Ultra Hard Bot', reward: 0, rars: ['Secret', 'Seasons', 'Exotic', 'Mythical'], lv: [11, 11], inc: 3, think: 250, smart: 2, start: 1000, sp: 1, allTraits: true, best: true, cost: 250, trophies: 150 }
   };
   const MIN_WIN_MS = 45000;
   /* Mythical and Exotic pets fight in their own special way */
@@ -25743,7 +25745,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       hp: o.hp, bases: [o.hp, o.hp], arfDmg: [0, 0], mapleDmg: [0, 0], puddles: [], ults: [], placing: null, dep: [0, 0], kills: [0, 0], gift1: 0, giftSeen: 0, baseHit: [0, 0], units: [], fx: [], fxId: 1, t: 0, started: Date.now(), over: false, winner: -1, uid: 1,
       cards: o.cardsBySide ? o.cardsBySide : o.role === 'guest' ? [[], o.myCards] : [o.myCards, o.oppCards || []], mySide: o.mySide != null ? o.mySide : o.role === 'guest' ? 1 : 0,
       energy: 150, orbs: [], nextOrb: 6000, ez: { lvl: 0, next: EZ[0].every }, sel: null,
-      bot: o.bot ? { key: o.bot, cfg: BOTS[o.bot], energy: 150, ez: 0, ezNext: EZ[0].every, orbNext: ORB_EVERY, think: 1500 } : null,
+      bot: o.bot ? { key: o.bot, cfg: BOTS[o.bot], energy: (BOTS[o.bot] && BOTS[o.bot].start) || 150, spAt: 0, ez: 0, ezNext: EZ[0].every, orbNext: ORB_EVERY, think: BOTS[o.bot] && BOTS[o.bot].smart ? 300 : 1500 } : null,
       remote: null, cmdSeen: 0, lastSend: 0, unsub: [], paid: false, endShown: false
     };
   }
@@ -25834,7 +25836,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       case 'eat': {
         dealSingle(tgt, d0);
         if (!u.base) u.base = { dmg: u.dmg, max: u.max };
-        u.eaten = (u.eaten || 0) + (tgt ? d0 : d0 * BASE_MULT * 0.2);
+        if (!tgt) break;   /* hitting the castle doesn't make Kiwi bigger */
+        u.eaten = (u.eaten || 0) + d0;
         const gr = Math.min(5, 1 + u.eaten / (u.base.max * 1.5)), nm = Math.round(u.base.max * gr);
         u.hp += nm - u.max; u.max = nm; u.dmg = Math.round(u.base.dmg * gr); u.grow = gr;
         if (u.hits % 3 === 0) fxAdd(g, { k: 'txt', x: u.x, y: y - 60, txt: 'NOM! x' + gr.toFixed(1), side: u.side, t: 800 });
@@ -25954,7 +25957,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       g.units.forEach((u) => { if (u.side !== side && !u.wall) u.frz = g.t + 3000; });
     } else if (kind === 'huge') {
       const mine = g.units.filter((u) => u.side === side && !u.wall && !u.huge);
-      const u = mine.length ? rnd(mine) : null;
+      const u = (opt && opt.id != null && mine.find((x) => x.id === opt.id)) || (mine.length ? rnd(mine) : null);
       if (u) { u.huge = g.t + 3000; u.max *= 3; u.hp *= 3; u.dmg *= 3; }
     }
     fxAdd(g, { k: 'banner', x: W / 2, y: 70, txt: SPECIALS[kind].name, side: side, t: 1600 });
@@ -25967,6 +25970,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     b.ezNext -= dt; if (b.ezNext <= 0) { const z = EZ[b.ez]; b.ezNext += z.every; b.energy += z.n * inc; }
     b.think -= dt; if (b.think > 0) return;
     b.think = b.cfg.think * (0.7 + Math.random() * 0.6);
+    if (b.cfg.smart) return smartBot(g, b);
     if (b.ez < 2 && b.energy >= EZ_UP + 60 && g.t > 15000 * (b.ez + 1)) { b.energy -= EZ_UP; b.ez++; b.ezNext = EZ[b.ez].every; return; }
     const threat = g.units.filter((u) => u.side === 0 && !u.wall).length;
     if (b.cfg.sp && threat >= 3 && b.energy >= SPECIAL_COST + 50 && Math.random() < b.cfg.sp * 0.5) { b.energy -= SPECIAL_COST; special(g, 1, rollSpecial(g, 1)); return; }
@@ -25984,6 +25988,54 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const smart = b.cfg === BOTS.hard || b.cfg === BOTS.ultra ? 0.85 : b.cfg === BOTS.medium ? 0.55 : 0.2;
     if (Math.random() < smart && Math.max(...press) > 0) lane = press.indexOf(Math.max(...press));
     b.energy -= costOf(g, 1, pick); spawn(g, 1, pick, lane);
+  }
+  /* Hard / Ultra Hard brain: watches every lane, defends first, uses attacks when its castle is in danger, then pushes */
+  function smartBot(g, b) {
+    const NL = LANES.length, ultra = b.cfg.smart >= 2, far = BX[1] - BX[0];
+    const pw = (hp, dmg) => Math.max(0, hp) * Math.max(1, dmg);
+    const enemies = g.units.filter((u) => u.side === 0 && !u.wall && u.hp > 0), mine = g.units.filter((u) => u.side === 1 && !u.wall && u.hp > 0);
+    const lanes = [];
+    for (let l = 0; l < NL; l++) {
+      const es = enemies.filter((u) => u.lane === l), ms = mine.filter((u) => u.lane === l);
+      const near = es.reduce((m, u) => Math.max(m, (u.x - BX[0]) / far), 0);   /* 1 = at our castle */
+      const ep = es.reduce((a, u) => a + pw(u.hp, u.dmg * (u.huge > g.t ? 1 : 1)), 0), mp = ms.reduce((a, u) => a + pw(u.hp, u.dmg), 0);
+      lanes.push({ l: l, es: es, ms: ms, near: near, ep: ep, mp: mp, need: ep * (ultra ? 1.35 : 1.15) - mp });
+    }
+    const ready = g.cards[1].filter((c) => !c.out && c.cd <= g.t);
+    const afford = ready.filter((c) => costOf(g, 1, c) <= b.energy);
+    const cp = (c) => pw(c.st.hp, c.st.dmg);
+    const send = (c, l) => { b.energy -= costOf(g, 1, c); spawn(g, 1, c, l); };
+    const danger = lanes.filter((x) => x.es.length && x.need > 0).sort((a, c) => (c.need * (0.4 + c.near)) - (a.need * (0.4 + a.near)));
+    /* 1) castle in danger: attack right away */
+    const close = lanes.filter((x) => x.es.length && x.near > (ultra ? 0.55 : 0.65) && x.need > 0);
+    if (close.length && b.energy >= SPECIAL_COST && g.t - b.spAt > (ultra ? 3200 : 4500)) {
+      const worst = close.sort((a, c) => c.near - a.near)[0], spread = close.length >= 2 || enemies.length >= 3;
+      let kind = spread ? 'freeze' : (worst.near > 0.78 ? 'push' : 'wall');
+      if (kind === 'freeze' && enemies.every((u) => u.frz > g.t)) kind = 'push';
+      const lead = worst.es.reduce((m, u) => (u.x > m.x ? u : m), worst.es[0]);
+      b.energy -= SPECIAL_COST; b.spAt = g.t;
+      special(g, 1, kind, kind === 'wall' ? { l: worst.l, x: Math.min(BX[1] - 90, lead.x + 70) } : null);
+      return;
+    }
+    /* 2) defend the most dangerous lane with the right pet: the cheapest one that is strong enough, else the strongest it can pay for */
+    if (danger.length) {
+      const d = danger[0];
+      const good = afford.filter((c) => cp(c) >= d.need).sort((a, c) => costOf(g, 1, a) - costOf(g, 1, c) || cp(a) - cp(c));
+      const pick = good[0] || afford.slice().sort((a, c) => cp(c) - cp(a))[0];
+      if (pick) { send(pick, d.l); return; }
+      /* can't pay yet: make a strong enemy pet weaker by making ours huge, or just save energy */
+      if (ultra && d.ms.length && b.energy >= SPECIAL_COST && g.t - b.spAt > 3000) { b.energy -= SPECIAL_COST; b.spAt = g.t; special(g, 1, 'huge', { id: d.ms.sort((a, c) => c.dmg - a.dmg)[0].id }); }
+      return;
+    }
+    /* 3) safe: grow the Energizer, then attack the weakest lane with its best pets */
+    if (b.ez < 2 && b.energy >= EZ_UP + (ultra ? 0 : 100) && g.t > 8000 * (b.ez + 1)) { b.energy -= EZ_UP; b.ez++; b.ezNext = EZ[b.ez].every; return; }
+    if (!ready.length) return;
+    const best = ready.slice().sort((a, c) => cp(c) - cp(a))[0];
+    const keep = ultra ? 250 : 225;   /* keeps energy back so it can defend (or use an attack) when you send pets */
+    if (costOf(g, 1, best) + keep > b.energy && !(b.energy > 700 && afford.length)) return;
+    const pick = costOf(g, 1, best) + keep <= b.energy ? best : afford.slice().sort((a, c) => cp(c) - cp(a))[0];
+    const tgt = lanes.slice().sort((a, c) => (a.ep - a.mp * 0.5) - (c.ep - c.mp * 0.5))[0];
+    send(pick, tgt ? tgt.l : Math.floor(Math.random() * NL));
   }
   function botDeck(key) {
     const cfg = BOTS[key], P = PETS();
