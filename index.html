@@ -586,6 +586,9 @@
   .h-4 {
     height: calc(var(--spacing) * 4);
   }
+  .h-6 {
+    height: calc(var(--spacing) * 6);
+  }
   .h-8 {
     height: calc(var(--spacing) * 8);
   }
@@ -4388,13 +4391,13 @@ html.od-editing #odEditBar *:hover,html.od-editing #odEditPop *:hover{outline:no
 /* Zack: melted chocolate-gold 3D text */
 .pc-zack .pc-txt{background:linear-gradient(180deg,#fde68a 0%,#f59e0b 35%,#92400e 70%,#451a03 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-weight:900;
   filter:drop-shadow(0 1px 0 #78350f) drop-shadow(0 2px 0 #451a03) drop-shadow(0 4px 6px rgba(0,0,0,.6));display:inline-block;animation:odZackBob 1.4s ease-in-out infinite}
-.pc-zack .pc-txt::after{content:' 💩';-webkit-text-fill-color:initial}
+.pc-zack .pc-txt::after{content:'';-webkit-text-fill-color:initial}
 @keyframes odZackBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-1.5deg)}}
 .wpc-zack .fx-msg{border:2px solid #92400e!important;box-shadow:0 0 12px rgba(146,64,14,.55),inset 0 0 10px rgba(253,230,138,.12)}
 /* Mr. Dog: liquid gold royal text */
 .pc-mrdog .pc-txt{font-family:Georgia,'Times New Roman',serif;font-weight:900;letter-spacing:.04em;background:linear-gradient(100deg,#78350f 0%,#f59e0b 18%,#fef9c3 30%,#f59e0b 42%,#b45309 60%,#fde047 78%,#78350f 100%);background-size:250% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 6px rgba(250,204,21,.65)) drop-shadow(0 1px 0 #78350f);animation:odGoldSweep 2.2s linear infinite;display:inline-block}
-.pc-mrdog .pc-txt::after{content:' 💎';-webkit-text-fill-color:initial}
+.pc-mrdog .pc-txt::after{content:'';-webkit-text-fill-color:initial}
 @keyframes odGoldSweep{to{background-position:-250% 0}}
 .wpc-mrdog .fx-msg{border:2px solid #fbbf24!important;background:linear-gradient(135deg,rgba(120,53,15,.55),rgba(15,23,42,.9))!important;box-shadow:0 0 16px rgba(251,191,36,.55)}
 /* Mr. Puppy: holographic pastel text */
@@ -5782,6 +5785,190 @@ html.od-phone.od-portrait #odRotate{display:flex;position:fixed;inset:0;z-index:
 @keyframes odToePop{0%{opacity:0;transform:translateY(8px) scale(.4) rotate(-20deg)}40%{opacity:1;transform:translateY(-10px) scale(1.2) rotate(10deg)}100%{opacity:0;transform:translateY(-22px) scale(1) rotate(0)}}
 .od-shut-refresh{margin-top:16px;padding:12px 26px;border-radius:14px;background:linear-gradient(180deg,#fbbf24,#f97316);color:#1c1917;font-weight:900;font-size:15px;box-shadow:0 6px 0 #9a3412,0 0 24px rgba(251,146,60,.5);cursor:pointer;pointer-events:auto}
 .od-shut-refresh:active{transform:translateY(3px);box-shadow:0 3px 0 #9a3412}
+/* ===== update 45 ===== */
+/* pet screen: the name banner matches the pet's rarity */
+.od-bx-ban.rb-common{background:linear-gradient(180deg,#cbd5e1,#94a3b8)}
+.od-bx-ban.rb-uncommon{background:linear-gradient(180deg,#4ade80,#16a34a)}
+.od-bx-ban.rb-rare{background:linear-gradient(180deg,#38bdf8,#0369a1)}
+.od-bx-ban.rb-epic{background:linear-gradient(180deg,#c084fc,#7e22ce)}
+.od-bx-ban.rb-legendary{background:linear-gradient(180deg,#ffe14d,#f59e0b)}
+.od-bx-ban.rb-mythical{background:linear-gradient(180deg,#f472b6,#be185d)}
+.od-bx-ban.rb-exotic{background:linear-gradient(180deg,#22d3ee,#0e7490)}
+.od-bx-ban.rb-secret{background:linear-gradient(180deg,#f87171,#991b1b)}
+.od-bx-ban.rb-seasons{background:linear-gradient(180deg,#60a5fa,#6d28d9)}
+.od-bx-ban.rb-limited{background:linear-gradient(180deg,#fde68a,#d97706)}
+.od-bx-ban:not(.rb-legendary):not(.rb-common):not(.rb-limited) .od-bx-rar{color:#fff!important;text-shadow:0 2px 0 rgba(0,0,0,.45)!important}
+.od-bx-ban.rb-common .od-bx-rar{color:#1e293b!important}
+/* food: 4 pack buttons (10 / 50 / 100 / 1000) */
+.od-packs{grid-template-columns:repeat(2,1fr)!important}
+.od-revall{width:100%;justify-content:center;margin-bottom:.6rem;background:linear-gradient(180deg,#f472b6,#db2777)!important}
+/* shop: the Lottery and Food sections were squeezed into one thin column */
+#storeModal>div>.col-span-full[data-cat="lottery"]{width:min(760px,92vw)!important;max-width:min(760px,92vw)!important}
+#storeModal>div>.col-span-full[data-cat="lottery"] .grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#storeModal>div>.col-span-full[data-cat="lottery"] .od-ticket li{word-break:normal;overflow-wrap:anywhere}
+#storeModal>div>#storeFoodCards{width:min(700px,92vw)!important;max-width:min(700px,92vw)!important;display:grid!important;grid-template-columns:1fr 1fr;gap:.8rem;align-content:start}
+#storeModal>div>#storeFoodCards>.od-foodinfo{grid-column:1/-1}
+#storeModal>div>#odVitCard{width:330px!important}
+@media (max-width:700px){#storeModal>div>.col-span-full[data-cat="lottery"] .grid{grid-template-columns:1fr!important}#storeModal>div>#storeFoodCards{grid-template-columns:1fr}}
+/* trading: your side is locked after you accept */
+.od-locked-side #twPick, .od-locked-side .op-offer button{opacity:.55;filter:saturate(.6)}
+.od-lockmsg{color:#34d399!important;font-weight:800}
+/* ================= Christmas Doglidays ================= */
+html.od-xmas .olb-bg{background:radial-gradient(120% 90% at 50% 34%,#1d4ed8 0%,#123a8a 28%,#0b2253 58%,#050b1f 100%)!important}
+html.od-xmas .olb-rays{background:repeating-conic-gradient(from 0deg,rgba(186,230,253,.07) 0 8deg,transparent 8deg 22deg)!important}
+html.od-xmas .olb-spot{background:radial-gradient(circle,rgba(255,255,255,.5),rgba(186,230,253,.22) 35%,transparent 70%)!important}
+html.od-xmas .olb-floor{background:radial-gradient(ellipse at 50% 30%,#ffffff 0%,#f0f9ff 26%,#bae6fd 52%,#60a5fa 74%,#1e3a8a 100%)!important;box-shadow:0 -10px 60px rgba(186,230,253,.6)!important}
+.od-x-deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+.od-x-aurora{position:absolute;left:-10%;right:-10%;top:-12%;height:55%;background:radial-gradient(60% 50% at 30% 40%,rgba(34,197,94,.28),transparent 70%),radial-gradient(50% 45% at 72% 30%,rgba(168,85,247,.22),transparent 70%);filter:blur(8px);animation:odAur 12s ease-in-out infinite alternate}
+@keyframes odAur{from{transform:translateX(-3%) skewX(-4deg)}to{transform:translateX(3%) skewX(4deg)}}
+.od-x-lights{position:absolute;left:0;right:0;top:118px;display:flex;justify-content:space-between;padding:0 3%;height:40px;background:radial-gradient(120% 60px at 50% -20px,transparent 60%,rgba(15,23,42,.9) 61%,rgba(15,23,42,.9) 63%,transparent 64%)}
+.od-x-lights i{width:12px;height:18px;border-radius:50% 50% 45% 45%;margin-top:8px;box-shadow:0 0 14px currentColor;background:currentColor;animation:odBulb 1.4s ease-in-out infinite;animation-delay:var(--d)}
+.od-x-lights i:nth-child(odd){margin-top:18px}
+.od-x-lights i.c0{color:#ef4444}.od-x-lights i.c1{color:#22c55e}.od-x-lights i.c2{color:#facc15}.od-x-lights i.c3{color:#38bdf8}
+@keyframes odBulb{0%,100%{opacity:1;filter:brightness(1.2)}50%{opacity:.35;filter:brightness(.7)}}
+.od-x-tree{position:absolute;bottom:14vh;filter:drop-shadow(0 0 18px rgba(250,204,21,.25))}
+.od-x-tree.l{left:20vw}.od-x-tree.r{right:19vw;bottom:15vh}
+.od-x-tree .od-x-star{transform-origin:60px 14px;animation:odStar 2.4s ease-in-out infinite}
+@keyframes odStar{0%,100%{filter:drop-shadow(0 0 4px #fde047)}50%{filter:drop-shadow(0 0 14px #fde047)}}
+.od-x-tree .od-x-orn circle{animation:odBulb 2s ease-in-out infinite}.od-x-tree .od-x-orn circle:nth-child(2n){animation-delay:.7s}
+.od-x-gifts{position:absolute;bottom:12vh;display:flex;align-items:flex-end;gap:4px}
+.od-x-gifts.l{left:calc(20vw + 150px)}.od-x-gifts.r{right:calc(19vw + 130px)}
+.od-x-snow{position:absolute;inset:0;background:radial-gradient(circle 2.6px at 25px 35px,rgba(255,255,255,.95) 95%,transparent) 0 0/170px 170px,radial-gradient(circle 1.8px at 120px 90px,rgba(255,255,255,.8) 95%,transparent) 0 0/230px 230px,radial-gradient(circle 3.2px at 70px 150px,rgba(255,255,255,.7) 95%,transparent) 0 0/290px 290px;animation:odSnow3 16s linear infinite}
+.od-x-snow.b{opacity:.6;animation-duration:26s;transform:scale(1.4)}
+@keyframes odSnow3{to{background-position:40px 170px,-30px 230px,20px 290px}}
+@media (max-width:900px),(max-height:620px){.od-x-tree,.od-x-gifts{display:none}}
+/* every page gets a snowy Christmas background */
+html.od-xmas #storeModal>div{background:radial-gradient(circle 2.6px at 25px 35px,rgba(255,255,255,.9) 95%,transparent) 0 0/170px 170px,radial-gradient(circle 1.8px at 120px 90px,rgba(255,255,255,.7) 95%,transparent) 0 0/230px 230px,radial-gradient(circle 3px at 70px 150px,rgba(255,255,255,.55) 95%,transparent) 0 0/290px 290px,linear-gradient(180deg,#166534 0%,#14532d 50%,#052e16 100%)!important;animation:odSnow4 18s linear infinite}
+html.od-xmas #invModal.od-binv>div{background:radial-gradient(circle 2.6px at 25px 35px,rgba(255,255,255,.9) 95%,transparent) 0 0/170px 170px,radial-gradient(circle 1.8px at 120px 90px,rgba(255,255,255,.7) 95%,transparent) 0 0/230px 230px,radial-gradient(circle 3px at 70px 150px,rgba(255,255,255,.55) 95%,transparent) 0 0/290px 290px,linear-gradient(180deg,#b91c1c 0%,#7f1d1d 55%,#450a0a 100%)!important;animation:odSnow4 18s linear infinite}
+html.od-xmas .od-auc,html.od-xmas #odRoad,html.od-xmas .od-dv{background:radial-gradient(circle 2.6px at 25px 35px,rgba(255,255,255,.9) 95%,transparent) 0 0/170px 170px,radial-gradient(circle 1.8px at 120px 90px,rgba(255,255,255,.7) 95%,transparent) 0 0/230px 230px,radial-gradient(circle 3px at 70px 150px,rgba(255,255,255,.55) 95%,transparent) 0 0/290px 290px,linear-gradient(180deg,#0c4a6e 0%,#0b2a4a 55%,#020617 100%)!important;animation:odSnow4 18s linear infinite}
+@keyframes odSnow4{to{background-position:40px 170px,-30px 230px,20px 290px,0 0}}
+@media (prefers-reduced-motion:reduce){.od-x-snow,html.od-xmas #storeModal>div,html.od-xmas #invModal.od-binv>div{animation:none!important}}
+/* ---- big reward animation ---- */
+.od-big{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c) 45%,#0b1220) 0%,#05060f 70%);opacity:0;transition:opacity .3s;font-family:var(--font-display),system-ui;color:#fff;overflow:hidden}
+.od-big.show{opacity:1}.od-big.out{opacity:0}
+.od-big-cv{position:absolute;inset:0;pointer-events:none}
+.od-big-rays{position:absolute;left:50%;top:42%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c) 40%,transparent) 0 6deg,transparent 6deg 18deg);animation:olbSpin 14s linear infinite;-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%)}
+.od-big-ring{position:absolute;left:50%;top:42%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:6px solid var(--c);opacity:0;animation:odRing 1.2s ease-out .55s}
+.od-big-ring.two{animation-delay:.85s;border-color:#fff}
+@keyframes odRing{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(14)}}
+.od-big-card{position:relative;perspective:900px;margin-top:-4vh}
+.od-big-art{width:min(46vmin,280px);height:min(46vmin,280px);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 30px var(--c));animation:odBigIn 1.1s cubic-bezier(.2,1.4,.4,1) both,odBigFloat 2.6s ease-in-out 1.1s infinite}
+.od-big-art>*{max-width:100%;max-height:100%}
+@keyframes odBigIn{0%{transform:scale(0) rotateY(-540deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotateY(0)}}
+@keyframes odBigFloat{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-10px) rotateY(12deg)}}
+.od-big-ico{font-size:min(30vmin,170px);color:var(--c,#fde047);text-shadow:0 6px 0 #0b1220,0 0 30px currentColor;display:flex;align-items:center;justify-content:center}
+.od-big-ico .od-ttl{font-size:2rem!important;padding:.5rem 1.2rem!important}
+.od-big-top{margin-top:1.2rem;font-size:1.1rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85;animation:odUp .5s .9s both}
+.od-big-name{font-size:clamp(1.8rem,5vw,3.4rem);line-height:1.05;text-align:center;padding:0 1rem;background:linear-gradient(100deg,#fff 20%,var(--c) 40%,#fff 50%,var(--c) 70%,#fff 90%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0b1220);animation:odUp .5s 1s both,odShine 2.4s linear 1.4s infinite}
+@keyframes odShine{to{background-position:-250% 0}}
+.od-big-rar{margin-top:.3rem;padding:.25rem .9rem;border-radius:999px;background:var(--c);color:#0b1220;font-weight:900;letter-spacing:.12em;animation:odUp .5s 1.1s both}
+.od-big-sub{margin-top:.6rem;max-width:520px;text-align:center;font-family:system-ui;font-weight:700;opacity:.85;padding:0 1rem;animation:odUp .5s 1.2s both}
+.od-big-go{margin-top:1.4rem;padding:.8rem 2.4rem;border-radius:16px;font-size:1.3rem;background:linear-gradient(180deg,#ffe14d,#ffb800);color:#3b2300;border:3px solid #0b1220;box-shadow:0 6px 0 #0b1220;animation:odUp .5s 1.4s both;cursor:pointer}
+@keyframes odUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+/* ---- win cutscene ---- */
+.od-cut{position:fixed;inset:0;z-index:2147481000;background:#000;transition:opacity .4s}
+.od-cut.out{opacity:0}.od-cut canvas{position:absolute;inset:0;width:100%;height:100%}
+.od-cut-name{position:absolute;left:0;right:0;top:8%;text-align:center;font-family:var(--font-display),system-ui;font-size:clamp(2rem,6vw,4rem);color:#fff;text-shadow:0 5px 0 #0b1220,0 0 24px rgba(255,255,255,.6);letter-spacing:.06em;animation:odCutName 4.2s ease-out both}
+@keyframes odCutName{0%{opacity:0;transform:scale(2.4)}12%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.9)}}
+.od-cut-skip{position:absolute;right:18px;bottom:18px;padding:.5rem 1.1rem;border-radius:12px;background:rgba(15,23,42,.8);color:#fff;font-weight:800;border:2px solid rgba(255,255,255,.3)}
+/* ---- Doglidays Box opening ---- */
+.od-dbo{position:fixed;inset:0;z-index:2147481500;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#1e293b,#020617);font-family:var(--font-display),system-ui;color:#fff;cursor:pointer;transition:opacity .3s}
+.od-dbo.out{opacity:0}
+.od-dbo-t{font-size:1.6rem;letter-spacing:.12em;margin-bottom:1rem}
+.od-dbo-box{position:relative;z-index:2;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.od-dbo-box.shake{animation:odShakeBox .45s ease}
+@keyframes odShakeBox{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg) scale(1.04)}40%{transform:rotate(9deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(5deg)}}
+.od-dbo.open .od-dbx-lid{transform:translate(40px,-160px) rotate(35deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+.od-dbo-beam{position:absolute;left:50%;top:50%;width:260px;height:120vh;margin-left:-130px;transform:translateY(-100%) scaleX(0);transform-origin:bottom;background:linear-gradient(0deg,var(--c),transparent);opacity:0;filter:blur(6px)}
+.od-dbo.open .od-dbo-beam{animation:odBeam 1.6s ease-out .1s forwards}
+@keyframes odBeam{0%{opacity:0;transform:translateY(-100%) scaleX(0)}30%{opacity:1;transform:translateY(-100%) scaleX(1)}100%{opacity:.7;transform:translateY(-100%) scaleX(1.6)}}
+.od-dbo-h{margin-top:1.2rem;font-size:1.4rem;color:#fde68a;text-shadow:0 3px 0 #0b1220}
+.od-dbo.open .od-dbo-h{color:var(--c);font-size:2.4rem;animation:odUp .4s both}
+/* ---- Dogvent Calendar ---- */
+.od-dv,.od-inv2{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;overflow:hidden;color:#fff;font-family:var(--font-display),system-ui;background:linear-gradient(180deg,#0c4a6e,#020617)}
+.od-dv.hidden,.od-inv2.hidden{display:none}
+.od-dv-head,.od-inv2-head{display:flex;align-items:center;gap:1rem;padding:1rem 1.4rem;background:rgba(2,6,23,.55);border-bottom:3px solid #0b1220}
+.od-dv-head h2,.od-inv2-head h2{font-size:1.8rem;letter-spacing:.04em;text-shadow:0 3px 0 #0b1220}
+.od-dv-sub{font-family:system-ui;font-weight:700;opacity:.85;font-size:.9rem}
+.od-dv-x{width:48px;height:48px;border-radius:12px;background:linear-gradient(180deg,#475569,#1e293b);border:3px solid #0b1220;box-shadow:0 4px 0 #0b1220;font-size:1.2rem;flex:none}
+.od-dv-grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:1.2rem 1.4rem 2rem}
+.od-dv-door{position:relative;min-height:150px;border-radius:16px;border:3px solid #0b1220;box-shadow:0 6px 0 #0b1220;padding:.7rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;text-align:center;background:linear-gradient(180deg,#b91c1c,#7f1d1d)}
+.od-dv-door:nth-child(3n+2){background:linear-gradient(180deg,#15803d,#14532d)}.od-dv-door:nth-child(3n){background:linear-gradient(180deg,#1d4ed8,#1e3a8a)}
+.od-dv-door::before{content:"";position:absolute;inset:6px;border-radius:10px;border:2px dashed rgba(255,255,255,.35);pointer-events:none}
+.od-dv-n{position:absolute;top:6px;left:10px;font-size:1.6rem;text-shadow:0 3px 0 #0b1220}
+.od-dv-ic{font-size:2.2rem;color:#fde68a;text-shadow:0 3px 0 #0b1220}
+.od-dv-door small{font-family:system-ui;font-weight:800;font-size:.78rem}
+.od-dv-door.fut{filter:saturate(.5) brightness(.75)}
+.od-dv-door.missed{filter:grayscale(.9) brightness(.55)}
+.od-dv-door.got .od-dv-ic{color:#4ade80}
+.od-dv-door.now{animation:odDoor 1.2s ease-in-out infinite;box-shadow:0 6px 0 #0b1220,0 0 24px #fde047}
+@keyframes odDoor{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.od-dv-door.big{grid-column:span 2;background:linear-gradient(135deg,#dc2626,#facc15,#16a34a)!important}
+.od-dv-open{margin-top:.2rem;padding:.4rem 1.4rem;border-radius:12px;background:linear-gradient(180deg,#ffe14d,#ffb800);color:#3b2300;border:3px solid #0b1220;box-shadow:0 4px 0 #0b1220;font-size:1.05rem}
+.olb-dv{position:relative;flex:none;margin-left:10px;align-self:center;display:flex;align-items:center;gap:.6rem;padding:.35rem 1rem .35rem .4rem;border-radius:16px;background:linear-gradient(180deg,#dc2626,#991b1b);border:3px solid #0b1220;box-shadow:0 5px 0 #0b1220,0 0 18px rgba(239,68,68,.5);z-index:6;color:#fff;font-family:var(--font-display),system-ui}
+.olb-dv-ic svg{width:46px;height:46px;display:block}
+.olb-dv-tx{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}.olb-dv-tx b{font-size:1.1rem;text-shadow:0 2px 0 #0b1220}.olb-dv-tx small{font-family:system-ui;font-weight:800;font-size:.72rem;color:#fde68a}
+.olb-dv-dot{display:none;position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#facc15;border:3px solid #0b1220}
+.olb-dv.ready .olb-dv-dot{display:block;animation:odBulb 1s infinite}
+.olb-dv.ready{animation:odDoor 1.4s ease-in-out infinite}
+@media (max-height:620px){.olb-dv{padding:.2rem .7rem .2rem .3rem}.olb-dv-ic svg{width:34px;height:34px}.olb-dv-tx b{font-size:.9rem}}
+/* ---- Inventory ---- */
+.od-inv2{background:linear-gradient(180deg,#4c1d95,#1e1b4b)}
+.od-inv2-tabs{display:flex;gap:8px;padding:.8rem 1.4rem;overflow-x:auto;flex:none}
+.od-inv2-tab{display:flex;align-items:center;gap:.45rem;padding:.55rem 1rem;border-radius:12px;background:#1e293b;border:3px solid #0b1220;box-shadow:0 4px 0 #0b1220;white-space:nowrap;font-size:1rem;color:#cbd5e1}
+.od-inv2-tab.on{background:linear-gradient(180deg,#ffe14d,#ffb800);color:#3b2300}
+.od-inv2-body{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;padding:.4rem 1.4rem 2rem;align-content:start}
+.od-inv2-card{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.9rem;border-radius:16px;background:rgba(15,23,42,.85);border:3px solid #0b1220;box-shadow:0 5px 0 #0b1220;text-align:center}
+.od-inv2-card.on{border-color:#facc15;box-shadow:0 5px 0 #0b1220,0 0 16px rgba(250,204,21,.5)}
+.od-inv2-art{height:110px;display:flex;align-items:center;justify-content:center;font-size:3.6rem}
+.od-inv2-art img{max-height:100px;max-width:150px;border-radius:12px}
+.od-inv2-card small{font-family:system-ui;font-weight:700;font-size:.75rem;opacity:.8}
+.od-inv2-btn{margin-top:auto;padding:.45rem 1.2rem;border-radius:12px;background:linear-gradient(180deg,#22c55e,#15803d);border:3px solid #0b1220;box-shadow:0 4px 0 #0b1220;font-size:1rem;color:#fff}
+.od-inv2-btn.wide{grid-column:1/-1;justify-self:start}
+.od-inv2-empty{grid-column:1/-1;font-family:system-ui;font-weight:700;opacity:.85;padding:1rem 0}
+.od-ttl-xmas{background:linear-gradient(90deg,#dc2626,#16a34a,#dc2626)!important;background-size:200% 100%!important;color:#fff!important;animation:odShine 3s linear infinite;border:2px solid #fde047!important}
+/* ---- pet screen: gadgets / dog powers / skins / 3D ---- */
+.od-gear{margin-top:.8rem;display:flex;flex-direction:column;gap:.4rem}
+.od-gear-h b{display:block;font-family:var(--font-display),system-ui;font-size:1.15rem;color:#fff;text-shadow:0 2px 0 #0b1220}.od-gear-h small{font-family:system-ui;font-weight:700;font-size:.72rem;color:#cbd5e1}
+.od-gear-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.od-gear-c{position:relative;display:flex;flex-direction:column;gap:.15rem;padding:.55rem .6rem;border-radius:12px;background:rgba(15,23,42,.75);border:3px solid #0b1220;color:#fff}
+.od-gear-c.own{background:linear-gradient(180deg,#166534,#14532d)}.od-gear-c.pw.own{background:linear-gradient(180deg,#6d28d9,#4c1d95)}
+.od-gear-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#22c55e;border:2px solid #0b1220;font-size:1rem}
+.od-gear-c.pw .od-gear-ic{background:#a855f7}
+.od-gear-c b{font-family:var(--font-display),system-ui;font-size:.98rem}.od-gear-c small{font-family:system-ui;font-weight:700;font-size:.7rem;opacity:.85}
+.od-gear-own{position:absolute;top:6px;right:8px;font-style:normal;font-family:var(--font-display),system-ui;font-size:.75rem;color:#fde047}
+.od-gear-buy{margin-top:.25rem;padding:.3rem .6rem;border-radius:10px;background:linear-gradient(180deg,#ffe14d,#ffb800);color:#3b2300;border:2px solid #0b1220;font-family:var(--font-display),system-ui;font-size:.85rem}
+.od-gear-buy:disabled{background:#334155;color:#94a3b8}
+.od-skinrow{display:flex;align-items:center;gap:8px;margin-top:.6rem;font-family:var(--font-display),system-ui;color:#fff}
+.od-skinbtn{padding:.35rem .9rem;border-radius:10px;background:#1e293b;border:3px solid #0b1220;color:#cbd5e1;font-family:var(--font-display),system-ui}
+.od-skinbtn.on{background:linear-gradient(180deg,#dc2626,#15803d);color:#fff}
+.od-3d{position:relative;perspective:700px;cursor:grab;touch-action:none;display:flex;flex-direction:column;align-items:center;user-select:none}
+.od-3d:active{cursor:grabbing}
+.od-3d-rot{position:relative;transform-style:preserve-3d;will-change:transform}
+.od-3d-l{transform-style:preserve-3d}
+.od-3d-l:not(.front){position:absolute;inset:0;pointer-events:none}
+.od-3d-l.back{filter:brightness(.55)}
+.od-3d-l svg,.od-3d-l img{display:block}
+.od-3d-hint{margin-top:.4rem;font-family:system-ui;font-weight:800;font-size:.72rem;color:rgba(255,255,255,.7)}
+/* ---- battle: gadget popup ---- */
+.od-gadpop{position:fixed;z-index:95;width:220px;padding:.6rem;border-radius:14px;background:rgba(15,23,42,.96);border:3px solid #0b1220;box-shadow:0 6px 0 #0b1220;display:flex;flex-direction:column;gap:6px;color:#fff;font-family:var(--font-display),system-ui}
+.od-gadpop-t{font-size:1rem}.od-gadpop-n{font-family:system-ui;font-weight:700;font-size:.78rem;opacity:.85}
+.od-gadbtn{display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem;border-radius:10px;background:linear-gradient(180deg,#22c55e,#15803d);border:2px solid #0b1220;color:#fff;font-family:var(--font-display),system-ui;text-align:left}
+.od-gadbtn small{margin-left:auto;font-family:system-ui;font-weight:800;font-size:.7rem}
+.od-gadbtn:disabled{background:#334155;color:#94a3b8}
+.od-gadx{padding:.3rem;border-radius:10px;background:#334155;border:2px solid #0b1220;color:#fff;font-family:system-ui;font-weight:800;font-size:.8rem}
+/* ---- Reindeer Dog chat: candy cane stripes, Christmas lights, snow ---- */
+.pc-reindeer .pc-txt{font-family:var(--font-display),system-ui;font-weight:900;letter-spacing:.05em;background:linear-gradient(100deg,#ffffff 0%,#fecaca 18%,#ffffff 30%,#bbf7d0 48%,#ffffff 60%,#fde68a 78%,#ffffff 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;animation:odCane 2.4s linear infinite,odMapleBob 1.8s ease-in-out infinite;filter:drop-shadow(0 0 3px #ef4444) drop-shadow(0 0 6px rgba(34,197,94,.9)) drop-shadow(0 2px 0 #052e16)}
+@keyframes odCane{to{background-position:-260% 0}}
+.wpc-reindeer .fx-msg{position:relative;overflow:visible!important;border:3px solid #dc2626!important;background:radial-gradient(circle 1.6px at 12px 10px,rgba(255,255,255,.9) 95%,transparent) 0 0/34px 30px,linear-gradient(135deg,#052e16,#14532d 60%,#166534)!important;box-shadow:0 0 0 2px #fff inset,0 0 18px rgba(239,68,68,.55),0 0 26px rgba(34,197,94,.35)!important;color:#f0fdf4!important;animation:odSnow5 6s linear infinite}
+@keyframes odSnow5{to{background-position:0 60px,0 0}}
+.od-rdfx{position:absolute;inset:-12px -6px;pointer-events:none;overflow:visible;z-index:3}
+.od-rdfx i{position:absolute;top:-8px;opacity:0;animation:odLeafFall 2s ease-in forwards}
+.od-rdfx i.flake{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff}
+.od-rdfx i.cane{width:6px;height:18px;border-radius:6px 6px 3px 3px;background:repeating-linear-gradient(160deg,#ef4444 0 4px,#fff 4px 8px);border:1px solid #7f1d1d}
+.od-rdlights{position:absolute;left:4px;right:4px;top:-9px;display:flex;justify-content:space-between}
+.od-rdlights b{width:8px;height:11px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;animation:odBulb .9s ease-in-out infinite}
+.od-rdlights b.c0{color:#ef4444}.od-rdlights b.c1{color:#22c55e}.od-rdlights b.c2{color:#facc15}.od-rdlights b.c3{color:#38bdf8}
 </style>
 </head>
 <body class="bg-slate-950 dark:bg-slate-950 text-slate-100 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
@@ -9923,7 +10110,7 @@ const getDoc = function (ref) {
             const wk = document.getElementById('passWeekend'), edge = nextWeekendEdge();
             if (wk) {
                 wk.className = 'flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-extrabold border ' + (edge.on ? 'bg-orange-500/15 border-orange-500/50 text-orange-500' : 'dark:bg-slate-950 bg-slate-50 dark:border-slate-800 border-slate-200 dark:text-slate-400 text-slate-500');
-                wk.textContent = edge.on ? '🔥 Weekend 2× Dog XP is on! It ends in ' + fmtDur(edge.ms) + '.' : 'Next 2× Dog XP weekend starts in ' + fmtDur(edge.ms) + '.';
+                wk.textContent = edge.on ? 'Weekend 2× Dog XP is on! It ends in ' + fmtDur(edge.ms) + '.' : 'Next 2× Dog XP weekend starts in ' + fmtDur(edge.ms) + '.';
             }
             const sk = document.getElementById('passSkipBtn');
             if (sk) { const maxed = lvl >= PASS_LEVELS; sk.disabled = maxed; sk.textContent = maxed ? 'Max level reached' : 'Skip Ahead ' + SKIP_LEVELS + ' Levels (2,500,000 Robucks)'; }
@@ -10141,6 +10328,7 @@ const getDoc = function (ref) {
         }
 
         function ownsPin(id) { const st = window.pinsOwned[myLowerName()]; return !!(st && st.has(id)); }
+        window.odPinsAll = PINS; window.odPicsAll = PROFILE_PICS; window.odSetProfileEquip = (id) => setProfileEquip(id);
         function pinMsg(text, ok) { storeMsg('pinResult', text, ok); }
 
         function renderStorePins() {
@@ -11250,6 +11438,7 @@ const getDoc = function (ref) {
 
         /* ---------- PLAYER PROFILES (click a name or picture in chat) ---------- */
         function profilePicSrc(name) {
+            const sp = window.odSpecialPfp && window.odSpecialPfp(name); if (sp) return sp;
             const pic = window.profileEquipped && window.profileEquipped[String(name).toLowerCase()];
             let def = null; try { def = pic ? PROFILE_PICS[pic] : null; } catch (e) {}
             return def ? def.src : DEFAULT_AVATAR;
@@ -12258,7 +12447,8 @@ const getDoc = function (ref) {
                 const pic = window.profileEquipped && window.profileEquipped[(img.getAttribute('data-an') || '').toLowerCase()];
                 let def = null;
                 try { def = pic ? PROFILE_PICS[pic] : null; } catch (e) {}
-                if (def) { img.src = def.src; img.classList.remove('hidden'); } else { img.src = DEFAULT_AVATAR; img.classList.remove('hidden'); }
+                const sp = window.odSpecialPfp && window.odSpecialPfp(img.getAttribute('data-an') || ''); if (sp) { img.src = sp; img.classList.remove('hidden'); }
+                else if (def) { img.src = def.src; img.classList.remove('hidden'); } else { img.src = DEFAULT_AVATAR; img.classList.remove('hidden'); }
             });
             r.querySelectorAll('.fx-msg').forEach((m) => { const tcx = textColorOf((m.getAttribute('data-mn') || '').toLowerCase()); m.classList.toggle('fx-gold', tcx === 'gold'); m.classList.toggle('fx-aura', tcx === 'blue'); });
             if (!root) {
@@ -12487,7 +12677,7 @@ const getDoc = function (ref) {
                 iframe.srcdoc = window.OD_XG[gameType].html();
             } else if (gameType === 'chess') {
                 gameTitle.innerHTML = '<i class="fa-solid fa-chess text-brand-500"></i> Chess vs AI';
-                iframe.srcdoc = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chess vs AI</title><style>*{box-sizing:border-box}body{margin:0;padding:18px;background:#15191f;color:white;font-family:Arial,sans-serif;display:flex;justify-content:center}.game{width:100%;max-width:550px;text-align:center}h1{margin:8px 0;font-size:30px}.subtitle{color:#aeb7c3;margin-bottom:20px}.player{display:flex;align-items:center;justify-content:space-between;background:#252c35;border-radius:10px;padding:12px;margin:10px 0}.player strong{font-size:16px}.status{color:#8ee5a1;font-size:14px}#board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border:5px solid #333a43;border-radius:5px;overflow:hidden}.square{transition:background-color .22s ease,box-shadow .22s ease}.square:hover{box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}.piece{position:relative;z-index:1;display:inline-block;line-height:1;transform:translateY(0) scale(1);transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s ease;will-change:transform,filter}.piece::after{content:"";position:absolute;z-index:-1;left:12%;right:12%;bottom:1%;height:18%;border-radius:50%;background:radial-gradient(ellipse,rgba(90,190,255,.75) 0%,rgba(65,140,255,.28) 48%,transparent 76%);filter:blur(7px);opacity:0;transform:scale(.65);transition:opacity .22s ease,transform .22s ease}.square:hover .piece{transform:translateY(-6px) scale(1.07);filter:drop-shadow(0 5px 4px rgba(0,0,0,.38))}.square:hover .piece::after{opacity:1;transform:scale(1.15)}.square:active .piece{transform:translateY(-2px) scale(1.02)}.square{position:relative;display:flex;justify-content:center;align-items:center;cursor:pointer;font-family:"Segoe UI Symbol","DejaVu Sans",serif;font-size:clamp(25px,8vw,53px);user-select:none;aspect-ratio:1}.light{background:#f0d9b5}.dark{background:#b58863}.white-piece{color:#fff;text-shadow:1px 2px 2px #222,-1px -1px 1px #222}.black-piece{color:#171717;text-shadow:0 1px 1px #aaa}.selected{background:#d5c04d !important}.last-move{background:#c5ca62 !important}.possible::after{content:"";width:25%;height:25%;border-radius:50%;background:#377a43;opacity:.7;position:absolute}.capture::after{content:"";position:absolute;inset:3px;border:5px solid #377a43;border-radius:50%}.square .coordinate{position:absolute;font:10px Arial;color:#333;bottom:2px;right:3px}.controls{display:flex;gap:8px;margin-top:14px}button,select{padding:12px;border:none;border-radius:8px;background:#34465e;color:white;cursor:pointer;font-size:14px}button:hover{background:#46658a}.controls button{flex:1}.settings{background:#252c35;padding:14px;border-radius:10px;margin-top:15px;text-align:left}.settings label{display:block;margin-bottom:8px}.settings select{width:100%}#history{background:#252c35;border-radius:10px;margin-top:15px;padding:12px;max-height:140px;overflow-y:auto;text-align:left;line-height:1.8;font-size:14px}#message{padding:12px;background:#252c35;border-radius:10px;margin-top:12px;min-height:43px}#promotion{display:none;gap:8px;justify-content:center;padding:12px;background:#252c35;border-radius:10px;margin-top:10px}#promotion button{font-size:28px}.footer{color:#8290a0;font-size:12px;margin-top:15px}</style></head><body><div class="game"><h1>♟ CHESS VS AI</h1><div class="subtitle">Challenge the computer!</div><div class="player"><strong>♚ BLACK — AI</strong><span id="aiStatus" class="status">Ready</span></div><div id="board"></div><div class="player"><strong>♔ WHITE — YOU</strong><span id="turnStatus" class="status">Your turn</span></div><div id="message">Make your first move!</div><div id="promotion"><span>Promote to:</span><button onclick="promote('q')">♕</button><button onclick="promote('r')">♖</button><button onclick="promote('b')">♗</button><button onclick="promote('n')">♘</button></div><div class="controls"><button onclick="newGame()">↻ Restart</button></div><div class="settings"><label for="difficulty">AI difficulty</label><select id="difficulty"><option value="2">Easy</option><option value="3" selected>Medium</option><option value="4">Hard</option></select></div><div id="history"><strong>Move history</strong><div id="moves">No moves yet.</div></div><div class="footer">Real chess rules • AI opponent • Castling • En passant • Promotion</div></div><script type="module">import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm"; const game = new Chess(); const board = document.getElementById("board"); const message = document.getElementById("message"); const movesBox = document.getElementById("moves"); const aiStatus = document.getElementById("aiStatus"); const turnStatus = document.getElementById("turnStatus"); const promotionBox = document.getElementById("promotion"); const pieces = { wk:"♔", wq:"♕", wr:"♖", wb:"♗", wn:"♘", wp:"♙", bk:"♚", bq:"♛", br:"♜", bb:"♝", bn:"♞", bp:"♟" }; let selected = null; let possibleMoves = []; let aiThinking = false; let lastMove = null; let pendingPromotion = null; const files = "abcdefgh"; function render() { board.innerHTML = ""; const currentBoard = game.board(); for (let r = 0; r < 8; r++) { for (let c = 0; c < 8; c++) { const squareName = files[c] + (8-r); const piece = currentBoard[r][c]; const div = document.createElement("div"); div.className = "square " + ((r+c)%2 === 0 ? "light" : "dark"); if (selected === squareName) div.classList.add("selected"); if (lastMove && (lastMove.from === squareName || lastMove.to === squareName)) div.classList.add("last-move"); if (piece) { const key = piece.color + piece.type; const pieceEl = document.createElement("span"); pieceEl.className = "piece"; pieceEl.textContent = pieces[key]; div.appendChild(pieceEl); div.classList.add(piece.color === "w" ? "white-piece" : "black-piece"); } if (possibleMoves.includes(squareName)) div.classList.add(piece ? "capture" : "possible"); if (c === 7) { const coord = document.createElement("span"); coord.className = "coordinate"; coord.textContent = 8-r; div.appendChild(coord); } div.addEventListener("click", () => clickSquare(squareName)); board.appendChild(div); } } updateStatus(); updateHistory(); } function clickSquare(square) { if (aiThinking || game.isGameOver() || game.turn() !== "w" || pendingPromotion) return; const piece = game.get(square); if (selected) { const matching = game.moves({ square: selected, verbose: true }).filter(m => m.to === square); if (matching.length) { const promotionMoves = matching.filter(m => m.promotion); if (promotionMoves.length) { pendingPromotion = { from: selected, to: square }; promotionBox.style.display = "flex"; return; } makeMove(selected, square); return; } } if (piece && piece.color === "w") { selected = square; possibleMoves = game.moves({ square, verbose: true }).map(m => m.to); } else { selected = null; possibleMoves = []; } render(); } window.promote = function(type) { if (!pendingPromotion) return; const move = pendingPromotion; pendingPromotion = null; promotionBox.style.display = "none"; makeMove(move.from, move.to, type); }; function makeMove(from, to, promotion) { try { const result = game.move({ from, to, ...(promotion ? {promotion} : {}) }); if (!result) return; lastMove = {from, to}; selected = null; possibleMoves = []; render(); if (!game.isGameOver()) aiTurn(); } catch (e) { console.log(e); } } function updateStatus() { if (game.isCheckmate()) { message.textContent = game.turn() === "w" ? "CHECKMATE! AI WINS!" : (parent.postMessage({orangeDogWin:"chess",level:document.getElementById("difficulty").value},"*"), "CHECKMATE! YOU WIN!"); turnStatus.textContent = "Game over"; aiStatus.textContent = "Finished"; return; } if (game.isDraw()) { message.textContent = "DRAW! The game is tied."; turnStatus.textContent = "Draw"; aiStatus.textContent = "Finished"; return; } if (game.isCheck()) { message.textContent = "⚠ CHECK!"; } else if (!aiThinking) { message.textContent = game.turn() === "w" ? "Your turn. Choose a piece." : "AI's turn."; } turnStatus.textContent = game.turn() === "w" ? "Your turn" : "AI turn"; aiStatus.textContent = aiThinking ? "Thinking..." : "Ready"; } function updateHistory() { const history = game.history(); if (!history.length) { movesBox.textContent = "No moves yet."; return; } let output = ""; for (let i = 0; i < history.length; i += 2) { output += \`<div>\${Math.floor(i/2)+1}. \${history[i] || ""} \${history[i+1] || ""}</div>\`; } movesBox.innerHTML = output; } const values = { p:100, n:320, b:335, r:500, q:900, k:20000 }; function evaluate(position) { if (position.isCheckmate()) return -100000; if (position.isDraw()) return 0; let score = 0; const b = position.board(); for (let r=0; r<8; r++) { for (let c=0; c<8; c++) { const p = b[r][c]; if (!p) continue; const value = values[p.type]; const center = 7 - (Math.abs(3.5-c) + Math.abs(3.5-r)); let bonus = 0; if (p.type === "p") bonus = (p.color === "w" ? 6*(6-r) : 6*(r-1)); if (p.type === "n" || p.type === "b") bonus = center * 8; if (p.type === "q") bonus = center * 2; if (p.type === "r" && r === 1) bonus = 15; const total = value + bonus; score += p.color === "b" ? total : -total; } } return score; } function moveScore(move) { let score = 0; if (move.captured) score += values[move.captured] * 10 - values[move.piece]; if (move.promotion) score += values[move.promotion]; if (move.san.includes("+")) score += 40; if (move.san.includes("#")) score += 100000; return score; } function orderedMoves(position) { return position.moves({verbose:true}).sort((a,b) => moveScore(b)-moveScore(a)); } function minimax(position, depth, alpha, beta) { if (depth === 0 || position.isGameOver()) return evaluate(position); const moves = orderedMoves(position); if (position.turn() === "b") { let best = -Infinity; for (const move of moves) { position.move(move); const score = minimax(position, depth-1, alpha, beta); position.undo(); best = Math.max(best, score); alpha = Math.max(alpha, score); if (beta <= alpha) break; } return best; } else { let best = Infinity; for (const move of moves) { position.move(move); const score = minimax(position, depth-1, alpha, beta); position.undo(); best = Math.min(best, score); beta = Math.min(beta, score); if (beta <= alpha) break; } return best; } } function getBestMove() { const depth = Number(document.getElementById("difficulty").value); const moves = orderedMoves(game); let bestMove = null; let bestScore = -Infinity; for (const move of moves) { game.move(move); const score = minimax(game, depth-1, -Infinity, Infinity); game.undo(); if (score > bestScore) { bestScore = score; bestMove = move; } } return bestMove; } function aiTurn() { if (game.isGameOver()) return; aiThinking = true; updateStatus(); setTimeout(() => { try { const move = getBestMove(); if (move && game.turn() === "b") { const result = game.move({ from: move.from, to: move.to, promotion: move.promotion || "q" }); if (result) lastMove = { from: result.from, to: result.to }; } } catch (e) { console.error(e); } aiThinking = false; render(); }, 100); } window.newGame = function() { game.reset(); selected = null; possibleMoves = []; lastMove = null; pendingPromotion = null; aiThinking = false; promotionBox.style.display = "none"; render(); }; render();<\/script></body></html>`;
+                iframe.srcdoc = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chess vs AI</title><style>*{box-sizing:border-box}body{margin:0;padding:18px;background:#15191f;color:white;font-family:Arial,sans-serif;display:flex;justify-content:center}.game{width:100%;max-width:550px;text-align:center}h1{margin:8px 0;font-size:30px}.subtitle{color:#aeb7c3;margin-bottom:20px}.player{display:flex;align-items:center;justify-content:space-between;background:#252c35;border-radius:10px;padding:12px;margin:10px 0}.player strong{font-size:16px}.status{color:#8ee5a1;font-size:14px}#board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border:5px solid #333a43;border-radius:5px;overflow:hidden}.square{transition:background-color .22s ease,box-shadow .22s ease}.square:hover{box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}.piece{position:relative;z-index:1;display:inline-block;line-height:1;transform:translateY(0) scale(1);transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s ease;will-change:transform,filter}.piece::after{content:"";position:absolute;z-index:-1;left:12%;right:12%;bottom:1%;height:18%;border-radius:50%;background:radial-gradient(ellipse,rgba(90,190,255,.75) 0%,rgba(65,140,255,.28) 48%,transparent 76%);filter:blur(7px);opacity:0;transform:scale(.65);transition:opacity .22s ease,transform .22s ease}.square:hover .piece{transform:translateY(-6px) scale(1.07);filter:drop-shadow(0 5px 4px rgba(0,0,0,.38))}.square:hover .piece::after{opacity:1;transform:scale(1.15)}.square:active .piece{transform:translateY(-2px) scale(1.02)}.square{position:relative;display:flex;justify-content:center;align-items:center;cursor:pointer;font-family:"Segoe UI Symbol","DejaVu Sans",serif;font-size:clamp(25px,8vw,53px);user-select:none;aspect-ratio:1}.light{background:#f0d9b5}.dark{background:#b58863}.white-piece{color:#fff;text-shadow:1px 2px 2px #222,-1px -1px 1px #222}.black-piece{color:#171717;text-shadow:0 1px 1px #aaa}.selected{background:#d5c04d !important}.last-move{background:#c5ca62 !important}.possible::after{content:"";width:25%;height:25%;border-radius:50%;background:#377a43;opacity:.7;position:absolute}.capture::after{content:"";position:absolute;inset:3px;border:5px solid #377a43;border-radius:50%}.square .coordinate{position:absolute;font:10px Arial;color:#333;bottom:2px;right:3px}.controls{display:flex;gap:8px;margin-top:14px}button,select{padding:12px;border:none;border-radius:8px;background:#34465e;color:white;cursor:pointer;font-size:14px}button:hover{background:#46658a}.controls button{flex:1}.settings{background:#252c35;padding:14px;border-radius:10px;margin-top:15px;text-align:left}.settings label{display:block;margin-bottom:8px}.settings select{width:100%}#history{background:#252c35;border-radius:10px;margin-top:15px;padding:12px;max-height:140px;overflow-y:auto;text-align:left;line-height:1.8;font-size:14px}#message{padding:12px;background:#252c35;border-radius:10px;margin-top:12px;min-height:43px}#promotion{display:none;gap:8px;justify-content:center;padding:12px;background:#252c35;border-radius:10px;margin-top:10px}#promotion button{font-size:28px}.footer{color:#8290a0;font-size:12px;margin-top:15px}</style></head><body><div class="game"><h1>♟ CHESS VS AI</h1><div class="subtitle">Challenge the computer!</div><div class="player"><strong>♚ BLACK — AI</strong><span id="aiStatus" class="status">Ready</span></div><div id="board"></div><div class="player"><strong>♔ WHITE — YOU</strong><span id="turnStatus" class="status">Your turn</span></div><div id="message">Make your first move!</div><div id="promotion"><span>Promote to:</span><button onclick="promote('q')">♕</button><button onclick="promote('r')">♖</button><button onclick="promote('b')">♗</button><button onclick="promote('n')">♘</button></div><div class="controls"><button onclick="newGame()">↻ Restart</button></div><div class="settings"><label for="difficulty">AI difficulty</label><select id="difficulty"><option value="2">Easy</option><option value="3" selected>Medium</option><option value="4">Hard</option></select></div><div id="history"><strong>Move history</strong><div id="moves">No moves yet.</div></div><div class="footer">Real chess rules • AI opponent • Castling • En passant • Promotion</div></div><script type="module">import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm"; const game = new Chess(); const board = document.getElementById("board"); const message = document.getElementById("message"); const movesBox = document.getElementById("moves"); const aiStatus = document.getElementById("aiStatus"); const turnStatus = document.getElementById("turnStatus"); const promotionBox = document.getElementById("promotion"); const pieces = { wk:"♔", wq:"♕", wr:"♖", wb:"♗", wn:"♘", wp:"♙", bk:"♚", bq:"♛", br:"♜", bb:"♝", bn:"♞", bp:"♟" }; let selected = null; let possibleMoves = []; let aiThinking = false; let lastMove = null; let pendingPromotion = null; const files = "abcdefgh"; function render() { board.innerHTML = ""; const currentBoard = game.board(); for (let r = 0; r < 8; r++) { for (let c = 0; c < 8; c++) { const squareName = files[c] + (8-r); const piece = currentBoard[r][c]; const div = document.createElement("div"); div.className = "square " + ((r+c)%2 === 0 ? "light" : "dark"); if (selected === squareName) div.classList.add("selected"); if (lastMove && (lastMove.from === squareName || lastMove.to === squareName)) div.classList.add("last-move"); if (piece) { const key = piece.color + piece.type; const pieceEl = document.createElement("span"); pieceEl.className = "piece"; pieceEl.textContent = pieces[key]; div.appendChild(pieceEl); div.classList.add(piece.color === "w" ? "white-piece" : "black-piece"); } if (possibleMoves.includes(squareName)) div.classList.add(piece ? "capture" : "possible"); if (c === 7) { const coord = document.createElement("span"); coord.className = "coordinate"; coord.textContent = 8-r; div.appendChild(coord); } div.addEventListener("click", () => clickSquare(squareName)); board.appendChild(div); } } updateStatus(); updateHistory(); } function clickSquare(square) { if (aiThinking || game.isGameOver() || game.turn() !== "w" || pendingPromotion) return; const piece = game.get(square); if (selected) { const matching = game.moves({ square: selected, verbose: true }).filter(m => m.to === square); if (matching.length) { const promotionMoves = matching.filter(m => m.promotion); if (promotionMoves.length) { pendingPromotion = { from: selected, to: square }; promotionBox.style.display = "flex"; return; } makeMove(selected, square); return; } } if (piece && piece.color === "w") { selected = square; possibleMoves = game.moves({ square, verbose: true }).map(m => m.to); } else { selected = null; possibleMoves = []; } render(); } window.promote = function(type) { if (!pendingPromotion) return; const move = pendingPromotion; pendingPromotion = null; promotionBox.style.display = "none"; makeMove(move.from, move.to, type); }; function makeMove(from, to, promotion) { try { const result = game.move({ from, to, ...(promotion ? {promotion} : {}) }); if (!result) return; lastMove = {from, to}; selected = null; possibleMoves = []; render(); if (!game.isGameOver()) aiTurn(); } catch (e) { console.log(e); } } function updateStatus() { if (game.isCheckmate()) { message.textContent = game.turn() === "w" ? "CHECKMATE! AI WINS!" : (parent.postMessage({orangeDogWin:"chess",level:document.getElementById("difficulty").value},"*"), "CHECKMATE! YOU WIN!"); turnStatus.textContent = "Game over"; aiStatus.textContent = "Finished"; return; } if (game.isDraw()) { message.textContent = "DRAW! The game is tied."; turnStatus.textContent = "Draw"; aiStatus.textContent = "Finished"; return; } if (game.isCheck()) { message.textContent = "CHECK!"; } else if (!aiThinking) { message.textContent = game.turn() === "w" ? "Your turn. Choose a piece." : "AI's turn."; } turnStatus.textContent = game.turn() === "w" ? "Your turn" : "AI turn"; aiStatus.textContent = aiThinking ? "Thinking..." : "Ready"; } function updateHistory() { const history = game.history(); if (!history.length) { movesBox.textContent = "No moves yet."; return; } let output = ""; for (let i = 0; i < history.length; i += 2) { output += \`<div>\${Math.floor(i/2)+1}. \${history[i] || ""} \${history[i+1] || ""}</div>\`; } movesBox.innerHTML = output; } const values = { p:100, n:320, b:335, r:500, q:900, k:20000 }; function evaluate(position) { if (position.isCheckmate()) return -100000; if (position.isDraw()) return 0; let score = 0; const b = position.board(); for (let r=0; r<8; r++) { for (let c=0; c<8; c++) { const p = b[r][c]; if (!p) continue; const value = values[p.type]; const center = 7 - (Math.abs(3.5-c) + Math.abs(3.5-r)); let bonus = 0; if (p.type === "p") bonus = (p.color === "w" ? 6*(6-r) : 6*(r-1)); if (p.type === "n" || p.type === "b") bonus = center * 8; if (p.type === "q") bonus = center * 2; if (p.type === "r" && r === 1) bonus = 15; const total = value + bonus; score += p.color === "b" ? total : -total; } } return score; } function moveScore(move) { let score = 0; if (move.captured) score += values[move.captured] * 10 - values[move.piece]; if (move.promotion) score += values[move.promotion]; if (move.san.includes("+")) score += 40; if (move.san.includes("#")) score += 100000; return score; } function orderedMoves(position) { return position.moves({verbose:true}).sort((a,b) => moveScore(b)-moveScore(a)); } function minimax(position, depth, alpha, beta) { if (depth === 0 || position.isGameOver()) return evaluate(position); const moves = orderedMoves(position); if (position.turn() === "b") { let best = -Infinity; for (const move of moves) { position.move(move); const score = minimax(position, depth-1, alpha, beta); position.undo(); best = Math.max(best, score); alpha = Math.max(alpha, score); if (beta <= alpha) break; } return best; } else { let best = Infinity; for (const move of moves) { position.move(move); const score = minimax(position, depth-1, alpha, beta); position.undo(); best = Math.min(best, score); beta = Math.min(beta, score); if (beta <= alpha) break; } return best; } } function getBestMove() { const depth = Number(document.getElementById("difficulty").value); const moves = orderedMoves(game); let bestMove = null; let bestScore = -Infinity; for (const move of moves) { game.move(move); const score = minimax(game, depth-1, -Infinity, Infinity); game.undo(); if (score > bestScore) { bestScore = score; bestMove = move; } } return bestMove; } function aiTurn() { if (game.isGameOver()) return; aiThinking = true; updateStatus(); setTimeout(() => { try { const move = getBestMove(); if (move && game.turn() === "b") { const result = game.move({ from: move.from, to: move.to, promotion: move.promotion || "q" }); if (result) lastMove = { from: result.from, to: result.to }; } } catch (e) { console.error(e); } aiThinking = false; render(); }, 100); } window.newGame = function() { game.reset(); selected = null; possibleMoves = []; lastMove = null; pendingPromotion = null; aiThinking = false; promotionBox.style.display = "none"; render(); }; render();<\/script></body></html>`;
 
             } else if (gameType === 'wordle') {
                 gameTitle.innerHTML = '<i class="fa-solid fa-spell-check text-emerald-500"></i> Vocabulary Wordle';
@@ -13234,7 +13424,7 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#fx-dock,#fx-d
     [/^Uh oh! The lottery trolled you with (.+)! Your balance is now ([\d,]+)\.$/, '糟糕！彩票整了你（$1）！你的余额现在是 $2。', 'うわっ！宝くじにいたずらされた（$1）！残高は $2 です。'],
     [/^Global message from (.+)$/, '来自 $1 的全站消息', '$1 からの全体メッセージ'], [/^(.+) is timed out for (\d+) minutes?\.$/, '$1 已被禁言 $2 分钟。', '$1 を $2 分間タイムアウトしました。'],
     [/^Quests you finished reset every Monday\. Next reset in (.+)\.$/, '已完成的任务每周一重置。下次重置：$1 后。', '達成したクエストは毎週月曜にリセット。次のリセットまで $1。'],
-    [/^🔥 Weekend 2× Dog XP is on! It ends in (.+)\.$/, '🔥 周末 2 倍狗狗经验进行中！还剩 $1。', '🔥 週末ドッグXP2倍開催中！残り $1。'],
+    [/^Weekend 2× Dog XP is on! It ends in (.+)\.$/, '周末 2 倍狗狗经验进行中！还剩 $1。', '週末ドッグXP2倍開催中！残り $1。'],
     [/^Next 2× Dog XP weekend starts in (.+)\.$/, '下一个 2 倍狗狗经验周末将在 $1 后开始。', '次のドッグXP2倍の週末まで $1。'],
     [/^Ready to claim: (\d+) quests? \(\+([\d,]+) Robucks\)\.$/, '可领取：$1 个任务（+$2 Robucks）。', '受け取り可能：$1 個のクエスト（+$2 Robucks）。'],
     [/^([\d,]+) transactions$/, '$1 条记录', '$1 件'],
@@ -14580,6 +14770,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     mrpuppy: { name: 'Mr. Puppy', rarity: 'Mythical', sell: 1, rate: 50000, desc: 'The cutest millionaire alive. Equip it for holographic chat text and flying hearts.' },
     kiwi: { name: 'Kiwi', rarity: 'Mythical', sell: 100000000, rate: 500000, adminOnly: true, desc: 'A real golden dog living inside a black hole. In battle he EATS: every hit makes him bigger and stronger. Equip it for black-hole chat with orbiting stars.' },
     leo: { name: 'Leo Dog', rarity: 'Seasons', sell: 50000000, rate: 550000, desc: 'Only from the Season 2 Dog Pass (level 47), Seasons rarity. In battle his Run Away fires every 10 seconds: your other pets on the ground get a burst of speed, attack speed and damage. Leo Dogs never boost each other.' },
+    reindeer: { name: 'Reindeer Dog', rarity: 'Secret', sell: 1, rate: 15000000, adminOnly: true, noTrade: true, desc: 'The Christmas Doglidays Secret. In battle he throws Candy Cane Boomerangs that come back, and every 15 seconds one of your pets on the field starts flying straight to the enemy castle. Equip him for Christmas chat and a candy cane profile picture. Can not be traded or given away.' },
     trophydog: { name: 'Trophy Master Dog', rarity: 'Secret', sell: 1, rate: 20830000, desc: 'Only from the Trophy Road at 15,000 trophies. In battle his Discount makes your other pets cost half. Equip it and your chat erupts like a crimson volcano.' },
     sigma: { name: 'Sigma Dog', rarity: 'Mythical', sell: 100000000, rate: 800000, desc: 'The most handsome dog alive. In battle: Sigma Stare (freezes the enemies in front of him). Every step he takes makes that walking sound. Equip him and his face flashes on screen when you chat.' },
     toes: { name: 'Eight Toes Dog', rarity: 'Mythical', sell: 100000000, rate: 550000, desc: 'A dog that is just a big toe. In battle: Eight Toe Stomp (a shockwave that hits everyone close and knocks them back). Equip it for stinky green chat text.' },
@@ -14787,6 +14978,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const cells = results.map((r, ri) => { const c = el('div', 'op-cell'); const egg = el('div', 'op-cell-egg'); egg.innerHTML = petSvg(eggType, results.length === 1 ? 190 : 96) + '<svg class="op-crackline" viewBox="0 0 120 120"><path d="M24 64 L38 56 L46 68 L58 54 L68 68 L80 56 L96 64" fill="none" stroke="#3b2a14" stroke-width="3" stroke-linejoin="round"/></svg>'; c.appendChild(egg); grid.appendChild(c); return { c: c, egg: egg, r: r, t: TRS[ri] || [] }; });
     let i = 0, skipping = false, timer = null;
     const reveal = (o) => {
+      if (o.done) return; o.done = true;
       const big = results.length === 1 ? 190 : 96;
       const halves = el('div', 'op-halves'); halves.innerHTML = '<div class="op-half top">' + petSvg(eggType, big) + '</div><div class="op-half bot">' + petSvg(eggType, big) + '</div>';
       o.c.innerHTML = ''; o.c.classList.add('open');
@@ -14814,7 +15006,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const o = cells[i++]; o.egg.classList.add('crack'); if (!skipping) sfx([[300, .08, 'square', .05]]);
       timer = setTimeout(() => { reveal(o); timer = setTimeout(step, results.length === 1 ? 300 : 260); }, skipping ? 0 : (results.length === 1 ? 1300 : 650));
     };
-    done.onclick = () => { if (done.textContent === 'Done') return; skipping = true; clearTimeout(timer); while (i < cells.length) { const o = cells[i++]; reveal(o); } finish(); };
+    done.onclick = () => { if (done.textContent === 'Done') return; skipping = true; clearTimeout(timer); i = cells.length; cells.forEach((o) => { o.egg.classList.remove('crack'); reveal(o); }); finish(); };
     setTimeout(step, 450);
   }
   window.showHatch = showHatch;
@@ -15411,7 +15603,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         + '<div class="op-chat"><div id="twChat" class="op-chat-list"></div><div class="op-chat-row"><input id="twChatIn" class="op-input" maxlength="200" placeholder="Chat with the other player..." autocomplete="off"><button type="button" id="twSend" class="op-btn op-btn-o">Send</button></div></div>'
         + '<div class="op-tw-end hidden" id="twEnd"></div></div>';
       document.body.appendChild(m);
-      document.getElementById('twRob').addEventListener('input', () => { if (!tw) return; tw.r = Math.max(0, Math.floor(Number(document.getElementById('twRob').value) || 0)); markDirty(); renderTradeWindow(); });
+      document.getElementById('twRob').addEventListener('input', () => { if (!tw) return; if (tw.locked) { document.getElementById('twRob').value = tw.r ? String(tw.r) : ''; return; } tw.r = Math.max(0, Math.floor(Number(document.getElementById('twRob').value) || 0)); markDirty(); renderTradeWindow(); });
       document.getElementById('twAccept').onclick = acceptTrade;
       document.getElementById('twDecline').onclick = declineTrade;
       document.getElementById('twX').onclick = () => { if (tw && tw.ended) closeTW(); else declineTrade(); };
@@ -15419,7 +15611,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       document.getElementById('twChatIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendTradeChat(); });
     }
     const me = myLowerName(), mine = offerOf(t, me);
-    tw = { id: id, r: mine.r, p: new Set(mine.p), k: new Set(mine.k), dirty: false, timer: null, ended: false };
+    tw = { id: id, r: mine.r, p: new Set(mine.p), k: new Set(mine.k), dirty: false, timer: null, ended: false, locked: false };
     opened.add(id);
     document.getElementById('twRob').value = mine.r ? String(mine.r) : '';
     document.getElementById('twEnd').classList.add('hidden');
@@ -15446,9 +15638,19 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     document.getElementById('twTitle').textContent = 'Trading with ' + o.n;
     document.getElementById('twTheirsT').textContent = o.n + "'s offer";
     document.getElementById('twHave').textContent = 'You have ' + fmtRobucks(window.currentUser.robucks || 0);
-    const myPets = petsOf(me).filter((p) => !(window.odSickId && window.odSickId(p.id)));
+    const myPets = petsOf(me).filter((p) => !(window.odSickId && window.odSickId(p.id)) && !(window.odNoTrade && window.odNoTrade(p)));
     Array.from(tw.p).forEach((id) => { if (!myPets.some((p) => p.id === id)) tw.p.delete(id); });
-    const mineBox = document.getElementById('twMine'); mineBox.innerHTML = '';
+    /* locked: once you accepted this exact deal you can't take anything out (decline to change it) */
+    const lockH = hashOf(t, { k: me, o: { r: tw.r, p: Array.from(tw.p).sort(), k: Array.from(tw.k).sort() } });
+    const locked = !tw.dirty && !!(t.ready[me] && t.ready[me].h === lockH);
+    tw.locked = locked;
+    const rob = document.getElementById('twRob'); rob.disabled = locked || tw.ended;
+    const sigM = JSON.stringify([locked, tw.r, Array.from(tw.p).sort(), Array.from(tw.k).sort(), myPets.length, myPets.map((p) => p.id + ':' + (p.traits || []).join('.')).join(',')]);
+    const mineBox = document.getElementById('twMine');
+    const redrawMine = tw.sigM !== sigM; tw.sigM = sigM;
+    if (redrawMine) {
+    mineBox.innerHTML = '';
+    mineBox.closest('.op-side').classList.toggle('od-locked-side', locked);
     const selPets = myPets.filter((p) => tw.p.has(p.id));
     Array.from(tw.k).forEach((k) => { if (!hasPerk(me, k)) tw.k.delete(k); });
     if (!selPets.length && !tw.r && !tw.k.size) mineBox.appendChild(el('p', 'op-sm', 'Nothing added yet.'));
@@ -15458,14 +15660,19 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     selPets.forEach((p) => mineBox.appendChild(petChip(p, { sel: true, onclick: () => { tw.p.delete(p.id); markDirty(); renderTradeWindow(); } })));
     const pick = document.getElementById('twPick'); pick.innerHTML = '';
     if (!myPets.length) pick.appendChild(el('p', 'op-sm', 'You have no pets to trade.'));
-    myPets.forEach((p) => pick.appendChild(petChip(p, { sel: tw.p.has(p.id), onclick: () => { if (tw.p.has(p.id)) tw.p.delete(p.id); else tw.p.add(p.id); markDirty(); renderTradeWindow(); } })));
+    myPets.forEach((p) => pick.appendChild(petChip(p, { sel: tw.p.has(p.id), onclick: () => { if (tw.locked) return adminToast('You already accepted. Decline the trade if you want to change your offer.'); if (tw.p.has(p.id)) tw.p.delete(p.id); else tw.p.add(p.id); markDirty(); renderTradeWindow(); } })));
+    if (locked) { mineBox.querySelectorAll('button').forEach((b) => { b.disabled = true; }); pick.querySelectorAll('button').forEach((b) => { b.disabled = true; }); pk.querySelectorAll('button').forEach((b) => { b.disabled = true; }); mineBox.appendChild(el('p', 'op-sm od-lockmsg', 'You accepted, so your offer is locked.')); }
+    }
     const th = offerOf(t, o.k);
     document.getElementById('twTheirRob').textContent = th.r.toLocaleString();
-    const tb = document.getElementById('twTheirs'); tb.innerHTML = '';
+    const tb = document.getElementById('twTheirs');
     const theirPets = th.p.map((id) => window.petsById[id]).filter(Boolean);
+    const sigT = JSON.stringify([th.r, th.p, th.k, theirPets.length]);
+    if (tw.sigT !== sigT) { tw.sigT = sigT; tb.innerHTML = '';
     if (!theirPets.length && !th.r && !th.k.length) tb.appendChild(el('p', 'op-sm', 'Nothing added yet.'));
     th.k.forEach((k) => tb.appendChild(perkChip(k, false)));
     theirPets.forEach((p) => tb.appendChild(petChip(p)));
+    }
     // status
     const local = { r: tw.r, p: Array.from(tw.p).sort(), k: Array.from(tw.k).sort() };
     const h = hashOf(t, { k: me, o: local });
@@ -15477,10 +15684,13 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const ab = document.getElementById('twAccept'); ab.disabled = meReady || tw.ended; ab.textContent = meReady ? 'Accepted! Waiting...' : 'Accept Trade';
     // chat
     const cl = document.getElementById('twChat'); const atB = cl.scrollHeight - cl.scrollTop - cl.clientHeight < 40;
+    const sigC = t.chat.length + '|' + (t.chat.length ? t.chat[t.chat.length - 1].ms : 0);
+    if (tw.sigC !== sigC) { tw.sigC = sigC;
     cl.innerHTML = '';
     if (!t.chat.length) cl.appendChild(el('p', 'op-sm', 'No messages yet. Say hi!'));
     t.chat.forEach((c) => { const r = el('p', 'op-cm' + (low(c.by) === me ? ' me' : '')); const b = el('b', null, c.by + ': '); r.setAttribute('data-noi18n', ''); r.append(b, document.createTextNode(c.text)); cl.appendChild(r); });
     if (atB) cl.scrollTop = cl.scrollHeight;
+    }
     // ended?
     if ((t.done || t.cancel) && !tw.ended) showTradeEnd(t);
   }
@@ -16049,7 +16259,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* =====================================================================
      PET CHAT EFFECTS
      ===================================================================== */
-  const MYTH_CLASS = { d96: 'pc-m96', d97: 'pc-m97', d98: 'pc-m98', d99: 'pc-m99', d100: 'pc-m100', momo: 'pc-galaxy', verity: 'pc-verity', lulu: 'pc-lulu', zack: 'pc-zack', arf: 'pc-arf', mrdog: 'pc-mrdog', mrpuppy: 'pc-mrpuppy', trophydog: 'pc-trophy', kiwi: 'pc-kiwi', maple: 'pc-maple', sigma: 'pc-sigma', toes: 'pc-toes' };
+  const MYTH_CLASS = { d96: 'pc-m96', d97: 'pc-m97', d98: 'pc-m98', d99: 'pc-m99', d100: 'pc-m100', momo: 'pc-galaxy', verity: 'pc-verity', lulu: 'pc-lulu', zack: 'pc-zack', arf: 'pc-arf', mrdog: 'pc-mrdog', mrpuppy: 'pc-mrpuppy', trophydog: 'pc-trophy', kiwi: 'pc-kiwi', maple: 'pc-maple', sigma: 'pc-sigma', toes: 'pc-toes', reindeer: 'pc-reindeer' };
   function chatClassFor(type) {
     if (!type) return null; if (MYTH_CLASS[type]) return MYTH_CLASS[type];
     const r = PET[type].rarity;
@@ -16065,7 +16275,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const t = m.textContent.trim(); if (!t) return;
     m.textContent = ''; const sp = el('span', 'pc-txt', t); m.appendChild(sp);
   }
-  const ALL_PC = ['pc-uncommon', 'pc-rare', 'pc-epic', 'pc-legendary', 'pc-m96', 'pc-m97', 'pc-m98', 'pc-m99', 'pc-m100', 'pc-galaxy', 'pc-verity', 'pc-lulu', 'pc-zack', 'pc-arf', 'pc-mrdog', 'pc-mrpuppy', 'pc-trophy', 'pc-kiwi', 'pc-maple', 'pc-sigma', 'pc-toes'];
+  const ALL_PC = ['pc-uncommon', 'pc-rare', 'pc-epic', 'pc-legendary', 'pc-m96', 'pc-m97', 'pc-m98', 'pc-m99', 'pc-m100', 'pc-galaxy', 'pc-verity', 'pc-lulu', 'pc-zack', 'pc-arf', 'pc-mrdog', 'pc-mrpuppy', 'pc-trophy', 'pc-kiwi', 'pc-maple', 'pc-sigma', 'pc-toes', 'pc-reindeer'];
   Object.keys(window.MYTH2 || {}).forEach((n) => { MYTH_CLASS['d' + n] = 'pc-m' + n; ALL_PC.push('pc-m' + n); });
   const PK = {
     sand: (c) => '<svg viewBox="0 0 10 10" width="6" height="6"><circle cx="5" cy="5" r="4" fill="' + c + '"/></svg>',
@@ -16181,6 +16391,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     else if (type === 'maple') { if (window.odMapleFx) window.odMapleFx(m); }
     else if (type === 'sigma') { if (window.odSigmaFx) window.odSigmaFx(m); }
     else if (type === 'toes') { if (window.odToesFx) window.odToesFx(m); }
+    else if (type === 'reindeer') { if (window.odReindeerFx) window.odReindeerFx(m); }
     else if (type === 'verity') particles(m, 'smiley', 6);
     else if (type === 'perro') particles(m, 'shades', 5);
     else if (cls === 'pc-legendary') particles(m, 'star', 6, { colors: ['#fde047', '#fbbf24', '#ffffff'] });
@@ -17359,6 +17570,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     gradcap: { w: .72, top: -.28, art: () => S("0 0 120 62", `<path d="M30,26 V46 Q60,58 90,46 V26" fill="#111" ${K}/><polygon points="60,4 116,22 60,40 4,22" fill="#1f2937" ${K} stroke-linejoin="round"/><path d="M60,22 L100,30 V52" stroke="#fde047" stroke-width="3" fill="none"/><rect x="96" y="50" width="8" height="10" fill="#fde047"/>`) },
     pirate: { w: .82, top: -.27, art: () => S("0 0 120 60", `<path d="M4,50 Q20,4 60,8 Q100,4 116,50 Q60,40 4,50 Z" fill="#111" ${K}/><path d="M8,48 Q60,36 112,48" stroke="#facc15" stroke-width="3" fill="none"/><circle cx="60" cy="24" r="7" fill="#fff"/><path d="M50,38 L70,30 M50,30 L70,38" stroke="#fff" stroke-width="3"/>`) },
     mushroom: { w: .86, top: -.24, art: () => S("0 0 120 60", `<path d="M4,52 Q10,4 60,4 Q110,4 116,52 Z" fill="#dc2626" ${K}/><circle cx="34" cy="24" r="8" fill="#fff"/><circle cx="66" cy="16" r="7" fill="#fff"/><circle cx="88" cy="34" r="6" fill="#fff"/><circle cx="54" cy="38" r="5" fill="#fff"/><circle cx="16" cy="42" r="4" fill="#fff"/>`) },
+    xmastree: { w: .5, top: -.5, art: () => S("0 0 80 110", `<rect x="34" y="88" width="12" height="16" fill="#7c2d12" ${K}/><path d="M40 6 L66 46 H54 L72 72 H58 L76 94 H4 L22 72 H8 L26 46 H14 Z" fill="#16a34a" ${K} stroke-linejoin="round"/><path d="M26 44 Q40 52 56 42 M18 70 Q40 80 62 68" stroke="#facc15" stroke-width="3" fill="none" stroke-dasharray="2 5"/><circle cx="30" cy="58" r="4" fill="#ef4444"/><circle cx="50" cy="62" r="4" fill="#3b82f6"/><circle cx="40" cy="34" r="3.5" fill="#fde047"/><circle cx="22" cy="86" r="4" fill="#a855f7"/><circle cx="58" cy="86" r="4" fill="#ef4444"/><path d="M40 0 l3 6 h7 l-5 4 l2 7 l-7 -4 l-7 4 l2 -7 l-5 -4 h7 Z" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>`) },
     santa: { w: .72, top: -.36, art: () => S("0 0 110 80", `<path d="M14,62 Q30,6 70,10 Q100,14 98,48 L86,46 Q84,26 72,26 Q60,40 90,62 Z" fill="#dc2626" ${K}/><rect x="8" y="56" width="88" height="16" rx="8" fill="#fff" ${K}/><circle cx="94" cy="50" r="9" fill="#fff" ${K}/>`) },
     tiara: { w: .5, top: -.16, art: () => S("0 0 100 40", `<path d="M6,36 Q50,22 94,36 L84,20 L70,26 L60,10 L50,2 L40,10 L30,26 L16,20 Z" fill="#e5e7eb" stroke="#6b7280" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="16" r="5" fill="#ec4899"/><circle cx="30" cy="27" r="3" fill="#60a5fa"/><circle cx="70" cy="27" r="3" fill="#60a5fa"/>`) },
     antenna: { w: .2, top: -.3, art: () => S("0 0 60 60", `<path d="M30,58 V14" stroke="#6b7280" stroke-width="4"/><circle class="pt-blink" cx="30" cy="12" r="9" fill="#ef4444" ${K}/>`) },
@@ -17549,6 +17761,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   LIST.forEach(([id, name, mult, color, look]) => {
     TRAITS[id] = { name, mult, color, look, chance: +(0.03 / Math.pow(mult, 1.5)).toFixed(5) };
   });
+  TRAITS.doglidays = { name: 'Doglidays', mult: 10, color: 'linear-gradient(90deg,#dc2626,#fff,#16a34a)', look: { h: 'xmastree', a: [['glow', '#22c55e']], p: [['flake', null, 'fall']] }, chance: 0 };
 
   /* ---------- multiplier logic ---------- */
   function uniqueTraits(traits) {
@@ -20935,11 +21148,32 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     reviveBusy = false;
   }
   window.odRevivePet = revivePet;
+  /* revive every dead pet at once (one payment) */
+  async function reviveAll() {
+    if (reviveBusy || !meLow()) return; reviveBusy = true;
+    try {
+      const dead = window.odDeadOf(meName()); if (!dead.length) throw new Error('None of your pets are dead.');
+      const now = Date.now(), cost = dead.reduce((a, d) => a + reviveCost(d, now), 0), bal = await getFreshBalance();
+      if (bal < cost) throw new Error('Reviving all ' + dead.length + ' pets costs ' + cost.toLocaleString() + ' Robucks (you have ' + bal.toLocaleString() + ').');
+      const t = Date.now(), g = U[meLow()] || (U[meLow()] = { ev: [], feederAt: 0 });
+      const ps = dead.map((d, i) => { g.ev.push({ t: t + i, k: 'revive', id: d.id }); return addDM({ kind: 'petRevive', chatId: '__pet__', sender: meName(), petId: d.id, cost: reviveCost(d, now), ms: t + i }); });
+      g.ev.sort((a, b) => a.t - b.t);
+      await persistBalance(bal - cost, { t: 'Purchase', d: 'Revived ' + dead.length + ' pets', spent: cost });
+      await Promise.all(ps);
+      dead.forEach((d, i) => { window.petsById[d.id] = { id: d.id, type: d.type, owner: meLow(), got: t + i, born: t + i, traits: d.traits }; delete deadStore[d.id]; });
+      window.odApplyHunger();
+      say('odRevMsg', 'All ' + dead.length + ' pets are back, with full hunger bars!', true);
+      paintRevive(); try { window.renderInventory(); } catch (e) {}
+    } catch (e) { say('odRevMsg', e.message, false); }
+    reviveBusy = false;
+  }
+  window.odReviveAll = reviveAll;
   function paintRevive() {
     const m = document.getElementById('odRevive'); if (!m) return;
     const list = m.querySelector('.od-revlist'), dead = window.odDeadOf(meName()), now = Date.now();
     list.innerHTML = '';
     if (!dead.length) { list.appendChild(el('p', 'od-revempty', 'None of your pets have died. Keep feeding them!')); return; }
+    if (dead.length > 1) { const all = dead.reduce((a, d) => a + reviveCost(d, now), 0), ab = el('button', 'od-revgo od-revall btn-hover-lift'); ab.innerHTML = '<i class="fa-solid fa-heart-pulse"></i> Revive all ' + dead.length + ' <small data-noi18n></small>'; ab.lastChild.textContent = fmt(all); ab.onclick = () => window.odReviveAll(); list.appendChild(ab); }
     dead.forEach((d) => {
       const P = PETS()[d.type] || { name: d.type, rarity: 'Common' }, row = el('div', 'od-revrow');
       const art = el('div', 'od-revart'); try { art.appendChild(window.odPetArt ? window.odPetArt({ type: d.type, traits: d.traits }, 64) : el('span')); } catch (e) {}
@@ -21075,7 +21309,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     ['dog'].forEach((k) => {
       const F = FOOD[k], c = el('div', 'od-foodcard'), a = el('div', 'op-art'); a.innerHTML = foodArt(k);
       const row = el('div', 'od-packs');
-      [1, 5, 10].forEach((n) => { const b = el('button', 'od-packbtn btn-hover-lift'); b.innerHTML = '<span></span><small data-noi18n></small>'; b.firstChild.textContent = 'Buy ' + (F.pack * n); b.lastChild.textContent = fmt(F.price * n); b.onclick = () => window.odBuyFood(k, n); row.appendChild(b); });
+      [1, 5, 10, 100].forEach((n) => { const b = el('button', 'od-packbtn btn-hover-lift'); b.innerHTML = '<span></span><small data-noi18n></small>'; b.firstChild.textContent = 'Buy ' + (F.pack * n); b.lastChild.textContent = fmt(F.price * n); b.onclick = () => window.odBuyFood(k, n); row.appendChild(b); });
       c.append(a, el('h4', 'font-display text-lg font-extrabold dark:text-white text-slate-900', F.name), el('p', 'text-sm dark:text-slate-300 text-slate-600', F.pack + ' Dog Food for ' + fmt(F.price) + ' Robucks. Each one fills ' + F.bars + ' hunger bar' + (F.bars > 1 ? 's' : '') + '.'), row);
       sec.appendChild(c);
     });
@@ -21557,7 +21791,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   window.petSvg = petSvg;
 
   /* ---------- chat effects ---------- */
-  const POO = '<span style="font-size:18px;line-height:1;display:block">💩</span>';
+  const POO = '<i class="fa-solid fa-poo" style="font-size:18px;line-height:1;display:block;color:#92400e"></i>';
   window.odZackFx = function (m) {
     if (reduced()) return;
     const r = m.getBoundingClientRect(); if (!r.width) return;
@@ -21674,7 +21908,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* ---------- the Roblox-style "Buy item" window for everything added later ---------- */
   function wrapAll() {
     const W = window.odBuyWrap, G = window.odBuyG || {}; if (!W) return;
-    const foodArt = (c) => '<span style="font-size:' + c + 'px">🦴</span>';
+    const foodArt = (c) => '<i class="fa-solid fa-bone" style="font-size:' + c + 'px;color:#f5f5f4"></i>';
     if (window.odBuyFood && !window.odBuyFood.__rbx) {
       W('odBuyFood', (kind, packs) => { packs = Math.max(1, Math.floor(packs || 1)); return meLow() ? { item: (10 * packs) + ' Dog Food', price: 500000 * packs, icon: 'fa-bone', color: G.orange, sub: 'Each one fills 1 hunger bar.', resultId: 'odFoodMsg' } : null; });
       window.odBuyFood.__rbx = true;
@@ -22310,7 +22544,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const names = list.map((id) => (PETS()[(window.petsById[id] || {}).type] || {}).name || 'pet');
       list.forEach((id) => { const p = window.petsById[id]; if (p) { p.owner = low(name); p.got = t; } });
       try { if (window.renderInventory) window.renderInventory(); } catch (e) {}
-      const txt = '🎁 I sent ' + name + ' ' + (names.length === 1 ? 'a ' + names[0] : names.length + ' pets') + '!';
+      const txt = 'I sent ' + name + ' ' + (names.length === 1 ? 'a ' + names[0] : names.length + ' pets') + '!';
       try { if (typeof sendText === 'function') sendText(txt); } catch (e) {}
       say('Sent ' + (names.length === 1 ? names[0] : names.length + ' pets') + ' to ' + name + '!', true);
       return true;
@@ -22381,7 +22615,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       snap.docChanges().forEach((c) => { if (c.type !== 'added') return; const x = c.doc.data(); if (x && x.kind === 'petMove' && x.gift && low(x.to) === meLow() && Math.abs(Date.now() - (x.ms || 0)) < 120000 && !seenGift.has(c.doc.id)) { seenGift.add(c.doc.id); got.push(x); } });
       if (!got.length || locked()) return;
       const from = got[0].sender;
-      setTimeout(() => { const names = got.map((x) => (PETS()[((window.petsById || {})[x.petId] || {}).type] || {}).name).filter(Boolean); toast('🎁 ' + from + ' sent you ' + (names.length === 1 ? 'a ' + names[0] : got.length + ' pets') + '! Check your Inventory.'); }, 1500);
+      setTimeout(() => { const names = got.map((x) => (PETS()[((window.petsById || {})[x.petId] || {}).type] || {}).name).filter(Boolean); toast('' + from + ' sent you ' + (names.length === 1 ? 'a ' + names[0] : got.length + ' pets') + '! Check your Inventory.'); }, 1500);
     }, () => {});
   })();
 
@@ -22489,7 +22723,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   window.odMrFx = function (m, type) {
     if (reduced()) return;
     const r = m.getBoundingClientRect(); if (!r.width) return;
-    const set = type === 'mrdog' ? ['👑', '💰', '✨', '🦴', '💎'] : ['💖', '✨', '🐾', '💕', '⭐'];
+    const set = type === 'mrdog' ? ['<i class="fa-solid fa-crown" style="color:#facc15"></i>', '<i class="fa-solid fa-sack-dollar" style="color:#22c55e"></i>', '<i class="fa-solid fa-star" style="color:#fde047"></i>', '<i class="fa-solid fa-bone" style="color:#f5f5f4"></i>', '<i class="fa-solid fa-gem" style="color:#67e8f9"></i>'] : ['<i class="fa-solid fa-heart" style="color:#f472b6"></i>', '<i class="fa-solid fa-star" style="color:#fde047"></i>', '<i class="fa-solid fa-paw" style="color:#fb7185"></i>', '<i class="fa-solid fa-heart" style="color:#ec4899"></i>', '<i class="fa-solid fa-star" style="color:#facc15"></i>'];
     for (let i = 0; i < 10; i++) {
       const p = el('div', 'pc-part'); p.innerHTML = '<span style="font-size:' + (14 + Math.random() * 10) + 'px;display:block;line-height:1">' + set[i % set.length] + '</span>';
       p.style.left = (r.left + r.width * Math.random()) + 'px'; p.style.top = (r.top + r.height / 2) + 'px'; document.body.appendChild(p);
@@ -22590,7 +22824,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const time = new Date(e.start).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     const today = dayOf(e.start) === dayOf(now);
     p.classList.toggle('live', live);
-    p.textContent = live ? '🎉 MEGA EVENT LIVE · 25 trait events · ' + fmtLeft(e.until - now) + ' left' : '🎉 Mega Event ' + (today ? 'today' : dayOf(e.start) === dayOf(now) + 1 ? 'tomorrow' : 'on Friday') + ' at ' + time + ' (25 trait events for 5 min)';
+    p.textContent = live ? 'MEGA EVENT LIVE · 25 trait events · ' + fmtLeft(e.until - now) + ' left' : 'Mega Event ' + (today ? 'today' : dayOf(e.start) === dayOf(now) + 1 ? 'tomorrow' : 'on Friday') + ' at ' + time + ' (25 trait events for 5 min)';
   }
   setInterval(() => { try { paintPill(); } catch (e) {} }, 1000);
 
@@ -22837,7 +23071,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const musicOn = () => { try { return localStorage.getItem(MKEY) !== 'off'; } catch (e) { return true; } };
   const vol = () => { try { const v = Number(localStorage.getItem(VKEY)); return isFinite(v) && localStorage.getItem(VKEY) !== null ? v : 1; } catch (e) { return 1; } };
   let bg = null, broken = false, userGo = false;
-  function audio() { if (!bg && !broken) { bg = new Audio('relax.mp3'); bg.loop = true; bg.preload = 'none'; bg.volume = vol(); bg.addEventListener('error', () => { broken = true; bg = null; paintMusic(); setTimeout(() => { broken = false; }, 60000); }); } return bg; }
+  /* the background song is snowflakes.mp3 (upload it next to index.html); if it is missing, relax.mp3 plays instead */
+  let songs = ['snowflakes.mp3', 'relax.mp3'], si = 0;
+  function audio() { if (!bg && !broken) { bg = new Audio(songs[si]); bg.loop = true; bg.preload = 'none'; bg.volume = vol(); bg.addEventListener('error', () => { bg = null; if (si < songs.length - 1) { si++; tick(); return; } broken = true; si = 0; paintMusic(); setTimeout(() => { broken = false; }, 60000); }); } return bg; }
   function shouldPlay() {
     if (!musicOn() || broken || !userGo || document.documentElement.classList.contains('od-locked')) return false;
     if (document.documentElement.classList.contains('od-btmusic')) return false;   // battle music is playing
@@ -22864,7 +23100,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     b.onclick = () => { try { localStorage.setItem(MKEY, musicOn() ? 'off' : 'on'); } catch (e) {} userGo = true; paint(); tick(); };
     r.value = Math.round(vol() * 100); r.oninput = () => { try { localStorage.setItem(VKEY, String(r.value / 100)); } catch (e) {} if (bg) bg.volume = r.value / 100; };
     const err = card.querySelector('.od-bgmerr');
-    paintMusic = () => { const a = document.getElementById('odMusic'); err.textContent = broken ? 'Music file not found. Upload relax.mp3 to the same GitHub folder as index.html, then refresh.' : (musicOn() && a && !a.classList.contains('hidden') ? 'Paused while Admin Abuse music plays.' : ''); };
+    paintMusic = () => { const a = document.getElementById('odMusic'); err.textContent = broken ? 'Music file not found. Upload snowflakes.mp3 (or relax.mp3) to the same GitHub folder as index.html, then refresh.' : (musicOn() && a && !a.classList.contains('hidden') ? 'Paused while Admin Abuse music plays.' : ''); };
     paint(); paintMusic();
   }
   if (typeof window.openSettingsModal === 'function') { const prev = window.openSettingsModal; window.openSettingsModal = function () { const r = prev.apply(this, arguments); try { addMusicCard(); } catch (e) {} return r; }; }
@@ -23057,6 +23293,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
           break;
         }
         case 'trophyClaim': { const at = Math.floor(Number(x.at) || 0); if (at > 0 && s.troph >= at && !s.claimed.has(at)) s.claimed.add(at); break; }
+        case 'petMax': if (x.src === 'doglidays' && x.petId && x.oid && !s.maxed) { s.maxed = new Set(); } if (x.src === 'doglidays' && x.petId && x.oid && !s.maxed.has(x.oid)) { s.maxed.add(x.oid); power[x.petId] = MAXP; } break;
         case 'tourGift': if (!s.tour && Array.isArray(x.petIds)) { s.tour = true; x.petIds.slice(0, 20).forEach((id) => { power[id] = MAXP; }); } break;
         case 'cosmoBuy': if (n > 0 && n <= 1000) s.eggs += n; break;
         case 'cosmoOpen': if (s.eggs > 0 && x.oid && SD.some((r) => r.id === x.rar) && !s.opens[x.oid]) { s.eggs--; s.opens[x.oid] = { rar: x.rar, mpp: Math.max(800, Math.min(1900, Math.floor(Number(x.mpp) || 800))), picked: null, ms: x.ms || 0 }; } break;
@@ -23082,7 +23319,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     cache = { snap: snap, val: val, pn: pending.length };
     return val;
   }
-  const K = { credGet: 1, trophy: 1, trophySet: 1, trophyClaim: 1, tourGift: 1, ppGet: 1, cosmoBuy: 1, cosmoOpen: 1, cosmoPick: 1, petPower: 1, credPick: 1, credClaim: 1, featBuy: 1, battleDeck: 1, battleWin: 1 };
+  const K = { petMax: 1, credGet: 1, trophy: 1, trophySet: 1, trophyClaim: 1, tourGift: 1, ppGet: 1, cosmoBuy: 1, cosmoOpen: 1, cosmoPick: 1, petPower: 1, credPick: 1, credClaim: 1, featBuy: 1, battleDeck: 1, battleWin: 1 };
   let RMS = null;
   function ROAD_MS() { if (RMS) return RMS; const l = [10, 20, 50, 100, 200, 250, 300, 400, 500]; for (let a = 600; a < 5000; a += 100) l.push(a); for (let a = 5000; a <= 100000; a += 500) l.push(a); return (RMS = l); }
   const EMPTY = { pp: 0, cred: 0, eggs: 0, opens: {}, pick: null, feat: new Set(), deck: null, wins: [], troph: 0, claimed: new Set(), tour: false };
@@ -24884,7 +25121,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     m.classList.add('od-bxd');
     const hero = el('div', 'od-bx');
     const L = el('div', 'od-bx-left'), Cc = el('div', 'od-bx-center'), R = el('div', 'od-bx-right');
-    const ban = el('div', 'od-bx-ban'); const nm = info && info.querySelector('.od-pd-name');
+    const ban = el('div', 'od-bx-ban rb-' + low(P.rarity || 'common').replace(/\s+/g, '')); const nm = info && info.querySelector('.od-pd-name');
     ban.innerHTML = '<span class="od-bx-pw"><small>POWER</small><b></b></span><div class="od-bx-nt"></div>';
     ban.querySelector('.od-bx-pw b').textContent = powerOf(p.id);
     const nt = ban.querySelector('.od-bx-nt'); if (nm) nt.appendChild(nm); else nt.appendChild(el('h3', 'od-pd-name', P.name || p.type));
@@ -25312,6 +25549,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const p = (window.petsById || {})[id];
       if (!p || p.owner !== meLow()) throw new Error('You do not own that pet.');
       if (window.odHasCancer(p)) throw new Error('A pet with cancer can\'t be put on the Auction.');
+      if (window.odNoTrade && window.odNoTrade(p)) throw new Error('This pet can\'t be put on the Auction.');
       price = Math.floor(Number(price) || 0);
       if (!(price >= 1)) throw new Error('Type a price (at least 1 Robuck).');
       if (price > 1e15) throw new Error('That price is too high.');
@@ -25410,7 +25648,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (sold.length) { body.appendChild(el('h4', 'od-auc-h', 'SOLD')); const ul = el('ul', 'od-auc-sold'); sold.forEach((L) => ul.appendChild(el('li', null, ((PETS()[L.type] || {}).name || 'Pet') + ' to ' + L.buyerName + ' for ' + fmt(L.price) + ' Robucks'))); body.appendChild(ul); }
     } else {
       const eq = window.equippedPetOf ? window.equippedPetOf(meName()) : null;
-      const mineP = (window.petsOf ? window.petsOf(meName()) : []).filter((p) => !(eq && eq.id === p.id) && !window.odHasCancer(p));
+      const mineP = (window.petsOf ? window.petsOf(meName()) : []).filter((p) => !(eq && eq.id === p.id) && !window.odHasCancer(p) && !(window.odNoTrade && window.odNoTrade(p)));
       if (aSel && !mineP.some((p) => p.id === aSel)) aSel = null;
       const sel = el('div', 'od-auc-sell');
       if (aSel) {
@@ -25617,7 +25855,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       + '<circle cx="60" cy="58" r="39" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"/>' + (deco || '') + '</svg>';
   }
   const SPARK = (c) => '<path d="M14 18 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 z" fill="' + c + '"/><path d="M98 96 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 z" fill="' + c + '"/>';
-  const STINK = '<g fill="#84cc16" opacity=".85"><circle cx="16" cy="30" r="7"/><circle cx="24" cy="22" r="6"/><circle cx="102" cy="92" r="7"/><circle cx="108" cy="84" r="5"/></g><text x="96" y="24" font-size="18">\u{1F9B6}</text>';
+  const STINK = '<g fill="#84cc16" opacity=".85"><circle cx="16" cy="30" r="7"/><circle cx="24" cy="22" r="6"/><circle cx="102" cy="92" r="7"/><circle cx="108" cy="84" r="5"/></g><g transform="translate(92 6)" fill="#fcd9b6" stroke="#7c2d12" stroke-width="1.2"><ellipse cx="10" cy="14" rx="7" ry="10"/><circle cx="4" cy="3" r="2.6"/><circle cx="9" cy="1.5" r="2.4"/><circle cx="14" cy="2.5" r="2.2"/><circle cx="18" cy="5" r="2"/></g>';
   (function hookSvg2() {
     if (typeof window.petSvg !== 'function') return setTimeout(hookSvg2, 300);
     const prev = window.petSvg;
@@ -25643,7 +25881,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const b = m.closest('.fx-msg') || m; if (!b || b.__tfx) return; b.__tfx = 1;
       const box = el('span', 'od-toesfx'); box.setAttribute('aria-hidden', 'true');
       for (let i = 0; i < 9; i++) { const c = el('i'); c.style.left = (5 + Math.random() * 90) + '%'; c.style.animationDelay = (Math.random() * 0.5) + 's'; c.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px'); c.style.setProperty('--sz', (10 + Math.random() * 12) + 'px'); box.appendChild(c); }
-      for (let i = 0; i < 3; i++) { const t = el('b', '', '\u{1F9B6}'); t.style.left = (15 + i * 30) + '%'; t.style.animationDelay = (i * 0.15) + 's'; box.appendChild(t); }
+      for (let i = 0; i < 3; i++) { const t = el('b', ''); t.innerHTML = '<i class="fa-solid fa-shoe-prints"></i>'; t.style.left = (15 + i * 30) + '%'; t.style.animationDelay = (i * 0.15) + 's'; box.appendChild(t); }
       b.appendChild(box); setTimeout(() => box.remove(), 2400);
     } catch (e) {}
   };
@@ -25677,6 +25915,632 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   window.odPruneBalances = pruneBalances;
   setTimeout(function loop() { pruneBalances().catch((e) => console.log('prune', e)); setTimeout(loop, 60 * 60000); }, 3 * 60000);
+})();
+
+</script>
+<script id="od-upd45">
+/* ===== update 45 ===== */
+(function () {
+  'use strict';
+  const low = (s) => String(s || '').trim().toLowerCase();
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  /* ================= CHRISTMAS DOGLIDAYS (until Dec 30, 23:59 Japan time) ================= */
+  const XMAS_START = Date.UTC(2026, 11, 6, 15, 0, 0), XMAS_END = Date.UTC(2026, 11, 30, 14, 59, 59, 999);
+  window.OD_XMAS_END = XMAS_END;
+  window.odXmasOn = () => { const n = Date.now(); return n >= XMAS_START && n <= XMAS_END; };
+  const TREE = (w) => '<svg viewBox="0 0 120 170" width="' + w + '" xmlns="http://www.w3.org/2000/svg">'
+    + '<ellipse cx="60" cy="162" rx="46" ry="7" fill="rgba(0,0,0,.25)"/><rect x="52" y="132" width="16" height="26" rx="3" fill="#7c2d12" stroke="#0b1220" stroke-width="3"/>'
+    + '<path d="M60 8 L98 66 H80 L108 104 H86 L114 140 H6 L34 104 H12 L40 66 H22 Z" fill="#15803d" stroke="#0b1220" stroke-width="4" stroke-linejoin="round"/>'
+    + '<path d="M60 8 L80 38 Q60 46 40 38 Z M36 70 Q60 82 86 70 L92 80 Q60 92 30 80 Z M28 110 Q60 124 94 110 L100 120 Q60 134 22 120 Z" fill="#fff" opacity=".92"/>'
+    + '<path d="M38 60 Q60 70 84 58 M30 98 Q60 112 92 96 M22 134 Q60 146 100 132" stroke="#facc15" stroke-width="3" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/>'
+    + '<g class="od-x-orn"><circle cx="46" cy="56" r="5" fill="#ef4444"/><circle cx="74" cy="52" r="5" fill="#3b82f6"/><circle cx="40" cy="92" r="5.5" fill="#facc15"/><circle cx="66" cy="96" r="5.5" fill="#ef4444"/><circle cx="88" cy="90" r="5" fill="#a855f7"/><circle cx="30" cy="128" r="6" fill="#3b82f6"/><circle cx="58" cy="130" r="6" fill="#facc15"/><circle cx="86" cy="126" r="6" fill="#ef4444"/></g>'
+    + '<path d="M60 -4 L65 8 L78 8 L68 16 L72 29 L60 21 L48 29 L52 16 L42 8 L55 8 Z" fill="#fde047" stroke="#b45309" stroke-width="2" class="od-x-star"/></svg>';
+  const GIFT = (c1, c2, w) => '<svg viewBox="0 0 60 56" width="' + w + '"><rect x="4" y="18" width="52" height="36" rx="4" fill="' + c1 + '" stroke="#0b1220" stroke-width="3"/><rect x="2" y="12" width="56" height="12" rx="3" fill="' + c1 + '" stroke="#0b1220" stroke-width="3"/><rect x="25" y="12" width="10" height="42" fill="' + c2 + '"/><path d="M30 12 Q18 0 14 8 Q16 14 30 12 Q42 0 46 8 Q44 14 30 12" fill="' + c2 + '" stroke="#0b1220" stroke-width="2"/></svg>';
+  function lobbyDeco() {
+    const bg = document.querySelector('.olb-bg'); if (!bg) return;
+    let d = bg.querySelector('.od-x-deco');
+    if (!window.odXmasOn()) { if (d) d.remove(); return; }
+    if (d) return;
+    d = el('div', 'od-x-deco'); d.setAttribute('aria-hidden', 'true');
+    const lights = el('div', 'od-x-lights'); for (let i = 0; i < 26; i++) { const b = el('i'); b.style.setProperty('--d', (i % 4) * 0.35 + 's'); b.className = 'c' + (i % 4); lights.appendChild(b); }
+    const tl = el('div', 'od-x-tree l'); tl.innerHTML = TREE(220); const tr = el('div', 'od-x-tree r'); tr.innerHTML = TREE(180);
+    const gl = el('div', 'od-x-gifts l'); gl.innerHTML = GIFT('#dc2626', '#facc15', 54) + GIFT('#16a34a', '#fff', 40);
+    const gr = el('div', 'od-x-gifts r'); gr.innerHTML = GIFT('#2563eb', '#fde047', 46) + GIFT('#db2777', '#fff', 36);
+    d.append(el('div', 'od-x-aurora'), lights, tl, tr, gl, gr, el('div', 'od-x-snow'), el('div', 'od-x-snow b'));
+    bg.appendChild(d);
+  }
+  function applyXmas() {
+    const on = window.odXmasOn();
+    document.documentElement.classList.toggle('od-xmas', on);
+    try { lobbyDeco(); } catch (e) {}
+  }
+  applyXmas(); setInterval(applyXmas, 2000);
+
+  const meName = () => (window.currentUser && window.currentUser.name) || '';
+  const meLow = () => low(meName());
+  const fmt = (n) => Math.round(Number(n) || 0).toLocaleString();
+  const short = (n) => { n = Number(n) || 0; return n >= 1e9 ? +(n / 1e9).toFixed(1) + 'B' : n >= 1e6 ? +(n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : fmt(n); };
+  const PETS = () => window.PET_TYPES || {};
+  const addDM = (d) => window.firebaseAddDoc(window.firebaseCollection(window.firebaseDB, 'directMessages'), Object.assign({ createdAt: window.firebaseTimestamp() }, d));
+  const call = (fn, ...a) => { try { if (typeof window[fn] === 'function') return window[fn](...a); } catch (e) { console.log(fn, e); } };
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const toast = (t) => { try { if (window.adminToast) return window.adminToast(t); } catch (e) {} };
+  const JST = 9 * 3600e3, DAYMS = 864e5;
+  const jstDay = (ms) => { const d = new Date(ms + JST); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }; };
+  const hash = (s) => { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; };
+
+  /* ================= GADGETS + DOG POWERS ================= */
+  const GADGETS = {
+    heal: { name: 'Bone Snack', icon: 'fa-bone', desc: 'Heals 40% of its health right away.' },
+    dash: { name: 'Zoomies', icon: 'fa-forward', desc: 'Runs twice as fast for 3 seconds.' },
+    shield: { name: 'Dog House', icon: 'fa-shield-dog', desc: 'Takes no damage for 2.5 seconds.' },
+    bark: { name: 'Mega Bark', icon: 'fa-bullhorn', desc: 'Freezes close enemies in its lane for 1.5 seconds.' },
+    leap: { name: 'Pounce', icon: 'fa-person-running', desc: 'Jumps forward and hits twice as hard for a moment.' },
+    rage: { name: 'Angry Mode', icon: 'fa-fire', desc: 'Deals double damage for 4 seconds.' },
+    magnet: { name: 'Treat Magnet', icon: 'fa-magnet', desc: 'Pulls close enemies in and slows them for 2 seconds.' },
+    decoy: { name: 'Decoy Pup', icon: 'fa-clone', desc: 'Makes a copy with 30% of its health and damage.' }
+  };
+  const POWERS = {
+    thick: { name: 'Thick Fur', icon: 'fa-shirt', desc: '+20% health.' },
+    sharp: { name: 'Sharp Teeth', icon: 'fa-tooth', desc: '+15% damage.' },
+    quick: { name: 'Quick Paws', icon: 'fa-wind', desc: '+15% walking speed.' },
+    regen: { name: 'Good Boy Regen', icon: 'fa-heart-circle-plus', desc: 'Heals 1% of its health every second.' },
+    vamp: { name: 'Vampire Bite', icon: 'fa-droplet', desc: 'Heals 10% of the damage it deals.' },
+    crit: { name: 'Lucky Collar', icon: 'fa-clover', desc: '15% chance to deal double damage.' },
+    thorns: { name: 'Spiky Collar', icon: 'fa-certificate', desc: 'Enemies that hit it take 10% of that damage back.' },
+    survivor: { name: 'Last Woof', icon: 'fa-heart-pulse', desc: 'Survives a knockout once with 1 health.' }
+  };
+  window.OD_GADGETS = GADGETS; window.OD_POWERS = POWERS;
+  const GK = Object.keys(GADGETS), PK = Object.keys(POWERS);
+  const GEAR_PRICE = { g: 100e6, p: 250e6 }, GEAR_LVL = { g: 7, p: 9 };
+  /* every kind of pet has its own 2 gadgets and 2 Dog Powers */
+  function slotsOf(type) {
+    const h = hash('gear:' + type), g0 = h % GK.length, g1 = (g0 + 1 + (h >>> 5) % (GK.length - 1)) % GK.length;
+    const p0 = (h >>> 9) % PK.length, p1 = (p0 + 1 + (h >>> 13) % (PK.length - 1)) % PK.length;
+    return { g: [GK[g0], GK[g1]], p: [PK[p0], PK[p1]] };
+  }
+  window.odGearSlots = slotsOf;
+
+  /* ================= the Doglidays ledger (worked out from saved events, same on every device) ================= */
+  const XK = { dvClaim: 1, dbOpen: 1, gearBuy: 1, cutEquip: 1, skinSel: 1 };
+  const BOX_RAR = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'prismatic', 'mythical'];
+  let xc = { snap: null, val: null, pn: -1 };
+  const xpend = [];
+  function xledger() {
+    const snap = window.__liveSnap && window.__liveSnap('directMessages');
+    if (snap && xc.snap === snap && xc.pn === xpend.length) return xc.val;
+    const ev = [], ids = new Set();
+    const key = (x) => x.kind + '|' + (x.ms || 0) + '|' + low(x.sender) + '|' + (x.oid || x.day || x.petId || '') + '|' + (x.slot || x.cut || x.skin || '');
+    const take = (x) => { if (!x || !XK[x.kind]) return; const k = key(x); if (ids.has(k)) return; ids.add(k); ev.push(x); };
+    if (snap) (snap.kinded || snap).forEach((d) => { const x = d.data(); if (x && XK[x.kind]) take(x); });
+    for (let i = xpend.length - 1; i >= 0; i--) { if (ids.has(key(xpend[i].x)) || Date.now() - xpend[i].at > 180000) xpend.splice(i, 1); else take(xpend[i].x); }
+    ev.sort((a, b) => (a.ms || 0) - (b.ms || 0));
+    const U = {}, reset = window.resetAt || {};
+    const u = (w) => U[w] || (U[w] = { days: new Set(), boxes: 0, opens: {}, gear: {}, cuts: new Set(), cut: '', momoSkin: false, skin: '', title: false, boxUsed: new Set() });
+    ev.forEach((x) => {
+      const w = low(x.sender); if (!w) return; if (reset[w] && (x.ms || 0) < reset[w]) return;
+      const s = u(w);
+      if (x.kind === 'dvClaim') {
+        const d = Math.floor(Number(x.day) || 0), j = jstDay(x.ms || 0);
+        if (d < 8 || d > 25 || s.days.has(d) || j.y !== 2026 || j.m !== 12 || j.d !== d) return;
+        s.days.add(d); if (d === 8) s.boxes++; if (d === 9) s.momoSkin = true;
+      } else if (x.kind === 'dbOpen') {
+        if (!x.oid || s.opens[x.oid] || s.boxes <= 0 || BOX_RAR.indexOf(x.rar) < 0) return;
+        s.boxes--; s.opens[x.oid] = { rar: x.rar, item: x.item || {}, ms: x.ms || 0 };
+        if (x.rar === 'legendary' && x.item && x.item.cut) s.cuts.add(String(x.item.cut));
+        if (x.rar === 'prismatic') s.title = true;
+      } else if (x.kind === 'gearBuy') {
+        const sl = String(x.slot || ''); if (!x.petId || !/^[gp][01]$/.test(sl)) return;
+        if (x.src === 'box') { const o = s.opens[x.oid]; if (!o || o.rar !== 'uncommon' || s.boxUsed.has(x.oid)) return; s.boxUsed.add(x.oid); }
+        (s.gear[x.petId] = s.gear[x.petId] || new Set()).add(sl);
+      } else if (x.kind === 'cutEquip') { const c = String(x.cut || ''); if (!c || s.cuts.has(c)) s.cut = c; }
+      else if (x.kind === 'skinSel') { if (s.momoSkin) s.skin = x.skin === 'xmas' ? 'xmas' : ''; }
+    });
+    const val = { U: U };
+    xc = { snap: snap, val: val, pn: xpend.length };
+    return val;
+  }
+  const XEMPTY = { days: new Set(), boxes: 0, opens: {}, gear: {}, cuts: new Set(), cut: '', momoSkin: false, skin: '', title: false, boxUsed: new Set() };
+  const xOf = (name) => xledger().U[low(name)] || XEMPTY;
+  const xMe = () => xOf(meName());
+  window.odXmasOf = xOf;
+  async function xsave(x) { x = Object.assign({ chatId: '__pet__', sender: meName(), ms: Date.now() }, x); xpend.push({ x: x, at: Date.now() }); xc.snap = null; await addDM(x); return x; }
+  /* the gear a pet owns (the owner of the pet bought it) */
+  window.odGearOf = (pid) => {
+    const p = (window.petsById || {})[pid]; if (!p) return { gadgets: [], powers: [] };
+    const own = (xOf(p.owner).gear[pid]) || new Set(), sl = slotsOf(p.type);
+    return { gadgets: ['g0', 'g1'].filter((k) => own.has(k)).map((k) => sl.g[+k[1]]), powers: ['p0', 'p1'].filter((k) => own.has(k)).map((k) => sl.p[+k[1]]) };
+  };
+
+  /* ================= Reindeer Dog can't be traded, sent or put on the Auction ================= */
+  window.odNoTrade = (p) => !!(p && p.type === 'reindeer');
+  (function hookTrade() {
+    if (typeof window.inActiveTrade !== 'function') return setTimeout(hookTrade, 500);
+    if (window.inActiveTrade.__od45) return;
+    const prev = window.inActiveTrade;
+    const f = function (id) { const p = (window.petsById || {})[id]; return window.odNoTrade(p) || prev.apply(this, arguments); };
+    f.__od45 = 1; window.inActiveTrade = f;
+  })();
+
+  /* ================= REINDEER DOG (Secret) art: an original cozy reindeer pup ================= */
+  let rn = 0;
+  function reindeerSvg(s) {
+    const u = 'rd' + (++rn);
+    return '<svg viewBox="0 0 120 120" width="' + s + '" height="' + s + '" xmlns="http://www.w3.org/2000/svg"><defs>'
+      + '<radialGradient id="' + u + 'n" cx="40%" cy="35%" r="60%"><stop offset="0" stop-color="#fecaca"/><stop offset=".4" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></radialGradient>'
+      + '<radialGradient id="' + u + 'g" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#ef4444" stop-opacity="0"/><stop offset=".8" stop-color="#22c55e" stop-opacity=".45"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>'
+      + '<linearGradient id="' + u + 'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08457"/><stop offset="1" stop-color="#8a5a35"/></linearGradient></defs>'
+      + '<ellipse cx="60" cy="112" rx="34" ry="5" fill="rgba(0,0,0,.3)"/><circle cx="60" cy="62" r="56" fill="url(#' + u + 'g)"/>'
+      /* antlers: plain brown, with a little holly and a string of lights */
+      + '<g fill="none" stroke="#5b3416" stroke-width="6" stroke-linecap="round"><path d="M40 34 Q30 18 34 4 M33 20 Q22 16 18 6 M36 12 Q42 6 46 2"/><path d="M80 34 Q90 18 86 4 M87 20 Q98 16 102 6 M84 12 Q78 6 74 2"/></g>'
+      + '<path d="M28 14 Q50 26 64 10 Q78 24 94 12" fill="none" stroke="#14532d" stroke-width="1.5"/><circle cx="34" cy="16" r="3" fill="#facc15"/><circle cx="48" cy="20" r="3" fill="#3b82f6"/><circle cx="72" cy="17" r="3" fill="#ef4444"/><circle cx="88" cy="14" r="3" fill="#22c55e"/>'
+      + '<g><path d="M90 30 l7 -3 l-2 6 l6 2 l-7 3 l1 -6 z" fill="#16a34a" stroke="#14532d" stroke-width="1"/><circle cx="92" cy="34" r="2.6" fill="#dc2626"/><circle cx="96" cy="33" r="2.6" fill="#dc2626"/></g>'
+      /* ears */
+      + '<path d="M26 44 Q10 40 12 30 Q26 30 36 42 Z" fill="#a16207" stroke="#0b1220" stroke-width="3" stroke-linejoin="round"/><path d="M94 44 Q110 40 108 30 Q94 30 84 42 Z" fill="#a16207" stroke="#0b1220" stroke-width="3" stroke-linejoin="round"/>'
+      /* head */
+      + '<path d="M30 46 Q30 26 60 26 Q90 26 90 46 L92 72 Q92 98 60 100 Q28 98 28 72 Z" fill="url(#' + u + 'f)" stroke="#0b1220" stroke-width="3.5"/>'
+      + '<path d="M42 70 Q60 64 78 70 Q82 92 60 94 Q38 92 42 70 Z" fill="#f5deb3" stroke="#0b1220" stroke-width="2.5"/>'
+      + '<ellipse cx="46" cy="54" rx="6" ry="7" fill="#0b1220"/><ellipse cx="74" cy="54" rx="6" ry="7" fill="#0b1220"/><circle cx="48" cy="51" r="2.2" fill="#fff"/><circle cx="76" cy="51" r="2.2" fill="#fff"/>'
+      + '<path d="M38 44 Q46 40 52 44 M68 44 Q74 40 82 44" stroke="#3f2410" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+      + '<ellipse cx="60" cy="74" rx="11" ry="9" fill="url(#' + u + 'n)" stroke="#0b1220" stroke-width="2.5" class="od-rd-nose"/><ellipse cx="56" cy="71" rx="3.5" ry="2.2" fill="#fff" opacity=".8"/>'
+      + '<path d="M50 86 Q60 94 70 86" stroke="#0b1220" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+      /* scarf with a golden bell */
+      + '<path d="M30 92 Q60 108 90 92 L92 102 Q60 118 28 102 Z" fill="#16a34a" stroke="#0b1220" stroke-width="3"/><path d="M38 97 L42 106 M50 100 L53 110 M62 101 L64 111 M74 99 L76 108 M84 95 L86 104" stroke="#fff" stroke-width="3"/>'
+      + '<circle cx="60" cy="108" r="6" fill="#facc15" stroke="#0b1220" stroke-width="2.5"/><path d="M57 108 h6" stroke="#0b1220" stroke-width="2"/>'
+      + '<g fill="#fff"><circle cx="14" cy="60" r="2"/><circle cx="108" cy="70" r="2.4"/><circle cx="20" cy="96" r="1.6"/><circle cx="104" cy="98" r="1.8"/></g></svg>';
+  }
+  /* the Christmas candy cane profile picture (shown as your profile picture while Reindeer Dog is equipped) */
+  const CANE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><radialGradient id="cb" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#166534"/><stop offset="1" stop-color="#052e16"/></radialGradient><clipPath id="cc"><path d="M86 176 V74 A30 30 0 0 1 146 74 V86 H124 V74 A8 8 0 0 0 108 74 V176 Z"/></clipPath></defs>'
+    + '<rect width="200" height="200" fill="url(#cb)"/><g fill="#fff" opacity=".85"><circle cx="24" cy="30" r="3"/><circle cx="170" cy="40" r="2.5"/><circle cx="40" cy="150" r="2"/><circle cx="176" cy="150" r="3"/><circle cx="60" cy="70" r="1.6"/><circle cx="150" cy="120" r="1.8"/></g>'
+    + '<path d="M0 172 Q50 160 100 170 Q150 180 200 168 V200 H0 Z" fill="#f8fafc"/>'
+    + '<path d="M86 176 V74 A30 30 0 0 1 146 74 V86 H124 V74 A8 8 0 0 0 108 74 V176 Z" fill="#fff" stroke="#0b1220" stroke-width="5" stroke-linejoin="round"/>'
+    + '<g clip-path="url(#cc)" fill="#dc2626"><path d="M70 60 L160 20 L160 34 L70 74 Z"/><path d="M70 92 L160 52 L160 66 L70 106 Z"/><path d="M70 124 L160 84 L160 98 L70 138 Z"/><path d="M70 156 L160 116 L160 130 L70 170 Z"/><path d="M70 188 L160 148 L160 162 L70 202 Z"/></g>'
+    + '<path d="M86 176 V74 A30 30 0 0 1 146 74 V86 H124 V74 A8 8 0 0 0 108 74 V176 Z" fill="none" stroke="#0b1220" stroke-width="5" stroke-linejoin="round"/>'
+    + '<path d="M60 120 l10 -16 l10 16 h-6 l8 12 h-24 l8 -12 Z" fill="#15803d" stroke="#0b1220" stroke-width="3"/><path d="M140 140 q10 -18 22 0 q-11 8 -22 0 z" fill="#16a34a" stroke="#0b1220" stroke-width="3"/><circle cx="150" cy="140" r="5" fill="#dc2626" stroke="#0b1220" stroke-width="2"/><circle cx="158" cy="144" r="5" fill="#dc2626" stroke="#0b1220" stroke-width="2"/></svg>';
+  const CANE_PFP = 'data:image/svg+xml;utf8,' + encodeURIComponent(CANE_SVG);
+  window.odCanePfp = CANE_PFP;
+  window.odSpecialPfp = (name) => { try { const p = window.equippedPetOf ? window.equippedPetOf(name) : null; return p && p.type === 'reindeer' ? CANE_PFP : null; } catch (e) { return null; } };
+
+  /* ================= Homo Momo Christmas skin ================= */
+  let mk = 0;
+  function momoXmas(base, s) {
+    const u = 'mx' + (++mk), inner = String(base || '').replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, ''), vb = (String(base).match(/viewBox="([^"]+)"/) || [0, '0 0 120 120'])[1];
+    return '<svg viewBox="0 0 120 120" width="' + s + '" height="' + s + '" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="' + u + 'g" cx="50%" cy="50%" r="50%"><stop offset=".5" stop-color="#22c55e" stop-opacity="0"/><stop offset=".85" stop-color="#ef4444" stop-opacity=".45"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient></defs>'
+      + '<circle cx="60" cy="60" r="58" fill="url(#' + u + 'g)"/>'
+      + '<g transform="translate(16 26) rotate(-12)"><path d="M0 70 V20 A10 10 0 0 1 20 20 V24 H13 V20 A3 3 0 0 0 7 20 V70 Z" fill="#fff" stroke="#0b1220" stroke-width="2.5"/><path d="M0 30 L7 26 M0 42 L7 38 M0 54 L7 50 M0 66 L7 62 M13 22 L20 18" stroke="#dc2626" stroke-width="4"/></g>'
+      + '<g transform="translate(86 60)"><path d="M0 40 L14 0 L28 40 Z" fill="#15803d" stroke="#0b1220" stroke-width="2.5"/><path d="M5 26 L23 26 M3 34 L25 34" stroke="#fde047" stroke-width="2" stroke-dasharray="2 3"/><circle cx="9" cy="20" r="2.5" fill="#ef4444"/><circle cx="19" cy="30" r="2.5" fill="#3b82f6"/><path d="M14 -6 l2 4 h4 l-3 3 l1 4 l-4 -2 l-4 2 l1 -4 l-3 -3 h4 Z" fill="#fde047"/></g>'
+      + '<svg x="10" y="12" width="100" height="100" viewBox="' + vb + '">' + inner + '</svg>'
+      + '<g transform="translate(36 -2)"><path d="M4 30 Q14 2 40 6 Q60 10 58 30 L50 28 Q48 16 40 16 Q30 22 46 34 Z" fill="#dc2626" stroke="#0b1220" stroke-width="3"/><rect x="0" y="26" width="52" height="11" rx="5.5" fill="#fff" stroke="#0b1220" stroke-width="3"/><circle cx="50" cy="34" r="6" fill="#fff" stroke="#0b1220" stroke-width="2.5"/></g>'
+      + '<path d="M26 92 Q60 104 94 92 L96 100 Q60 114 24 100 Z" fill="#16a34a" stroke="#0b1220" stroke-width="2.5"/><path d="M30 96 L34 104 M44 99 L46 108 M58 100 L60 110 M72 99 L74 108 M86 96 L88 104" stroke="#dc2626" stroke-width="3"/>'
+      + '<g fill="#fff"><circle cx="10" cy="20" r="2"/><circle cx="110" cy="18" r="2.4"/><circle cx="8" cy="74" r="1.8"/><circle cx="112" cy="50" r="2"/></g></svg>';
+  }
+  let baseSvg = null;
+  (function hookSvg45() {
+    if (typeof window.petSvg !== 'function') return setTimeout(hookSvg45, 300);
+    const prev = window.petSvg; baseSvg = prev;
+    const next = function (type, size) {
+      if (type === 'reindeer') return reindeerSvg(size || 120);
+      if (type === 'momo' && meLow() && xMe().skin === 'xmas') return momoXmas(prev.apply(this, arguments), size || 120);
+      return prev.apply(this, arguments);
+    };
+    window.petSvg = next; try { petSvg = next; } catch (e) {}
+  })();
+
+  /* ================= Reindeer Dog chat: a burst of snow, candy canes and twinkling lights ================= */
+  window.odReindeerFx = function (m) {
+    try {
+      const b = m.closest('.fx-msg') || m; if (!b || b.__rfx) return; b.__rfx = 1;
+      const box = el('span', 'od-rdfx'); box.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 14; i++) { const f = el('i', i % 3 ? 'flake' : 'cane'); f.style.left = (Math.random() * 100) + '%'; f.style.animationDelay = (Math.random() * 0.7) + 's'; f.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px'); f.style.setProperty('--rt', (Math.random() * 400 - 200) + 'deg'); box.appendChild(f); }
+      const lights = el('span', 'od-rdlights'); for (let i = 0; i < 10; i++) { const l = el('b'); l.className = 'c' + (i % 4); l.style.animationDelay = (i * 0.12) + 's'; lights.appendChild(l); }
+      box.appendChild(lights); b.appendChild(box); setTimeout(() => box.remove(), 2800);
+    } catch (e) {}
+  };
+
+  /* ================= BIG REWARD: a special animation when you get something really good ================= */
+  const RCOL = { common: '#94a3b8', uncommon: '#22c55e', rare: '#38bdf8', epic: '#a855f7', legendary: '#f59e0b', prismatic: '#f0abfc', mythical: '#ec4899', exotic: '#22d3ee', secret: '#ef4444', seasons: '#60a5fa', limited: '#fbbf24' };
+  function chime(big) {
+    try { const c = window.odAudio && window.odAudio(); if (!c) return; const notes = big ? [523, 659, 784, 1047, 1319, 1568] : [659, 880, 1175]; notes.forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o.frequency.value = f; const t0 = c.currentTime + i * 0.09; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.12, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.7); o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + 0.75); }); } catch (e) {}
+  }
+  function bigReward(o) {
+    return new Promise((done) => {
+      const col = o.color || RCOL[low(o.rarity)] || '#fde047';
+      const ov = el('div', 'od-big'); ov.style.setProperty('--c', col);
+      ov.innerHTML = '<canvas class="od-big-cv"></canvas><div class="od-big-rays"></div><div class="od-big-ring"></div><div class="od-big-ring two"></div>'
+        + '<div class="od-big-card"><div class="od-big-art"></div></div><p class="od-big-top"></p><h2 class="od-big-name"></h2><p class="od-big-rar"></p><p class="od-big-sub"></p><button type="button" class="od-big-go">Awesome!</button>';
+      ov.querySelector('.od-big-top').textContent = o.top || 'You got';
+      ov.querySelector('.od-big-name').textContent = o.name || '';
+      ov.querySelector('.od-big-rar').textContent = String(o.rarity || '').toUpperCase();
+      ov.querySelector('.od-big-sub').textContent = o.sub || '';
+      const a = ov.querySelector('.od-big-art'); if (o.node) a.appendChild(o.node); else a.innerHTML = o.html || '';
+      (document.fullscreenElement || document.body).appendChild(ov);
+      chime(o.big !== false);
+      /* particles */
+      const cv = ov.querySelector('canvas'), ctx = cv.getContext('2d'); let W = cv.width = innerWidth, H = cv.height = innerHeight; const ps = [];
+      const burst = () => { for (let i = 0; i < 140; i++) { const an = Math.random() * Math.PI * 2, sp = 3 + Math.random() * 9; ps.push({ x: W / 2, y: H * 0.42, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - 2, r: 2 + Math.random() * 5, c: Math.random() < 0.5 ? col : (Math.random() < 0.5 ? '#fff' : '#fde047'), l: 60 + Math.random() * 60, s: Math.random() < 0.35 }); } };
+      setTimeout(burst, 650); setTimeout(burst, 1150);
+      let alive = true;
+      (function loop() { if (!alive) return; ctx.clearRect(0, 0, W, H); for (let i = ps.length - 1; i >= 0; i--) { const p = ps[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.vx *= 0.99; p.l--; if (p.l <= 0) { ps.splice(i, 1); continue; } ctx.globalAlpha = Math.min(1, p.l / 40); ctx.fillStyle = p.c; if (p.s) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.l / 8); ctx.fillRect(-p.r, -p.r / 3, p.r * 2, p.r * 0.66); ctx.restore(); } else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); } } ctx.globalAlpha = 1; requestAnimationFrame(loop); })();
+      const close = () => { if (!alive) return; alive = false; ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 350); };
+      ov.querySelector('.od-big-go').onclick = close;
+      setTimeout(() => ov.classList.add('show'), 30);
+    });
+  }
+  window.odBigReward = bigReward;
+  const petNode = (type, traits, size) => { try { return window.odPetArt ? window.odPetArt({ type: type, traits: traits || [] }, size || 200) : el('div'); } catch (e) { const d = el('div'); d.innerHTML = window.petSvg ? window.petSvg(type, size || 200) : ''; return d; } };
+  /* hatching something Mythical or better also gets the big animation */
+  const GOOD = { Mythical: 1, Exotic: 1, Secret: 1, Seasons: 1, Limited: 1 };
+  (function hookHatch() {
+    if (typeof window.showHatch !== 'function') return setTimeout(hookHatch, 500);
+    if (window.showHatch.__od45) return;
+    const prev = window.showHatch;
+    const f = function (results) {
+      const r = prev.apply(this, arguments);
+      try {
+        const best = (results || []).filter((t) => t && PETS()[t] && GOOD[PETS()[t].rarity]);
+        if (best.length) { const t = best.sort((a, b) => (PETS()[b].rate || 0) - (PETS()[a].rate || 0))[0]; setTimeout(() => bigReward({ name: PETS()[t].name, rarity: PETS()[t].rarity, node: petNode(t, [], 220), sub: 'A super rare pet!' }), results.length === 1 ? 2200 : 900); }
+      } catch (e) {}
+      return r;
+    };
+    f.__od45 = 1; window.showHatch = f;
+  })();
+
+  /* ================= WIN CUTSCENES (10 of them, from the Doglidays Box, equip them in Inventory) ================= */
+  const CUTS = {
+    meteor: { name: 'Meteor Storm', c: ['#f97316', '#fde047'] }, galaxy: { name: 'Galaxy Warp', c: ['#7c3aed', '#22d3ee'] }, thunder: { name: 'Thunder Strike', c: ['#facc15', '#60a5fa'] },
+    dragon: { name: 'Dragon Fire', c: ['#dc2626', '#f97316'] }, tsunami: { name: 'Tsunami Wave', c: ['#0ea5e9', '#e0f2fe'] }, iceage: { name: 'Ice Age', c: ['#bae6fd', '#ffffff'] },
+    fireworks: { name: 'Fireworks Finale', c: ['#f472b6', '#facc15'] }, blackhole: { name: 'Black Hole', c: ['#111827', '#a855f7'] }, rainbow: { name: 'Rainbow Rush', c: ['#ef4444', '#22c55e'] }, volcano: { name: 'Volcano Eruption', c: ['#b91c1c', '#fb923c'] }
+  };
+  window.OD_CUTS = CUTS;
+  const imgOf = (type) => { const im = new Image(); try { im.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(window.petSvg(type, 160)); } catch (e) {} return im; };
+  function playCutscene(id, types) {
+    const C = CUTS[id]; if (!C) return Promise.resolve();
+    return new Promise((done) => {
+      const ov = el('div', 'od-cut'); ov.innerHTML = '<canvas></canvas><div class="od-cut-name"></div><button type="button" class="od-cut-skip">Skip</button>';
+      ov.querySelector('.od-cut-name').textContent = C.name;
+      (document.fullscreenElement || document.body).appendChild(ov);
+      const cv = ov.querySelector('canvas'), x = cv.getContext('2d'); const W = cv.width = innerWidth, H = cv.height = innerHeight;
+      const pets = (types && types.length ? types : ['orangedog']).filter((t) => PETS()[t]).slice(-5); if (!pets.length) pets.push(Object.keys(PETS())[0]);
+      const ims = pets.map(imgOf), T = 4200, t0 = performance.now(); let alive = true;
+      const ease = (k) => 1 - Math.pow(1 - k, 3);
+      /* a castle far away, the camera flies in (pseudo 3D: things further away are smaller) */
+      const castle = (cx, cy, s, hit) => { x.save(); x.translate(cx + (hit ? (Math.random() - .5) * 10 : 0), cy); x.scale(s, s); x.fillStyle = '#334155'; x.fillRect(-60, -120, 120, 120); x.fillStyle = '#1e293b'; for (let i = 0; i < 5; i++) x.fillRect(-60 + i * 26, -138, 16, 20); x.fillStyle = '#dc2626'; x.beginPath(); x.moveTo(0, -200); x.lineTo(40, -185); x.lineTo(0, -170); x.fill(); x.fillStyle = '#64748b'; x.fillRect(-2, -200, 4, 64); x.fillStyle = '#0b1220'; x.beginPath(); x.arc(0, 0, 26, Math.PI, 0); x.fill(); x.restore(); };
+      const sky = (k) => { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.c[0]); g.addColorStop(1, '#020617'); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+      const ground = (k) => { x.fillStyle = 'rgba(15,23,42,.85)'; x.beginPath(); x.moveTo(0, H * 0.72); for (let i = 0; i <= 20; i++) x.lineTo(W * i / 20, H * 0.72 + Math.sin(i + k * 3) * 6); x.lineTo(W, H); x.lineTo(0, H); x.fill(); };
+      const fx = {
+        meteor: (k, cx, cy) => { for (let i = 0; i < 14; i++) { const q = (k * 1.6 + i / 14) % 1, mx = cx - 400 + i * 60 + q * 380, my = -60 + q * (cy + 40); x.strokeStyle = C.c[1]; x.lineWidth = 6; x.beginPath(); x.moveTo(mx, my); x.lineTo(mx - 60, my - 90); x.stroke(); x.fillStyle = C.c[0]; x.beginPath(); x.arc(mx, my, 10, 0, 7); x.fill(); } },
+        galaxy: (k, cx, cy) => { for (let i = 0; i < 160; i++) { const an = i * 0.3 + k * 6, r = (i * 7 + k * 900) % (W * 0.7); x.fillStyle = i % 2 ? C.c[0] : C.c[1]; x.fillRect(W / 2 + Math.cos(an) * r, H / 2 + Math.sin(an) * r * 0.6, 3, 3); } },
+        thunder: (k, cx, cy) => { if ((k * 20 | 0) % 3 === 0) { x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(0, 0, W, H); } x.strokeStyle = C.c[0]; x.lineWidth = 7; for (let b = 0; b < 3; b++) { let lx = cx + (b - 1) * 60, ly = 0; x.beginPath(); x.moveTo(lx, ly); while (ly < cy - 60) { lx += (Math.random() - .5) * 60; ly += 40; x.lineTo(lx, ly); } x.stroke(); } },
+        dragon: (k, cx, cy) => { for (let i = 0; i < 60; i++) { const q = (k * 2 + i / 60) % 1; x.fillStyle = i % 2 ? C.c[0] : C.c[1]; x.globalAlpha = 1 - q; x.beginPath(); x.arc(W * 0.15 + q * (cx - W * 0.15), H * 0.5 + Math.sin(i) * 40 * q, 12 + q * 30, 0, 7); x.fill(); } x.globalAlpha = 1; },
+        tsunami: (k, cx, cy) => { const wx = -W * 0.3 + k * W * 1.4; x.fillStyle = C.c[0]; x.beginPath(); x.moveTo(wx - W, H); x.lineTo(wx - W, H * 0.4); x.quadraticCurveTo(wx - 80, H * 0.1, wx, H * 0.45); x.lineTo(wx, H); x.fill(); x.fillStyle = C.c[1]; x.beginPath(); x.arc(wx - 40, H * 0.28, 30, 0, 7); x.fill(); },
+        iceage: (k, cx, cy) => { x.fillStyle = 'rgba(224,242,254,' + (0.15 + k * 0.4) + ')'; x.fillRect(0, 0, W, H); for (let i = 0; i < 18; i++) { const sx = (i * 97) % W, h = 40 + (i * 31) % 120; x.fillStyle = C.c[0]; x.beginPath(); x.moveTo(sx, H * 0.75); x.lineTo(sx + 20, H * 0.75 - h * k); x.lineTo(sx + 40, H * 0.75); x.fill(); } },
+        fireworks: (k, cx, cy) => { for (let f = 0; f < 6; f++) { const q = (k * 3 + f / 6) % 1, fx0 = W * (0.15 + 0.14 * f), fy = H * 0.25 + (f % 2) * 60; for (let i = 0; i < 18; i++) { const an = i / 18 * 7; x.fillStyle = f % 2 ? C.c[0] : C.c[1]; x.globalAlpha = 1 - q; x.beginPath(); x.arc(fx0 + Math.cos(an) * q * 90, fy + Math.sin(an) * q * 90, 4, 0, 7); x.fill(); } } x.globalAlpha = 1; },
+        blackhole: (k, cx, cy) => { const r = 40 + k * 140; const g = x.createRadialGradient(cx, cy - 80, 0, cx, cy - 80, r * 2); g.addColorStop(0, '#000'); g.addColorStop(0.5, C.c[1]); g.addColorStop(1, 'transparent'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy - 80, r * 2, 0, 7); x.fill(); },
+        rainbow: (k, cx, cy) => { ['#ef4444', '#f97316', '#facc15', '#22c55e', '#3b82f6', '#a855f7'].forEach((cl, i) => { x.strokeStyle = cl; x.lineWidth = 14; x.beginPath(); x.arc(W / 2, H * 0.9, W * 0.45 - i * 14, Math.PI, Math.PI + Math.PI * Math.min(1, k * 1.5)); x.stroke(); }); },
+        volcano: (k, cx, cy) => { x.fillStyle = '#44403c'; x.beginPath(); x.moveTo(W * 0.05, H * 0.75); x.lineTo(W * 0.2, H * 0.35); x.lineTo(W * 0.3, H * 0.35); x.lineTo(W * 0.45, H * 0.75); x.fill(); for (let i = 0; i < 40; i++) { const q = (k * 2 + i / 40) % 1; x.fillStyle = i % 2 ? C.c[0] : C.c[1]; x.beginPath(); x.arc(W * 0.25 + q * (cx - W * 0.25) + Math.sin(i) * 20, H * 0.35 - Math.sin(q * Math.PI) * 220, 8, 0, 7); x.fill(); } }
+      };
+      (function loop(now) {
+        if (!alive) return;
+        const k = Math.min(1, (now - t0) / T); sky(k);
+        const zoom = 0.4 + ease(Math.min(1, k * 1.4)) * 0.9, cx = W * 0.72, cy = H * 0.72;
+        const hit = k > 0.45 && k < 0.85;
+        (fx[id] || fx.meteor)(k, cx, cy);
+        castle(cx, cy, zoom * (hit ? 1 : 1), hit);
+        ground(k);
+        /* your pets charge in from the left, bigger as they come closer to the camera */
+        ims.forEach((im, i) => { const q = Math.max(0, Math.min(1, k * 1.5 - i * 0.08)), px = -120 + ease(q) * (cx - 160 - i * 70), py = H * 0.7 - 40 - Math.abs(Math.sin(now / 120 + i)) * 26 - (i % 2) * 20, s = 70 + ease(q) * 70; try { if (im.complete) x.drawImage(im, px - s / 2, py - s, s, s); } catch (e) {} });
+        if (k > 0.85) { x.fillStyle = 'rgba(255,255,255,' + ((k - 0.85) / 0.15) * 0.8 + ')'; x.fillRect(0, 0, W, H); }
+        if (k >= 1) return finish();
+        requestAnimationFrame(loop);
+      })(t0);
+      function finish() { if (!alive) return; alive = false; ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 400); }
+      ov.querySelector('.od-cut-skip').onclick = finish;
+    });
+  }
+  window.odPlayCutscene = playCutscene;
+  window.addEventListener('od-battle-end', (e) => { try { const d = e.detail || {}; const c = xMe().cut; if (d.won && c && CUTS[c]) playCutscene(c, d.types); } catch (x) {} });
+
+  /* ================= giving things ================= */
+  async function givePet(type, traits, source) {
+    const pet = { id: newId(), type: type }; if (traits && traits.length) pet.traits = traits.slice();
+    await addDM({ kind: 'petGet', chatId: '__pet__', sender: meName(), pets: [pet], source: source || 'doglidays', ms: Date.now() });
+    window.petsById = window.petsById || {}; window.petsById[pet.id] = { id: pet.id, type: type, owner: meLow(), got: Date.now(), born: Date.now(), traits: pet.traits || [] };
+    try { if (window.odApplyHunger) window.odApplyHunger(); } catch (e) {}
+    return pet;
+  }
+  async function giveRobucks(n, why) {
+    const bal = await getFreshBalance();
+    await persistBalance(bal + n, { t: 'Reward', d: why });
+  }
+  const poolOf = (rar) => Object.keys(PETS()).filter((k) => PETS()[k].rarity === rar && !PETS()[k].adminOnly && !PETS()[k].limited);
+  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+  const myPets = () => (window.petsOf ? window.petsOf(meName()) : []).filter((p) => p && p.type !== 'reindeer');
+
+  /* ================= DOGLIDAYS BOX (opens like a blind box) ================= */
+  const BOX_ODDS = [['mythical', 0.00001], ['prismatic', 0.00499], ['legendary', 0.025], ['epic', 0.07], ['rare', 0.15], ['uncommon', 0.25], ['common', 0.5]];
+  const BOX_NAME = { common: 'Common', uncommon: 'Uncommon', rare: 'Rare', epic: 'Epic', legendary: 'Legendary', prismatic: 'Prismatic', mythical: 'Mythical' };
+  const BOX_COL = { common: '#94a3b8', uncommon: '#22c55e', rare: '#38bdf8', epic: '#a855f7', legendary: '#f59e0b', prismatic: '#f0abfc', mythical: '#ec4899' };
+  function rollBox() { let r = Math.random(); for (const [k, p] of BOX_ODDS) { if (r < p) return k; r -= p; } return 'common'; }
+  const BOX_SVG = (s) => '<svg viewBox="0 0 160 170" width="' + s + '" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dbx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient><linearGradient id="dbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#14532d"/></linearGradient></defs>'
+    + '<ellipse cx="80" cy="160" rx="62" ry="8" fill="rgba(0,0,0,.3)"/><rect x="20" y="60" width="120" height="96" rx="10" fill="url(#dbx)" stroke="#0b1220" stroke-width="5"/>'
+    + '<g fill="#fff" opacity=".9"><circle cx="40" cy="84" r="4"/><circle cx="118" cy="96" r="3"/><circle cx="52" cy="134" r="3.5"/><circle cx="110" cy="138" r="4"/></g>'
+    + '<rect x="70" y="60" width="20" height="96" fill="#facc15" stroke="#0b1220" stroke-width="3"/>'
+    + '<g class="od-dbx-lid"><rect x="12" y="40" width="136" height="28" rx="8" fill="url(#dbl)" stroke="#0b1220" stroke-width="5"/><rect x="70" y="40" width="20" height="28" fill="#facc15" stroke="#0b1220" stroke-width="3"/><path d="M80 40 Q56 8 46 22 Q48 36 80 40 Q104 8 114 22 Q112 36 80 40" fill="#facc15" stroke="#0b1220" stroke-width="3"/></g>'
+    + '<text x="80" y="112" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="15" fill="#fff" stroke="#0b1220" stroke-width="3" paint-order="stroke">DOGLIDAYS</text></svg>';
+  let boxBusy = false;
+  async function openBox() {
+    if (boxBusy) return; if (!meLow()) return toast('Log in first.');
+    if (xMe().boxes <= 0) return toast('You have no Doglidays Boxes.');
+    boxBusy = true;
+    let rar, item = {};
+    try {
+      rar = rollBox(); const oid = newId();
+      if (rar === 'common') { const r = rnd(['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary']); const t = rnd(poolOf(r)); item = { pet: t, traits: ['doglidays'] }; }
+      else if (rar === 'rare') { item = { pet: rnd(poolOf('Mythical')), traits: ['doglidays'] }; }
+      else if (rar === 'mythical') item = { pet: 'reindeer', traits: [] };
+      else if (rar === 'legendary') { const have = xMe().cuts, left = Object.keys(CUTS).filter((k) => !have.has(k)); item = { cut: rnd(left.length ? left : Object.keys(CUTS)) }; }
+      else if (rar === 'prismatic') item = { title: 1 };
+      else if (rar === 'uncommon') {
+        const opts = []; myPets().forEach((p) => { const own = xMe().gear[p.id] || new Set(); ['g0', 'g1', 'p0', 'p1'].forEach((sl) => { if (!own.has(sl)) opts.push({ p: p, sl: sl }); }); });
+        if (opts.length) { const o = rnd(opts), sl = slotsOf(o.p.type), k = o.sl[0] === 'g' ? sl.g[+o.sl[1]] : sl.p[+o.sl[1]]; item = { gear: 1, petId: o.p.id, petType: o.p.type, slot: o.sl, key: k }; }
+        else item = { pp: 5000 };
+      } else if (rar === 'epic') {
+        const pick = rnd(['food', 'pp', 'max']);
+        const can = myPets().filter((p) => (window.odPowerOf ? window.odPowerOf(p.id) : 11) < 11);
+        if (pick === 'max' && can.length) { const p = rnd(can); item = { max: p.id, petType: p.type }; } else if (pick === 'pp') item = { pp: 5000 }; else item = { food: 10000 };
+      }
+      await xsave({ kind: 'dbOpen', oid: oid, rar: rar, item: item });
+      if (item.pet) await givePet(item.pet, item.traits, 'doglidays');
+      if (item.gear) await xsave({ kind: 'gearBuy', petId: item.petId, slot: item.slot, src: 'box', oid: oid });
+      if (item.food || item.pp) await window.odGrant({ food: item.food || 0, pp: item.pp || 0 }, 'doglidays');
+      if (item.max && window.odSaveEvent) await window.odSaveEvent({ kind: 'petMax', petId: item.max, oid: oid, src: 'doglidays' });
+    } catch (e) { boxBusy = false; return toast('Could not open the box: ' + e.message); }
+    boxBusy = false;
+    await boxAnimation(rar);
+    const tr = window.PetTraits && window.PetTraits.TRAITS;
+    if (item.pet) await bigReward({ top: BOX_NAME[rar] + ' Box', name: (PETS()[item.pet] || {}).name, rarity: (PETS()[item.pet] || {}).rarity, color: BOX_COL[rar], node: petNode(item.pet, item.traits, 220), sub: item.traits && item.traits.length ? 'With the Doglidays trait (10x)!' : 'The Christmas Secret!' });
+    else if (item.cut) { const nd = el('div', 'od-big-ico'); nd.innerHTML = '<i class="fa-solid fa-clapperboard"></i>'; await bigReward({ top: 'Legendary Box', name: CUTS[item.cut].name, rarity: 'Win Cutscene', color: BOX_COL.legendary, node: nd, sub: 'Equip it in Inventory. It plays every time you win a battle.' }); }
+    else if (item.title) { const nd = el('div', 'od-big-ico'); nd.innerHTML = '<span class="od-ttl od-ttl-xmas">Christmas Doglidays</span>'; await bigReward({ top: 'Prismatic Box', name: 'Christmas Doglidays title', rarity: 'Prismatic', color: BOX_COL.prismatic, node: nd, sub: 'Pick it in Edit Profile to show it under your name.' }); }
+    else if (item.gear) { const D = (item.slot[0] === 'g' ? GADGETS : POWERS)[item.key] || {}; const nd = el('div', 'od-big-ico'); nd.innerHTML = '<i class="fa-solid ' + (D.icon || 'fa-bolt') + '"></i>'; await bigReward({ top: 'Uncommon Box', name: D.name + ' for ' + ((PETS()[item.petType] || {}).name || 'your pet'), rarity: item.slot[0] === 'g' ? 'Gadget' : 'Dog Power', color: BOX_COL.uncommon, node: nd, sub: D.desc, big: false }); }
+    else if (item.max) await bigReward({ top: 'Epic Box', name: ((PETS()[item.petType] || {}).name || 'Your pet') + ' is now Power 11!', rarity: 'Maxed out', color: BOX_COL.epic, node: petNode(item.petType, [], 200) });
+    else { const nd = el('div', 'od-big-ico'); nd.innerHTML = '<i class="fa-solid ' + (item.food ? 'fa-bone' : 'fa-bolt') + '"></i>'; await bigReward({ top: BOX_NAME[rar] + ' Box', name: item.food ? '10,000 Dog Food' : '5,000 Power Points', rarity: BOX_NAME[rar], color: BOX_COL[rar], node: nd, big: false }); }
+    paintAll();
+  }
+  window.odOpenDoglidaysBox = openBox;
+  /* the blind box: shake it, the lid pops off and the light shows how rare it is */
+  function boxAnimation(rar) {
+    return new Promise((done) => {
+      const ov = el('div', 'od-dbo'); ov.style.setProperty('--c', BOX_COL[rar]);
+      ov.innerHTML = '<p class="od-dbo-t">Doglidays Box</p><div class="od-dbo-box">' + BOX_SVG(230) + '</div><div class="od-dbo-beam"></div><p class="od-dbo-h">Tap the box to open it!</p>';
+      (document.fullscreenElement || document.body).appendChild(ov);
+      let taps = 0; const box = ov.querySelector('.od-dbo-box');
+      const go = () => {
+        taps++; box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); chime(false);
+        if (taps >= 3) { ov.onclick = null; setTimeout(() => { ov.classList.add('open'); ov.querySelector('.od-dbo-h').textContent = BOX_NAME[rar] + '!'; chime(rar !== 'common' && rar !== 'uncommon'); }, 450); setTimeout(() => { ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 300); }, 2100); }
+        else ov.querySelector('.od-dbo-h').textContent = (3 - taps) + ' more tap' + (3 - taps > 1 ? 's' : '') + '...';
+      };
+      ov.onclick = go;
+    });
+  }
+
+  /* ================= the "Christmas Doglidays" title ================= */
+  (function addTitle() {
+    if (!window.OD_TITLES) return setTimeout(addTitle, 500);
+    window.OD_TITLES.doglidays = { name: 'Christmas Doglidays', html: '<span class="od-ttl od-ttl-xmas" data-noi18n>Christmas Doglidays</span>', has: (n) => xOf(n).title };
+  })();
+
+  /* ================= DOGVENT CALENDAR (Dec 8 to Dec 25, one door a day, need 25 trophies) ================= */
+  const DV_FIRST = 8, DV_LAST = 25, DV_TROPHIES = 25;
+  const DV_END = Date.UTC(2026, 11, 25, 14, 59, 59, 999);
+  const dvOn = () => window.odXmasOn() && Date.now() <= DV_END;
+  const todayDec = () => { const j = jstDay(Date.now()); return j.y === 2026 && j.m === 12 ? j.d : 0; };
+  function dvReward(d) {
+    if (d === 8) return { icon: 'fa-gift', text: 'Doglidays Box' };
+    if (d === 9) return { icon: 'fa-wand-magic-sparkles', text: 'Homo Momo Christmas skin' };
+    if (d === 10) return { icon: 'fa-coins', text: '5,000 Credits' };
+    if (d === 25) return { icon: 'fa-star', text: 'Reindeer Dog (Secret)' };
+    return { icon: 'fa-sack-dollar', text: '10M Robucks' };
+  }
+  let dvBusy = false;
+  async function claimDay(d) {
+    if (dvBusy) return; dvBusy = true;
+    try {
+      if (!meLow()) throw new Error('Log in first.');
+      if (!dvOn()) throw new Error('The Dogvent Calendar is over.');
+      if (todayDec() !== d) throw new Error('You can only open today\'s door.');
+      const tro = (window.odLedger ? window.odLedger().troph : 0) || 0;
+      if (tro < DV_TROPHIES) throw new Error('You need at least ' + DV_TROPHIES + ' trophies to open the calendar (you have ' + tro + '). Win some battles!');
+      if (xMe().days.has(d)) throw new Error('You already opened this door.');
+      await xsave({ kind: 'dvClaim', day: d });
+      if (d === 8) { dvBusy = false; paintAll(); const nd = el('div', 'od-big-ico'); nd.innerHTML = BOX_SVG(180); await bigReward({ top: 'Dogvent Day 8', name: 'Doglidays Box', rarity: 'Christmas', color: '#ef4444', node: nd, sub: 'Open it now or later from Inventory.' }); return openBox(); }
+      if (d === 9) {
+        if (!myPets().some((p) => p.type === 'momo') && !(window.petsOf ? window.petsOf(meName()) : []).some((p) => p.type === 'momo')) await givePet('momo', [], 'dogvent');
+        paintAll(); await bigReward({ top: 'Dogvent Day 9', name: 'Homo Momo Christmas skin', rarity: 'Skin', color: '#22c55e', node: (() => { const n = el('div'); n.innerHTML = momoXmas(baseSvg ? baseSvg('momo', 200) : '', 200); return n; })(), sub: 'Pick it on any Homo Momo\'s pet screen. It changes all of your Homo Momos.' });
+      } else if (d === 10) { await window.odGrant({ cred: 5000 }, 'dogvent'); const nd = el('div', 'od-big-ico'); nd.innerHTML = '<i class="fa-solid fa-coins"></i>'; await bigReward({ top: 'Dogvent Day 10', name: '5,000 Credits', rarity: 'Christmas', color: '#facc15', node: nd, big: false }); }
+      else if (d === 25) { await givePet('reindeer', [], 'dogvent'); await bigReward({ top: 'Merry Christmas!', name: 'Reindeer Dog', rarity: 'Secret', color: '#ef4444', node: petNode('reindeer', [], 240), sub: '15M Robucks per hour. Candy Cane Boomerangs and flying pets in battle!' }); }
+      else { await giveRobucks(10e6, 'Dogvent Calendar day ' + d); const nd = el('div', 'od-big-ico'); nd.innerHTML = '<i class="fa-solid fa-sack-dollar"></i>'; await bigReward({ top: 'Dogvent Day ' + d, name: '10,000,000 Robucks', rarity: 'Christmas', color: '#22c55e', node: nd, big: false }); }
+    } catch (e) { toast(e.message); }
+    dvBusy = false; paintAll();
+  }
+  window.odClaimDogvent = claimDay;
+  function openDogvent() {
+    let m = document.getElementById('odDogvent');
+    if (!m) {
+      m = el('div', 'od-dv hidden'); m.id = 'odDogvent';
+      m.innerHTML = '<div class="od-dv-head"><button type="button" class="od-dv-x"><i class="fa-solid fa-arrow-left"></i></button><div><h2>Dogvent Calendar</h2><p class="od-dv-sub"></p></div></div><div class="od-dv-grid"></div>';
+      m.querySelector('.od-dv-x').onclick = () => m.classList.add('hidden');
+      (document.fullscreenElement || document.body).appendChild(m);
+    }
+    m.classList.remove('hidden'); paintDogvent();
+  }
+  window.odOpenDogvent = openDogvent;
+  function paintDogvent() {
+    const m = document.getElementById('odDogvent'); if (!m || m.classList.contains('hidden')) return;
+    const today = todayDec(), x = xMe(), tro = (window.odLedger ? window.odLedger().troph : 0) || 0;
+    m.querySelector('.od-dv-sub').textContent = tro < DV_TROPHIES ? 'You need ' + DV_TROPHIES + ' trophies to join (you have ' + tro + ').' : 'Open one door every day from December 8 to 25. A door you don\'t open on its day is gone.';
+    const g = m.querySelector('.od-dv-grid'); g.innerHTML = '';
+    for (let d = DV_FIRST; d <= DV_LAST; d++) {
+      const rw = dvReward(d), got = x.days.has(d), missed = !got && today > d, now = today === d && !got, fut = today < d;
+      const c = el('div', 'od-dv-door' + (got ? ' got' : missed ? ' missed' : now ? ' now' : ' fut') + (d === 25 ? ' big' : ''));
+      c.innerHTML = '<b class="od-dv-n">' + d + '</b><span class="od-dv-ic"><i class="fa-solid ' + (got ? 'fa-check' : missed ? 'fa-xmark' : fut ? 'fa-lock' : rw.icon) + '"></i></span><small></small>';
+      c.querySelector('small').textContent = got ? 'Opened: ' + rw.text : missed ? 'Missed' : fut ? 'December ' + d : rw.text;
+      if (now) { const b = el('button', 'od-dv-open', 'Open'); b.type = 'button'; b.onclick = () => claimDay(d); c.appendChild(b); }
+      g.appendChild(c);
+    }
+  }
+
+  /* ================= INVENTORY: everything you own except pets ================= */
+  let invTab = 'boxes';
+  function openInv2() {
+    let m = document.getElementById('odInv2');
+    if (!m) {
+      m = el('div', 'od-inv2 hidden'); m.id = 'odInv2';
+      m.innerHTML = '<div class="od-inv2-head"><button type="button" class="od-dv-x"><i class="fa-solid fa-arrow-left"></i></button><h2>Inventory</h2></div><div class="od-inv2-tabs"></div><div class="od-inv2-body"></div>';
+      m.querySelector('.od-dv-x').onclick = () => m.classList.add('hidden');
+      (document.fullscreenElement || document.body).appendChild(m);
+    }
+    m.classList.remove('hidden'); paintInv2();
+  }
+  window.odOpenInventory2 = openInv2;
+  function paintInv2() {
+    const m = document.getElementById('odInv2'); if (!m || m.classList.contains('hidden')) return;
+    const x = xMe(), me = meLow();
+    const TABS = [['boxes', 'Boxes', 'fa-gift'], ['cuts', 'Cutscenes', 'fa-clapperboard'], ['titles', 'Titles', 'fa-tag'], ['pfp', 'Profile Pictures', 'fa-image'], ['pins', 'Pins', 'fa-thumbtack'], ['skins', 'Skins', 'fa-wand-magic-sparkles']];
+    const tb = m.querySelector('.od-inv2-tabs'); tb.innerHTML = '';
+    TABS.forEach(([k, n, ic]) => { const b = el('button', 'od-inv2-tab' + (invTab === k ? ' on' : '')); b.type = 'button'; b.innerHTML = '<i class="fa-solid ' + ic + '"></i><span></span>'; b.querySelector('span').textContent = n; b.onclick = () => { invTab = k; paintInv2(); }; tb.appendChild(b); });
+    const body = m.querySelector('.od-inv2-body'); body.innerHTML = '';
+    const card = (art, name, sub, btnText, fn, on) => { const c = el('div', 'od-inv2-card' + (on ? ' on' : '')); const a = el('div', 'od-inv2-art'); if (typeof art === 'string') a.innerHTML = art; else a.appendChild(art); c.append(a, el('b', null, name), el('small', null, sub || '')); if (btnText) { const b = el('button', 'od-inv2-btn', btnText); b.type = 'button'; b.onclick = fn; c.appendChild(b); } body.appendChild(c); };
+    const empty = (t) => body.appendChild(el('p', 'od-inv2-empty', t));
+    if (!me) return empty('Log in to see your inventory.');
+    if (invTab === 'boxes') {
+      if (x.boxes > 0) card(BOX_SVG(110), 'Doglidays Box x' + x.boxes, 'Common 50%, Uncommon 25%, Rare 15%, Epic 7%, Legendary 2.5%, Prismatic 0.499%, Mythical 0.001%', 'Open', openBox);
+      else empty('No boxes right now. Day 8 of the Dogvent Calendar gives you a Doglidays Box.');
+    } else if (invTab === 'cuts') {
+      const own = Object.keys(CUTS).filter((k) => x.cuts.has(k));
+      if (!own.length) empty('No win cutscenes yet. Get them from Legendary Doglidays Boxes.');
+      own.forEach((k) => card('<i class="fa-solid fa-clapperboard" style="color:' + CUTS[k].c[0] + '"></i>', CUTS[k].name, x.cut === k ? 'Equipped: plays when you win' : 'Plays when you win a battle', x.cut === k ? 'Unequip' : 'Equip', async () => { await xsave({ kind: 'cutEquip', cut: x.cut === k ? '' : k }); paintInv2(); }, x.cut === k));
+      if (own.length) { const pv = el('button', 'od-inv2-btn wide', 'Preview the equipped cutscene'); pv.type = 'button'; pv.onclick = () => { const c = xMe().cut; if (c) playCutscene(c, (window.petsOf ? window.petsOf(meName()) : []).slice(0, 5).map((p) => p.type)); else toast('Equip a cutscene first.'); }; body.appendChild(pv); }
+    } else if (invTab === 'titles') {
+      const own = window.odTitlesOf ? window.odTitlesOf(meName()) : [];
+      if (!own.length) empty('No titles yet. "I Hate Cats" comes from the Dog Pass, "Christmas Doglidays" from a Prismatic Doglidays Box.');
+      own.forEach((k) => card((window.OD_TITLES[k] || {}).html || '', (window.OD_TITLES[k] || {}).name || k, window.odShownTitle && window.odShownTitle(meName()) === k ? 'Showing under your name' : 'Pick it in Edit Profile', 'Edit Profile', () => call('openProfileCard', meName())));
+    } else if (invTab === 'pfp') {
+      const all = window.odPicsAll || {}, st = (window.profileOwned || {})[me], eq = (window.profileEquipped || {})[me];
+      const own = Object.keys(all).filter((k) => st && st.has(k));
+      if (!own.length) empty('No profile pictures yet. Buy them in the Shop.');
+      own.forEach((k) => card('<img src="' + all[k].src + '" alt="">', all[k].name, eq === k ? 'Equipped' : '', eq === k ? 'Unequip' : 'Equip', async () => { await call('odSetProfileEquip', eq === k ? '' : k); setTimeout(paintInv2, 400); }, eq === k));
+    } else if (invTab === 'pins') {
+      const all = window.odPinsAll || {}, st = (window.pinsOwned || {})[me];
+      const own = Object.keys(all).filter((k) => st && st.has(k));
+      if (!own.length) empty('No pins yet. Buy them in the Shop.');
+      own.forEach((k) => card('<img src="' + all[k].src + '" alt="">', all[k].name, 'Send it with the + button in chat'));
+    } else if (invTab === 'skins') {
+      if (!x.momoSkin) empty('No skins yet. Day 9 of the Dogvent Calendar gives a Homo Momo Christmas skin.');
+      else { const n = el('div'); n.innerHTML = momoXmas(baseSvg ? baseSvg('momo', 110) : '', 110); card(n, 'Homo Momo: Christmas', x.skin === 'xmas' ? 'On: all your Homo Momos wear it' : 'Off', x.skin === 'xmas' ? 'Take off' : 'Put on', async () => { await xsave({ kind: 'skinSel', skin: x.skin === 'xmas' ? '' : 'xmas' }); paintAll(); try { call('renderInventory'); } catch (e) {} }, x.skin === 'xmas'); }
+    }
+  }
+
+  /* ================= pet screen: Gadgets + Dog Powers, the Christmas skin, and a 3D pet you can spin ================= */
+  let gearBusy = false;
+  async function buyGear(p, slot) {
+    if (gearBusy) return; gearBusy = true;
+    try {
+      const kind = slot[0], need = GEAR_LVL[kind], price = GEAR_PRICE[kind], lvl = window.odPowerOf ? window.odPowerOf(p.id) : 1;
+      if (lvl < need) throw new Error('This pet needs power ' + need + ' first (it is power ' + lvl + ').');
+      if ((xMe().gear[p.id] || new Set()).has(slot)) throw new Error('You already have it.');
+      const bal = await getFreshBalance();
+      if (bal < price) throw new Error('You need ' + fmt(price) + ' Robucks (you have ' + fmt(bal) + ').');
+      const sl = slotsOf(p.type), D = (kind === 'g' ? GADGETS[sl.g[+slot[1]]] : POWERS[sl.p[+slot[1]]]) || {};
+      await persistBalance(bal - price, { t: 'Purchase', d: (kind === 'g' ? 'Gadget ' : 'Dog Power ') + D.name + ' for ' + ((PETS()[p.type] || {}).name || 'a pet'), spent: price });
+      await xsave({ kind: 'gearBuy', petId: p.id, slot: slot, src: 'buy' });
+      toast('You got ' + D.name + '!');
+    } catch (e) { toast(e.message); }
+    gearBusy = false;
+    try { call('odRepaintDetail'); } catch (e) {}
+  }
+  function gearSection(p, mine) {
+    const sec = el('div', 'od-gear'), sl = slotsOf(p.type), own = (xOf(p.owner).gear[p.id]) || new Set(), lvl = window.odPowerOf ? window.odPowerOf(p.id) : 1;
+    [['g', 'Gadgets', 'Tap this pet in battle to use them (2 uses each battle).', GADGETS, sl.g], ['p', 'Dog Powers', 'Always on in battle.', POWERS, sl.p]].forEach(([k, title, hint, DEF, keys]) => {
+      const h = el('div', 'od-gear-h'); h.innerHTML = '<b></b><small></small>'; h.querySelector('b').textContent = title; h.querySelector('small').textContent = hint + ' Unlocks at power ' + GEAR_LVL[k] + ', ' + short(GEAR_PRICE[k]) + ' Robucks each.'; sec.appendChild(h);
+      const row = el('div', 'od-gear-row');
+      keys.forEach((gk, i) => {
+        const D = DEF[gk], has = own.has(k + i), c = el('div', 'od-gear-c' + (has ? ' own' : '') + (k === 'p' ? ' pw' : ''));
+        c.innerHTML = '<span class="od-gear-ic"><i class="fa-solid ' + D.icon + '"></i></span><b></b><small></small>'; c.querySelector('b').textContent = D.name; c.querySelector('small').textContent = D.desc;
+        if (has) c.appendChild(el('em', 'od-gear-own', 'OWNED'));
+        else if (mine) { const b = el('button', 'od-gear-buy'); b.type = 'button'; b.textContent = lvl < GEAR_LVL[k] ? 'Power ' + GEAR_LVL[k] + ' needed' : 'Buy ' + short(GEAR_PRICE[k]); b.disabled = lvl < GEAR_LVL[k]; b.onclick = () => buyGear(p, k + i); c.appendChild(b); }
+        row.appendChild(c);
+      });
+      sec.appendChild(row);
+    });
+    return sec;
+  }
+  function spin3d(center, p) {
+    const holder = center.querySelector('svg, img, .od-art, canvas, div'); if (!holder || center.querySelector('.od-3d')) return;
+    const stage = el('div', 'od-3d'), rot = el('div', 'od-3d-rot');
+    const front = holder.cloneNode(true), parent = holder.parentNode;
+    const layers = 7;
+    for (let i = layers; i >= 1; i--) { const l = el('div', 'od-3d-l'); l.appendChild(holder.cloneNode(true)); l.style.transform = 'translateZ(' + (-i * 2.2) + 'px)'; l.style.filter = 'brightness(' + (0.45 + 0.04 * (layers - i)) + ')'; rot.appendChild(l); }
+    const f = el('div', 'od-3d-l front'); f.appendChild(front); rot.appendChild(f);
+    const b = el('div', 'od-3d-l back'); b.appendChild(holder.cloneNode(true)); b.style.transform = 'translateZ(' + (-(layers + 1) * 2.2) + 'px) rotateY(180deg)'; rot.appendChild(b);
+    stage.appendChild(rot); stage.appendChild(el('small', 'od-3d-hint', 'Drag to spin'));
+    parent.replaceChild(stage, holder);
+    let ang = -18, tilt = 6, drag = false, lx = 0, ly = 0, vel = 0.25, last = 0;
+    const set = () => { rot.style.transform = 'rotateX(' + tilt + 'deg) rotateY(' + ang + 'deg)'; };
+    stage.addEventListener('pointerdown', (e) => { drag = true; lx = e.clientX; ly = e.clientY; vel = 0; last = Date.now(); try { stage.setPointerCapture(e.pointerId); } catch (x) {} });
+    stage.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; ang += dx * 0.6; tilt = Math.max(-25, Math.min(25, tilt - dy * 0.3)); vel = dx * 0.6; set(); });
+    const up = () => { drag = false; last = Date.now(); };
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    (function loop() { if (!stage.isConnected) return; if (!drag) { if (Math.abs(vel) > 0.3) vel *= 0.95; else vel = Date.now() - last > 2500 ? 0.35 : 0; ang += vel; tilt += (6 - tilt) * 0.03; set(); } requestAnimationFrame(loop); })();
+    set();
+  }
+  (function hookDetail() {
+    if (typeof window.odBrawlDetail !== 'function') return setTimeout(hookDetail, 500);
+    if (window.odBrawlDetail.__od45) return;
+    const prev = window.odBrawlDetail;
+    const f = function (m, body, p, mine) {
+      const r = prev.apply(this, arguments);
+      try {
+        const left = body.querySelector('.od-bx-left') || body;
+        if (p) left.appendChild(gearSection(p, mine));
+        if (p.type === 'momo' && mine && xMe().momoSkin) {
+          const s = el('div', 'od-skinrow'); s.innerHTML = '<b>Skin</b>';
+          [['', 'Classic'], ['xmas', 'Christmas']].forEach(([k, n]) => { const b = el('button', 'od-skinbtn' + (xMe().skin === k ? ' on' : ''), n); b.type = 'button'; b.onclick = async () => { await xsave({ kind: 'skinSel', skin: k }); call('odRepaintDetail'); }; s.appendChild(b); });
+          left.appendChild(s);
+        }
+        const c = body.querySelector('.od-bx-center'); if (c) spin3d(c, p);
+      } catch (e) { console.log('pet screen 45', e); }
+      return r;
+    };
+    f.__od45 = 1; window.odBrawlDetail = f;
+  })();
+
+  /* ================= lobby buttons: INVENTORY and the Dogvent Calendar ================= */
+  function lobbyButtons() {
+    const L = document.querySelector('.olb'); if (!L) return;
+    const right = L.querySelector('.olb-right');
+    if (right && !right.querySelector('.olb-btn.inv2')) {
+      const b = el('button', 'olb-btn inv2'); b.type = 'button';
+      b.innerHTML = '<span class="olb-btn-ic"><svg viewBox="0 0 64 64"><rect x="10" y="20" width="44" height="34" rx="6" fill="#a16207" stroke="#0b1220" stroke-width="4"/><path d="M22 20 V14 a10 10 0 0 1 20 0 V20" fill="none" stroke="#0b1220" stroke-width="4"/><rect x="10" y="30" width="44" height="8" fill="#ca8a04" stroke="#0b1220" stroke-width="3"/><rect x="27" y="26" width="10" height="14" rx="2" fill="#fde047" stroke="#0b1220" stroke-width="3"/></svg></span><b>INVENTORY</b><i class="olb-badge"></i>';
+      b.onclick = (e) => { e.stopPropagation(); openInv2(); };
+      right.appendChild(b);
+    }
+    let dv = L.querySelector('.olb-dv');
+    if (dvOn()) {
+      if (!dv) {
+        dv = el('button', 'olb-dv'); dv.type = 'button';
+        dv.innerHTML = '<span class="olb-dv-ic"><svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="42" rx="6" fill="#dc2626" stroke="#0b1220" stroke-width="4"/><rect x="8" y="14" width="48" height="12" rx="6" fill="#16a34a" stroke="#0b1220" stroke-width="4"/><rect x="18" y="6" width="6" height="14" rx="3" fill="#fde047" stroke="#0b1220" stroke-width="3"/><rect x="40" y="6" width="6" height="14" rx="3" fill="#fde047" stroke="#0b1220" stroke-width="3"/><text x="32" y="50" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="20" fill="#fff" stroke="#0b1220" stroke-width="3" paint-order="stroke">25</text></svg></span><span class="olb-dv-tx"><b>DOGVENT CALENDAR</b><small></small></span><i class="olb-dv-dot"></i>';
+        dv.onclick = (e) => { e.stopPropagation(); openDogvent(); };
+        const tro = L.querySelector('.olb-tro'); if (tro && tro.parentNode) tro.parentNode.insertBefore(dv, tro.nextSibling); else L.appendChild(dv);
+      }
+      const t = todayDec(), ready = t >= DV_FIRST && t <= DV_LAST && !xMe().days.has(t);
+      dv.querySelector('small').textContent = t < DV_FIRST ? 'Starts December 8' : ready ? 'A door is ready!' : 'Christmas Doglidays';
+      dv.classList.toggle('ready', ready);
+    } else if (dv) dv.remove();
+    const ib = right && right.querySelector('.olb-btn.inv2 .olb-badge'); if (ib) { const n = xMe().boxes; ib.textContent = n ? String(n) : ''; ib.style.display = n ? '' : 'none'; }
+  }
+  function paintAll() { try { lobbyButtons(); paintDogvent(); paintInv2(); } catch (e) { console.log('od45', e); } }
+  setInterval(paintAll, 1500); setTimeout(paintAll, 300);
 })();
 
 </script>
@@ -25849,6 +26713,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     d98: { k: 'blink', name: 'Glitch Teleport (jumps ahead, stuns)', range: RANGE, every: 1000, mult: 1, blink: 4000, stun: 600 },
     d99: { k: 'holy', name: 'Holy Beam + Healing Aura', range: 200, every: 1100, mult: 0.8, aura: 0.04 },
     d100: { k: 'ring', name: 'Citrus Boomerang (hits twice)', range: 240, every: 1200, mult: 0.65 },
+    reindeer: { k: 'cane', name: 'Candy Cane Boomerang (flies out and comes back, hitting on the way out and on the way back)', range: 150, every: 1200, mult: 0.7 },
     sigma: { k: 'stare', name: 'Sigma Stare (freezes every enemy in front of him for 1.2 seconds)', range: 170, every: 1300, mult: 0.85, frz: 1200 },
     toes: { k: 'stomp', name: 'Eight Toe Stomp (shockwave hits everyone close and knocks them back)', range: 105, every: 1200, mult: 0.9, push: 34 },
     maple: { k: 'pee', name: 'Pee Shot (leaves a puddle: enemies who step in are slowed, your pets get faster and heal)', range: 150, every: 1100, mult: 0.8 },
@@ -25952,9 +26817,48 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const fxAdd = (g, f) => { f.id = g.fxId++; f.T = f.T || f.t; g.fx.push(f); return f; };
   function spawn(g, side, card, lane) {
     const s = card.st, u = { id: g.uid++, side: side, lane: lane, x: side === 0 ? BX[0] + 40 : BX[1] - 40, hp: s.hp, max: s.hp, dmg: s.dmg, type: card.pet.type, lvl: card.lvl, atk: s.atk, cd: 400, card: card.key, hits: 0, frz: 0, huge: 0, hurt: 0, hitAt: 0, blinkAt: 0, auraAt: 0, tr: (card.pet.traits || []).slice(0, 12) };
+    u.pid = card.pet.id || '';
+    try { applyPowers(g, u); } catch (e) {}
+    if (u.type === 'reindeer') u.flyAt = g.t + 2000;
     g.units.push(u); card.out = true; g.dep[side]++;
     fxAdd(g, { k: 'name', x: u.x, y: LANES[lane] - 72, txt: (PETS()[u.type] || {}).name || 'Pet', side: side, t: 1300 });
     return u;
+  }
+  /* ---------- Dog Powers (always on) and Gadgets (tap your pet in battle to use them) ---------- */
+  const gearOf = (pid) => (pid && window.odGearOf ? window.odGearOf(pid) : null) || { powers: [], gadgets: [] };
+  function applyPowers(g, u) {
+    const gr = gearOf(u.pid); u.gear = gr;
+    gr.powers.forEach((k) => {
+      if (k === 'thick') { u.max = Math.round(u.max * 1.2); u.hp = u.max; }
+      else if (k === 'sharp') u.dmg = Math.round(u.dmg * 1.15);
+      else if (k === 'quick') u.spd = 1.15;
+      else if (k === 'regen') u.regen = 0.01;
+      else if (k === 'vamp') u.vamp = 0.1;
+      else if (k === 'crit') u.crit = 0.15;
+      else if (k === 'thorns') u.thorns = 0.1;
+      else if (k === 'survivor') u.surv = 1;
+    });
+  }
+  const GAD_USES = 2, GAD_CD = 6000;
+  function useGadget(g, side, uid, gk) {
+    const u = g.units.find((x) => x.id === uid && x.side === side && x.hp > 0 && !x.wall); if (!u || g.over) return false;
+    const gr = gearOf(u.pid); if (gr.gadgets.indexOf(gk) < 0) return false;
+    g.gad = g.gad || {}; const key = u.card || ('u' + u.id), st = g.gad[key] || (g.gad[key] = { n: 0, at: -1e9 });
+    if (st.n >= GAD_USES || g.t - st.at < GAD_CD) return false;
+    st.n++; st.at = g.t;
+    const dir = u.side === 0 ? 1 : -1, y = LANES[u.lane] - 60;
+    const foes = (r) => g.units.filter((e) => e.side !== u.side && e.hp > 0 && !e.wall && e.lane === u.lane && Math.abs(e.x - u.x) <= r);
+    if (gk === 'heal') { u.hp = Math.min(u.max, u.hp + u.max * 0.4); }
+    else if (gk === 'dash') u.dash = g.t + 3000;
+    else if (gk === 'shield') u.shield = g.t + 2500;
+    else if (gk === 'bark') foes(150).forEach((e) => { e.frz = Math.max(e.frz || 0, g.t + 1500); });
+    else if (gk === 'leap') { u.x = Math.max(BX[0] + 40, Math.min(BX[1] - 40, u.x + dir * 110)); u.rage = g.t + 1300; }
+    else if (gk === 'rage') u.rage = g.t + 4000;
+    else if (gk === 'magnet') foes(220).forEach((e) => { e.x -= Math.sign(e.x - u.x) * 50; e.slow = g.t + 2000; });
+    else if (gk === 'decoy') g.units.push({ id: g.uid++, side: u.side, lane: u.lane, x: u.x + dir * 30, hp: Math.round(u.max * 0.3), max: Math.round(u.max * 0.3), dmg: Math.round(u.dmg * 0.3), type: u.type, lvl: u.lvl, atk: u.atk, cd: 400, card: '', decoy: 1, hits: 0, frz: 0, huge: 0, hurt: 0, hitAt: 0, blinkAt: 0, auraAt: 0, tr: (u.tr || []).slice() });
+    fxAdd(g, { k: 'txt', x: u.x, y: y, txt: ((window.OD_GADGETS || {})[gk] || { name: 'Gadget' }).name.toUpperCase() + '!', side: u.side, t: 1100 });
+    fxAdd(g, { k: 'stomp', x: u.x, y: LANES[u.lane] + 18, x2: 70, side: u.side, t: 450 });
+    return true;
   }
   const cardByKey = (g, side, key) => g.cards[side].find((c) => c.key === key);
   const myHand = (g) => g.cards[g.mySide].filter((c) => !g.pref || c.key.indexOf(g.pref) === 0);
@@ -25963,7 +26867,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const hasDiscount = (g, side) => g.units.some((u) => u.side === side && u.type === 'trophydog' && u.hp > 0);
   const costOf = (g, side, c) => (c.pet.type !== 'trophydog' && hasDiscount(g, side) ? Math.ceil(c.st.cost / 2) : c.st.cost);
   const baseFront = (side) => (side === 0 ? BX[0] + 42 : BX[1] - 42);
-  function hurt(g, e, d) { e.hp -= d; e.hurt = g.t; const a = g._atk; if (a && !e.wall && e.side !== a.side) { e.lastBy = a; if (a.type === 'arf') g.arfDmg[a.side] += d; else if (a.type === 'maple') g.mapleDmg[a.side] += d; } }
+  function hurt(g, e, d) { const a = g._atk; if (e.shield > g.t) d = 0; if (a && a.side !== e.side) { if (a.rage > g.t) d *= 2; if (a.crit && Math.random() < a.crit) { d *= 2; fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'CRIT!', side: a.side, t: 600 }); } if (a.vamp && !a.wall) a.hp = Math.min(a.max, a.hp + d * a.vamp); if (e.thorns && !a.wall && a.hp > 0) a.hp -= d * e.thorns; } if (e.surv && e.hp - d <= 0) { e.surv = 0; d = Math.max(0, e.hp - 1); fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'SURVIVED!', side: e.side, t: 900 }); } e.hp -= d; e.hurt = g.t; if (a && !e.wall && e.side !== a.side) { e.lastBy = a; if (a.type === 'arf') g.arfDmg[a.side] += d; else if (a.type === 'maple') g.mapleDmg[a.side] += d; } }
   function hitBase(g, side, d) { g.bases[side] = Math.max(0, g.bases[side] - d); g.baseHit[side] = g.t; }
   function attack(g, u, tgt, sty) {
     const dir = u.side === 0 ? 1 : -1, y = LANES[u.lane] - 26, d0 = u.dmg * (sty ? sty.mult : 1) * (u.boost > g.t && u.type !== 'leo' ? 1.25 : 1);
@@ -25980,6 +26884,13 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const pj = (kind, x2, T) => fxAdd(g, { k: 'pj', x: u.x + dir * 20, y: y, x2: x2, y2: y, txt: kind, side: u.side, t: T || 260 });
     switch (sty.k) {
       case 'gun': pj('bullet', tx, 160); dealSingle(tgt, d0); break;
+      case 'cane': {
+        fxAdd(g, { k: 'cane', x: u.x + dir * 14, y: y, x2: tx, side: u.side, t: 700 });
+        dealSingle(tgt, d0);
+        /* on the way back it hits every enemy between the target and the Reindeer Dog */
+        g.units.forEach((e) => { if (en(e) && !e.fly && e.lane === u.lane && (e.x - u.x) * dir > -8 && (e.x - u.x) * dir <= Math.abs(tx - u.x) + 8) { hurt(g, e, d0 * 0.5); fxAdd(g, { k: 'dmg', x: e.x, y: y - 30, txt: '-' + short(d0 * 0.5), side: u.side, t: 600 }); } });
+        break;
+      }
       case 'stare': {
         fxAdd(g, { k: 'stare', x: u.x + dir * 20, y: y - 26, x2: u.x + dir * sty.range, side: u.side, t: 520 });
         let any = false;
@@ -26067,6 +26978,18 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const us = g.units;
     for (const u of us) {
       if (u.hp <= 0 || u.wall) continue;
+      if (u.regen && u.hp < u.max) u.hp = Math.min(u.max, u.hp + u.max * u.regen * dt / 1000);
+      if (u.type === 'reindeer' && g.t >= (u.flyAt || 0)) {
+        u.flyAt = g.t + 1000;
+        const cand = us.filter((a) => a.side === u.side && a !== u && !a.wall && a.hp > 0 && !a.fly && !a.decoy && !a.n && (baseFront(1 - a.side) - a.x) * (a.side === 0 ? 1 : -1) > 80);
+        if (cand.length) { const f = cand[Math.floor(Math.random() * cand.length)]; f.fly = 1; u.flyAt = g.t + 15000; fxAdd(g, { k: 'txt', x: f.x, y: LANES[f.lane] - 80, txt: 'FLYING!', side: u.side, t: 1000 }); }
+      }
+      if (u.fly) {
+        const fd = u.side === 0 ? 1 : -1, stop = baseFront(1 - u.side) - fd * 30;
+        u.x += fd * SPEED * 2.4 * dt / 1000; u.mv = g.t;
+        if ((stop - u.x) * fd <= 0) { u.x = stop; u.fly = 0; fxAdd(g, { k: 'stomp', x: u.x, y: LANES[u.lane] + 18, x2: 60, side: u.side, t: 420 }); }
+        continue;
+      }
       if (u.huge && u.huge <= g.t) { u.huge = 0; u.max = Math.round(u.max / 3); u.hp = Math.min(u.max, u.hp / 3); u.dmg = Math.round(u.dmg / 3); }
       if (u.frz > g.t) continue;
       const sty = STY[u.type], dir = u.side === 0 ? 1 : -1, range = sty ? sty.range : RANGE, every = sty ? sty.every : HIT;
@@ -26077,7 +27000,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       /* a pet standing in front of the castle (even a little further away than the range) gets hit before the castle */
       const toBase = (baseFront(1 - u.side) - u.x) * dir, reach = toBase <= Math.max(range, RANGE) ? Math.max(range, toBase + 16) : range;
       for (const e of us) {
-        if (e.side === u.side || e.lane !== u.lane || e.hp <= 0) continue;
+        if (e.side === u.side || e.lane !== u.lane || e.hp <= 0 || e.fly) continue;
         const d = (e.x - u.x) * dir;
         if (d > -8 && d <= reach && d < best) { best = d; tgt = e; }
       }
@@ -26090,7 +27013,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
           u.blinkAt = g.t + sty.blink;
           const nx = Math.max(BX[0] + 50, Math.min(BX[1] - 50, u.x + dir * 110));
           fxAdd(g, { k: 'blink', x: u.x, y: LANES[u.lane] - 26, x2: nx, side: u.side, t: 300 }); u.x = nx;
-        } else u.x += dir * SPEED * (bo ? 1.6 : 1) * (u.slow > g.t ? 0.8 : 1) * (u.fast > g.t ? 1.1 : 1) * dt / 1000;
+        } else u.x += dir * SPEED * (bo ? 1.6 : 1) * (u.slow > g.t ? 0.8 : 1) * (u.fast > g.t ? 1.1 : 1) * (u.spd || 1) * (u.dash > g.t ? 2 : 1) * dt / 1000;
         u.mv = g.t;
         u.cd = Math.min(u.cd, 300);
       }
@@ -26303,8 +27226,10 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const x = c.getContext('2d'); x.scale(BS, BS);
     const r = rand(42);
     /* grass in big checker tiles, like an arena */
-    for (let i = 0; i < W / 50; i++) for (let j = 0; j < H / 50; j++) { x.fillStyle = (i + j) % 2 ? '#3fae4a' : '#46b951'; x.fillRect(i * 50, j * 50, 50, 50); }
-    for (let i = 0; i < 260; i++) { const gx = r() * W, gy = r() * H; x.strokeStyle = r() < 0.5 ? 'rgba(20,83,45,.35)' : 'rgba(187,247,208,.35)'; x.lineWidth = 2; x.beginPath(); x.moveTo(gx, gy); x.lineTo(gx - 2, gy - 6); x.moveTo(gx + 3, gy); x.lineTo(gx + 4, gy - 7); x.stroke(); }
+    const XM = !!(window.odXmasOn && window.odXmasOn());
+    for (let i = 0; i < W / 50; i++) for (let j = 0; j < H / 50; j++) { x.fillStyle = XM ? ((i + j) % 2 ? '#e2ecf7' : '#eef4fb') : ((i + j) % 2 ? '#3fae4a' : '#46b951'); x.fillRect(i * 50, j * 50, 50, 50); }
+    if (XM) for (let i = 0; i < 220; i++) { x.fillStyle = r() < 0.5 ? 'rgba(148,163,184,.35)' : 'rgba(255,255,255,.9)'; x.beginPath(); x.arc(r() * W, r() * H, 1 + r() * 2, 0, Math.PI * 2); x.fill(); }
+    else for (let i = 0; i < 260; i++) { const gx = r() * W, gy = r() * H; x.strokeStyle = r() < 0.5 ? 'rgba(20,83,45,.35)' : 'rgba(187,247,208,.35)'; x.lineWidth = 2; x.beginPath(); x.moveTo(gx, gy); x.lineTo(gx - 2, gy - 6); x.moveTo(gx + 3, gy); x.lineTo(gx + 4, gy - 7); x.stroke(); }
     /* dirt lanes with a dark outline */
     LANES.forEach((ly) => {
       const top = ly - 30, h = 76;
@@ -26315,7 +27240,13 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       for (let i = 0; i < 40; i++) { x.fillStyle = r() < 0.5 ? 'rgba(120,53,15,.28)' : 'rgba(254,243,199,.35)'; x.beginPath(); x.ellipse(BX[0] + r() * (BX[1] - BX[0]), top + 14 + r() * (h - 24), 2 + r() * 4, 1.5 + r() * 2.5, 0, 0, Math.PI * 2); x.fill(); }
     });
     /* bushes and rocks along the edges */
-    const bush = (bx, by, s) => { x.fillStyle = '#14532d'; [[0, 0, 1], [-.7, .2, .8], [.7, .25, .8]].forEach(([dx, dy, k]) => { x.beginPath(); x.arc(bx + dx * s, by + dy * s + 3, s * k + 3, 0, Math.PI * 2); x.fill(); }); [[0, 0, 1], [-.7, .2, .8], [.7, .25, .8]].forEach(([dx, dy, k]) => { x.fillStyle = '#22c55e'; x.beginPath(); x.arc(bx + dx * s, by + dy * s, s * k, 0, Math.PI * 2); x.fill(); x.fillStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.arc(bx + dx * s - s * .25, by + dy * s - s * .3, s * k * .35, 0, Math.PI * 2); x.fill(); }); };
+    const pine = (bx, by, s) => {   /* Doglidays: little snowy Christmas trees instead of bushes */
+      x.fillStyle = '#78350f'; x.fillRect(bx - s * .15, by + s * .55, s * .3, s * .45);
+      [[1, .55], [.78, .05], [.55, -.42]].forEach(([k, dy]) => { x.fillStyle = '#15803d'; x.beginPath(); x.moveTo(bx - s * k, by + s * dy + s * .45); x.lineTo(bx + s * k, by + s * dy + s * .45); x.lineTo(bx, by + s * dy - s * .55); x.closePath(); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(bx - s * k * .45, by + s * dy - s * .05); x.lineTo(bx + s * k * .45, by + s * dy - s * .05); x.lineTo(bx, by + s * dy - s * .55); x.closePath(); x.fill(); });
+      ['#ef4444', '#facc15', '#3b82f6'].forEach((cl, k) => { x.fillStyle = cl; x.beginPath(); x.arc(bx + (k - 1) * s * .4, by + s * (.3 + (k % 2) * .25), 2.2, 0, Math.PI * 2); x.fill(); });
+      x.fillStyle = '#fde047'; x.beginPath(); x.arc(bx, by - s * 1, 3, 0, Math.PI * 2); x.fill();
+    };
+    const bush = (bx, by, s) => { if (XM) return pine(bx, by - 4, s * 1.25); x.fillStyle = '#14532d'; [[0, 0, 1], [-.7, .2, .8], [.7, .25, .8]].forEach(([dx, dy, k]) => { x.beginPath(); x.arc(bx + dx * s, by + dy * s + 3, s * k + 3, 0, Math.PI * 2); x.fill(); }); [[0, 0, 1], [-.7, .2, .8], [.7, .25, .8]].forEach(([dx, dy, k]) => { x.fillStyle = '#22c55e'; x.beginPath(); x.arc(bx + dx * s, by + dy * s, s * k, 0, Math.PI * 2); x.fill(); x.fillStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.arc(bx + dx * s - s * .25, by + dy * s - s * .3, s * k * .35, 0, Math.PI * 2); x.fill(); }); };
     const rock = (rx, ry, s) => { x.fillStyle = '#1f2937'; x.beginPath(); x.ellipse(rx, ry + 2, s + 3, s * .75 + 3, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = '#94a3b8'; x.beginPath(); x.ellipse(rx, ry, s, s * .75, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = '#cbd5e1'; x.beginPath(); x.ellipse(rx - s * .3, ry - s * .3, s * .4, s * .25, 0, 0, Math.PI * 2); x.fill(); };
     for (let i = 0; i < 9; i++) bush(150 + i * 90 + r() * 30, (H > 500 ? 26 : 40) + r() * (H > 500 ? 8 : 20), 14 + r() * 6);
     for (let i = 0; i < 9; i++) bush(150 + i * 90 + r() * 30, H - 30 + r() * 14, 14 + r() * 6);
@@ -26438,6 +27369,14 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         ctx.beginPath(); ctx.arc(0, 0, 16 + p * 8, -1.2, 0.6); ctx.stroke();
         break;
       }
+      case 'cane': {
+        const x1 = X(f.x), x2 = X(f.x2), q = p < 0.5 ? p * 2 : (1 - p) * 2, cx = x1 + (x2 - x1) * q, cy = f.y - Math.sin(q * Math.PI) * 26;
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(p * Math.PI * 8);
+        ctx.lineCap = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.moveTo(0, 12); ctx.lineTo(0, -6); ctx.arc(6, -6, 6, Math.PI, 0); ctx.stroke();
+        ctx.lineWidth = 6; ctx.strokeStyle = '#dc2626'; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.moveTo(0, 12); ctx.lineTo(0, -6); ctx.arc(6, -6, 6, Math.PI, 0); ctx.stroke(); ctx.setLineDash([]);
+        ctx.restore();
+        break;
+      }
       case 'stare': {
         const x1 = X(f.x), x2 = X(f.x2); ctx.globalAlpha = a * 0.8;
         const gr = ctx.createLinearGradient(x1, 0, x2, 0); gr.addColorStop(0, 'rgba(167,243,208,.9)'); gr.addColorStop(1, 'rgba(56,189,248,0)');
@@ -26480,6 +27419,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const flip = g.mySide === 1, X = (x) => (flip ? W - x : x);
     ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
     ctx.drawImage(background(), 0, 0, W, H);
+    if (window.odXmasOn && window.odXmasOn()) { const tt = performance.now() / 1000; ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.85)'; for (let i = 0; i < (LITE ? 28 : 60); i++) { const sx = ((i * 97.3 + Math.sin(tt * .6 + i) * 22 + tt * 14) % W + W) % W, sy = ((i * 53.7 + tt * (22 + (i % 7) * 6)) % H); ctx.beginPath(); ctx.arc(sx, sy, 1.2 + (i % 3) * .8, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
     const now = performance.now(), tNow = g.role === 'guest' ? (g.remote ? g.remote.t : 0) : g.t;
     if (g.placing) { ctx.save(); ctx.fillStyle = g.placing === 'ult' ? 'rgba(244,63,94,' + (0.18 + 0.1 * Math.sin(now / 120)) + ')' : 'rgba(148,163,184,.22)'; if (g.placing === 'ult') LANES.forEach((ly) => ctx.fillRect(BX[0] + 46, ly - 30, BX[1] - BX[0] - 92, 76)); else ctx.fillRect(BX[0] + 90, LANES[0] - 40, W / 2 - BX[0] - 90, LANES[LANES.length - 1] - LANES[0] + 90); ctx.fillStyle = '#fff'; ctx.font = '900 22px "Lilita One",system-ui'; ctx.textAlign = 'center'; ctx.lineWidth = 6; ctx.strokeStyle = '#0b1220'; const tx = g.placing === 'ult' ? 'TAP A LANE' : 'TAP WHERE TO PUT YOUR WALL'; ctx.strokeText(tx, W / 2, 96); ctx.fillText(tx, W / 2, 96); ctx.restore(); }
     if (g.sel != null) LANES.forEach((ly, i) => { ctx.save(); ctx.fillStyle = 'rgba(250,204,21,' + (0.14 + 0.08 * Math.sin(now / 160)) + ')'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(BX[0] + 46, ly - 30, BX[1] - BX[0] - 92, 76, 14) : ctx.rect(BX[0] + 46, ly - 30, BX[1] - BX[0] - 92, 76); ctx.fill(); ctx.stroke(); ctx.restore(); });
@@ -26490,7 +27430,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     let sigmaWalk = false;
     list.forEach((u) => {
       let ux = u.x; if (u.px != null && u.at) { const f = Math.min(1, (now - u.at) / 170); ux = u.px + (u.x - u.px) * f; }
-      const x = X(ux), gy = LANES[u.lane] + 26, mine = u.side === g.mySide;
+      const x = X(ux), gy0 = LANES[u.lane] + 26, gy = gy0 - (u.fly ? 46 + Math.sin(now / 160 + u.id) * 6 : 0), mine = u.side === g.mySide;
+      if (u.fly) { ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(x, gy0 + 4, 22, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fde68a'; for (let k = 0; k < 4; k++) { ctx.globalAlpha = 0.8 - k * 0.18; ctx.beginPath(); ctx.arc(x - (u.side === g.mySide ? 1 : -1) * (18 + k * 12), gy - 20 + Math.sin(now / 90 + k) * 4, 4 - k * 0.6, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
+      if (u.shield > g.t) { ctx.save(); ctx.strokeStyle = 'rgba(56,189,248,.9)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, gy - 26, 38, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
       if (u.wall || u.type === 'wall') { wallArt(ctx, x, LANES[u.lane], u.hp / u.max); hpBar(ctx, x, LANES[u.lane] - 60, 56, u.hp / u.max, mine, ''); return; }
       const frozen = g.role === 'guest' ? !!(u.fl & 1) : u.frz > tNow, huge = g.role === 'guest' ? !!(u.fl & 2) : !!u.huge;
       const hitting = g.role === 'guest' ? !!(u.fl & 8) : tNow - u.hitAt < 160, hurtNow = g.role === 'guest' ? !!(u.fl & 16) : tNow - u.hurt < 130;
@@ -26602,6 +27544,28 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* ---------- player actions ---------- */
   function pickCard(key) { const g = G; if (!g || g.over) return; g.sel = g.sel === key ? null : key; paintHud(); }
   const btMsg = (t) => { const m = document.getElementById('odBtMsg'); if (m) { m.textContent = t; clearTimeout(m.__t); m.__t = setTimeout(() => { m.textContent = ''; }, 1800); } };
+  function gadgetTap(g, lane, wx, ev) {
+    const mine = g.units.filter((u) => u.side === g.mySide && !u.wall && u.hp > 0 && u.lane === lane && Math.abs(u.x - wx) < 46);
+    if (!mine.length) return false;
+    const u = mine.sort((a, b) => Math.abs(a.x - wx) - Math.abs(b.x - wx))[0], gr = gearOf(u.pid);
+    let pop = document.getElementById('odGadPop'); if (pop) pop.remove();
+    pop = el('div', 'od-gadpop'); pop.id = 'odGadPop';
+    const P = PETS()[u.type] || {}; pop.appendChild(el('b', 'od-gadpop-t', (P.name || 'Pet') + ' - Gadgets'));
+    if (!gr.gadgets.length) pop.appendChild(el('p', 'od-gadpop-n', 'This pet has no gadgets yet. Buy them on its pet screen (power 7+).'));
+    g.gad = g.gad || {}; const st = g.gad[u.card || ('u' + u.id)] || { n: 0, at: -1e9 };
+    gr.gadgets.forEach((gk) => {
+      const G2 = (window.OD_GADGETS || {})[gk] || { name: gk, icon: 'fa-bolt', desc: '' };
+      const b = el('button', 'od-gadbtn'); b.type = 'button'; b.innerHTML = '<i class="fa-solid ' + G2.icon + '"></i><span></span><small></small>'; b.querySelector('span').textContent = G2.name; b.querySelector('small').textContent = (GAD_USES - st.n) + ' left';
+      b.disabled = st.n >= GAD_USES || g.t - st.at < GAD_CD;
+      b.onclick = () => { if (g.role === 'guest') sendCmd(g, { gad: [u.id, gk] }); else useGadget(g, g.mySide, u.id, gk); pop.remove(); };
+      pop.appendChild(b);
+    });
+    const x = el('button', 'od-gadx', 'Close'); x.type = 'button'; x.onclick = () => pop.remove(); pop.appendChild(x);
+    const host = document.getElementById('odBattle') || document.body; host.appendChild(pop);
+    pop.style.left = Math.max(8, Math.min(window.innerWidth - 230, ev.clientX - 110)) + 'px'; pop.style.top = Math.max(8, ev.clientY - 170) + 'px';
+    setTimeout(() => { if (pop.isConnected) pop.remove(); }, 6000);
+    return true;
+  }
   function deployTo(lane) {
     const g = G; if (!g || g.over || g.sel == null) return;
     const c = g.cards[g.mySide].find((x) => x.key === g.sel); if (!c) return;
@@ -26681,7 +27645,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* ---------- online sync: the host runs the battle, the guest sees it ---------- */
   function sendState(g) {
     const t = g.t;
-    const u = g.units.map((x) => [x.id, x.side, x.lane, Math.round(x.x), Math.round(x.hp), Math.round(x.max), x.wall ? 'wall' : x.type, x.lvl, (x.frz > t ? 1 : 0) | (x.huge ? 2 : 0) | (x.wall ? 4 : 0) | (t - x.hitAt < 180 ? 8 : 0) | (t - x.hurt < 150 ? 16 : 0), x.tr && x.tr.length ? x.tr.slice(0, 6) : 0, x.grow ? Math.round(x.grow * 100) / 100 : 0, x.n || 0]);
+    const u = g.units.map((x) => [x.id, x.side, x.lane, Math.round(x.x), Math.round(x.hp), Math.round(x.max), x.wall ? 'wall' : x.type, x.lvl, (x.frz > t ? 1 : 0) | (x.huge ? 2 : 0) | (x.wall ? 4 : 0) | (t - x.hitAt < 180 ? 8 : 0) | (t - x.hurt < 150 ? 16 : 0) | (x.fly ? 32 : 0) | (x.shield > t ? 64 : 0), x.tr && x.tr.length ? x.tr.slice(0, 6) : 0, x.grow ? Math.round(x.grow * 100) / 100 : 0, x.n || 0, x.pid || 0]);
     const cd = {}, out = {}; (g.doubles ? g.cards[0].concat(g.cards[1]) : g.cards[1]).forEach((c) => { if (c.cd > t) cd[c.key] = Math.round(c.cd - t); if (c.out) out[c.key] = 1; });
     const fx = g.fx.filter((f) => !f.sent || f.t > 60).slice(-40).map((f) => { f.sent = 1; return [f.id, f.k, Math.round(f.x), Math.round(f.y), Math.round(f.x2 || 0), Math.round(f.y2 || 0), f.txt || '', f.side, Math.round(f.t), f.T || 0, f.arc ? 1 : 0]; });
     rset(g.base + '/st', { mc: [Math.round(g.mapleDmg[0]), Math.round(g.mapleDmg[1])], pd: g.puddles.map((q) => [q.id, q.side, q.lane, Math.round(q.x)]), eg0: g.gift0, ac: [Math.round(g.arfDmg[0]), Math.round(g.arfDmg[1])], eg: g.gift1, dc: g.dep, t: Math.round(t), b: [Math.round(g.bases[0]), Math.round(g.bases[1])], bh: [t - g.baseHit[0] < 200 ? 1 : 0, t - g.baseHit[1] < 200 ? 1 : 0], u: u, cd: cd, out: out, fx: fx, over: g.over ? 1 : 0, w: g.winner }).catch(() => {});
@@ -26695,7 +27659,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (s.dc) g.dep = s.dc;
     const egv = g.mySide === 0 ? s.eg0 : s.eg;
     if (typeof egv === 'number' && egv > g.giftSeen) { const d = egv - g.giftSeen; g.giftSeen = egv; g.energy += d; floatText('+' + d, 'en'); }
-    g.units = (s.u || []).map((a) => { const p = prev.get(a[0]); return { id: a[0], side: a[1], lane: a[2], x: a[3], hp: a[4], max: a[5], type: a[6], lvl: a[7], fl: a[8] || 0, wall: !!((a[8] || 0) & 4), tr: Array.isArray(a[9]) ? a[9] : [], grow: a[10] || 0, n: a[11] || 0, px: p ? (p.px != null && p.at ? p.px + (p.x - p.px) * Math.min(1, (now - p.at) / 170) : p.x) : a[3], at: now }; });
+    g.units = (s.u || []).map((a) => { const p = prev.get(a[0]); return { id: a[0], side: a[1], lane: a[2], x: a[3], hp: a[4], max: a[5], type: a[6], lvl: a[7], fl: a[8] || 0, wall: !!((a[8] || 0) & 4), tr: Array.isArray(a[9]) ? a[9] : [], grow: a[10] || 0, n: a[11] || 0, pid: a[12] || '', fly: ((a[8] || 0) & 32) ? 1 : 0, shield: ((a[8] || 0) & 64) ? 1e15 : 0, px: p ? (p.px != null && p.at ? p.px + (p.x - p.px) * Math.min(1, (now - p.at) / 170) : p.x) : a[3], at: now }; });
     const seen = g.fxSeen || (g.fxSeen = new Set());
     (s.fx || []).forEach((f) => { if (seen.has(f[0])) return; seen.add(f[0]); g.fx.push({ id: f[0], k: f[1], x: f[2], y: f[3], x2: f[4], y2: f[5], txt: f[6], side: f[7], t: f[8], T: f[9], arc: f[10] }); if (f[1] === 'ult') cutscene(g, f[7], Number(f[6]) || 0, f[0]); });
     if (seen.size > 800) g.fxSeen = new Set(Array.from(seen).slice(-300));
@@ -26979,6 +27943,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
           if (!cmds || G !== g) return;
           Object.keys(cmds).map(Number).filter((n) => n > seen).sort((a, b) => a - b).forEach((n) => {
             seen = n; const c = cmds[n]; if (!c) return;
+            if (c.gad && Array.isArray(c.gad)) { useGadget(g, side, c.gad[0], c.gad[1]); return; }
             if (c.cats) { startCats(g, side); return; }
             if (c.ult != null) { startUlt(g, side, c.ult >= 0 && c.ult < LANES.length ? c.ult : 0); return; }
             if (c.sp) { special(g, side, SPECIALS[c.sp] ? c.sp : 'wall', c.sp === 'wall' ? { l: c.l, x: c.x } : null); return; }
@@ -27015,6 +27980,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (!cmds || G !== g) return;
       Object.keys(cmds).map(Number).filter((n) => n > g.cmdSeen).sort((a, b) => a - b).forEach((n) => {
         g.cmdSeen = n; const c = cmds[n]; if (!c) return;
+        if (c.gad && Array.isArray(c.gad)) { useGadget(g, 1, c.gad[0], c.gad[1]); return; }
         if (c.cats) { startCats(g, 1); return; }
         if (c.ult != null) { startUlt(g, 1, c.ult >= 0 && c.ult < LANES.length ? c.ult : 0); return; }
         if (c.sp) { special(g, 1, SPECIALS[c.sp] ? c.sp : 'wall', c.sp === 'wall' ? { l: c.l, x: c.x } : null); return; }
@@ -27250,7 +28216,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     hud.querySelector('.opp .n').textContent = String(g.oppName || 'Enemy').toUpperCase();
     const fieldW = el('div', 'od-bt-field');
     const cv = el('canvas'); cv.id = 'odBtCanvas'; const DPR = LITE ? 1.25 : 2; cv.width = W * DPR; cv.height = H * DPR; cv.style.aspectRatio = W + '/' + H; if (g.doubles) a.classList.add('dbl');
-    cv.onclick = (e) => { const rr = cv.getBoundingClientRect(), y = (e.clientY - rr.top) / rr.height * H, px = (e.clientX - rr.left) / rr.width * W, wx = g.mySide === 1 ? W - px : px; let best = 0, bd = 1e9; LANES.forEach((ly, i) => { const d = Math.abs(ly - y); if (d < bd) { bd = d; best = i; } }); if (fieldTap(best, wx)) return; deployTo(best); };
+    cv.onclick = (e) => { const rr = cv.getBoundingClientRect(), y = (e.clientY - rr.top) / rr.height * H, px = (e.clientX - rr.left) / rr.width * W, wx = g.mySide === 1 ? W - px : px; let best = 0, bd = 1e9; LANES.forEach((ly, i) => { const d = Math.abs(ly - y); if (d < bd) { bd = d; best = i; } }); if (fieldTap(best, wx)) return; if (g.sel == null && gadgetTap(g, best, wx, e)) return; deployTo(best); };
     const orbs = el('div', 'od-bt-orbs'); orbs.id = 'odBtOrbs';
     const ban = el('div', 'od-bt-spban'); ban.id = 'odBtSpBanner';
     fieldW.append(cv, orbs, ban);
