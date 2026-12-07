@@ -23015,6 +23015,13 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         case 'ppGet': if (n > 0 && (n <= 100000 || (x.src === 'admin' && n <= 1e9) || (x.src === 'trophy' && n <= 10000))) s.pp += n; break;
         case 'credGet': if (n > 0 && n <= 100000) s.cred += n; break;
         case 'trophy': if (n > 0 && n <= 150) s.troph += n; break;
+        case 'trophySet': {   /* the owner sets a player's trophies: every Trophy Road reward up to that amount is gone (counts as used) */
+          if (w !== 'orangedog' || !x.name || !(n >= 0) || n > 1e7) break;
+          if (reset[low(x.name)] && (x.ms || 0) < reset[low(x.name)]) break;
+          const t = u(low(x.name)); t.troph = n;
+          ROAD_MS().forEach((at) => { if (at <= n) t.claimed.add(at); });
+          break;
+        }
         case 'trophyClaim': { const at = Math.floor(Number(x.at) || 0); if (at > 0 && s.troph >= at && !s.claimed.has(at)) s.claimed.add(at); break; }
         case 'tourGift': if (!s.tour && Array.isArray(x.petIds)) { s.tour = true; x.petIds.slice(0, 20).forEach((id) => { power[id] = MAXP; }); } break;
         case 'cosmoBuy': if (n > 0 && n <= 1000) s.eggs += n; break;
@@ -23041,7 +23048,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     cache = { snap: snap, val: val, pn: pending.length };
     return val;
   }
-  const K = { credGet: 1, trophy: 1, trophyClaim: 1, tourGift: 1, ppGet: 1, cosmoBuy: 1, cosmoOpen: 1, cosmoPick: 1, petPower: 1, credPick: 1, credClaim: 1, featBuy: 1, battleDeck: 1, battleWin: 1 };
+  const K = { credGet: 1, trophy: 1, trophySet: 1, trophyClaim: 1, tourGift: 1, ppGet: 1, cosmoBuy: 1, cosmoOpen: 1, cosmoPick: 1, petPower: 1, credPick: 1, credClaim: 1, featBuy: 1, battleDeck: 1, battleWin: 1 };
+  let RMS = null;
+  function ROAD_MS() { if (RMS) return RMS; const l = [10, 20, 50, 100, 200, 250, 300, 400, 500]; for (let a = 600; a < 5000; a += 100) l.push(a); for (let a = 5000; a <= 100000; a += 500) l.push(a); return (RMS = l); }
   const EMPTY = { pp: 0, cred: 0, eggs: 0, opens: {}, pick: null, feat: new Set(), deck: null, wins: [], troph: 0, claimed: new Set(), tour: false };
   const mine = () => ledger().U[meLow()] || EMPTY;
   function powerOf(id) { return ledger().power[id] || 1; }
@@ -23743,6 +23752,21 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       } catch (e) { say(e.message, false); }
     };
     wrap.appendChild(sec);
+    const ts = el('div', 'op-asec'); ts.id = 'odTrophySec';
+    ts.innerHTML = '<h4 class="op-asec-h"><i class="fa-solid fa-trophy"></i> <span>Set trophies</span></h4><p class="op-hub-l">Change a player\'s trophies to any amount. Every Trophy Road reward up to that amount is gone (claimed or not). Rewards above it work normally when they get there.</p><input class="op-input od-trname" placeholder="Player name"><input class="op-input od-trn" inputmode="numeric" placeholder="Trophies (e.g. 2500)"><button type="button" class="op-btn op-btn-p od-trgo">Set trophies</button><p class="op-hub-l od-trmsg"></p>';
+    const tsay = (t, ok) => { const p = ts.querySelector('.od-trmsg'); p.textContent = t; p.style.color = ok ? '#10b981' : '#f43f5e'; };
+    ts.querySelector('.od-trgo').onclick = async () => {
+      try {
+        const raw = ts.querySelector('.od-trname').value.trim(); if (!raw) throw new Error('Type a player name.');
+        const name = window.resolveCanonicalName ? await window.resolveCanonicalName(raw) : raw; if (!name) throw new Error('No player called ' + raw + '.');
+        const n = Math.floor(Number(String(ts.querySelector('.od-trn').value).replace(/[, ]/g, '')));
+        if (!(n >= 0) || n > 1e7) throw new Error('Type an amount from 0 to 10,000,000.');
+        const before = window.odLedgerOf ? (window.odLedgerOf(name).troph || 0) : 0;
+        await addDM({ kind: 'trophySet', chatId: '__pet__', sender: meName(), name: name, n: n, ms: Date.now() });
+        tsay(name + ' now has ' + fmt(n) + ' trophies (was ' + fmt(before) + '). Rewards up to ' + fmt(n) + ' are gone.', true);
+      } catch (e) { tsay(e.message, false); }
+    };
+    wrap.appendChild(ts);
     const rs = el('div', 'op-asec'); rs.id = 'odRefreshSec';
     rs.innerHTML = '<h4 class="op-asec-h"><i class="fa-solid fa-rotate"></i> <span>Refresh all</span></h4><p class="op-hub-l">Reloads the website for everyone who has it open, so they all get your newest version. (Only works on devices that already have this version.)</p><button type="button" class="op-btn op-btn-abuse op-btn-lg">Refresh all</button><p class="text-sm font-bold od-rsmsg"></p>';
     let armed = 0;
@@ -26088,16 +26112,6 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     return true;
   }
   const HORDE = 99999;
-  function sigmaHorde(g, side) {
-    if (g.over || !g.units) return false;
-    g.sigmaUsed = g.sigmaUsed || [false, false]; if (g.sigmaUsed[side]) return false; g.sigmaUsed[side] = true;
-    const st = stats({ type: PETS().sigma ? 'sigma' : 'd1', traits: [] }, 11);
-    for (let l = 0; l < LANES.length; l++) {
-      g.units.push({ id: g.uid++, side: side, lane: l, x: side === 0 ? BX[0] + 40 : BX[1] - 40, hp: st.hp * HORDE, max: st.hp * HORDE, dmg: st.dmg * HORDE, type: PETS().sigma ? 'sigma' : 'd1', lvl: 11, atk: st.atk, cd: 400, card: '', n: HORDE, hits: 0, frz: 0, huge: 0, hurt: 0, hitAt: 0, blinkAt: 0, auraAt: 0, tr: [] });
-    }
-    fxAdd(g, { k: 'banner', x: W / 2, y: 70, txt: '99,999 SIGMA DOGS', side: side, t: 2200 });
-    return true;
-  }
   function startCats(g, side) {
     const mp = g.units.find((u) => u.side === side && u.type === 'maple' && u.hp > 0);
     if (g.over || g.mapleDmg[side] < MAPLE_NEED || !mp) return false;
@@ -26931,7 +26945,6 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
           if (!cmds || G !== g) return;
           Object.keys(cmds).map(Number).filter((n) => n > seen).sort((a, b) => a - b).forEach((n) => {
             seen = n; const c = cmds[n]; if (!c) return;
-            if (c.sigma) { sigmaHorde(g, side); return; }
             if (c.cats) { startCats(g, side); return; }
             if (c.ult != null) { startUlt(g, side, c.ult >= 0 && c.ult < LANES.length ? c.ult : 0); return; }
             if (c.sp) { special(g, side, SPECIALS[c.sp] ? c.sp : 'wall', c.sp === 'wall' ? { l: c.l, x: c.x } : null); return; }
@@ -26968,7 +26981,6 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (!cmds || G !== g) return;
       Object.keys(cmds).map(Number).filter((n) => n > g.cmdSeen).sort((a, b) => a - b).forEach((n) => {
         g.cmdSeen = n; const c = cmds[n]; if (!c) return;
-        if (c.sigma) { sigmaHorde(g, 1); return; }
         if (c.cats) { startCats(g, 1); return; }
         if (c.ult != null) { startUlt(g, 1, c.ult >= 0 && c.ult < LANES.length ? c.ult : 0); return; }
         if (c.sp) { special(g, 1, SPECIALS[c.sp] ? c.sp : 'wall', c.sp === 'wall' ? { l: c.l, x: c.x } : null); return; }
@@ -27252,7 +27264,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   window.addEventListener('resize', () => setTimeout(fitField, 50));
   window.addEventListener('orientationchange', () => setTimeout(fitField, 300));
   window.addEventListener('beforeunload', (e) => { if (G && !G.over) { e.preventDefault(); e.returnValue = 'You are in a battle!'; return e.returnValue; } });
-  document.addEventListener('keydown', (e) => { if (!G || G.over) return; if (G.sel == null && e.key === '1' && !e.repeat && !/input|textarea|select/i.test((e.target || {}).tagName || '') && G.units && !(G.sigmaUsed && G.sigmaUsed[G.mySide])) { const g = G; if (g.role === 'guest') { g.sigmaUsed = g.sigmaUsed || [false, false]; g.sigmaUsed[g.mySide] = true; sendCmd(g, { sigma: 1 }); } else sigmaHorde(g, g.mySide); return; } if (G.sel != null && /^[1-6]$/.test(e.key) && Number(e.key) <= LANES.length) deployTo(Number(e.key) - 1); if ((e.key === 'a' || e.key === 'A') && !/input|textarea/i.test((e.target || {}).tagName || '')) useSpecial(); });
+  document.addEventListener('keydown', (e) => { if (!G || G.over) return; if (G.sel != null && /^[1-6]$/.test(e.key) && Number(e.key) <= LANES.length) deployTo(Number(e.key) - 1); if ((e.key === 'a' || e.key === 'A') && !/input|textarea/i.test((e.target || {}).tagName || '')) useSpecial(); });
   window.odBattleState = () => (G ? { role: G.role, units: G.units.length, bases: G.bases.slice(), energy: G.energy, over: G.over, winner: G.winner, mySide: G.mySide, cards: G.cards[G.mySide].length, t: G.t } : null);
   window.odBattleDebug = () => G;
   window.odBattleRoom = () => (room ? { code: room.code, role: room.role, status: room.meta && room.meta.status, ready: room.ready, guestReady: room.guestReady, doubles: !!room.doubles, players: room.doubles ? 1 + Object.values(room.seats || {}).filter(Boolean).length : 0 } : null);
