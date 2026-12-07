@@ -1797,6 +1797,9 @@
   .text-slate-900 {
     color: var(--color-slate-900);
   }
+  .text-slate-950 {
+    color: var(--color-slate-950);
+  }
   .text-transparent {
     color: transparent;
   }
@@ -5777,6 +5780,8 @@ html.od-phone.od-portrait #odRotate{display:flex;position:fixed;inset:0;z-index:
 .od-toesfx b{position:absolute;top:-6px;font-size:18px;opacity:0;animation:odToePop 1.2s ease-out forwards}
 @keyframes odStink{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),-48px) scale(1.6)}}
 @keyframes odToePop{0%{opacity:0;transform:translateY(8px) scale(.4) rotate(-20deg)}40%{opacity:1;transform:translateY(-10px) scale(1.2) rotate(10deg)}100%{opacity:0;transform:translateY(-22px) scale(1) rotate(0)}}
+.od-shut-refresh{margin-top:16px;padding:12px 26px;border-radius:14px;background:linear-gradient(180deg,#fbbf24,#f97316);color:#1c1917;font-weight:900;font-size:15px;box-shadow:0 6px 0 #9a3412,0 0 24px rgba(251,146,60,.5);cursor:pointer;pointer-events:auto}
+.od-shut-refresh:active{transform:translateY(3px);box-shadow:0 3px 0 #9a3412}
 </style>
 </head>
 <body class="bg-slate-950 dark:bg-slate-950 text-slate-100 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
@@ -17948,7 +17953,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 
   /* ---------------- PARSE LIVE DATA ---------------- */
   let shutdownState = null; window.odReports = []; window.odReviewed = {};
-  const seenDocs = new Set(); let firstParse = true;
+  const seenDocs = new Set(); let firstParse = true, tabShut = null;
   function parseNew(snap) {
     const ev = {}, ended = new Set(), endMs = {}, reps = [], rev = {}; let sd = null; const fresh = [];
     snap.forEach((d) => {
@@ -17957,6 +17962,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (!seenDocs.has(id)) { seenDocs.add(id); if (!firstParse) fresh.push(x); }
       if (x.kind === 'traitEvent' && isOwnerName(x.sender) && x.eventId && T[x.trait] && typeof x.until === 'number') ev[x.eventId] = { id: x.eventId, trait: x.trait, until: x.until, start: x.ms || 0, ms: x.ms || 0 };
       else if (x.kind === 'traitEventEnd' && isOwnerName(x.sender) && x.eventId) { ended.add(x.eventId); endMs[x.eventId] = Math.min(endMs[x.eventId] || Infinity, x.ms || 0); }
+      else if (x.kind === 'shutdown' && isOwnerName(x.sender) && x.mode === 'tab') { if (x.action === 'start' && !firstParse && fresh.length && fresh[fresh.length - 1] === x && Math.abs(Date.now() - (x.ms || 0)) < 10 * 60000) tabShut = { message: String(x.message || '') }; }
       else if (x.kind === 'shutdown' && isOwnerName(x.sender) && (!sd || (x.ms || 0) >= sd.ms)) sd = { on: x.action === 'start', message: String(x.message || ''), ms: x.ms || 0 };
       else if (x.kind === 'report' && x.reportId && x.sender && x.target) reps.push({ id: x.reportId, by: String(x.sender), target: String(x.target), reason: String(x.reason || ''), ms: x.ms || 0 });
       else if (x.kind === 'reportReview' && isOwnerName(x.sender) && x.reportId) { const p = rev[x.reportId]; if (!p || (x.ms || 0) >= p.ms) rev[x.reportId] = { done: x.done !== false, ms: x.ms || 0 }; }
@@ -17989,7 +17995,21 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const on = !!(shutdownState && shutdownState.on);
     const owner = amOwner();
     let ov = document.getElementById('odShutdown');
-    if (on && !owner) {
+    if (tabShut && !owner && !(on)) {
+      /* "until refresh": this open tab stays shut down until the page is refreshed */
+      if (!ov || !ov.classList.contains('od-shut-tab')) {
+        if (ov) ov.remove();
+        ov = el('div', 'od-shut od-shut-tab'); ov.id = 'odShutdown';
+        ov.innerHTML = '<div class="od-shut-ic"><i class="fa-solid fa-power-off"></i></div><h1>Orange Dog was shut down.</h1><p class="od-shut-sub">Refresh the page to keep playing.</p><p class="od-shut-by" data-noi18n>Shut down by ' + OWNER + '</p><div class="od-shut-box"><p class="od-shut-l">Message from the owner</p><p class="od-shut-msg"></p></div><button type="button" class="od-shut-refresh"><i class="fa-solid fa-rotate-right"></i> Refresh</button>';
+        ov.querySelector('.od-shut-refresh').onclick = () => { try { location.reload(); } catch (e) {} };
+      }
+      (document.fullscreenElement || document.body).appendChild(ov);
+      ov.querySelector('.od-shut-msg').textContent = tabShut.message || ''; ov.querySelector('.od-shut-box').style.display = tabShut.message ? '' : 'none';
+      document.documentElement.classList.add('od-shut-on');
+      try { if (document.activeElement && !ov.contains(document.activeElement)) document.activeElement.blur(); } catch (e) {}
+      try { if (window.odBattleLeave) window.odBattleLeave(); } catch (e) {}
+    } else if (on && !owner) {
+      if (ov && ov.classList.contains('od-shut-tab')) { ov.remove(); ov = null; }
       if (!ov) {
         ov = el('div', 'od-shut'); ov.id = 'odShutdown';
         ov.innerHTML = '<div class="od-shut-ic"><i class="fa-solid fa-power-off"></i></div><h1>Orange Dog is shut down.</h1><p class="od-shut-sub">The owner has shut down the website for now. Please come back later.</p><p class="od-shut-by" data-noi18n>Shut down by ' + OWNER + '</p><div class="od-shut-box"><p class="od-shut-l">Message</p><p class="od-shut-msg" data-noi18n></p></div><button type="button" class="od-shut-login">Owner? Log in</button>';
@@ -18014,6 +18034,16 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   setInterval(() => { try { applyShutdown(); } catch (e) {} }, 1000);
   document.addEventListener('keydown', (e) => { if (document.documentElement.classList.contains('od-shut-on') && !document.body.classList.contains('od-shut-auth')) { const ov = document.getElementById('odShutdown'); if (!ov || !ov.contains(e.target)) { e.stopImmediatePropagation(); e.preventDefault(); } } }, true);
+  async function setShutdownTab() {
+    if (!amOwner()) return;
+    const msg = ((document.getElementById('odShutMsg') || {}).value || '').trim().slice(0, 500);
+    if (!confirm('Shut down until refresh? Everyone who has Orange Dog open right now gets the shutdown screen and has to refresh the page to play again.')) return;
+    try {
+      await addDM({ kind: 'shutdown', chatId: '__admin__', sender: meName(), action: 'start', mode: 'tab', message: msg, ms: Date.now() });
+      say('odShutFeedback', 'Done! Everyone who had Orange Dog open now sees the shutdown screen until they refresh.', true);
+    } catch (e) { say('odShutFeedback', e.message, false); }
+  }
+  window.odSetShutdownTab = setShutdownTab;
   async function setShutdown(start) {
     if (!amOwner()) return;
     const fb = 'odShutFeedback';
@@ -18038,6 +18068,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     grid.insertBefore(c, grid.firstChild);
     c.querySelector('#odShutStart').onclick = () => setShutdown(true);
     c.querySelector('#odShutStop').onclick = () => setShutdown(false);
+    const tb = el('button', 'w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition', 'Shut Down Until Refresh'); tb.type = 'button'; tb.id = 'odShutTab'; tb.onclick = setShutdownTab;
+    const tn = el('p', 'text-xs dark:text-slate-400 text-slate-500', 'Start Shut Down: stays shut down for everyone (even after refreshing) until you un-shut down. Shut Down Until Refresh: everyone who has it open right now is shut down until they refresh the page.');
+    c.querySelector('#odShutStatus').before(tb, tn);
   }
   setInterval(() => { try { addShutdownCard(); const c = document.getElementById('adminShutdownCard'); if (c) c.classList.toggle('hidden', !amOwner()); } catch (e) {} }, 1000);
 
@@ -23019,7 +23052,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
           if (w !== 'orangedog' || !x.name || !(n >= 0) || n > 1e7) break;
           if (reset[low(x.name)] && (x.ms || 0) < reset[low(x.name)]) break;
           const t = u(low(x.name)); t.troph = n;
-          ROAD_MS().forEach((at) => { if (at <= n) t.claimed.add(at); });
+          /* rewards up to the new amount are used up; everything above it can be claimed again (what they already got stays theirs) */
+          t.claimed = new Set(ROAD_MS().filter((at) => at <= n));
           break;
         }
         case 'trophyClaim': { const at = Math.floor(Number(x.at) || 0); if (at > 0 && s.troph >= at && !s.claimed.has(at)) s.claimed.add(at); break; }
@@ -23753,7 +23787,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     };
     wrap.appendChild(sec);
     const ts = el('div', 'op-asec'); ts.id = 'odTrophySec';
-    ts.innerHTML = '<h4 class="op-asec-h"><i class="fa-solid fa-trophy"></i> <span>Set trophies</span></h4><p class="op-hub-l">Change a player\'s trophies to any amount. Every Trophy Road reward up to that amount is gone (claimed or not). Rewards above it work normally when they get there.</p><input class="op-input od-trname" placeholder="Player name"><input class="op-input od-trn" inputmode="numeric" placeholder="Trophies (e.g. 2500)"><button type="button" class="op-btn op-btn-p od-trgo">Set trophies</button><p class="op-hub-l od-trmsg"></p>';
+    ts.innerHTML = '<h4 class="op-asec-h"><i class="fa-solid fa-trophy"></i> <span>Set trophies</span></h4><p class="op-hub-l">Change a player\'s trophies to any amount. Rewards up to that amount are used up. Every reward above it can be claimed again when they get there (even ones they claimed before). What they already got stays theirs.</p><input class="op-input od-trname" placeholder="Player name"><input class="op-input od-trn" inputmode="numeric" placeholder="Trophies (e.g. 2500)"><button type="button" class="op-btn op-btn-p od-trgo">Set trophies</button><p class="op-hub-l od-trmsg"></p>';
     const tsay = (t, ok) => { const p = ts.querySelector('.od-trmsg'); p.textContent = t; p.style.color = ok ? '#10b981' : '#f43f5e'; };
     ts.querySelector('.od-trgo').onclick = async () => {
       try {
@@ -23763,7 +23797,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         if (!(n >= 0) || n > 1e7) throw new Error('Type an amount from 0 to 10,000,000.');
         const before = window.odLedgerOf ? (window.odLedgerOf(name).troph || 0) : 0;
         await addDM({ kind: 'trophySet', chatId: '__pet__', sender: meName(), name: name, n: n, ms: Date.now() });
-        tsay(name + ' now has ' + fmt(n) + ' trophies (was ' + fmt(before) + '). Rewards up to ' + fmt(n) + ' are gone.', true);
+        tsay(name + ' now has ' + fmt(n) + ' trophies (was ' + fmt(before) + '). Rewards above ' + fmt(n) + ' can be claimed again.', true);
       } catch (e) { tsay(e.message, false); }
     };
     wrap.appendChild(ts);
