@@ -26251,60 +26251,133 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 
   /* ================= GADGETS + DOG POWERS ================= */
   /* gadgets: tap your pet in battle (2 uses for that pet each battle). Dog Powers: always on. Pick 1 of each. */
-  const GADGETS = {
-    heal: { name: 'Bone Snack', icon: 'fa-bone', desc: 'Heals 40% of its health right away.' },
-    dash: { name: 'Zoomies', icon: 'fa-forward', desc: 'Runs twice as fast for 3 seconds.' },
-    shield: { name: 'Dog House', icon: 'fa-shield-dog', desc: 'Takes no damage for 2.5 seconds.' },
-    bark: { name: 'Mega Bark', icon: 'fa-bullhorn', desc: 'Freezes close enemies in its lane for 1.5 seconds.' },
-    leap: { name: 'Pounce', icon: 'fa-person-running', desc: 'Jumps forward and hits twice as hard for a moment.' },
-    rage: { name: 'Angry Mode', icon: 'fa-fire', desc: 'Deals double damage for 4 seconds.' },
-    magnet: { name: 'Treat Magnet', icon: 'fa-magnet', desc: 'Pulls close enemies in and slows them for 2 seconds.' },
-    decoy: { name: 'Decoy Pup', icon: 'fa-clone', desc: 'Makes a copy with 30% of its health and damage.' },
-    spnow: { name: 'Super Charge', icon: 'fa-star', desc: 'Uses its Special right now, without waiting.' },
-    mag: { name: 'Extended Mag', icon: 'fa-gun', desc: 'Attacks twice as fast for 4 seconds.' },
-    stink: { name: 'Stink Cloud', icon: 'fa-cloud', desc: 'A smelly cloud: close enemies are slowed for 3 seconds and take damage.' },
-    bigheart: { name: 'Big Heart', icon: 'fa-heart', desc: 'Heals every one of your pets on the field 25%.' },
-    sling: { name: 'Sleigh Launch', icon: 'fa-sleigh', desc: 'Flies itself straight over to the enemy castle.' },
-    snowball: { name: 'Snowball Fight', icon: 'fa-snowflake', desc: 'Freezes every enemy in its lane for 2.5 seconds.' },
-    gift: { name: 'Present Drop', icon: 'fa-gift', desc: 'Drops presents that heal all your pets 30%.' }
+  /* Every gadget/power is described once here, with what it really does in battle:
+     gadget fx steps: heal f | teamHeal f lane? | shield ms | teamShield ms | haste ms | dash ms | rage ms | frz rad ms | slow rad ms | dmg rad x | dmgAll x |
+     pull rad dist | push rad dist | decoy f | spnow | fly | leap dist | teamBoost ms   (rad 999 = the whole lane)
+     power fields: hp, dmg (multipliers) and spd, regen, vamp, crit, critX, thorns, surv, rng, spMul, spl, aspd, healMul, spDmg, slowHit, frzHit, baseDmg, dodge, startShield, lowRage, knock */
+  const G = (name, icon, desc, fx) => ({ name: name, icon: icon, desc: desc, fx: fx });
+  const P = (name, icon, desc, pw) => ({ name: name, icon: icon, desc: desc, pw: pw });
+  /* the pets with their own fighting style: 2 gadgets + 2 Dog Powers made just for them */
+  const OWN = {
+    momo: [[G('Extended Mag', 'fa-gun', 'Reloads a bigger magazine: shoots twice as fast for 4 seconds.', [['haste', 4000]]), G('Grenade', 'fa-bomb', 'Throws a grenade ahead that blows up everyone close for 2.5x damage.', [['dmg', 130, 2.5]])],
+      [P('Long Barrel', 'fa-crosshairs', 'Its gun reaches 25% farther.', { rng: 1.25 }), P('Armor Piercing', 'fa-shield-halved', 'Its bullets do 40% more damage to the enemy castle.', { baseDmg: 1.4 })]],
+    arf: [[G('Overheat', 'fa-temperature-high', 'Pushes the sunglasses past the limit: double speed and double damage for 3 seconds.', [['haste', 3000], ['rage', 3000]]), G('Blinding Flash', 'fa-sun', 'The sunglasses flash so bright that close enemies are frozen for 1.5 seconds.', [['frz', 200, 1500]])],
+      [P('Polarized Lenses', 'fa-glasses', 'The lenses block 15% of attacks completely.', { dodge: 0.15 }), P('Focused Beam', 'fa-bullseye', 'Its Sunglass Laser does 40% more damage.', { spDmg: 1.4 })]],
+    zack: [[G('Stink Cloud', 'fa-cloud', 'A smelly cloud: close enemies are slowed for 3 seconds and take 1.5x damage.', [['slow', 200, 3000], ['dmg', 200, 1.5]]), G('Slippery Poo', 'fa-person-falling', 'Throws poo on the ground so close enemies slip and slide back.', [['push', 160, 80], ['slow', 160, 2000]])],
+      [P('Extra Gross', 'fa-face-dizzy', 'Every poo it throws slows the enemy for 1 second.', { slowHit: 1000 }), P('Bigger Boom', 'fa-burst', 'Its Poo Bomb splashes a 30% bigger area.', { spl: 1.3 })]],
+    lulu: [[G('Yellow Puddle', 'fa-water', 'Makes a big yellow puddle that slows every enemy in the lane for 4 seconds.', [['slow', 999, 4000]]), G('Sticky Bomb', 'fa-bomb', 'A sticky yellow bomb that glues close enemies in place for 2 seconds.', [['frz', 130, 2000], ['dmg', 130, 1.5]])],
+      [P('Mega Splash', 'fa-burst', 'Its Mega Yellow Bomb splashes a 40% bigger area.', { spl: 1.4 }), P('Lingering Smell', 'fa-wind', 'Every hit slows the enemy for 1.5 seconds.', { slowHit: 1500 })]],
+    mrdog: [[G('Tea Break', 'fa-mug-hot', 'Stops for a fancy cup of tea and heals 50% of its health.', [['heal', 0.5]]), G('Butler Decoy', 'fa-user-tie', 'Sends out a butler decoy with 40% of its health to take hits.', [['decoy', 0.4]])],
+      [P('Eagle Eye', 'fa-eye', 'The monocle sees 30% farther.', { rng: 1.3 }), P('Headshot', 'fa-crosshairs', '20% chance for a 3x damage headshot.', { crit: 0.2, critX: 3 })]],
+    mrpuppy: [[G('Big Heart', 'fa-heart', 'Sends love to the whole team: every one of your pets heals 25%.', [['teamHeal', 0.25]]), G('Love Shield', 'fa-shield-heart', 'Wraps every friend in its lane in hearts: no damage for 2 seconds.', [['teamShield', 2000]])],
+      [P('Warm Hug', 'fa-hand-holding-heart', 'Its Healing Hearts heal 30% more.', { healMul: 1.3 }), P('Healthy Heart', 'fa-heart-pulse', '+10% health and heals 1.5% every second.', { hp: 1.1, regen: 0.015 })]],
+    verity: [[G('Thunder Grin', 'fa-bolt-lightning', 'A giant smile shoots lightning down the whole lane: 1.5x damage and a short stun.', [['dmg', 999, 1.5], ['frz', 999, 600]]), G('Charge Up', 'fa-battery-full', 'Charges the smile: uses Smile Lightning right now.', [['spnow']])],
+      [P('Static Fur', 'fa-bolt', 'Every hit has a 10% chance to stun the enemy.', { frzHit: 0.1 }), P('Supercharged', 'fa-battery-three-quarters', 'Smile Lightning comes back 30% faster.', { spMul: 0.7 })]],
+    d96: [[G('Falling Star', 'fa-meteor', 'Calls a falling star on close enemies for 2.2x damage.', [['dmg', 140, 2.2]]), G('Star Shield', 'fa-star', 'Surrounds itself with stars: no damage for 3 seconds.', [['shield', 3000]])],
+      [P('Big Meteors', 'fa-burst', 'Its Meteor Shower splashes a 35% bigger area.', { spl: 1.35 }), P('Cosmic Power', 'fa-moon', 'Meteor Shower does 35% more damage.', { spDmg: 1.35 })]],
+    d97: [[G('Inferno', 'fa-fire', 'All three heads blaze: burns close enemies and doubles its damage for 4 seconds.', [['dmg', 120, 1], ['rage', 4000]]), G('Triple Roar', 'fa-volume-high', 'Three roars at once freeze close enemies for 1.5 seconds.', [['frz', 160, 1500]])],
+      [P('Three Mouths', 'fa-utensils', 'Three heads eat more: heals 15% of the damage it deals.', { vamp: 0.15 }), P('Dragon Scales', 'fa-dragon', '+25% health.', { hp: 1.25 })]],
+    d98: [[G('Lag Spike', 'fa-wifi', 'Makes the whole lane lag: every enemy in it freezes for 1.2 seconds.', [['frz', 999, 1200]]), G('Copy Paste', 'fa-copy', 'Pastes a glitched copy of itself with 50% of its health and damage.', [['decoy', 0.5]])],
+      [P('Error 404', 'fa-ghost', '20% of attacks can not find it and miss.', { dodge: 0.2 }), P('Glitch Crit', 'fa-code', '20% chance to deal double damage.', { crit: 0.2 })]],
+    d99: [[G('Holy Shield', 'fa-shield', 'Every friend in its lane takes no damage for 2.5 seconds.', [['teamShield', 2500]]), G('Blessing', 'fa-hands-praying', 'Blesses the whole team: every pet heals 20%.', [['teamHeal', 0.2]])],
+      [P('Warm Light', 'fa-sun', 'Its Healing Aura heals 30% more.', { healMul: 1.3 }), P('Guardian Angel', 'fa-feather', 'Survives a knockout once with 1 health.', { surv: 1 })]],
+    d100: [[G('Juice Squeeze', 'fa-glass-water', 'Drinks fresh juice: heals 35% and attacks twice as fast for 3 seconds.', [['heal', 0.35], ['haste', 3000]]), G('Sour Spray', 'fa-spray-can', 'Sprays sour juice: close enemies are slowed for 3 seconds and take damage.', [['slow', 180, 3000], ['dmg', 180, 1]])],
+      [P('Vitamin C', 'fa-lemon', 'Heals 1.5% of its health every second.', { regen: 0.015 }), P('Sharp Peel', 'fa-certificate', 'Enemies that hit it take 15% of that damage back.', { thorns: 0.15 })]],
+    reindeer: [[G('Sleigh Launch', 'fa-sleigh', 'Flies itself straight over everything to the enemy castle.', [['fly']]), G('Jingle Bells', 'fa-bell', 'Rings the bells: all your pets get faster and hit harder for 4 seconds.', [['teamBoost', 4000]])],
+      [P('Reindeer Games', 'fa-gamepad', 'Sleigh Ride comes back 25% faster.', { spMul: 0.75 }), P('Red Nose', 'fa-circle', 'The glowing nose lights the way: its Candy Cane flies 20% farther.', { rng: 1.2 })]],
+    sigma: [[G('Cold Shoulder', 'fa-snowflake', 'Ignores everyone so hard that close enemies freeze for 2 seconds.', [['frz', 200, 2000]]), G('Grindset', 'fa-dumbbell', 'Locks in: double damage for 5 seconds.', [['rage', 5000]])],
+      [P('Unbothered', 'fa-face-meh', 'Enemies that hit it take 20% of that damage back.', { thorns: 0.2 }), P('Jawline', 'fa-user', '+20% health.', { hp: 1.2 })]],
+    toes: [[G('Toe Tickle', 'fa-hand-sparkles', 'Tickles close enemies with eight toes: they laugh and freeze for 2 seconds.', [['frz', 140, 2000]]), G('Big Toe Stomp', 'fa-shoe-prints', 'Stomps so hard that close enemies take 1.2x damage and fly back.', [['dmg', 160, 1.2], ['push', 160, 80]])],
+      [P('Stinky Feet', 'fa-wind', 'Every kick slows the enemy for 0.8 seconds.', { slowHit: 800 }), P('Steel Toes', 'fa-shoe-prints', 'Every kick knocks the enemy back a little.', { knock: 15 })]],
+    maple: [[G('Mark Territory', 'fa-water', 'Pees across the whole lane: every enemy in it is slowed for 3 seconds.', [['slow', 999, 3000]]), G('Cat Call', 'fa-cat', 'Calls a cat decoy with 35% of its health to distract enemies.', [['decoy', 0.35]])],
+      [P('Hydrated', 'fa-bottle-water', 'Puddles come 30% more often.', { spMul: 0.7 }), P('Slippery', 'fa-person-falling', 'Every pee shot slows the enemy for 1.2 seconds.', { slowHit: 1200 })]],
+    kiwi: [[G('Snack Time', 'fa-drumstick-bite', 'Eats a snack and heals 50% of its health.', [['heal', 0.5]]), G('Super Gulp', 'fa-utensils', 'Opens wide: uses Big Gulp right now.', [['spnow']])],
+      [P('Hungry', 'fa-cookie-bite', 'Heals 15% of the damage it bites.', { vamp: 0.15 }), P('Big Belly', 'fa-circle', '+30% health.', { hp: 1.3 })]],
+    leo: [[G('Escape', 'fa-person-running', 'Runs for it: twice as fast and no damage for 1.5 seconds.', [['dash', 3000], ['shield', 1500]]), G('Pack Call', 'fa-users', 'Calls the pack: all your pets get faster and hit harder for 4 seconds.', [['teamBoost', 4000]])],
+      [P('Quick Paws', 'fa-wind', '+20% walking speed.', { spd: 1.2 }), P('Lucky Escape', 'fa-clover', '20% of attacks miss it.', { dodge: 0.2 })]],
+    trophydog: [[G('Trophy Shine', 'fa-trophy', 'The shiny trophy blinds close enemies for 1.2 seconds.', [['frz', 150, 1200]]), G('Victory Lap', 'fa-flag-checkered', 'Celebrates early: every pet heals 15% and gets a 2 second boost.', [['teamHeal', 0.15], ['teamBoost', 2000]])],
+      [P('Golden Armor', 'fa-shield', '+25% health.', { hp: 1.25 }), P('Champion', 'fa-medal', 'Below half health it does 50% more damage.', { lowRage: 1.5 })]],
+    doglidays: [[G('Snowball Fight', 'fa-snowflake', 'Throws snowballs that freeze every enemy in its lane for 2.5 seconds.', [['frz', 999, 2500]]), G('Present Drop', 'fa-gift', 'Drops presents that heal all your pets 30%.', [['teamHeal', 0.3]])],
+      [P('Tinsel Power', 'fa-burst', 'Its Ornament Bombs splash a 30% bigger area.', { spl: 1.3 }), P('Star on Top', 'fa-star', 'Christmas Star Storm comes back 25% faster.', { spMul: 0.75 })]],
+    orangedog: [[G('Orange Peel', 'fa-person-falling', 'Drops orange peels: close enemies slip back and are slowed for 2 seconds.', [['push', 150, 70], ['slow', 150, 2000]]), G('Vitamin Boost', 'fa-lemon', 'Shares vitamins: heals 20% and all your pets get a 3 second boost.', [['heal', 0.2], ['teamBoost', 3000]])],
+      [P('Zesty', 'fa-pepper-hot', '+15% damage.', { dmg: 1.15 }), P('Fresh Juice', 'fa-glass-water', 'Heals 1.2% of its health every second.', { regen: 0.012 })]],
+    lemon: [[G('Sour Face', 'fa-face-grimace', 'Makes a face so sour that close enemies freeze for 1.5 seconds.', [['frz', 160, 1500]]), G('Lemon Squeeze', 'fa-lemon', 'Squirts lemon juice: close enemies take 1.8x damage and are slowed.', [['dmg', 120, 1.8], ['slow', 120, 2000]])],
+      [P('Super Sour', 'fa-face-dizzy', 'Every squirt slows the enemy for 1 second.', { slowHit: 1000 }), P('Acidic', 'fa-flask', 'Enemies that hit it take 15% of that damage back.', { thorns: 0.15 })]],
+    mrcat: [[G('Nine Lives', 'fa-cat', 'Uses one of its nine lives: heals 60%.', [['heal', 0.6]]), G('Hairball Barrage', 'fa-circle', 'Coughs up hairballs at every close enemy for 1.4x damage.', [['dmg', 200, 1.4]])],
+      [P('Cat Reflexes', 'fa-person-walking-arrow-right', '18% of attacks miss it.', { dodge: 0.18 }), P('Claws Out', 'fa-hand-back-fist', '18% chance to deal double damage.', { crit: 0.18 })]],
+    mrbear: [[G('Crushing Hug', 'fa-people-arrows', 'Hugs the closest enemies so hard they take 2x damage and can not move for 2.5 seconds.', [['dmg', 70, 2], ['frz', 70, 2500]]), G('Hibernate', 'fa-bed', 'Takes a quick nap: no damage for 3 seconds and heals 30%.', [['shield', 3000], ['heal', 0.3]])],
+      [P('Big and Furry', 'fa-paw', '+30% health.', { hp: 1.3 }), P('Honey Snack', 'fa-jar', 'Heals 1.5% of its health every second.', { regen: 0.015 })]],
+    mrfish: [[G('Splash Zone', 'fa-water', 'Splashes water down the whole lane: every enemy is slowed for 2.5 seconds.', [['slow', 999, 2500]]), G('Fish Flop', 'fa-fish', 'Flops far forward and slaps close enemies for 1.5x damage.', [['leap', 120], ['dmg', 90, 1.5]])],
+      [P('Slippery Scales', 'fa-fish-fins', '15% of attacks slide right off.', { dodge: 0.15 }), P('Fin Power', 'fa-hand', 'Every slap knocks the enemy back a little.', { knock: 15 })]],
+    mrbird: [[G('Fly Away', 'fa-dove', 'Flies over everything straight to the enemy castle.', [['fly']]), G('Peck Frenzy', 'fa-feather-pointed', 'Pecks twice as fast for 4 seconds.', [['haste', 4000]])],
+      [P('Sharp Beak', 'fa-crosshairs', '18% chance for a 2.5x damage peck.', { crit: 0.18, critX: 2.5 }), P('Light Wings', 'fa-feather', '+20% walking speed.', { spd: 1.2 })]],
+    mrduck: [[G('Mega Quack', 'fa-volume-high', 'A quack so loud that close enemies freeze for 1.5 seconds.', [['frz', 180, 1500]]), G('Duck and Cover', 'fa-umbrella', 'Ducks down: no damage for 2.5 seconds.', [['shield', 2500]])],
+      [P('Waterproof', 'fa-droplet-slash', '+20% health.', { hp: 1.2 }), P('Annoying Quack', 'fa-bullhorn', 'Every quack slows the enemy for 0.9 seconds.', { slowHit: 900 })]],
+    mrparrot: [[G('Copycat', 'fa-copy', 'Makes a copy of itself with 50% of its health and damage.', [['decoy', 0.5]]), G('Squawk Storm', 'fa-wind', 'Squawks down the whole lane for 1.2x damage on every enemy.', [['dmg', 999, 1.2]])],
+      [P('Mimic', 'fa-repeat', 'Copies hits back: enemies that hit it take 20% of that damage back.', { thorns: 0.2 }), P('Colorful Feathers', 'fa-palette', '12% of attacks miss it.', { dodge: 0.12 })]],
+    social: [[G('Group Hug', 'fa-people-group', 'Hugs every friend in its lane: they heal 15% and take no damage for 1.5 seconds.', [['teamHeal', 0.15, 1], ['teamShield', 1500]]), G('Best Friends', 'fa-user-group', 'Cheers on the team: all your pets get faster and hit harder for 4 seconds.', [['teamBoost', 4000]])],
+      [P('Popular', 'fa-star', '+15% health.', { hp: 1.15 }), P('Team Player', 'fa-handshake', 'Attacks 15% faster.', { aspd: 1.15 })]]
   };
-  const POWERS = {
-    thick: { name: 'Thick Fur', icon: 'fa-shirt', desc: '+20% health.' },
-    sharp: { name: 'Sharp Teeth', icon: 'fa-tooth', desc: '+15% damage.' },
-    quick: { name: 'Quick Paws', icon: 'fa-wind', desc: '+15% walking speed.' },
-    regen: { name: 'Good Boy Regen', icon: 'fa-heart-circle-plus', desc: 'Heals 1% of its health every second.' },
-    vamp: { name: 'Vampire Bite', icon: 'fa-droplet', desc: 'Heals 10% of the damage it deals.' },
-    crit: { name: 'Lucky Collar', icon: 'fa-clover', desc: '15% chance to deal double damage.' },
-    thorns: { name: 'Spiky Collar', icon: 'fa-certificate', desc: 'Enemies that hit it take 10% of that damage back.' },
-    survivor: { name: 'Last Woof', icon: 'fa-heart-pulse', desc: 'Survives a knockout once with 1 health.' },
-    range: { name: 'Long Barrel', icon: 'fa-crosshairs', desc: 'Its attack reaches 25% farther.' },
-    sprate: { name: 'Special Charger', icon: 'fa-bolt', desc: 'Its Special comes back 25% faster.' },
-    splash: { name: 'Bigger Boom', icon: 'fa-burst', desc: 'Its splash hits a 30% bigger area.' },
-    fastatk: { name: 'Fast Paws', icon: 'fa-hand-fist', desc: 'Attacks 15% faster.' },
-    healpow: { name: 'Warm Hug', icon: 'fa-hand-holding-heart', desc: 'Its healing heals 30% more.' }
+  /* every other pet gets gear that matches its own attack (its name comes from the attack too) */
+  const ATK_BASES = ['Bark Blast', 'Tail Whip', 'Zoomies Charge', 'Paw Punch', 'Howl Wave', 'Bone Toss', 'Fetch Smash', 'Chomp', 'Belly Flop', 'Sniff Strike', 'Fur Tornado', 'Puppy Eyes', 'Growl Rumble', 'Slobber Splash', 'Dig Ambush', 'Wag Slam', 'Pounce', 'Snout Boop', 'Ear Flap', 'Squeaky Toy Bomb'];
+  const BYATK = {
+    'Bark Blast': [[G('Echo Bark', 'fa-bullhorn', 'A bark that echoes: close enemies freeze for 1.2 seconds.', [['frz', 160, 1200]]), G('Loud Mouth', 'fa-volume-high', 'A bark so loud it hurts close enemies for 1.5x damage.', [['dmg', 150, 1.5]])],
+      [P('Scary Bark', 'fa-face-angry', 'Every bark slows the enemy for 0.8 seconds.', { slowHit: 800 }), P('Big Lungs', 'fa-lungs', '+15% health.', { hp: 1.15 })]],
+    'Tail Whip': [[G('Spin Whip', 'fa-rotate', 'Spins its tail around: close enemies take 2x damage.', [['dmg', 90, 2]]), G('Tail Shield', 'fa-shield', 'Curls up behind its tail: no damage for 2.5 seconds.', [['shield', 2500]])],
+      [P('Whip Crack', 'fa-bolt', '18% chance to deal double damage.', { crit: 0.18 }), P('Long Tail', 'fa-arrows-left-right', 'Every whip knocks the enemy back a little.', { knock: 12 })]],
+    'Zoomies Charge': [[G('Zoomies', 'fa-forward', 'Gets the zoomies: runs twice as fast for 3 seconds and hits harder.', [['dash', 3000], ['rage', 1500]]), G('Crash Landing', 'fa-person-falling-burst', 'Jumps forward and crashes into close enemies for 1.5x damage.', [['leap', 120], ['dmg', 80, 1.5]])],
+      [P('Fast Feet', 'fa-wind', '+20% walking speed.', { spd: 1.2 }), P('Momentum', 'fa-gauge-high', '+15% damage.', { dmg: 1.15 })]],
+    'Paw Punch': [[G('One-Two Punch', 'fa-hand-fist', 'Punches twice as fast for 3 seconds.', [['haste', 3000]]), G('Uppercut', 'fa-arrow-up', 'An uppercut that does 2x damage and sends close enemies flying back.', [['dmg', 80, 2], ['push', 80, 90]])],
+      [P('Iron Paws', 'fa-hand-back-fist', '+20% damage.', { dmg: 1.2 }), P('Boxer Dodge', 'fa-person-walking-arrow-right', '12% of attacks miss it.', { dodge: 0.12 })]],
+    'Howl Wave': [[G('Moon Howl', 'fa-moon', 'Howls at the moon: all your pets get faster and hit harder for 4 seconds.', [['teamBoost', 4000]]), G('Shock Howl', 'fa-wave-square', 'A howl wave down the whole lane: damage and slow for 2 seconds.', [['dmg', 999, 1], ['slow', 999, 2000]])],
+      [P('Pack Leader', 'fa-users', 'Attacks 15% faster.', { aspd: 1.15 }), P('Echo', 'fa-repeat', 'Its Super Hit does 30% more damage.', { spDmg: 1.3 })]],
+    'Bone Toss': [[G('Bone Snack', 'fa-bone', 'Chews a bone and heals 40% of its health.', [['heal', 0.4]]), G('Bone Barrage', 'fa-bone', 'Throws a pile of bones at every close enemy for 1.3x damage.', [['dmg', 200, 1.3]])],
+      [P('Heavy Bones', 'fa-weight-hanging', 'Every bone knocks the enemy back a little.', { knock: 15 }), P('Calcium', 'fa-shield', '+20% health.', { hp: 1.2 })]],
+    'Fetch Smash': [[G('Fetch!', 'fa-baseball', 'Throws a ball that pulls close enemies in and slows them for 2 seconds.', [['pull', 220, 60], ['slow', 220, 2000]]), G('Ball Smash', 'fa-baseball-bat-ball', 'Smashes the ball down on close enemies for 2.2x damage.', [['dmg', 100, 2.2]])],
+      [P('Good Catch', 'fa-hand', '10% of attacks get caught and miss.', { dodge: 0.1 }), P('Strong Jaw', 'fa-tooth', '+15% damage.', { dmg: 1.15 })]],
+    'Chomp': [[G('Jaws', 'fa-tooth', 'Opens wide: double damage for 4 seconds.', [['rage', 4000]]), G('Lockjaw', 'fa-lock', 'Bites down and holds: the closest enemies can not move for 2.5 seconds.', [['frz', 60, 2500]])],
+      [P('Vampire Bite', 'fa-droplet', 'Heals 12% of the damage it bites.', { vamp: 0.12 }), P('Sharp Teeth', 'fa-tooth', '15% chance to deal double damage.', { crit: 0.15 })]],
+    'Belly Flop': [[G('Mega Flop', 'fa-water', 'A giant belly flop: close enemies take 1.8x damage and are stunned.', [['dmg', 130, 1.8], ['frz', 130, 800]]), G('Bounce', 'fa-arrow-up-from-ground-water', 'Bounces off its belly far forward.', [['leap', 130]])],
+      [P('Thick Belly', 'fa-circle', '+25% health.', { hp: 1.25 }), P('Squish', 'fa-compress', 'Every flop slows the enemy for 0.7 seconds.', { slowHit: 700 })]],
+    'Sniff Strike': [[G('Tracker', 'fa-paw', 'Sniffs out the target: uses its Super Hit right now.', [['spnow']]), G('Hunting Mode', 'fa-crosshairs', 'Locks on: double speed and double damage for 3 seconds.', [['haste', 3000], ['rage', 3000]])],
+      [P('Super Nose', 'fa-magnifying-glass', '20% chance to sniff a weak spot for double damage.', { crit: 0.2 }), P('Castle Hunter', 'fa-chess-rook', '40% more damage to the enemy castle.', { baseDmg: 1.4 })]],
+    'Fur Tornado': [[G('Twister', 'fa-tornado', 'Spins into a tornado that hits close enemies and blows them back.', [['dmg', 180, 1], ['push', 180, 60]]), G('Fur Coat', 'fa-shirt', 'Puffs up its fur: no damage for 2 seconds and heals 20%.', [['shield', 2000], ['heal', 0.2]])],
+      [P('Whirlwind', 'fa-wind', 'Attacks 18% faster.', { aspd: 1.18 }), P('Thick Fur', 'fa-shirt', '+20% health.', { hp: 1.2 })]],
+    'Puppy Eyes': [[G('Too Cute', 'fa-face-grin-hearts', 'Looks so cute that close enemies stop for 1.8 seconds.', [['frz', 200, 1800]]), G('Sad Face', 'fa-face-sad-tear', 'Leaves a sad little copy with 35% of its health that enemies hit instead.', [['decoy', 0.35]])],
+      [P('Adorable', 'fa-heart', 'Too cute to hit: 15% of attacks miss.', { dodge: 0.15 }), P('Heartbreaker', 'fa-heart-crack', 'Enemies that hit it take 15% of that damage back.', { thorns: 0.15 })]],
+    'Growl Rumble': [[G('Earthquake', 'fa-house-crack', 'A rumble down the whole lane: 1.2x damage and a slow for 1.5 seconds.', [['dmg', 999, 1.2], ['slow', 999, 1500]]), G('Menace', 'fa-skull', 'A scary growl that slows every close enemy for 3 seconds.', [['slow', 220, 3000]])],
+      [P('Deep Growl', 'fa-volume-low', 'Every hit slows the enemy for 0.9 seconds.', { slowHit: 900 }), P('Cornered', 'fa-face-angry', 'Below half health it does 50% more damage.', { lowRage: 1.5 })]],
+    'Slobber Splash': [[G('Drool Flood', 'fa-water', 'Floods the ground with drool: close enemies are slowed for 3 seconds.', [['slow', 250, 3000]]), G('Slobber Bomb', 'fa-droplet', 'A huge slobber ball that splashes close enemies for 1.8x damage.', [['dmg', 120, 1.8]])],
+      [P('Sticky Drool', 'fa-droplet', 'Every splash slows the enemy for 1.2 seconds.', { slowHit: 1200 }), P('Gross', 'fa-face-grimace', 'Enemies that hit it take 12% of that damage back.', { thorns: 0.12 })]],
+    'Dig Ambush': [[G('Tunnel', 'fa-person-digging', 'Digs under the ground and pops up far ahead, safe for 1 second.', [['leap', 160], ['shield', 1000]]), G('Surprise!', 'fa-exclamation', 'Pops out of the ground: close enemies are stunned and take 1.5x damage.', [['frz', 100, 1500], ['dmg', 100, 1.5]])],
+      [P('Underground', 'fa-mound', 'Starts every battle hidden: no damage for the first 3 seconds.', { startShield: 3000 }), P('Ambusher', 'fa-mask', '18% chance to deal double damage.', { crit: 0.18 })]],
+    'Wag Slam': [[G('Happy Wag', 'fa-face-smile', 'Wags so happily that every friend in its lane heals 15%.', [['teamHeal', 0.15, 1]]), G('Tail Slam', 'fa-hammer', 'Slams its tail down on close enemies for 2x damage.', [['dmg', 110, 2]])],
+      [P('Good Mood', 'fa-sun', 'Heals 1.2% of its health every second.', { regen: 0.012 }), P('Heavy Tail', 'fa-weight-hanging', 'Every slam knocks the enemy back a little.', { knock: 14 })]],
+    'Pounce': [[G('Super Pounce', 'fa-person-running', 'Pounces far forward and hits twice as hard for a moment.', [['leap', 140], ['rage', 1500]]), G('Pin Down', 'fa-thumbtack', 'Pins down the closest enemies so they can not move for 2 seconds.', [['frz', 70, 2000]])],
+      [P('Hunter Instinct', 'fa-crosshairs', '18% chance for a 2.5x damage pounce.', { crit: 0.18, critX: 2.5 }), P('Springy Legs', 'fa-arrows-up-down', '+18% walking speed.', { spd: 1.18 })]],
+    'Snout Boop': [[G('Mega Boop', 'fa-hand-point-right', 'Boops close enemies so hard they fly far back.', [['push', 90, 110]]), G('Boop Barrage', 'fa-hands-clapping', 'Boops twice as fast for 4 seconds.', [['haste', 4000]])],
+      [P('Wet Nose', 'fa-droplet', 'Every boop has an 8% chance to stun.', { frzHit: 0.08 }), P('Boop Power', 'fa-hand-fist', 'Every boop knocks the enemy back.', { knock: 18 })]],
+    'Ear Flap': [[G('Flap Flight', 'fa-dove', 'Flaps its ears and flies over everything to the enemy castle.', [['fly']]), G('Ear Fan', 'fa-fan', 'Fans a big wind: close enemies are blown back and slowed.', [['push', 200, 50], ['slow', 200, 2000]])],
+      [P('Big Ears', 'fa-ear-listen', 'Hears attacks coming: 15% of attacks miss.', { dodge: 0.15 }), P('Wind Ears', 'fa-wind', '+15% walking speed.', { spd: 1.15 })]],
+    'Squeaky Toy Bomb': [[G('Squeak Bomb', 'fa-bomb', 'A squeaky toy bomb that blows up close enemies for 2x damage.', [['dmg', 150, 2]]), G('Squeak Distraction', 'fa-volume-high', 'Throws a squeaky toy decoy with 35% of its health.', [['decoy', 0.35]])],
+      [P('Extra Squeaky', 'fa-bell', 'Every squeak has a 10% chance to stun.', { frzHit: 0.1 }), P('Big Bang', 'fa-burst', 'Its Super Hit does 30% more damage.', { spDmg: 1.3 })]]
   };
-  window.OD_GADGETS = GADGETS; window.OD_POWERS = POWERS;
-  const GEAR_PRICE = { g: 100e6, p: 250e6 }, GEAR_LVL = { g: 7, p: 9 };
-  /* every kind of pet gets 2 gadgets and 2 Dog Powers that fit how it fights */
-  const GEAR_OF = {
-    momo: [['mag', 'dash'], ['range', 'sprate']], arf: [['rage', 'spnow'], ['range', 'crit']],
-    zack: [['stink', 'magnet'], ['splash', 'sprate']], lulu: [['stink', 'shield'], ['splash', 'thick']],
-    mrdog: [['spnow', 'decoy'], ['range', 'crit']], mrpuppy: [['bigheart', 'shield'], ['healpow', 'regen']],
-    verity: [['spnow', 'bark'], ['sprate', 'fastatk']], d96: [['spnow', 'rage'], ['splash', 'range']],
-    d97: [['rage', 'leap'], ['vamp', 'thick']], d98: [['spnow', 'dash'], ['crit', 'survivor']],
-    d99: [['bigheart', 'shield'], ['healpow', 'regen']], d100: [['spnow', 'magnet'], ['range', 'sharp']],
-    reindeer: [['sling', 'dash'], ['sprate', 'quick']], sigma: [['bark', 'spnow'], ['sprate', 'thorns']],
-    toes: [['leap', 'bark'], ['thick', 'thorns']], maple: [['spnow', 'magnet'], ['sprate', 'regen']],
-    kiwi: [['heal', 'rage'], ['vamp', 'thick']], leo: [['spnow', 'dash'], ['sprate', 'quick']],
-    trophydog: [['shield', 'decoy'], ['thick', 'survivor']], doglidays: [['snowball', 'gift'], ['splash', 'sprate']]
-  };
-  const MELEE_G = ['heal', 'dash', 'shield', 'rage', 'leap', 'decoy', 'spnow'], MELEE_P = ['thick', 'sharp', 'quick', 'regen', 'vamp', 'crit', 'thorns', 'survivor', 'fastatk'];
-  function slotsOf(type) {
-    const f = GEAR_OF[type]; if (f) return { g: f[0].slice(), p: f[1].slice() };
-    const h = hash('gear:' + type), g0 = h % MELEE_G.length, g1 = (g0 + 1 + (h >>> 5) % (MELEE_G.length - 1)) % MELEE_G.length;
-    const p0 = (h >>> 9) % MELEE_P.length, p1 = (p0 + 1 + (h >>> 13) % (MELEE_P.length - 1)) % MELEE_P.length;
-    return { g: [MELEE_G[g0], MELEE_G[g1]], p: [MELEE_P[p0], MELEE_P[p1]] };
+  function gearKitOf(type) {
+    if (OWN[type]) return { kit: OWN[type], pre: '' };
+    const an = (window.odAttackName && window.odAttackName(type)) || '';
+    let base = ATK_BASES.find((b) => an === b || an.slice(-b.length - 1) === ' ' + b);
+    if (!base) return { kit: BYATK[ATK_BASES[hash('gear:' + type) % ATK_BASES.length]], pre: '' };
+    const pre = an !== base ? an.slice(0, an.length - base.length).trim() : '';
+    return { kit: BYATK[base], pre: pre };
   }
+  /* the full description of one gadget/power slot for a kind of pet (the name gets the pet's own attack word in front) */
+  function gearDef(type, slot) {
+    const k = gearKitOf(type), d = k.kit[slot[0] === 'g' ? 0 : 1][+slot[1]];
+    return Object.assign({}, d, { name: (k.pre ? k.pre + ' ' : '') + d.name, key: slot });
+  }
+  window.odGearDef = gearDef;
+  const GEAR_PRICE = { g: 100e6, p: 250e6 }, GEAR_LVL = { g: 7, p: 9 };
+  function slotsOf(type) { return { g: [gearDef(type, 'g0'), gearDef(type, 'g1')], p: [gearDef(type, 'p0'), gearDef(type, 'p1')] }; }
   window.odGearSlots = slotsOf;
 
   /* ================= the Doglidays ledger (worked out from saved events, same on every device) ================= */
@@ -26370,8 +26443,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   window.odGearOf = (pid) => {
     const p = (window.petsById || {})[pid]; if (!p) return { gadgets: [], powers: [] };
-    const c = chosenSlots(p.owner, p.type), sl = slotsOf(p.type);
-    return { gadgets: c.g ? [sl.g[+c.g[1]]] : [], powers: c.p ? [sl.p[+c.p[1]]] : [] };
+    const c = chosenSlots(p.owner, p.type);
+    return { type: p.type, gadgets: c.g ? [c.g] : [], powers: c.p ? [c.p] : [] };   /* slot names; window.odGearDef(type, slot) says what they do */
   };
 
   /* ================= Reindeer Dog can't be traded, sent or put on the Auction ================= */
@@ -26665,7 +26738,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       else if (rar === 'prismatic') item = { title: 1 };
       else if (rar === 'uncommon') {
         const opts = [], seen = new Set(); myPets().forEach((p) => { if (seen.has(p.type)) return; seen.add(p.type); const own = ownedSlots(meName(), p.type); ['g0', 'g1', 'p0', 'p1'].forEach((sl) => { if (!own.has(sl)) opts.push({ p: p, sl: sl }); }); });
-        if (opts.length) { const o = rnd(opts), sl = slotsOf(o.p.type), k = o.sl[0] === 'g' ? sl.g[+o.sl[1]] : sl.p[+o.sl[1]]; item = { gear: 1, petId: o.p.id, petType: o.p.type, slot: o.sl, key: k }; }
+        if (opts.length) { const o = rnd(opts), sl = slotsOf(o.p.type), k = o.sl[0] === 'g' ? sl.g[+o.sl[1]] : sl.p[+o.sl[1]]; item = { gear: 1, petId: o.p.id, petType: o.p.type, slot: o.sl, key: k.name }; }
         else item = { pp: 5000 };
       } else if (rar === 'epic') {
         const pick = rnd(['food', 'pp', 'max']);
@@ -26684,7 +26757,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (item.pet) await bigReward({ top: BOX_NAME[rar] + ' Box', name: (PETS()[item.pet] || {}).name, rarity: (PETS()[item.pet] || {}).rarity, color: BOX_COL[rar], node: petNode(item.pet, item.traits, 220), sub: item.traits && item.traits.length ? 'With the Doglidays trait (10x)!' : 'The Christmas Secret!' });
     else if (item.cut) { const nd = el('div', 'od-big-ico'); nd.innerHTML = '<i class="fa-solid fa-clapperboard"></i>'; await bigReward({ top: 'Legendary Box', name: CUTS[item.cut].name, rarity: 'Win Cutscene', color: BOX_COL.legendary, node: nd, sub: 'Equip it in Inventory. It plays every time you win a battle.' }); }
     else if (item.title) { const nd = el('div', 'od-big-ico'); nd.innerHTML = '<span class="od-ttl od-ttl-xmas">Christmas Doglidays</span>'; await bigReward({ top: 'Prismatic Box', name: 'Christmas Doglidays title', rarity: 'Prismatic', color: BOX_COL.prismatic, node: nd, sub: 'Pick it in Edit Profile to show it under your name.' }); }
-    else if (item.gear) { const D = (item.slot[0] === 'g' ? GADGETS : POWERS)[item.key] || {}; const nd = el('div', 'od-big-ico'); nd.innerHTML = '<i class="fa-solid ' + (D.icon || 'fa-bolt') + '"></i>'; await bigReward({ top: 'Uncommon Box', name: D.name + ' for ' + ((PETS()[item.petType] || {}).name || 'your pet'), rarity: item.slot[0] === 'g' ? 'Gadget' : 'Dog Power', color: BOX_COL.uncommon, node: nd, sub: D.desc, big: false }); }
+    else if (item.gear) { const D = (item.petType ? gearDef(item.petType, item.slot) : null) || { name: item.key, icon: 'fa-bolt' }; const nd = el('div', 'od-big-ico'); nd.innerHTML = '<i class="fa-solid ' + (D.icon || 'fa-bolt') + '"></i>'; await bigReward({ top: 'Uncommon Box', name: D.name + ' for ' + ((PETS()[item.petType] || {}).name || 'your pet'), rarity: item.slot[0] === 'g' ? 'Gadget' : 'Dog Power', color: BOX_COL.uncommon, node: nd, sub: D.desc, big: false }); }
     else if (item.max) await bigReward({ top: 'Epic Box', name: ((PETS()[item.petType] || {}).name || 'Your pet') + ' is now Power 11!', rarity: 'Maxed out', color: BOX_COL.epic, node: petNode(item.petType, [], 200) });
     else { const nd = el('div', 'od-big-ico'); nd.innerHTML = '<i class="fa-solid ' + (item.food ? 'fa-bone' : 'fa-bolt') + '"></i>'; await bigReward({ top: BOX_NAME[rar] + ' Box', name: item.food ? '10,000 Dog Food' : '5,000 Power Points', rarity: BOX_NAME[rar], color: BOX_COL[rar], node: nd, big: false }); }
     paintAll();
@@ -26860,7 +26933,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (ownedSlots(meName(), p.type).has(slot)) throw new Error('You already have it.');
       const bal = await getFreshBalance();
       if (bal < price) throw new Error('You need ' + short(price) + ' Robucks (you have ' + short(bal) + ').');
-      const sl = slotsOf(p.type), D = (kind === 'g' ? GADGETS[sl.g[+slot[1]]] : POWERS[sl.p[+slot[1]]]) || {};
+      const D = gearDef(p.type, slot);
       await persistBalance(bal - price, { t: 'Purchase', d: (kind === 'g' ? 'Gadget ' : 'Dog Power ') + D.name + ' for ' + ((PETS()[p.type] || {}).name || 'a pet'), spent: price });
       await xsave({ kind: 'gearBuy', petId: p.id, petType: p.type, slot: slot, src: 'buy' });
       await xsave(kind === 'g' ? { kind: 'gearSel', petType: p.type, g: slot } : { kind: 'gearSel', petType: p.type, p: slot });
@@ -26886,14 +26959,14 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   function gearPopup(p, kind, mine) {
     document.querySelectorAll('.od-gpop').forEach((x) => x.remove());
-    const sl = slotsOf(p.type), DEF = kind === 'g' ? GADGETS : POWERS, keys = kind === 'g' ? sl.g : sl.p, c = chosenSlots(p.owner, p.type), lvl = window.odPowerOf ? window.odPowerOf(p.id) : 1;
+    const sl = slotsOf(p.type), keys = kind === 'g' ? sl.g : sl.p, c = chosenSlots(p.owner, p.type), lvl = window.odPowerOf ? window.odPowerOf(p.id) : 1;
     const m = el('div', 'od-gpop'), box = el('div', 'od-gpop-box ' + (kind === 'g' ? 'g' : 'p'));
     box.innerHTML = '<button type="button" class="od-gpop-x" aria-label="Close" data-odx="1"><i class="fa-solid fa-xmark"></i></button><h3></h3><p class="od-gpop-sub"></p><div class="od-gpop-row"></div>';
     box.querySelector('h3').textContent = kind === 'g' ? 'GADGET' : 'DOG POWER';
     box.querySelector('.od-gpop-sub').textContent = (kind === 'g' ? 'Tap your pet in battle to use it. 2 uses for each pet, every battle.' : 'Always on in battle.') + ' Pick 1. Works for every ' + ((PETS()[p.type] || {}).name || 'pet of this kind') + ' you have.';
     const row = box.querySelector('.od-gpop-row');
     keys.forEach((gk, i) => {
-      const slot = kind + i, D = DEF[gk], has = c.own.has(slot), on = (kind === 'g' ? c.g : c.p) === slot;
+      const slot = kind + i, D = gk, has = c.own.has(slot), on = (kind === 'g' ? c.g : c.p) === slot;
       const card = el('div', 'od-gpop-c' + (on ? ' on' : '') + (has ? '' : ' locked'));
       card.appendChild(gearShape(kind, D.icon, has ? (on ? 'sel' : 'own') : 'locked'));
       const nm = el('b', 'od-gpop-n', D.name), ds = el('p', 'od-gpop-d', D.desc); card.appendChild(nm); card.appendChild(ds);
@@ -26916,10 +26989,10 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const sec = el('div', 'od-gear2'), sl = slotsOf(p.type), c = chosenSlots(p.owner, p.type);
     sec.innerHTML = '<div class="od-gear2-h"><b>GEAR</b><small></small></div><div class="od-gear2-row"><div class="od-gear2-grp g"><span class="lab">GADGETS</span><div class="sl"></div></div><div class="od-gear2-grp p"><span class="lab">DOG POWERS</span><div class="sl"></div></div></div>';
     sec.querySelector('small').textContent = 'Tap a slot to see, buy or pick. Works for all your ' + ((PETS()[p.type] || {}).name || 'pets of this kind') + '.';
-    [['g', GADGETS, sl.g], ['p', POWERS, sl.p]].forEach(([k, DEF, keys]) => {
+    [['g', sl.g], ['p', sl.p]].forEach(([k, keys]) => {
       const box = sec.querySelector('.od-gear2-grp.' + k + ' .sl');
       keys.forEach((gk, i) => {
-        const slot = k + i, has = c.own.has(slot), on = (k === 'g' ? c.g : c.p) === slot, D = DEF[gk];
+        const slot = k + i, has = c.own.has(slot), on = (k === 'g' ? c.g : c.p) === slot, D = gk;
         const b = el('button', 'od-gear2-slot' + (on ? ' on' : '')); b.type = 'button'; b.title = D.name + ': ' + D.desc;
         b.appendChild(gearShape(k, D.icon, has ? (on ? 'sel' : 'own') : 'empty'));
         b.onclick = () => gearPopup(p, k, mine);
@@ -27363,22 +27436,19 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   /* ---------- Dog Powers (always on) and Gadgets (tap your pet in battle to use them) ---------- */
   const gearOf = (pid) => (pid && window.odGearOf ? window.odGearOf(pid) : null) || { powers: [], gadgets: [] };
+  const gearDef = (type, slot) => (window.odGearDef ? window.odGearDef(type, slot) : null);
+  /* Dog Power: always on. Each one lists exactly what it changes. */
   function applyPowers(g, u) {
     const gr = gearOf(u.pid); u.gear = gr;
-    gr.powers.forEach((k) => {
-      if (k === 'thick') { u.max = Math.round(u.max * 1.2); u.hp = u.max; }
-      else if (k === 'sharp') u.dmg = Math.round(u.dmg * 1.15);
-      else if (k === 'quick') u.spd = 1.15;
-      else if (k === 'regen') u.regen = 0.01;
-      else if (k === 'vamp') u.vamp = 0.1;
-      else if (k === 'crit') u.crit = 0.15;
-      else if (k === 'thorns') u.thorns = 0.1;
-      else if (k === 'survivor') u.surv = 1;
-      else if (k === 'range') u.rng = 1.25;
-      else if (k === 'sprate') u.spMul = 0.75;
-      else if (k === 'splash') u.spl = 1.3;
-      else if (k === 'fastatk') u.aspd = 1.15;
-      else if (k === 'healpow') u.healMul = 1.3;
+    gr.powers.forEach((slot) => {
+      const D = gearDef(u.type, slot); if (!D || !D.pw) return;
+      Object.keys(D.pw).forEach((k) => {
+        const v = D.pw[k];
+        if (k === 'hp') { u.max = Math.round(u.max * v); u.hp = u.max; }
+        else if (k === 'dmg') u.dmg = Math.round(u.dmg * v);
+        else if (k === 'startShield') u.shield = g.t + v;
+        else u[k] = v;
+      });
     });
   }
   const GAD_USES = 2, GAD_CD = 6000;
@@ -27390,21 +27460,31 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     st.n++; st.at = g.t;
     const dir = u.side === 0 ? 1 : -1, y = LANES[u.lane] - 60;
     const foes = (r) => g.units.filter((e) => e.side !== u.side && e.hp > 0 && !e.wall && e.lane === u.lane && Math.abs(e.x - u.x) <= r);
-    if (gk === 'heal') { u.hp = Math.min(u.max, u.hp + u.max * 0.4); }
-    else if (gk === 'dash') u.dash = g.t + 3000;
-    else if (gk === 'shield') u.shield = g.t + 2500;
-    else if (gk === 'bark') foes(150).forEach((e) => { e.frz = Math.max(e.frz || 0, g.t + 1500); });
-    else if (gk === 'leap') { u.x = Math.max(BX[0] + 40, Math.min(BX[1] - 40, u.x + dir * 110)); u.rage = g.t + 1300; }
-    else if (gk === 'rage') u.rage = g.t + 4000;
-    else if (gk === 'magnet') foes(220).forEach((e) => { e.x -= Math.sign(e.x - u.x) * 50; e.slow = g.t + 2000; });
-    else if (gk === 'spnow') u.spAt = g.t;
-    else if (gk === 'mag') u.haste = g.t + 4000;
-    else if (gk === 'stink') { fxAdd(g, { k: 'boom', x: u.x + dir * 60, y: LANES[u.lane] + 6, x2: 150, txt: 'poo', side: u.side, t: 600 }); g._atk = u; foes(200).forEach((e) => { e.slow = g.t + 3000; hurt(g, e, u.dmg * 1.5); fxAdd(g, { k: 'dmg', x: e.x, y: LANES[e.lane] - 48, txt: '-' + short(u.dmg * 1.5), side: u.side, t: 600 }); }); }
-    else if (gk === 'bigheart' || gk === 'gift') { const f = gk === 'gift' ? 0.3 : 0.25; g.units.forEach((a) => { if (a.side === u.side && !a.wall && a.hp > 0 && a.hp < a.max) { a.hp = Math.min(a.max, a.hp + a.max * f); fxAdd(g, { k: 'heal', x: a.x, y: LANES[a.lane] - 54, txt: '+' + short(a.max * f), side: u.side, t: 800 }); } }); }
-    else if (gk === 'sling') { if ((baseFront(1 - u.side) - u.x) * dir > 60) u.fly = 1; }
-    else if (gk === 'snowball') g.units.forEach((e) => { if (e.side !== u.side && e.hp > 0 && !e.wall && e.lane === u.lane) { e.frz = Math.max(e.frz || 0, g.t + 2500); fxAdd(g, { k: 'meteor', x: e.x, y: LANES[e.lane] - 20, txt: 'snow', side: u.side, t: 420 }); } });
-    else if (gk === 'decoy') g.units.push({ id: g.uid++, side: u.side, lane: u.lane, x: u.x + dir * 30, hp: Math.round(u.max * 0.3), max: Math.round(u.max * 0.3), dmg: Math.round(u.dmg * 0.3), type: u.type, lvl: u.lvl, atk: u.atk, cd: 400, card: '', decoy: 1, hits: 0, frz: 0, huge: 0, hurt: 0, hitAt: 0, blinkAt: 0, auraAt: 0, tr: (u.tr || []).slice() });
-    fxAdd(g, { k: 'txt', x: u.x, y: y, txt: ((window.OD_GADGETS || {})[gk] || { name: 'Gadget' }).name.toUpperCase() + '!', side: u.side, t: 1100 });
+    /* the gadget's steps, exactly as its description says */
+    const D = gearDef(u.type, gk); if (!D || !D.fx) return false;
+    const inR = (e, rad) => e.side !== u.side && e.hp > 0 && !e.wall && !e.fly && e.lane === u.lane && (rad >= 999 || Math.abs(e.x - u.x) <= rad);
+    const friends = (lane) => g.units.filter((a) => a.side === u.side && !a.wall && a.hp > 0 && (!lane || a.lane === u.lane));
+    g._atk = u;
+    D.fx.forEach(([op, a1, a2]) => {
+      if (op === 'heal') { const h = u.max * a1; u.hp = Math.min(u.max, u.hp + h); fxAdd(g, { k: 'heal', x: u.x, y: LANES[u.lane] - 54, txt: '+' + short(h), side: u.side, t: 800 }); }
+      else if (op === 'teamHeal') { friends(a2).forEach((f) => { if (f.hp < f.max) { const h = f.max * a1; f.hp = Math.min(f.max, f.hp + h); fxAdd(g, { k: 'heal', x: f.x, y: LANES[f.lane] - 54, txt: '+' + short(h), side: u.side, t: 800 }); } }); fxAdd(g, { k: 'halo', x: u.x, y: LANES[u.lane] + 6, x2: 160, side: u.side, t: 700 }); }
+      else if (op === 'shield') u.shield = g.t + a1;
+      else if (op === 'teamShield') { friends(1).forEach((f) => { f.shield = Math.max(f.shield || 0, g.t + a1); }); fxAdd(g, { k: 'halo', x: u.x, y: LANES[u.lane] + 6, x2: 200, side: u.side, t: 600 }); }
+      else if (op === 'haste') u.haste = g.t + a1;
+      else if (op === 'dash') u.dash = g.t + a1;
+      else if (op === 'rage') u.rage = g.t + a1;
+      else if (op === 'teamBoost') friends(0).forEach((f) => { f.boost = Math.max(f.boost || 0, g.t + a1); });
+      else if (op === 'frz') g.units.forEach((e) => { if (inR(e, a1)) { e.frz = Math.max(e.frz || 0, g.t + a2); fxAdd(g, { k: 'meteor', x: e.x, y: LANES[e.lane] - 20, txt: 'snow', side: u.side, t: 380 }); } });
+      else if (op === 'slow') g.units.forEach((e) => { if (inR(e, a1)) e.slow = Math.max(e.slow || 0, g.t + a2); });
+      else if (op === 'dmg') { const d = u.dmg * a2; fxAdd(g, { k: 'boom', x: a1 >= 999 ? u.x + dir * 160 : u.x + dir * Math.min(a1, 120) * 0.5, y: LANES[u.lane] + 6, x2: Math.min(a1, 220), txt: 'super', side: u.side, t: 550 }); g.units.forEach((e) => { if (inR(e, a1)) { hurt(g, e, d); fxAdd(g, { k: 'dmg', x: e.x, y: LANES[e.lane] - 48, txt: '-' + short(d), side: u.side, t: 600 }); } }); }
+      else if (op === 'pull') g.units.forEach((e) => { if (inR(e, a1)) e.x -= Math.sign(e.x - u.x) * Math.min(a2, Math.abs(e.x - u.x) - 20); });
+      else if (op === 'push') g.units.forEach((e) => { if (inR(e, a1) && !e.n) e.x = Math.max(BX[0] + 20, Math.min(BX[1] - 20, e.x + Math.sign(e.x - u.x || dir) * a2)); });
+      else if (op === 'decoy') g.units.push({ id: g.uid++, side: u.side, lane: u.lane, x: u.x + dir * 30, hp: Math.round(u.max * a1), max: Math.round(u.max * a1), dmg: Math.round(u.dmg * a1), type: u.type, lvl: u.lvl, atk: u.atk, cd: 400, card: '', decoy: 1, hits: 0, frz: 0, huge: 0, hurt: 0, hitAt: 0, blinkAt: 0, auraAt: 0, tr: (u.tr || []).slice() });
+      else if (op === 'spnow') u.spAt = g.t;
+      else if (op === 'fly') { if ((baseFront(1 - u.side) - u.x) * dir > 60) u.fly = 1; }
+      else if (op === 'leap') { const nx = Math.max(BX[0] + 40, Math.min(BX[1] - 40, u.x + dir * a1)); fxAdd(g, { k: 'blink', x: u.x, y: LANES[u.lane] - 26, x2: nx, side: u.side, t: 300 }); u.x = nx; }
+    });
+    fxAdd(g, { k: 'txt', x: u.x, y: y, txt: D.name.toUpperCase() + '!', side: u.side, t: 1100 });
     fxAdd(g, { k: 'stomp', x: u.x, y: LANES[u.lane] + 18, x2: 70, side: u.side, t: 450 });
     return true;
   }
@@ -27415,13 +27495,13 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const hasDiscount = (g, side) => g.units.some((u) => u.side === side && u.type === 'trophydog' && u.hp > 0);
   const costOf = (g, side, c) => (c.pet.type !== 'trophydog' && hasDiscount(g, side) ? Math.ceil(c.st.cost / 2) : c.st.cost);
   const baseFront = (side) => (side === 0 ? BX[0] + 42 : BX[1] - 42);
-  function hurt(g, e, d) { const a = g._atk; if (e.shield > g.t) d = 0; if (a && a.side !== e.side) { if (a.rage > g.t) d *= 2; if (a.crit && Math.random() < a.crit) { d *= 2; fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'CRIT!', side: a.side, t: 600 }); } if (a.vamp && !a.wall) a.hp = Math.min(a.max, a.hp + d * a.vamp); if (e.thorns && !a.wall && a.hp > 0) a.hp -= d * e.thorns; } if (e.surv && e.hp - d <= 0) { e.surv = 0; d = Math.max(0, e.hp - 1); fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'SURVIVED!', side: e.side, t: 900 }); } e.hp -= d; e.hurt = g.t; if (a && !e.wall && e.side !== a.side) { e.lastBy = a; if (a.type === 'arf') g.arfDmg[a.side] += d; else if (a.type === 'maple') g.mapleDmg[a.side] += d; } }
+  function hurt(g, e, d) { const a = g._atk; if (e.shield > g.t) d = 0; if (a && a.side !== e.side && e.dodge && d > 0 && Math.random() < e.dodge) { fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'MISS', side: e.side, t: 500 }); return; } if (a && a.side !== e.side) { if (a.rage > g.t) d *= 2; if (a.lowRage && a.hp < a.max / 2) d *= a.lowRage; if (!e.wall) { if (a.slowHit) e.slow = Math.max(e.slow || 0, g.t + a.slowHit); if (a.frzHit && Math.random() < a.frzHit) e.frz = Math.max(e.frz || 0, g.t + 600); if (a.knock && !e.n) e.x = Math.max(BX[0] + 20, Math.min(BX[1] - 20, e.x + (a.side === 0 ? 1 : -1) * a.knock)); } if (a.crit && Math.random() < a.crit) { d *= (a.critX || 2); fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'CRIT!', side: a.side, t: 600 }); } if (a.vamp && !a.wall) a.hp = Math.min(a.max, a.hp + d * a.vamp); if (e.thorns && !a.wall && a.hp > 0) a.hp -= d * e.thorns; } if (e.surv && e.hp - d <= 0) { e.surv = 0; d = Math.max(0, e.hp - 1); fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'SURVIVED!', side: e.side, t: 900 }); } e.hp -= d; e.hurt = g.t; if (a && !e.wall && e.side !== a.side) { e.lastBy = a; if (a.type === 'arf') g.arfDmg[a.side] += d; else if (a.type === 'maple') g.mapleDmg[a.side] += d; } }
   function hitBase(g, side, d) { g.bases[side] = Math.max(0, g.bases[side] - d); g.baseHit[side] = g.t; }
   function attack(g, u, tgt, sty, isSp) {
-    const dir = u.side === 0 ? 1 : -1, y = LANES[u.lane] - 26, d0 = u.dmg * (sty ? sty.mult : 1) * (u.boost > g.t && u.type !== 'leo' ? 1.25 : 1);
+    const dir = u.side === 0 ? 1 : -1, y = LANES[u.lane] - 26, d0 = u.dmg * (sty ? sty.mult : 1) * (u.boost > g.t && u.type !== 'leo' ? 1.25 : 1) * (isSp && u.spDmg ? u.spDmg : 1);
     const tx = tgt ? tgt.x : baseFront(1 - u.side), en = (e) => e.side !== u.side && e.hp > 0;
     u.hitAt = g.t; u.hits++; g._atk = u;
-    const dealSingle = (e, d) => { if (e) hurt(g, e, d); else hitBase(g, 1 - u.side, d * BASE_MULT); fxAdd(g, { k: 'dmg', x: tx, y: y - 18 - Math.random() * 16, txt: '-' + short(e ? d : d * BASE_MULT), side: u.side, t: 700 }); };
+    const dealSingle = (e, d) => { const bd = d * BASE_MULT * (u.baseDmg || 1); if (e) hurt(g, e, d); else hitBase(g, 1 - u.side, bd); fxAdd(g, { k: 'dmg', x: tx, y: y - 18 - Math.random() * 16, txt: '-' + short(e ? d : bd), side: u.side, t: 700 }); };
     if (!sty) {
       dealSingle(tgt, d0);
       if (u.hits === 1 || u.hits % 4 === 0) fxAdd(g, { k: 'txt', x: u.x + dir * 22, y: y - 34, txt: u.atk + '!', side: u.side, t: 900 });
@@ -28228,7 +28308,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (!gr.gadgets.length) pop.appendChild(el('p', 'od-gadpop-n', 'This pet has no gadgets yet. Buy them on its pet screen (power 7+).'));
     g.gad = g.gad || {}; const st = g.gad[u.card || ('u' + u.id)] || { n: 0, at: -1e9 };
     gr.gadgets.forEach((gk) => {
-      const G2 = (window.OD_GADGETS || {})[gk] || { name: gk, icon: 'fa-bolt', desc: '' };
+      const G2 = gearDef(u.type, gk) || { name: gk, icon: 'fa-bolt', desc: '' };
       const b = el('button', 'od-gadbtn'); b.type = 'button'; b.innerHTML = '<i class="fa-solid ' + G2.icon + '"></i><span></span><small></small>'; b.querySelector('span').textContent = G2.name; b.querySelector('small').textContent = (GAD_USES - st.n) + ' left';
       b.disabled = st.n >= GAD_USES || g.t - st.at < GAD_CD;
       b.onclick = () => { if (g.role === 'guest') sendCmd(g, { gad: [u.id, gk] }); else useGadget(g, g.mySide, u.id, gk); pop.remove(); };
@@ -28941,6 +29021,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   document.addEventListener('keydown', (e) => { if (!G || G.over) return; if (G.sel != null && /^[1-6]$/.test(e.key) && Number(e.key) <= LANES.length) deployTo(Number(e.key) - 1); if ((e.key === 'a' || e.key === 'A') && !/input|textarea/i.test((e.target || {}).tagName || '')) useSpecial(); });
   window.odBattleState = () => (G ? { role: G.role, units: G.units.length, bases: G.bases.slice(), energy: G.energy, over: G.over, winner: G.winner, mySide: G.mySide, cards: G.cards[G.mySide].length, t: G.t } : null);
   window.odBattleDebug = () => G;
+  window.odUseGadgetDbg = (side, uid, gk) => (G ? useGadget(G, side, uid, gk) : false);
   window.odBattleRoom = () => (room ? { code: room.code, role: room.role, status: room.meta && room.meta.status, ready: room.ready, guestReady: room.guestReady, doubles: !!room.doubles, players: room.doubles ? 1 + Object.values(room.seats || {}).filter(Boolean).length : 0 } : null);
   window.odBattleSpecialFor = (side, kind) => { if (G) special(G, side, kind); };
 })();
