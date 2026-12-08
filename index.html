@@ -1960,6 +1960,11 @@
   .filter {
     filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
   }
+  .backdrop-blur {
+    --tw-backdrop-blur: blur(8px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
   .backdrop-blur-md {
     --tw-backdrop-blur: blur(var(--blur-md));
     -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
@@ -4403,7 +4408,7 @@ html.od-editing #odEditBar *:hover,html.od-editing #odEditPop *:hover{outline:no
 /* Mr. Puppy: holographic pastel text */
 .pc-mrpuppy .pc-txt{font-weight:900;background:linear-gradient(90deg,#f9a8d4,#a5f3fc,#c4b5fd,#fde68a,#86efac,#f9a8d4);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;
   filter:drop-shadow(0 0 5px rgba(249,168,212,.8)) drop-shadow(0 0 10px rgba(165,243,252,.45));animation:odRgbTxt 2.4s linear infinite,odPupBeat 1s ease-in-out infinite;display:inline-block}
-.pc-mrpuppy .pc-txt::after{content:' ✨';-webkit-text-fill-color:initial}
+.pc-mrpuppy .pc-txt::after{content:' \2726';-webkit-text-fill-color:initial}
 @keyframes odPupBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .wpc-mrpuppy .fx-msg{border:2px solid transparent!important;background:linear-gradient(#1e1b4b,#1e1b4b) padding-box,linear-gradient(90deg,#f9a8d4,#a5f3fc,#c4b5fd,#fde68a) border-box!important;box-shadow:0 0 14px rgba(249,168,212,.5)}
 .od-escatcard{border-color:#6366f1!important}
@@ -5819,28 +5824,26 @@ html.od-xmas .olb-rays{background:repeating-conic-gradient(from 0deg,rgba(186,23
 html.od-xmas .olb-spot{background:radial-gradient(circle,rgba(255,255,255,.5),rgba(186,230,253,.22) 35%,transparent 70%)!important}
 html.od-xmas .olb-floor{background:radial-gradient(ellipse at 50% 30%,#ffffff 0%,#f0f9ff 26%,#bae6fd 52%,#60a5fa 74%,#1e3a8a 100%)!important;box-shadow:0 -10px 60px rgba(186,230,253,.6)!important}
 .od-x-deco{position:absolute;inset:0;pointer-events:none;z-index:0}
-.od-x-aurora{position:absolute;left:-10%;right:-10%;top:-12%;height:55%;background:radial-gradient(60% 50% at 30% 40%,rgba(34,197,94,.28),transparent 70%),radial-gradient(50% 45% at 72% 30%,rgba(168,85,247,.22),transparent 70%);filter:blur(8px);animation:odAur 12s ease-in-out infinite alternate}
+.od-x-aurora{position:absolute;left:-10%;right:-10%;top:-12%;height:55%;background:radial-gradient(60% 50% at 30% 40%,rgba(34,197,94,.24),transparent 70%),radial-gradient(50% 45% at 72% 30%,rgba(168,85,247,.2),transparent 70%);will-change:transform;animation:odAur 12s ease-in-out infinite alternate}
 @keyframes odAur{from{transform:translateX(-3%) skewX(-4deg)}to{transform:translateX(3%) skewX(4deg)}}
 .od-x-lights{position:absolute;left:0;right:0;top:118px;display:flex;justify-content:space-between;padding:0 3%;height:40px;background:radial-gradient(120% 60px at 50% -20px,transparent 60%,rgba(15,23,42,.9) 61%,rgba(15,23,42,.9) 63%,transparent 64%)}
-.od-x-lights i{width:12px;height:18px;border-radius:50% 50% 45% 45%;margin-top:8px;box-shadow:0 0 14px currentColor;background:currentColor;animation:odBulb 1.4s ease-in-out infinite;animation-delay:var(--d)}
+.od-x-lights i{width:12px;height:18px;border-radius:50% 50% 45% 45%;margin-top:8px;box-shadow:0 0 10px currentColor;will-change:opacity;background:currentColor;animation:odBulb 1.4s ease-in-out infinite;animation-delay:var(--d)}
 .od-x-lights i:nth-child(odd){margin-top:18px}
 .od-x-lights i.c0{color:#ef4444}.od-x-lights i.c1{color:#22c55e}.od-x-lights i.c2{color:#facc15}.od-x-lights i.c3{color:#38bdf8}
-@keyframes odBulb{0%,100%{opacity:1;filter:brightness(1.2)}50%{opacity:.35;filter:brightness(.7)}}
-.od-x-tree{position:absolute;bottom:14vh;filter:drop-shadow(0 0 18px rgba(250,204,21,.25))}
+@keyframes odBulb{0%,100%{opacity:1}50%{opacity:.35}}
+.od-x-tree{position:absolute;bottom:14vh}
 .od-x-tree.l{left:20vw}.od-x-tree.r{right:19vw;bottom:15vh}
-.od-x-tree .od-x-star{transform-origin:60px 14px;animation:odStar 2.4s ease-in-out infinite}
-@keyframes odStar{0%,100%{filter:drop-shadow(0 0 4px #fde047)}50%{filter:drop-shadow(0 0 14px #fde047)}}
-.od-x-tree .od-x-orn circle{animation:odBulb 2s ease-in-out infinite}.od-x-tree .od-x-orn circle:nth-child(2n){animation-delay:.7s}
+.od-x-tree .od-x-orn{animation:odBulb 2s ease-in-out infinite}
 .od-x-gifts{position:absolute;bottom:12vh;display:flex;align-items:flex-end;gap:4px}
 .od-x-gifts.l{left:calc(20vw + 150px)}.od-x-gifts.r{right:calc(19vw + 130px)}
-.od-x-snow{position:absolute;inset:0;background:radial-gradient(circle 2.6px at 25px 35px,rgba(255,255,255,.95) 95%,transparent) 0 0/170px 170px,radial-gradient(circle 1.8px at 120px 90px,rgba(255,255,255,.8) 95%,transparent) 0 0/230px 230px,radial-gradient(circle 3.2px at 70px 150px,rgba(255,255,255,.7) 95%,transparent) 0 0/290px 290px;animation:odSnow3 16s linear infinite}
-.od-x-snow.b{opacity:.6;animation-duration:26s;transform:scale(1.4)}
-@keyframes odSnow3{to{background-position:40px 170px,-30px 230px,20px 290px}}
+.od-x-snow{position:absolute;left:0;right:0;top:-960px;height:calc(100% + 960px);background:radial-gradient(circle 2.6px at 25px 35px,rgba(255,255,255,.95) 95%,transparent) 0 0/240px 240px,radial-gradient(circle 1.8px at 150px 110px,rgba(255,255,255,.8) 95%,transparent) 0 0/240px 240px,radial-gradient(circle 3.2px at 80px 190px,rgba(255,255,255,.7) 95%,transparent) 0 0/240px 240px;will-change:transform;animation:odSnow3 24s linear infinite}
+.od-x-snow.b{opacity:.55;animation-duration:36s;background-size:320px 320px,320px 320px,320px 320px;background-position:60px 40px,200px 0,10px 140px}
+@keyframes odSnow3{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,960px,0)}}
 @media (max-width:900px),(max-height:620px){.od-x-tree,.od-x-gifts{display:none}}
 /* every page gets a snowy Christmas background */
-html.od-xmas #storeModal>div{background:radial-gradient(circle 2.6px at 25px 35px,rgba(255,255,255,.9) 95%,transparent) 0 0/170px 170px,radial-gradient(circle 1.8px at 120px 90px,rgba(255,255,255,.7) 95%,transparent) 0 0/230px 230px,radial-gradient(circle 3px at 70px 150px,rgba(255,255,255,.55) 95%,transparent) 0 0/290px 290px,linear-gradient(180deg,#166534 0%,#14532d 50%,#052e16 100%)!important;animation:odSnow4 18s linear infinite}
-html.od-xmas #invModal.od-binv>div{background:radial-gradient(circle 2.6px at 25px 35px,rgba(255,255,255,.9) 95%,transparent) 0 0/170px 170px,radial-gradient(circle 1.8px at 120px 90px,rgba(255,255,255,.7) 95%,transparent) 0 0/230px 230px,radial-gradient(circle 3px at 70px 150px,rgba(255,255,255,.55) 95%,transparent) 0 0/290px 290px,linear-gradient(180deg,#b91c1c 0%,#7f1d1d 55%,#450a0a 100%)!important;animation:odSnow4 18s linear infinite}
-html.od-xmas .od-auc,html.od-xmas #odRoad,html.od-xmas .od-dv{background:radial-gradient(circle 2.6px at 25px 35px,rgba(255,255,255,.9) 95%,transparent) 0 0/170px 170px,radial-gradient(circle 1.8px at 120px 90px,rgba(255,255,255,.7) 95%,transparent) 0 0/230px 230px,radial-gradient(circle 3px at 70px 150px,rgba(255,255,255,.55) 95%,transparent) 0 0/290px 290px,linear-gradient(180deg,#0c4a6e 0%,#0b2a4a 55%,#020617 100%)!important;animation:odSnow4 18s linear infinite}
+html.od-xmas #storeModal>div{background:radial-gradient(circle 2.6px at 25px 35px,rgba(255,255,255,.9) 95%,transparent) 0 0/170px 170px,radial-gradient(circle 1.8px at 120px 90px,rgba(255,255,255,.7) 95%,transparent) 0 0/230px 230px,radial-gradient(circle 3px at 70px 150px,rgba(255,255,255,.55) 95%,transparent) 0 0/290px 290px,linear-gradient(180deg,#166534 0%,#14532d 50%,#052e16 100%)!important}
+html.od-xmas #invModal.od-binv>div{background:radial-gradient(circle 2.6px at 25px 35px,rgba(255,255,255,.9) 95%,transparent) 0 0/170px 170px,radial-gradient(circle 1.8px at 120px 90px,rgba(255,255,255,.7) 95%,transparent) 0 0/230px 230px,radial-gradient(circle 3px at 70px 150px,rgba(255,255,255,.55) 95%,transparent) 0 0/290px 290px,linear-gradient(180deg,#b91c1c 0%,#7f1d1d 55%,#450a0a 100%)!important}
+html.od-xmas .od-auc,html.od-xmas #odRoad,html.od-xmas .od-dv{background:radial-gradient(circle 2.6px at 25px 35px,rgba(255,255,255,.9) 95%,transparent) 0 0/170px 170px,radial-gradient(circle 1.8px at 120px 90px,rgba(255,255,255,.7) 95%,transparent) 0 0/230px 230px,radial-gradient(circle 3px at 70px 150px,rgba(255,255,255,.55) 95%,transparent) 0 0/290px 290px,linear-gradient(180deg,#0c4a6e 0%,#0b2a4a 55%,#020617 100%)!important}
 @keyframes odSnow4{to{background-position:40px 170px,-30px 230px,20px 290px,0 0}}
 @media (prefers-reduced-motion:reduce){.od-x-snow,html.od-xmas #storeModal>div,html.od-xmas #invModal.od-binv>div{animation:none!important}}
 /* ---- big reward animation ---- */
@@ -5947,7 +5950,8 @@ html.od-xmas .od-auc,html.od-xmas #odRoad,html.od-xmas .od-dv{background:radial-
 .od-3d-rot{position:relative;transform-style:preserve-3d;will-change:transform}
 .od-3d-l{transform-style:preserve-3d}
 .od-3d-l:not(.front){position:absolute;inset:0;pointer-events:none}
-.od-3d-l.back{filter:brightness(.55)}
+.od-3d-l.back{opacity:.8}
+.od-3d.idle{perspective:none}.od-3d.idle .od-3d-rot{transform-style:flat;will-change:auto;transform:none!important}.od-3d.idle .od-3d-l:not(.front){display:none}.od-3d-live{display:none}.od-3d.idle .od-3d-live{display:block}.od-3d.idle .od-3d-live~.od-3d-l,.od-3d.idle .od-3d-l.front:has(~.od-3d-live){display:none}.od-3d.idle.flip .od-3d-live{transform:scaleX(-1)}.od-3d.idle.flip .od-3d-l.front{transform:scaleX(-1)}
 .od-3d-l svg,.od-3d-l img{display:block}
 .od-3d-hint{margin-top:.4rem;font-family:system-ui;font-weight:800;font-size:.72rem;color:rgba(255,255,255,.7)}
 /* ---- battle: gadget popup ---- */
@@ -5958,9 +5962,9 @@ html.od-xmas .od-auc,html.od-xmas #odRoad,html.od-xmas .od-dv{background:radial-
 .od-gadbtn:disabled{background:#334155;color:#94a3b8}
 .od-gadx{padding:.3rem;border-radius:10px;background:#334155;border:2px solid #0b1220;color:#fff;font-family:system-ui;font-weight:800;font-size:.8rem}
 /* ---- Reindeer Dog chat: candy cane stripes, Christmas lights, snow ---- */
-.pc-reindeer .pc-txt{font-family:var(--font-display),system-ui;font-weight:900;letter-spacing:.05em;background:linear-gradient(100deg,#ffffff 0%,#fecaca 18%,#ffffff 30%,#bbf7d0 48%,#ffffff 60%,#fde68a 78%,#ffffff 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;animation:odCane 2.4s linear infinite,odMapleBob 1.8s ease-in-out infinite;filter:drop-shadow(0 0 3px #ef4444) drop-shadow(0 0 6px rgba(34,197,94,.9)) drop-shadow(0 2px 0 #052e16)}
+.pc-reindeer .pc-txt{font-family:var(--font-display),system-ui;font-weight:900;letter-spacing:.05em;background:linear-gradient(100deg,#ffffff 0%,#fecaca 18%,#ffffff 30%,#bbf7d0 48%,#ffffff 60%,#fde68a 78%,#ffffff 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;animation:odCane 2.4s linear 3,odMapleBob 1.8s ease-in-out 3;filter:drop-shadow(0 0 3px #ef4444) drop-shadow(0 0 6px rgba(34,197,94,.9)) drop-shadow(0 2px 0 #052e16)}
 @keyframes odCane{to{background-position:-260% 0}}
-.wpc-reindeer .fx-msg{position:relative;overflow:visible!important;border:3px solid #dc2626!important;background:radial-gradient(circle 1.6px at 12px 10px,rgba(255,255,255,.9) 95%,transparent) 0 0/34px 30px,linear-gradient(135deg,#052e16,#14532d 60%,#166534)!important;box-shadow:0 0 0 2px #fff inset,0 0 18px rgba(239,68,68,.55),0 0 26px rgba(34,197,94,.35)!important;color:#f0fdf4!important;animation:odSnow5 6s linear infinite}
+.wpc-reindeer .fx-msg{position:relative;overflow:visible!important;border:3px solid #dc2626!important;background:radial-gradient(circle 1.6px at 12px 10px,rgba(255,255,255,.9) 95%,transparent) 0 0/34px 30px,linear-gradient(135deg,#052e16,#14532d 60%,#166534)!important;box-shadow:0 0 0 2px #fff inset,0 0 18px rgba(239,68,68,.55),0 0 26px rgba(34,197,94,.35)!important;color:#f0fdf4!important}
 @keyframes odSnow5{to{background-position:0 60px,0 0}}
 .od-rdfx{position:absolute;inset:-12px -6px;pointer-events:none;overflow:visible;z-index:3}
 .od-rdfx i{position:absolute;top:-8px;opacity:0;animation:odLeafFall 2s ease-in forwards}
@@ -5976,6 +5980,81 @@ html.od-xmas .od-auc,html.od-xmas #odRoad,html.od-xmas .od-dv{background:radial-
 .od-pw-go{padding:.55rem;border-radius:10px;background:#ea580c;color:#fff;font-weight:800}
 .od-pw-go:disabled{opacity:.6}
 .od-pw-msg{font-size:.78rem;font-weight:700;min-height:1em}
+/* the lobby stands still while another page is on top of it */
+html.od-lobby-off .olb *,html.od-lobby-off .olb{animation-play-state:paused!important}
+html.od-lobby-off .od-x-deco{display:none}
+/* smoother: glowing/pulsing effects use cheap animations (filter and shadow animations repainted every frame) */
+@keyframes odPulse{to{opacity:.78}}
+@keyframes mcPulse{50%{transform:scale(1.03)}}
+@keyframes odCallRing{50%{transform:scale(1.015)}}
+@keyframes odOrbGlow{to{transform:scale(1.1)}}
+@keyframes odAtkGlow{to{opacity:.85}}
+@keyframes odUltGlow{to{transform:scale(1.05)}}
+@keyframes odQGlow{50%{transform:translateY(-2px)}}
+@keyframes odArfHue{to{opacity:.9}}
+.od-deal-tag{animation:none!important}
+/* speed: full-screen blur behind pop-ups made every frame redraw the whole screen; a darker plain tint looks the same and is free */
+.od-pd,.mc-levelup,.od-btend,.olb-ov,.od-upc,.fixed.inset-0[class*="backdrop-blur"],[class*="fixed"][class*="inset-0"][class*="backdrop-blur"]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.od-pd{background:rgba(2,6,23,.88)}.olb-ov{background:rgba(5,3,20,.86)}.mc-levelup{background:rgba(2,6,23,.84)}
+/* attack vs special cards on the pet screen */
+.od-moves{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.od-move{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;border-radius:14px;border:2px solid rgba(255,255,255,.14);background:rgba(15,23,42,.55)}
+.od-move.sp{border-color:#fbbf24;background:linear-gradient(160deg,rgba(120,53,15,.55),rgba(15,23,42,.6))}
+.od-move-ic{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#334155;color:#fff}
+.od-move.sp .od-move-ic{background:linear-gradient(#fde047,#f59e0b);color:#422006}
+.od-move small{display:block;font:900 .62rem system-ui;letter-spacing:.08em;color:#94a3b8}.od-move.sp small{color:#fcd34d}
+.od-move b{display:block;font:900 .92rem "Lilita One",system-ui;color:#fff;line-height:1.1}
+.od-move p{margin:3px 0 0;font:600 .7rem/1.25 system-ui;color:#cbd5e1}
+@media (max-width:520px){.od-moves{grid-template-columns:1fr}}
+
+/* ---- Doglidays Dog chat: icy text, tree-green bubble, snowflake flurry ---- */
+.pc-doglidays .pc-txt{font-family:var(--font-display),system-ui;font-weight:900;letter-spacing:.04em;background:linear-gradient(100deg,#ffffff 0%,#bbf7d0 25%,#ffffff 45%,#fde68a 65%,#ffffff 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;animation:odCane 2.6s linear 3;text-shadow:none;filter:drop-shadow(0 0 4px rgba(250,204,21,.8)) drop-shadow(0 2px 0 #052e16)}
+.wpc-doglidays .fx-msg{position:relative;overflow:visible!important;border:3px solid #facc15!important;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='white' stroke-width='2' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5'/%3E%3Cpath d='M-3-8L0-5L3-8M-3 8L0 5L3 8M-8.4-1L-4.4-2.6L-5.4-6.6M8.4 1L4.4 2.6L5.4 6.6M-8.4 1L-4.4 2.6L-5.4 6.6M8.4-1L4.4-2.6L5.4-6.6'/%3E%3C/g%3E%3C/svg%3E") 6px 4px/14px 14px no-repeat,url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='white' stroke-width='2' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5'/%3E%3Cpath d='M-3-8L0-5L3-8M-3 8L0 5L3 8M-8.4-1L-4.4-2.6L-5.4-6.6M8.4 1L4.4 2.6L5.4 6.6M-8.4 1L-4.4 2.6L-5.4 6.6M8.4-1L4.4-2.6L5.4-6.6'/%3E%3C/g%3E%3C/svg%3E") calc(100% - 8px) calc(100% - 6px)/12px 12px no-repeat,linear-gradient(160deg,#14532d,#166534 55%,#052e16)!important;box-shadow:0 0 0 2px #dcfce7 inset,0 0 18px rgba(250,204,21,.45),0 0 24px rgba(34,197,94,.4)!important;color:#f0fdf4!important;padding-left:24px!important}
+.od-dgfx{position:absolute;inset:-14px -8px;pointer-events:none;overflow:visible;z-index:3}
+.od-dgfx i.sf{position:absolute;top:-8px;width:12px;height:12px;opacity:0;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='white' stroke-width='2' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5'/%3E%3Cpath d='M-3-8L0-5L3-8M-3 8L0 5L3 8M-8.4-1L-4.4-2.6L-5.4-6.6M8.4 1L4.4 2.6L5.4 6.6M-8.4 1L-4.4 2.6L-5.4 6.6M8.4-1L4.4-2.6L5.4-6.6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;animation:odLeafFall 2.2s ease-in forwards}
+.od-dgfx i.sf.big{width:18px;height:18px}
+/* ---- Gear panel: green gem gadget slots, gold badge Dog Power slots ---- */
+.od-gear2{margin-top:12px;padding:12px;border-radius:18px;background:linear-gradient(180deg,rgba(30,41,59,.9),rgba(15,23,42,.9));border:2px solid rgba(255,255,255,.12)}
+.od-gear2-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.od-gear2-h b{font:900 1rem "Lilita One",system-ui;color:#fff;letter-spacing:.06em}
+.od-gear2-h small{font:600 .7rem system-ui;color:#94a3b8}
+.od-gear2-row{display:flex;gap:14px;flex-wrap:wrap}
+.od-gear2-grp{flex:1;min-width:140px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px 10px;border-radius:14px;background:rgba(2,6,23,.45)}
+.od-gear2-grp .lab{font:900 .66rem system-ui;letter-spacing:.1em;color:#86efac}.od-gear2-grp.p .lab{color:#fde047}
+.od-gear2-grp .sl{display:flex;gap:10px}
+.od-gear2-slot{padding:0;border:0;background:none;cursor:pointer;border-radius:12px;transition:transform .08s}
+.od-gear2-slot:active{transform:scale(.92)}
+.od-gs{position:relative;display:grid;place-items:center;width:60px;height:60px}
+.od-gs svg{position:absolute;inset:0;width:100%;height:100%}
+.od-gs i{position:relative;font-size:1.2rem;color:#fff;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+.od-gs.gem .o{fill:#052e16;stroke:#0b1220;stroke-width:3}.od-gs.gem .f{fill:#22c55e}.od-gs.gem .h{fill:#86efac;opacity:.55}
+.od-gs.badge .o{fill:#713f12;stroke:#0b1220;stroke-width:3}.od-gs.badge .f{fill:#facc15}.od-gs.badge .h{fill:#fef08a;opacity:.6}
+.od-gs.badge i{color:#422006;filter:none}
+.od-gs.empty .f,.od-gs.locked .f{fill:#334155}.od-gs.empty .h,.od-gs.locked .h{fill:#475569;opacity:.5}.od-gs.empty .o,.od-gs.locked .o{fill:#1e293b}
+.od-gs.locked i{color:#94a3b8}
+.od-gs-plus{position:relative;font:900 1.9rem/1 "Lilita One",system-ui;color:#fff;text-shadow:0 2px 0 #0b1220}
+.od-gs.sel{filter:drop-shadow(0 0 7px rgba(255,255,255,.75))}
+.od-gear2-slot.on::after{content:'';display:block;width:30px;height:4px;margin:3px auto 0;border-radius:4px;background:#fff}
+/* selection pop-up */
+.od-gpop{position:fixed;inset:0;z-index:2147482500;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(2,6,23,.86)}
+.od-gpop-box{position:relative;width:min(560px,100%);padding:18px 16px 16px;border-radius:22px;border:3px solid #0b1220;background:linear-gradient(180deg,#1d4ed8,#1e3a8a);box-shadow:0 20px 60px -20px #000;animation:odPdIn .2s both}
+.od-gpop-box.p{background:linear-gradient(180deg,#a16207,#713f12)}
+.od-gpop-box h3{margin:0;text-align:center;font:900 1.5rem "Lilita One",system-ui;color:#fff;text-shadow:0 3px 0 #0b1220;letter-spacing:.06em}
+.od-gpop-sub{margin:4px 0 12px;text-align:center;font:600 .74rem system-ui;color:#e0e7ff}
+.od-gpop-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:10px;border:2px solid #0b1220;background:#ef4444;color:#fff}
+.od-gpop-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.od-gpop-c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 10px;border-radius:16px;border:3px solid #0b1220;background:rgba(15,23,42,.55)}
+.od-gpop-c.on{background:rgba(255,255,255,.14);box-shadow:0 0 0 3px #fff inset}
+.od-gpop-c .od-gs{width:74px;height:74px}.od-gpop-c .od-gs i{font-size:1.5rem}
+.od-gpop-n{font:900 1.05rem "Lilita One",system-ui;color:#fff;text-shadow:0 2px 0 #0b1220}
+.od-gpop-d{margin:0;font:600 .74rem/1.3 system-ui;color:#e2e8f0;min-height:2.6em}
+.od-gpop-selected{font:900 .9rem "Lilita One",system-ui;font-style:normal;color:#4ade80;letter-spacing:.08em;text-shadow:0 2px 0 #0b1220}
+.od-gpop-lk{font:800 .72rem system-ui;font-style:normal;color:#94a3b8}
+.od-gpop-btn{min-width:120px;padding:.5rem .8rem;border-radius:12px;border:3px solid #0b1220;font:900 .9rem "Lilita One",system-ui;color:#fff;box-shadow:0 3px 0 #0b1220}
+.od-gpop-btn.sel{background:#22c55e}.od-gpop-btn.buy{background:#f59e0b;color:#1c1006}
+.od-gpop-btn:disabled{background:#475569;color:#cbd5e1;box-shadow:none}
+@media (max-width:440px){.od-gpop-row{grid-template-columns:1fr}}
+.od-ttl-bing{background:linear-gradient(90deg,#e0f2fe,#7dd3fc,#ffffff,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;text-shadow:none}
 </style>
 </head>
 <body class="bg-slate-950 dark:bg-slate-950 text-slate-100 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
@@ -14777,7 +14856,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     mrpuppy: { name: 'Mr. Puppy', rarity: 'Mythical', sell: 1, rate: 50000, desc: 'The cutest millionaire alive. Equip it for holographic chat text and flying hearts.' },
     kiwi: { name: 'Kiwi', rarity: 'Mythical', sell: 100000000, rate: 500000, adminOnly: true, desc: 'A real golden dog living inside a black hole. In battle he EATS: every hit makes him bigger and stronger. Equip it for black-hole chat with orbiting stars.' },
     leo: { name: 'Leo Dog', rarity: 'Seasons', sell: 50000000, rate: 550000, desc: 'Only from the Season 2 Dog Pass (level 47), Seasons rarity. In battle his Run Away fires every 10 seconds: your other pets on the ground get a burst of speed, attack speed and damage. Leo Dogs never boost each other.' },
-    reindeer: { name: 'Reindeer Dog', rarity: 'Secret', sell: 1, rate: 15000000, adminOnly: true, noTrade: true, desc: 'The Christmas Doglidays Secret. In battle he throws Candy Cane Boomerangs that come back, and every 15 seconds one of your pets on the field starts flying straight to the enemy castle. Equip him for Christmas chat and a candy cane profile picture. Can not be traded or given away.' },
+    reindeer: { name: 'Reindeer Dog', rarity: 'Secret', sell: 1, rate: 15000000, adminOnly: true, noTrade: true, desc: 'The Christmas Doglidays Secret. ATTACK: Candy Cane Boomerang that comes back. SPECIAL: Sleigh Ride, every 15 seconds one of your pets flies straight to the enemy castle. Equip him for Christmas chat and a candy cane profile picture. Can not be traded or given away.' },
+    doglidays: { name: 'Doglidays Dog', rarity: 'Exotic', sell: 100000000, rate: 2000000, adminOnly: true, desc: 'A living Christmas tree pup from the Dogvent Calendar, covered in lights and snow. ATTACK: Ornament Bombs that splash. SPECIAL: Christmas Star Storm hits and freezes every enemy in every lane and heals all your pets. Equip it for snowflake chat.' },
     trophydog: { name: 'Trophy Master Dog', rarity: 'Secret', sell: 1, rate: 20830000, desc: 'Only from the Trophy Road at 15,000 trophies. In battle his Discount makes your other pets cost half. Equip it and your chat erupts like a crimson volcano.' },
     sigma: { name: 'Sigma Dog', rarity: 'Mythical', sell: 100000000, rate: 800000, desc: 'The most handsome dog alive. In battle: Sigma Stare (freezes the enemies in front of him). Every step he takes makes that walking sound. Equip him and his face flashes on screen when you chat.' },
     toes: { name: 'Eight Toes Dog', rarity: 'Mythical', sell: 100000000, rate: 550000, desc: 'A dog that is just a big toe. In battle: Eight Toe Stomp (a shockwave that hits everyone close and knocks them back). Equip it for stinky green chat text.' },
@@ -16266,7 +16346,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* =====================================================================
      PET CHAT EFFECTS
      ===================================================================== */
-  const MYTH_CLASS = { d96: 'pc-m96', d97: 'pc-m97', d98: 'pc-m98', d99: 'pc-m99', d100: 'pc-m100', momo: 'pc-galaxy', verity: 'pc-verity', lulu: 'pc-lulu', zack: 'pc-zack', arf: 'pc-arf', mrdog: 'pc-mrdog', mrpuppy: 'pc-mrpuppy', trophydog: 'pc-trophy', kiwi: 'pc-kiwi', maple: 'pc-maple', sigma: 'pc-sigma', toes: 'pc-toes', reindeer: 'pc-reindeer' };
+  const MYTH_CLASS = { d96: 'pc-m96', d97: 'pc-m97', d98: 'pc-m98', d99: 'pc-m99', d100: 'pc-m100', momo: 'pc-galaxy', verity: 'pc-verity', lulu: 'pc-lulu', zack: 'pc-zack', arf: 'pc-arf', mrdog: 'pc-mrdog', mrpuppy: 'pc-mrpuppy', trophydog: 'pc-trophy', kiwi: 'pc-kiwi', maple: 'pc-maple', sigma: 'pc-sigma', toes: 'pc-toes', reindeer: 'pc-reindeer', doglidays: 'pc-doglidays' };
   function chatClassFor(type) {
     if (!type) return null; if (MYTH_CLASS[type]) return MYTH_CLASS[type];
     const r = PET[type].rarity;
@@ -16282,7 +16362,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const t = m.textContent.trim(); if (!t) return;
     m.textContent = ''; const sp = el('span', 'pc-txt', t); m.appendChild(sp);
   }
-  const ALL_PC = ['pc-uncommon', 'pc-rare', 'pc-epic', 'pc-legendary', 'pc-m96', 'pc-m97', 'pc-m98', 'pc-m99', 'pc-m100', 'pc-galaxy', 'pc-verity', 'pc-lulu', 'pc-zack', 'pc-arf', 'pc-mrdog', 'pc-mrpuppy', 'pc-trophy', 'pc-kiwi', 'pc-maple', 'pc-sigma', 'pc-toes', 'pc-reindeer'];
+  const ALL_PC = ['pc-uncommon', 'pc-rare', 'pc-epic', 'pc-legendary', 'pc-m96', 'pc-m97', 'pc-m98', 'pc-m99', 'pc-m100', 'pc-galaxy', 'pc-verity', 'pc-lulu', 'pc-zack', 'pc-arf', 'pc-mrdog', 'pc-mrpuppy', 'pc-trophy', 'pc-kiwi', 'pc-maple', 'pc-sigma', 'pc-toes', 'pc-reindeer', 'pc-doglidays'];
   Object.keys(window.MYTH2 || {}).forEach((n) => { MYTH_CLASS['d' + n] = 'pc-m' + n; ALL_PC.push('pc-m' + n); });
   const PK = {
     sand: (c) => '<svg viewBox="0 0 10 10" width="6" height="6"><circle cx="5" cy="5" r="4" fill="' + c + '"/></svg>',
@@ -16399,6 +16479,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     else if (type === 'sigma') { if (window.odSigmaFx) window.odSigmaFx(m); }
     else if (type === 'toes') { if (window.odToesFx) window.odToesFx(m); }
     else if (type === 'reindeer') { if (window.odReindeerFx) window.odReindeerFx(m); }
+    else if (type === 'doglidays') { if (window.odDoglidaysFx) window.odDoglidaysFx(m); }
     else if (type === 'verity') particles(m, 'smiley', 6);
     else if (type === 'perro') particles(m, 'shades', 5);
     else if (cls === 'pc-legendary') particles(m, 'star', 6, { colors: ['#fde047', '#fbbf24', '#ffffff'] });
@@ -23214,7 +23295,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   function fingerprint() {
     if (fpCache) return fpCache;
     const parts = [];
-    try { const c = document.createElement('canvas'); c.width = 240; c.height = 60; const x = c.getContext('2d'); x.textBaseline = 'top'; x.font = '16px Arial'; x.fillStyle = '#f60'; x.fillRect(10, 10, 100, 30); x.fillStyle = '#069'; x.fillText('OrangeDog ✓ 🐶 1234', 4, 18); x.fillStyle = 'rgba(102,204,0,.7)'; x.fillText('Save the dogs', 30, 32); parts.push(h32(c.toDataURL())); } catch (e) { parts.push('nc'); }
+    try { const c = document.createElement('canvas'); c.width = 240; c.height = 60; const x = c.getContext('2d'); x.textBaseline = 'top'; x.font = '16px Arial'; x.fillStyle = '#f60'; x.fillRect(10, 10, 100, 30); x.fillStyle = '#069'; x.fillText('OrangeDog \u2713 ' + String.fromCodePoint(0x1F436) + ' 1234', 4, 18); x.fillStyle = 'rgba(102,204,0,.7)'; x.fillText('Save the dogs', 30, 32); parts.push(h32(c.toDataURL())); } catch (e) { parts.push('nc'); }
     try { const g = document.createElement('canvas').getContext('webgl'); const d = g && g.getExtension('WEBGL_debug_renderer_info'); parts.push(d ? g.getParameter(d.UNMASKED_VENDOR_WEBGL) + '|' + g.getParameter(d.UNMASKED_RENDERER_WEBGL) : 'ng'); } catch (e) { parts.push('ng'); }
     parts.push(screen.width + 'x' + screen.height + 'x' + screen.colorDepth, window.devicePixelRatio || 1, Intl.DateTimeFormat().resolvedOptions().timeZone || '', navigator.hardwareConcurrency || 0, navigator.deviceMemory || 0, navigator.platform || '', navigator.maxTouchPoints || 0);
     fpCache = h32(parts.join('#'));
@@ -23424,7 +23505,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   window.odCredCost = (rar) => CRED_COST[rar] || 0;
 
   /* ---------- battle stats: the more a pet makes, the stronger it is; +10% per power level ---------- */
-  const SPECIAL_ATK = { leo: 'Run Away', kiwi: 'Eat', trophydog: 'Trophy Smash', momo: 'Galaxy Howl', arf: 'Sus Sunglass Beam', zack: 'Poo Storm', lulu: 'Yellow Poo Bomb', mrdog: 'Royal Monocle Laser', mrpuppy: 'Heart Barrage', orangedog: 'Citrus Slam', verity: 'Smile Shock', lemon: 'Sour Squirt', mrcat: 'Hairball Toss', mrbear: 'Bear Hug', mrfish: 'Fin Slap', mrbird: 'Peck Attack', mrduck: 'Quack Attack', mrparrot: 'Copycat Squawk', social: 'Friendly Tackle' };
+  const SPECIAL_ATK = { leo: 'Run Away', kiwi: 'Eat', trophydog: 'Trophy Smash', momo: 'Galaxy Howl', arf: 'Sus Sunglass Beam', zack: 'Poo Storm', lulu: 'Yellow Poo Bomb', mrdog: 'Royal Monocle Laser', mrpuppy: 'Heart Barrage', orangedog: 'Citrus Slam', verity: 'Smile Shock', lemon: 'Sour Squirt', mrcat: 'Hairball Toss', mrbear: 'Bear Hug', mrfish: 'Fin Slap', mrbird: 'Peck Attack', mrduck: 'Quack Attack', mrparrot: 'Copycat Squawk', social: 'Friendly Tackle', doglidays: 'Ornament Bombs', reindeer: 'Candy Cane Boomerang' };
   const ATKS = ['Bark Blast', 'Tail Whip', 'Zoomies Charge', 'Paw Punch', 'Howl Wave', 'Bone Toss', 'Fetch Smash', 'Chomp', 'Belly Flop', 'Sniff Strike', 'Fur Tornado', 'Puppy Eyes', 'Growl Rumble', 'Slobber Splash', 'Dig Ambush', 'Wag Slam', 'Pounce', 'Snout Boop', 'Ear Flap', 'Squeaky Toy Bomb'];
   const hashS = (s) => { let h = 2166136261 >>> 0; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
   const ADJ = ['Mega', 'Turbo', 'Fluffy', 'Thunder', 'Shadow', 'Crystal', 'Blazing', 'Frosty', 'Cosmic', 'Wild', 'Royal', 'Sneaky', 'Golden', 'Rocket', 'Ninja', 'Giga', 'Spicy', 'Hyper', 'Storm', 'Lucky'];
@@ -23447,10 +23528,10 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   window.odPetStats = function (p, lvl) {
     const L = Math.max(1, Math.min(MAXP, lvl || powerOf(p.id)));
     const r = baseRate(p), mult = 1 + 0.1 * (L - 1);
-    const BAL = { arf: 0.55, trophydog: 0.32, kiwi: 0.5, leo: 0.6 };   // Arf Dog makes a lot of money but shouldn't win every battle by itself
+    const BAL = { arf: 0.55, trophydog: 0.32, kiwi: 0.5, leo: 0.6, doglidays: 1.5 };   // Arf Dog makes a lot of money but shouldn't win every battle by itself
     const dmg0 = 15 * Math.pow(r / 1000, 0.4) * (BAL[p.type] || 1);
     const dmg = Math.round(dmg0 * mult), hp = Math.round(dmg0 * 10 * mult);
-    const cost = Math.min(1000, Math.max(50, Math.round((50 + dmg0 * 1.6) / 25) * 25));
+    const cost = p.type === 'doglidays' ? 450 : Math.min(1000, Math.max(50, Math.round((50 + dmg0 * 1.6) / 25) * 25));
     return { lvl: L, dmg: dmg, hp: hp, cost: cost, atk: window.odAttackName(p.type), rate: r };
   };
 
@@ -23567,9 +23648,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     q('.v-pp').textContent = fmt(have) + ' / ' + fmt(cost);
     q('.v-atk').textContent = st.atk;
     q('.v-dmg').innerHTML = fmt(st.dmg) + ' <em>+' + fmt(nx.dmg - st.dmg) + '</em>';
-    const sp = SPEC_TXT(p.type);
-    if (sp) { q('.v-sp').textContent = sp.split(' (')[0]; q('.v-spd').textContent = sp.indexOf('(') > 0 ? sp.slice(sp.indexOf('(') + 1, -1) : 'This pet fights in its own special way.'; }
-    else { q('.v-sp').textContent = 'None'; q('.v-spd').textContent = 'Only Mythical, Exotic and special pets have a special way of fighting.'; }
+    const mv = window.odPetMoves ? window.odPetMoves(p.type, st.atk) : null;
+    if (mv) { q('.v-sp').textContent = mv.sp.name; q('.v-spd').textContent = mv.sp.desc; }
+    else { q('.v-sp').textContent = 'Super Hit'; q('.v-spd').textContent = 'A big hit every few seconds.'; }
     q('.v-cost').textContent = fmt(cost);
     const go = q('.od-upc-go'); if (have < cost) go.classList.add('poor');
     const close = () => m.remove();
@@ -23593,11 +23674,14 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const rows = el('div', 'od-bp-rows');
     const row = (cls, icon, label, val, up) => { const r = el('div', 'od-bp-row ' + cls); r.innerHTML = '<span class="od-bp-ic"><i class="fa-solid ' + icon + '"></i></span><div><small></small><b></b></div>' + (up ? '<span class="od-bp-up"><i class="fa-solid fa-arrow-up"></i></span>' : ''); r.querySelector('small').textContent = label; r.querySelector('b').innerHTML = val; rows.appendChild(r); return r; };
     row('hp', 'fa-heart', 'Health', fmt(st.hp) + (nx ? ' <em>+' + fmt(nx.hp - st.hp) + '</em>' : ''), !!nx);
-    row('atk', 'fa-burst', 'Attack', fmt(st.dmg) + (nx ? ' <em>+' + fmt(nx.dmg - st.dmg) + '</em>' : ''), !!nx);
-    const sp = SPEC_TXT(p.type);
-    row('sp', 'fa-star', sp ? 'Special' : 'Attack move', (sp ? sp.split(' (')[0] : st.atk).replace(/</g, '&lt;'), false);
+    row('atk', 'fa-burst', 'Damage', fmt(st.dmg) + (nx ? ' <em>+' + fmt(nx.dmg - st.dmg) + '</em>' : ''), !!nx);
     row('en', 'fa-bolt', 'Energy to deploy', fmt(st.cost), false);
     s.appendChild(rows);
+    /* what it does in battle: the normal attack and the special are two different moves */
+    const mv = window.odPetMoves ? window.odPetMoves(p.type, st.atk) : { atk: { name: st.atk, desc: '' }, sp: { name: 'Super Hit', desc: '' } };
+    const moves = el('div', 'od-moves');
+    [['atk', 'ATTACK', 'fa-hand-fist', mv.atk], ['sp', 'SPECIAL', 'fa-star', mv.sp]].forEach(([k, lab, ic, m]) => { const c = el('div', 'od-move ' + k); c.innerHTML = '<span class="od-move-ic"><i class="fa-solid ' + ic + '"></i></span><div><small></small><b></b><p></p></div>'; c.querySelector('small').textContent = lab; c.querySelector('b').textContent = m.name; c.querySelector('p').textContent = m.desc; moves.appendChild(c); });
+    s.appendChild(moves);
     if (isMine) {
       const have = mine().pp;
       if (nx) {
@@ -24880,6 +24964,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     window.lastHatch = res; window.lastHatchTraits = trs; window.lastHatchEgg = art;
     if (window.showHatch) window.showHatch(res, art, title);
   }
+  /* one random pet from a given egg kind (0 Homo Erectus, 1 Verity, 2 Escat): used by the Dogvent Calendar */
+  window.odEggKinds = () => EGG_TABLES.map((t) => t[0]);
+  window.odRollEggOf = (i) => { const t = EGG_TABLES[i]; if (!t) return null; const l = t[2].filter((x) => PETS()[x[0]]); if (!l.length) return null; const tot = l.reduce((a, x) => a + x[1], 0); let r = Math.random() * tot; for (const [ty, pc] of l) { if (r < pc) return ty; r -= pc; } return l[0][0]; };
   window.odOpenAccidentEggs = (n) => { const l = []; for (let i = 0; i < n; i++) l.push(rollAccident()); return givePets(l, 'accegg', n > 1 ? n + ' ACCIDENT EGGS!' : 'ACCIDENT EGG!'); };
 
   let pBusy = false;
@@ -25749,7 +25836,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       await addDM({ kind: 'aucList', chatId: '__pet__', sender: meName(), lid: lid, petId: id, price: price, ms: Date.now() });
       p.owner = '__auc:' + lid; (window.odAuc = window.odAuc || {})[lid] = { lid: lid, petId: id, type: p.type, traits: (p.traits || []).slice(), seller: meLow(), sellerName: meName(), price: price, ms: Date.now(), open: true };
       aSel = null; aTab = 'mine';
-      aSay('Your ' + ((PETS()[p.type] || {}).name || 'pet') + ' is on the Auction for ' + fmt(price) + ' Robucks. It is out of your Pets until it sells or you cancel.', true);
+      aSay('Your ' + ((PETS()[p.type] || {}).name || 'pet') + ' is on the Auction for ' + short(price) + ' Robucks. It is out of your Pets until it sells or you cancel.', true);
     } catch (e) { aSay(e.message, false); }
     aBusy = false; paintAuction();
   }
@@ -25770,7 +25857,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const L = auc()[lid]; if (!L || !L.open) throw new Error('Someone already bought it.');
       if (L.seller === meLow()) throw new Error('That is your own listing.');
       const bal = await getFreshBalance();
-      if (bal < L.price) throw new Error('You need ' + fmt(L.price) + ' Robucks (you have ' + fmt(bal) + ').');
+      if (bal < L.price) throw new Error('You need ' + short(L.price) + ' Robucks (you have ' + short(bal) + ').');
       await persistBalance(bal - L.price, { t: 'Auction', d: 'Bought ' + ((PETS()[L.type] || {}).name || 'a pet') + ' from ' + L.sellerName, spent: L.price });
       await addDM({ kind: 'aucBuy', chatId: '__pet__', sender: meName(), lid: lid, price: L.price, ms: Date.now() });
       aSay('Buying...', true);
@@ -25778,7 +25865,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       setTimeout(async () => {
         const L2 = auc()[lid];
         if (L2 && L2.buyer === meLow()) { aSay('You bought the ' + ((PETS()[L.type] || {}).name || 'pet') + '! It is in your Pets now.', true); if (window.showHatch) window.showHatch([L.type], null, 'AUCTION WIN!'); }
-        else if (L2 && (L2.buyer || L2.cancelled)) { try { const b = await getFreshBalance(); await persistBalance(b + L.price, { t: 'Auction refund', d: 'Someone else bought it first' }); } catch (e) {} aSay('Someone was faster! Your ' + fmt(L.price) + ' Robucks were given back.', false); }
+        else if (L2 && (L2.buyer || L2.cancelled)) { try { const b = await getFreshBalance(); await persistBalance(b + L.price, { t: 'Auction refund', d: 'Someone else bought it first' }); } catch (e) {} aSay('Someone was faster! Your ' + short(L.price) + ' Robucks were given back.', false); }
         paintAuction();
       }, 3000);
     } catch (e) { aSay(e.message, false); }
@@ -25800,7 +25887,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         try {
           await addDM({ kind: 'aucPaid', chatId: '__pet__', sender: meName(), lid: L.lid, ms: Date.now() });
           const b = await getFreshBalance(); await persistBalance(b + L.price, { t: 'Auction', d: L.buyerName + ' bought your ' + ((PETS()[L.type] || {}).name || 'pet') });
-          note(L.buyerName + ' bought your ' + ((PETS()[L.type] || {}).name || 'pet') + ' for ' + fmt(L.price) + ' Robucks!');
+          note(L.buyerName + ' bought your ' + ((PETS()[L.type] || {}).name || 'pet') + ' for ' + short(L.price) + ' Robucks!');
         } catch (e) { paid.delete(L.lid); }
       }
     } finally { paying = false; }
@@ -25815,7 +25902,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     c.appendChild(el('b', 'od-auc-n', P.name || L.type));
     c.appendChild(el('span', 'od-auc-r', String(P.rarity || '').toUpperCase() + (traits.length ? ' · ' + traits.length + ' trait' + (traits.length > 1 ? 's' : '') : '')));
     c.appendChild(el('span', 'od-auc-s', 'Seller: ' + L.sellerName));
-    const pr = el('div', 'od-auc-p'); pr.innerHTML = '<i class="fa-solid fa-coins"></i> '; pr.append(fmt(L.price)); c.appendChild(pr);
+    const pr = el('div', 'od-auc-p'); pr.innerHTML = '<i class="fa-solid fa-coins"></i> '; pr.append(short(L.price)); c.appendChild(pr);
     const b = el('button', 'od-auc-btn' + (mine ? ' cancel' : '')); b.type = 'button';
     if (mine) { b.textContent = 'CANCEL'; b.onclick = () => cancelListing(L.lid); }
     else { b.textContent = 'BUY'; b.onclick = () => { if (b.dataset.sure) buyListing(L.lid); else { b.dataset.sure = '1'; b.textContent = 'SURE? TAP AGAIN'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'BUY'; } }, 4000); } }; }
@@ -25837,7 +25924,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const sold = Object.values(auc()).filter((L) => L.seller === meLow() && L.buyer).sort((a, b) => b.soldMs - a.soldMs).slice(0, 10);
       if (!mine.length) body.appendChild(el('p', 'od-auc-none', 'You have nothing listed.'));
       const g = el('div', 'od-auc-grid'); mine.forEach((L) => g.appendChild(aucCard(L))); body.appendChild(g);
-      if (sold.length) { body.appendChild(el('h4', 'od-auc-h', 'SOLD')); const ul = el('ul', 'od-auc-sold'); sold.forEach((L) => ul.appendChild(el('li', null, ((PETS()[L.type] || {}).name || 'Pet') + ' to ' + L.buyerName + ' for ' + fmt(L.price) + ' Robucks'))); body.appendChild(ul); }
+      if (sold.length) { body.appendChild(el('h4', 'od-auc-h', 'SOLD')); const ul = el('ul', 'od-auc-sold'); sold.forEach((L) => ul.appendChild(el('li', null, ((PETS()[L.type] || {}).name || 'Pet') + ' to ' + L.buyerName + ' for ' + short(L.price) + ' Robucks'))); body.appendChild(ul); }
     } else {
       const eq = window.equippedPetOf ? window.equippedPetOf(meName()) : null;
       const mineP = (window.petsOf ? window.petsOf(meName()) : []).filter((p) => !(eq && eq.id === p.id) && !window.odHasCancer(p) && !(window.odNoTrade && window.odNoTrade(p)));
@@ -26163,6 +26250,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const hash = (s) => { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; };
 
   /* ================= GADGETS + DOG POWERS ================= */
+  /* gadgets: tap your pet in battle (2 uses for that pet each battle). Dog Powers: always on. Pick 1 of each. */
   const GADGETS = {
     heal: { name: 'Bone Snack', icon: 'fa-bone', desc: 'Heals 40% of its health right away.' },
     dash: { name: 'Zoomies', icon: 'fa-forward', desc: 'Runs twice as fast for 3 seconds.' },
@@ -26171,7 +26259,14 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     leap: { name: 'Pounce', icon: 'fa-person-running', desc: 'Jumps forward and hits twice as hard for a moment.' },
     rage: { name: 'Angry Mode', icon: 'fa-fire', desc: 'Deals double damage for 4 seconds.' },
     magnet: { name: 'Treat Magnet', icon: 'fa-magnet', desc: 'Pulls close enemies in and slows them for 2 seconds.' },
-    decoy: { name: 'Decoy Pup', icon: 'fa-clone', desc: 'Makes a copy with 30% of its health and damage.' }
+    decoy: { name: 'Decoy Pup', icon: 'fa-clone', desc: 'Makes a copy with 30% of its health and damage.' },
+    spnow: { name: 'Super Charge', icon: 'fa-star', desc: 'Uses its Special right now, without waiting.' },
+    mag: { name: 'Extended Mag', icon: 'fa-gun', desc: 'Attacks twice as fast for 4 seconds.' },
+    stink: { name: 'Stink Cloud', icon: 'fa-cloud', desc: 'A smelly cloud: close enemies are slowed for 3 seconds and take damage.' },
+    bigheart: { name: 'Big Heart', icon: 'fa-heart', desc: 'Heals every one of your pets on the field 25%.' },
+    sling: { name: 'Sleigh Launch', icon: 'fa-sleigh', desc: 'Flies itself straight over to the enemy castle.' },
+    snowball: { name: 'Snowball Fight', icon: 'fa-snowflake', desc: 'Freezes every enemy in its lane for 2.5 seconds.' },
+    gift: { name: 'Present Drop', icon: 'fa-gift', desc: 'Drops presents that heal all your pets 30%.' }
   };
   const POWERS = {
     thick: { name: 'Thick Fur', icon: 'fa-shirt', desc: '+20% health.' },
@@ -26181,21 +26276,39 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     vamp: { name: 'Vampire Bite', icon: 'fa-droplet', desc: 'Heals 10% of the damage it deals.' },
     crit: { name: 'Lucky Collar', icon: 'fa-clover', desc: '15% chance to deal double damage.' },
     thorns: { name: 'Spiky Collar', icon: 'fa-certificate', desc: 'Enemies that hit it take 10% of that damage back.' },
-    survivor: { name: 'Last Woof', icon: 'fa-heart-pulse', desc: 'Survives a knockout once with 1 health.' }
+    survivor: { name: 'Last Woof', icon: 'fa-heart-pulse', desc: 'Survives a knockout once with 1 health.' },
+    range: { name: 'Long Barrel', icon: 'fa-crosshairs', desc: 'Its attack reaches 25% farther.' },
+    sprate: { name: 'Special Charger', icon: 'fa-bolt', desc: 'Its Special comes back 25% faster.' },
+    splash: { name: 'Bigger Boom', icon: 'fa-burst', desc: 'Its splash hits a 30% bigger area.' },
+    fastatk: { name: 'Fast Paws', icon: 'fa-hand-fist', desc: 'Attacks 15% faster.' },
+    healpow: { name: 'Warm Hug', icon: 'fa-hand-holding-heart', desc: 'Its healing heals 30% more.' }
   };
   window.OD_GADGETS = GADGETS; window.OD_POWERS = POWERS;
-  const GK = Object.keys(GADGETS), PK = Object.keys(POWERS);
   const GEAR_PRICE = { g: 100e6, p: 250e6 }, GEAR_LVL = { g: 7, p: 9 };
-  /* every kind of pet has its own 2 gadgets and 2 Dog Powers */
+  /* every kind of pet gets 2 gadgets and 2 Dog Powers that fit how it fights */
+  const GEAR_OF = {
+    momo: [['mag', 'dash'], ['range', 'sprate']], arf: [['rage', 'spnow'], ['range', 'crit']],
+    zack: [['stink', 'magnet'], ['splash', 'sprate']], lulu: [['stink', 'shield'], ['splash', 'thick']],
+    mrdog: [['spnow', 'decoy'], ['range', 'crit']], mrpuppy: [['bigheart', 'shield'], ['healpow', 'regen']],
+    verity: [['spnow', 'bark'], ['sprate', 'fastatk']], d96: [['spnow', 'rage'], ['splash', 'range']],
+    d97: [['rage', 'leap'], ['vamp', 'thick']], d98: [['spnow', 'dash'], ['crit', 'survivor']],
+    d99: [['bigheart', 'shield'], ['healpow', 'regen']], d100: [['spnow', 'magnet'], ['range', 'sharp']],
+    reindeer: [['sling', 'dash'], ['sprate', 'quick']], sigma: [['bark', 'spnow'], ['sprate', 'thorns']],
+    toes: [['leap', 'bark'], ['thick', 'thorns']], maple: [['spnow', 'magnet'], ['sprate', 'regen']],
+    kiwi: [['heal', 'rage'], ['vamp', 'thick']], leo: [['spnow', 'dash'], ['sprate', 'quick']],
+    trophydog: [['shield', 'decoy'], ['thick', 'survivor']], doglidays: [['snowball', 'gift'], ['splash', 'sprate']]
+  };
+  const MELEE_G = ['heal', 'dash', 'shield', 'rage', 'leap', 'decoy', 'spnow'], MELEE_P = ['thick', 'sharp', 'quick', 'regen', 'vamp', 'crit', 'thorns', 'survivor', 'fastatk'];
   function slotsOf(type) {
-    const h = hash('gear:' + type), g0 = h % GK.length, g1 = (g0 + 1 + (h >>> 5) % (GK.length - 1)) % GK.length;
-    const p0 = (h >>> 9) % PK.length, p1 = (p0 + 1 + (h >>> 13) % (PK.length - 1)) % PK.length;
-    return { g: [GK[g0], GK[g1]], p: [PK[p0], PK[p1]] };
+    const f = GEAR_OF[type]; if (f) return { g: f[0].slice(), p: f[1].slice() };
+    const h = hash('gear:' + type), g0 = h % MELEE_G.length, g1 = (g0 + 1 + (h >>> 5) % (MELEE_G.length - 1)) % MELEE_G.length;
+    const p0 = (h >>> 9) % MELEE_P.length, p1 = (p0 + 1 + (h >>> 13) % (MELEE_P.length - 1)) % MELEE_P.length;
+    return { g: [MELEE_G[g0], MELEE_G[g1]], p: [MELEE_P[p0], MELEE_P[p1]] };
   }
   window.odGearSlots = slotsOf;
 
   /* ================= the Doglidays ledger (worked out from saved events, same on every device) ================= */
-  const XK = { dvClaim: 1, dbOpen: 1, gearBuy: 1, cutEquip: 1, skinSel: 1 };
+  const XK = { dvClaim: 1, dbOpen: 1, gearBuy: 1, gearSel: 1, cutEquip: 1, skinSel: 1 };
   const BOX_RAR = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'prismatic', 'mythical'];
   let xc = { snap: null, val: null, pn: -1 };
   const xpend = [];
@@ -26203,20 +26316,22 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const snap = window.__liveSnap && window.__liveSnap('directMessages');
     if (snap && xc.snap === snap && xc.pn === xpend.length) return xc.val;
     const ev = [], ids = new Set();
-    const key = (x) => x.kind + '|' + (x.ms || 0) + '|' + low(x.sender) + '|' + (x.oid || x.day || x.petId || '') + '|' + (x.slot || x.cut || x.skin || '');
+    const key = (x) => x.kind + '|' + (x.ms || 0) + '|' + low(x.sender) + '|' + (x.oid || x.day || x.petId || '') + '|' + (x.slot || x.cut || x.skin || '') + '|' + (x.petType || '') + (x.g || '') + (x.p || '');
     const take = (x) => { if (!x || !XK[x.kind]) return; const k = key(x); if (ids.has(k)) return; ids.add(k); ev.push(x); };
     if (snap) (snap.kinded || snap).forEach((d) => { const x = d.data(); if (x && XK[x.kind]) take(x); });
     for (let i = xpend.length - 1; i >= 0; i--) { if (ids.has(key(xpend[i].x)) || Date.now() - xpend[i].at > 180000) xpend.splice(i, 1); else take(xpend[i].x); }
     ev.sort((a, b) => (a.ms || 0) - (b.ms || 0));
     const U = {}, reset = window.resetAt || {};
-    const u = (w) => U[w] || (U[w] = { days: new Set(), boxes: 0, opens: {}, gear: {}, cuts: new Set(), cut: '', momoSkin: false, skin: '', title: false, boxUsed: new Set() });
+    const u = (w) => U[w] || (U[w] = { days: new Set(), boxes: 0, opens: {}, gear: {}, gearT: {}, sel: {}, cuts: new Set(), cut: '', momoSkin: false, skin: '', title: false, boxUsed: new Set() });
     ev.forEach((x) => {
       const w = low(x.sender); if (!w) return; if (reset[w] && (x.ms || 0) < reset[w]) return;
       const s = u(w);
       if (x.kind === 'dvClaim') {
         const d = Math.floor(Number(x.day) || 0), j = jstDay(x.ms || 0);
         if (d < 8 || d > 25 || s.days.has(d) || j.y !== 2026 || j.m !== 12 || j.d !== d) return;
+        if ((d === 13 || d === 25) && !s.days.size) return;   /* the free dog days need at least 1 door opened before */
         s.days.add(d); if (d === 8) s.boxes++; if (d === 9) s.momoSkin = true;
+        if (d === 10) s.boxes += 3; if (d >= 14 && d <= 23) s.boxes++; if (d === 24) s.bing = true;
       } else if (x.kind === 'dbOpen') {
         if (!x.oid || s.opens[x.oid] || s.boxes <= 0 || BOX_RAR.indexOf(x.rar) < 0) return;
         s.boxes--; s.opens[x.oid] = { rar: x.rar, item: x.item || {}, ms: x.ms || 0 };
@@ -26225,7 +26340,11 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       } else if (x.kind === 'gearBuy') {
         const sl = String(x.slot || ''); if (!x.petId || !/^[gp][01]$/.test(sl)) return;
         if (x.src === 'box') { const o = s.opens[x.oid]; if (!o || o.rar !== 'uncommon' || s.boxUsed.has(x.oid)) return; s.boxUsed.add(x.oid); }
-        (s.gear[x.petId] = s.gear[x.petId] || new Set()).add(sl);
+        if (x.petType) (s.gearT[x.petType] = s.gearT[x.petType] || new Set()).add(sl);   /* new: gear belongs to the KIND of pet */
+        else (s.gear[x.petId] = s.gear[x.petId] || new Set()).add(sl);                   /* old saves: matched to the pet's kind when read */
+      } else if (x.kind === 'gearSel') {
+        if (!x.petType) return; const o = s.sel[x.petType] || (s.sel[x.petType] = {});
+        if (/^g[01]$/.test(x.g || '')) o.g = x.g; if (/^p[01]$/.test(x.p || '')) o.p = x.p;
       } else if (x.kind === 'cutEquip') { const c = String(x.cut || ''); if (!c || s.cuts.has(c)) s.cut = c; }
       else if (x.kind === 'skinSel') { if (s.momoSkin) s.skin = x.skin === 'xmas' ? 'xmas' : ''; }
     });
@@ -26233,16 +26352,26 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     xc = { snap: snap, val: val, pn: xpend.length };
     return val;
   }
-  const XEMPTY = { days: new Set(), boxes: 0, opens: {}, gear: {}, cuts: new Set(), cut: '', momoSkin: false, skin: '', title: false, boxUsed: new Set() };
+  const XEMPTY = { days: new Set(), boxes: 0, opens: {}, gear: {}, gearT: {}, sel: {}, cuts: new Set(), cut: '', momoSkin: false, skin: '', title: false, boxUsed: new Set() };
   const xOf = (name) => xledger().U[low(name)] || XEMPTY;
   const xMe = () => xOf(meName());
   window.odXmasOf = xOf;
   async function xsave(x) { x = Object.assign({ chatId: '__pet__', sender: meName(), ms: Date.now() }, x); xpend.push({ x: x, at: Date.now() }); xc.snap = null; await addDM(x); return x; }
-  /* the gear a pet owns (the owner of the pet bought it) */
+  /* gear belongs to a KIND of pet: buy it once and every one of your pets of that kind has it (even ones you get later) */
+  function ownedSlots(owner, type) {
+    const x = xOf(owner), out = new Set(x.gearT[type] || []), by = window.petsById || {};
+    Object.keys(x.gear).forEach((pid) => { const q = by[pid]; if (q && q.type === type) x.gear[pid].forEach((sl) => out.add(sl)); });
+    return out;
+  }
+  function chosenSlots(owner, type) {
+    const own = ownedSlots(owner, type), sel = xOf(owner).sel[type] || {};
+    const g = own.has(sel.g) ? sel.g : ['g0', 'g1'].find((k) => own.has(k)) || '', pw = own.has(sel.p) ? sel.p : ['p0', 'p1'].find((k) => own.has(k)) || '';
+    return { own: own, g: g, p: pw };
+  }
   window.odGearOf = (pid) => {
     const p = (window.petsById || {})[pid]; if (!p) return { gadgets: [], powers: [] };
-    const own = (xOf(p.owner).gear[pid]) || new Set(), sl = slotsOf(p.type);
-    return { gadgets: ['g0', 'g1'].filter((k) => own.has(k)).map((k) => sl.g[+k[1]]), powers: ['p0', 'p1'].filter((k) => own.has(k)).map((k) => sl.p[+k[1]]) };
+    const c = chosenSlots(p.owner, p.type), sl = slotsOf(p.type);
+    return { gadgets: c.g ? [sl.g[+c.g[1]]] : [], powers: c.p ? [sl.p[+c.p[1]]] : [] };
   };
 
   /* ================= Reindeer Dog can't be traded, sent or put on the Auction ================= */
@@ -26255,33 +26384,82 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     f.__od45 = 1; window.inActiveTrade = f;
   })();
 
-  /* ================= REINDEER DOG (Secret) art: an original cozy reindeer pup ================= */
+  /* ================= REINDEER DOG (Secret) art: Homo Momo's round body shape, in reindeer colours ================= */
   let rn = 0;
   function reindeerSvg(s) {
     const u = 'rd' + (++rn);
     return '<svg viewBox="0 0 120 120" width="' + s + '" height="' + s + '" xmlns="http://www.w3.org/2000/svg"><defs>'
-      + '<radialGradient id="' + u + 'n" cx="40%" cy="35%" r="60%"><stop offset="0" stop-color="#fecaca"/><stop offset=".4" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></radialGradient>'
-      + '<radialGradient id="' + u + 'g" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#ef4444" stop-opacity="0"/><stop offset=".8" stop-color="#22c55e" stop-opacity=".45"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>'
-      + '<linearGradient id="' + u + 'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08457"/><stop offset="1" stop-color="#8a5a35"/></linearGradient></defs>'
-      + '<ellipse cx="60" cy="112" rx="34" ry="5" fill="rgba(0,0,0,.3)"/><circle cx="60" cy="62" r="56" fill="url(#' + u + 'g)"/>'
-      /* antlers: plain brown, with a little holly and a string of lights */
-      + '<g fill="none" stroke="#5b3416" stroke-width="6" stroke-linecap="round"><path d="M40 34 Q30 18 34 4 M33 20 Q22 16 18 6 M36 12 Q42 6 46 2"/><path d="M80 34 Q90 18 86 4 M87 20 Q98 16 102 6 M84 12 Q78 6 74 2"/></g>'
-      + '<path d="M28 14 Q50 26 64 10 Q78 24 94 12" fill="none" stroke="#14532d" stroke-width="1.5"/><circle cx="34" cy="16" r="3" fill="#facc15"/><circle cx="48" cy="20" r="3" fill="#3b82f6"/><circle cx="72" cy="17" r="3" fill="#ef4444"/><circle cx="88" cy="14" r="3" fill="#22c55e"/>'
-      + '<g><path d="M90 30 l7 -3 l-2 6 l6 2 l-7 3 l1 -6 z" fill="#16a34a" stroke="#14532d" stroke-width="1"/><circle cx="92" cy="34" r="2.6" fill="#dc2626"/><circle cx="96" cy="33" r="2.6" fill="#dc2626"/></g>'
-      /* ears */
-      + '<path d="M26 44 Q10 40 12 30 Q26 30 36 42 Z" fill="#a16207" stroke="#0b1220" stroke-width="3" stroke-linejoin="round"/><path d="M94 44 Q110 40 108 30 Q94 30 84 42 Z" fill="#a16207" stroke="#0b1220" stroke-width="3" stroke-linejoin="round"/>'
-      /* head */
-      + '<path d="M30 46 Q30 26 60 26 Q90 26 90 46 L92 72 Q92 98 60 100 Q28 98 28 72 Z" fill="url(#' + u + 'f)" stroke="#0b1220" stroke-width="3.5"/>'
-      + '<path d="M42 70 Q60 64 78 70 Q82 92 60 94 Q38 92 42 70 Z" fill="#f5deb3" stroke="#0b1220" stroke-width="2.5"/>'
-      + '<ellipse cx="46" cy="54" rx="6" ry="7" fill="#0b1220"/><ellipse cx="74" cy="54" rx="6" ry="7" fill="#0b1220"/><circle cx="48" cy="51" r="2.2" fill="#fff"/><circle cx="76" cy="51" r="2.2" fill="#fff"/>'
-      + '<path d="M38 44 Q46 40 52 44 M68 44 Q74 40 82 44" stroke="#3f2410" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
-      + '<ellipse cx="60" cy="74" rx="11" ry="9" fill="url(#' + u + 'n)" stroke="#0b1220" stroke-width="2.5" class="od-rd-nose"/><ellipse cx="56" cy="71" rx="3.5" ry="2.2" fill="#fff" opacity=".8"/>'
-      + '<path d="M50 86 Q60 94 70 86" stroke="#0b1220" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
-      /* scarf with a golden bell */
-      + '<path d="M30 92 Q60 108 90 92 L92 102 Q60 118 28 102 Z" fill="#16a34a" stroke="#0b1220" stroke-width="3"/><path d="M38 97 L42 106 M50 100 L53 110 M62 101 L64 111 M74 99 L76 108 M84 95 L86 104" stroke="#fff" stroke-width="3"/>'
-      + '<circle cx="60" cy="108" r="6" fill="#facc15" stroke="#0b1220" stroke-width="2.5"/><path d="M57 108 h6" stroke="#0b1220" stroke-width="2"/>'
-      + '<g fill="#fff"><circle cx="14" cy="60" r="2"/><circle cx="108" cy="70" r="2.4"/><circle cx="20" cy="96" r="1.6"/><circle cx="104" cy="98" r="1.8"/></g></svg>';
+      + '<radialGradient id="' + u + 'f" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#e7b98a"/><stop offset=".45" stop-color="#b07444"/><stop offset="1" stop-color="#5c3417"/></radialGradient>'
+      + '<radialGradient id="' + u + 'n" cx="38%" cy="35%" r="65%"><stop offset="0" stop-color="#fecaca"/><stop offset=".45" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></radialGradient>'
+      + '<radialGradient id="' + u + 'a" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#ef4444" stop-opacity="0"/><stop offset=".82" stop-color="#facc15" stop-opacity=".35"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient></defs>'
+      + '<circle cx="60" cy="62" r="56" fill="url(#' + u + 'a)"/>'
+      + '<ellipse cx="60" cy="110" rx="32" ry="5.5" fill="rgba(0,0,0,.28)"/>'
+      /* little fluffy tail */
+      + '<circle cx="90" cy="80" r="7" fill="#f5e6d3"/>'
+      /* body, belly and feet (same shape as Homo Momo) */
+      + '<ellipse cx="60" cy="88" rx="29" ry="21" fill="url(#' + u + 'f)"/><ellipse cx="60" cy="92" rx="15" ry="13" fill="#f5e6d3"/>'
+      + '<ellipse cx="46" cy="105" rx="9" ry="5.5" fill="#3f2410"/><ellipse cx="74" cy="105" rx="9" ry="5.5" fill="#3f2410"/>'
+      /* antlers */
+      + '<g fill="none" stroke="#7c4a1e" stroke-width="5" stroke-linecap="round"><path d="M44 30 Q36 18 38 6 M39 16 Q30 14 26 6"/><path d="M76 30 Q84 18 82 6 M81 16 Q90 14 94 6"/></g>'
+      + '<g fill="none" stroke="#a16a35" stroke-width="2" stroke-linecap="round"><path d="M44 29 Q37 18 39 8"/><path d="M76 29 Q83 18 81 8"/></g>'
+      /* floppy ears */
+      + '<path d="M33 31 C20 34 17 46 26 50 C34 48 40 40 42 34 Z" fill="#7c4a1e"/><path d="M87 31 C100 34 103 46 94 50 C86 48 80 40 78 34 Z" fill="#7c4a1e"/>'
+      + '<path d="M32 36 C26 39 25 44 28 46 C32 44 35 40 37 37 Z" fill="#e7b98a"/><path d="M88 36 C94 39 95 44 92 46 C88 44 85 40 83 37 Z" fill="#e7b98a"/>'
+      /* head + muzzle */
+      + '<circle cx="60" cy="50" r="27" fill="url(#' + u + 'f)"/><ellipse cx="60" cy="61" rx="15" ry="11" fill="#f5e6d3"/>'
+      /* eyes */
+      + '<ellipse cx="49" cy="47" rx="4.6" ry="5.4" fill="#1c1006"/><ellipse cx="71" cy="47" rx="4.6" ry="5.4" fill="#1c1006"/><circle cx="50.6" cy="45" r="1.8" fill="#fff"/><circle cx="72.6" cy="45" r="1.8" fill="#fff"/>'
+      + '<ellipse cx="42" cy="56" rx="4" ry="2.4" fill="#f87171" opacity=".55"/><ellipse cx="78" cy="56" rx="4" ry="2.4" fill="#f87171" opacity=".55"/>'
+      /* the shiny red nose (it softly glows) */
+      + '<circle cx="60" cy="56" r="9" fill="#ef4444" opacity=".25"><animate attributeName="opacity" values=".15;.45;.15" dur="1.6s" repeatCount="indefinite"/></circle>'
+      + '<ellipse cx="60" cy="56" rx="6" ry="4.8" fill="url(#' + u + 'n)"/><ellipse cx="58" cy="54.4" rx="2" ry="1.2" fill="#fff" opacity=".85"/>'
+      + '<path d="M54 64 q6 5 12 0" stroke="#3f2410" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+      /* green collar with a golden bell */
+      + '<path d="M38 72 Q60 80 82 72 L82 77 Q60 86 38 77 Z" fill="#16a34a"/><circle cx="60" cy="82" r="4.6" fill="#facc15"/><path d="M57.5 82 h5" stroke="#78350f" stroke-width="1.6"/>'
+      + '<g fill="#fff"><circle cx="14" cy="30" r="1.8"/><circle cx="106" cy="26" r="2"/><circle cx="12" cy="88" r="1.5"/><circle cx="108" cy="92" r="1.7"/></g></svg>';
   }
+  /* ================= DOGLIDAYS DOG (Exotic): a living Christmas tree pup ================= */
+  let dn = 0;
+  function doglidaysSvg(s) {
+    const u = 'dg' + (++dn), lit = (cx, cy, c, d) => '<circle cx="' + cx + '" cy="' + cy + '" r="2.6" fill="' + c + '"><animate attributeName="opacity" values="1;.35;1" dur="' + d + 's" repeatCount="indefinite"/></circle>';
+    return '<svg viewBox="0 0 120 120" width="' + s + '" height="' + s + '" xmlns="http://www.w3.org/2000/svg"><defs>'
+      + '<linearGradient id="' + u + 't" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset=".55" stop-color="#16a34a"/><stop offset="1" stop-color="#14532d"/></linearGradient>'
+      + '<radialGradient id="' + u + 'a" cx="50%" cy="50%" r="50%"><stop offset=".5" stop-color="#fde047" stop-opacity="0"/><stop offset=".82" stop-color="#fde047" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>'
+      + '<radialGradient id="' + u + 's" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/></radialGradient></defs>'
+      + '<circle cx="60" cy="62" r="56" fill="url(#' + u + 'a)"/>'
+      /* snowy ground and presents */
+      + '<ellipse cx="60" cy="110" rx="44" ry="7" fill="#f1f5f9"/><ellipse cx="60" cy="108" rx="36" ry="4" fill="#fff"/>'
+      + '<rect x="18" y="96" width="14" height="12" rx="2" fill="#dc2626"/><rect x="23.5" y="96" width="3" height="12" fill="#fde047"/><rect x="90" y="98" width="13" height="10" rx="2" fill="#2563eb"/><rect x="95" y="98" width="3" height="10" fill="#f1f5f9"/>'
+      /* trunk-legs */
+      + '<rect x="45" y="98" width="10" height="10" rx="4" fill="#7c4a1e"/><rect x="65" y="98" width="10" height="10" rx="4" fill="#7c4a1e"/>'
+      /* tree body: three soft tiers */
+      + '<path d="M60 52 L96 100 Q60 108 24 100 Z" fill="url(#' + u + 't)"/>'
+      + '<path d="M60 40 L88 80 Q60 88 32 80 Z" fill="url(#' + u + 't)"/>'
+      + '<path d="M26 99 Q60 107 94 99" stroke="#f8fafc" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M34 79 Q60 86 86 79" stroke="#f8fafc" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+      /* tinsel */
+      + '<path d="M36 90 Q60 82 86 94" stroke="#fde047" stroke-width="1.8" fill="none" stroke-dasharray="3 2"/><path d="M40 72 Q60 66 80 74" stroke="#fde047" stroke-width="1.6" fill="none" stroke-dasharray="3 2"/>'
+      /* ornaments */
+      + '<circle cx="44" cy="94" r="4" fill="#ef4444"/><circle cx="74" cy="92" r="4" fill="#3b82f6"/><circle cx="60" cy="98" r="3.6" fill="#a855f7"/><circle cx="50" cy="76" r="3.4" fill="#f59e0b"/><circle cx="72" cy="74" r="3.4" fill="#ef4444"/>'
+      + '<g fill="#fff" opacity=".7"><circle cx="42.8" cy="92.6" r="1.2"/><circle cx="72.8" cy="90.6" r="1.2"/><circle cx="48.8" cy="74.8" r="1"/><circle cx="70.8" cy="72.8" r="1"/></g>'
+      /* branch ears */
+      + '<path d="M38 26 L22 40 L36 40 L24 52 L42 46 Z" fill="#15803d"/><path d="M82 26 L98 40 L84 40 L96 52 L78 46 Z" fill="#15803d"/>'
+      + '<path d="M26 39 L35 39 M27 50 L40 45" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/><path d="M94 39 L85 39 M93 50 L80 45" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>'
+      /* head: the top of the tree */
+      + '<circle cx="60" cy="40" r="22" fill="url(#' + u + 't)"/><path d="M42 30 Q60 18 78 30" stroke="#f8fafc" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      + '<ellipse cx="60" cy="49" rx="12" ry="8.5" fill="#dcfce7"/>'
+      + '<ellipse cx="51" cy="38" rx="4" ry="4.8" fill="#052e16"/><ellipse cx="69" cy="38" rx="4" ry="4.8" fill="#052e16"/><circle cx="52.4" cy="36.2" r="1.6" fill="#fff"/><circle cx="70.4" cy="36.2" r="1.6" fill="#fff"/>'
+      + '<ellipse cx="60" cy="45.5" rx="4.4" ry="3.2" fill="#7f1d1d"/><path d="M55 51 q5 4 10 0" stroke="#052e16" stroke-width="2" fill="none" stroke-linecap="round"/>'
+      + '<ellipse cx="45" cy="45" rx="3.2" ry="2" fill="#f87171" opacity=".55"/><ellipse cx="75" cy="45" rx="3.2" ry="2" fill="#f87171" opacity=".55"/>'
+      /* string of twinkling lights */
+      + '<path d="M30 62 Q60 56 90 64" stroke="#14532d" stroke-width="1" fill="none"/><path d="M28 86 Q60 78 92 88" stroke="#14532d" stroke-width="1" fill="none"/>'
+      + lit(34, 61.5, '#facc15', 1.1) + lit(48, 58.8, '#ef4444', 1.4) + lit(62, 58, '#38bdf8', 0.9) + lit(76, 60, '#22c55e', 1.3) + lit(88, 63.2, '#f472b6', 1.0)
+      + lit(32, 85.2, '#38bdf8', 1.2) + lit(46, 81.6, '#facc15', 0.8) + lit(60, 80.6, '#ef4444', 1.5) + lit(74, 82.4, '#22c55e', 1.0) + lit(88, 86.6, '#facc15', 1.3)
+      /* the big star on top */
+      + '<g transform="translate(60 14)"><circle r="12" fill="#fde047" opacity=".3"><animate attributeName="r" values="9;14;9" dur="2s" repeatCount="indefinite"/></circle><path d="M0 -11 L3 -3.5 L11 -3.5 L4.6 1.6 L7 9.5 L0 4.8 L-7 9.5 L-4.6 1.6 L-11 -3.5 L-3 -3.5 Z" fill="url(#' + u + 's)"/></g>'
+      /* falling snow */
+      + '<g fill="#fff"><circle cx="12" cy="20" r="1.8"><animate attributeName="cy" values="10;100" dur="5s" repeatCount="indefinite"/></circle><circle cx="106" cy="30" r="1.6"><animate attributeName="cy" values="8;100" dur="6.5s" repeatCount="indefinite"/></circle><circle cx="20" cy="60" r="1.3"><animate attributeName="cy" values="20;104" dur="4.4s" repeatCount="indefinite"/></circle><circle cx="100" cy="70" r="1.5"><animate attributeName="cy" values="30;104" dur="5.6s" repeatCount="indefinite"/></circle></g></svg>';
+  }
+  window.odDoglidaysSvg = doglidaysSvg;
   /* the Christmas candy cane profile picture (shown as your profile picture while Reindeer Dog is equipped) */
   const CANE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><radialGradient id="cb" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#166534"/><stop offset="1" stop-color="#052e16"/></radialGradient><clipPath id="cc"><path d="M86 176 V74 A30 30 0 0 1 146 74 V86 H124 V74 A8 8 0 0 0 108 74 V176 Z"/></clipPath></defs>'
     + '<rect width="200" height="200" fill="url(#cb)"/><g fill="#fff" opacity=".85"><circle cx="24" cy="30" r="3"/><circle cx="170" cy="40" r="2.5"/><circle cx="40" cy="150" r="2"/><circle cx="176" cy="150" r="3"/><circle cx="60" cy="70" r="1.6"/><circle cx="150" cy="120" r="1.8"/></g>'
@@ -26313,6 +26491,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const prev = window.petSvg; baseSvg = prev;
     const next = function (type, size) {
       if (type === 'reindeer') return reindeerSvg(size || 120);
+      if (type === 'doglidays') return doglidaysSvg(size || 120);
       if (type === 'momo' && meLow() && xMe().skin === 'xmas') return momoXmas(prev.apply(this, arguments), size || 120);
       return prev.apply(this, arguments);
     };
@@ -26327,6 +26506,17 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       for (let i = 0; i < 14; i++) { const f = el('i', i % 3 ? 'flake' : 'cane'); f.style.left = (Math.random() * 100) + '%'; f.style.animationDelay = (Math.random() * 0.7) + 's'; f.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px'); f.style.setProperty('--rt', (Math.random() * 400 - 200) + 'deg'); box.appendChild(f); }
       const lights = el('span', 'od-rdlights'); for (let i = 0; i < 10; i++) { const l = el('b'); l.className = 'c' + (i % 4); l.style.animationDelay = (i * 0.12) + 's'; lights.appendChild(l); }
       box.appendChild(lights); b.appendChild(box); setTimeout(() => box.remove(), 2800);
+    } catch (e) {}
+  };
+
+  /* ================= Doglidays Dog chat: a flurry of real snowflakes and a string of lights ================= */
+  window.odDoglidaysFx = function (m) {
+    try {
+      const b = m.closest('.fx-msg') || m; if (!b || b.__dfx) return; b.__dfx = 1;
+      const box = el('span', 'od-dgfx'); box.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 16; i++) { const f = el('i', i % 4 ? 'sf' : 'sf big'); f.style.left = (Math.random() * 100) + '%'; f.style.animationDelay = (Math.random() * 0.9) + 's'; f.style.setProperty('--dx', (Math.random() * 70 - 35) + 'px'); f.style.setProperty('--rt', (Math.random() * 360 - 180) + 'deg'); box.appendChild(f); }
+      const lights = el('span', 'od-rdlights'); for (let i = 0; i < 10; i++) { const l = el('b'); l.className = 'c' + ((i + 2) % 4); l.style.animationDelay = (i * 0.12) + 's'; lights.appendChild(l); }
+      box.appendChild(lights); b.appendChild(box); setTimeout(() => box.remove(), 3000);
     } catch (e) {}
   };
 
@@ -26474,7 +26664,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       else if (rar === 'legendary') { const have = xMe().cuts, left = Object.keys(CUTS).filter((k) => !have.has(k)); item = { cut: rnd(left.length ? left : Object.keys(CUTS)) }; }
       else if (rar === 'prismatic') item = { title: 1 };
       else if (rar === 'uncommon') {
-        const opts = []; myPets().forEach((p) => { const own = xMe().gear[p.id] || new Set(); ['g0', 'g1', 'p0', 'p1'].forEach((sl) => { if (!own.has(sl)) opts.push({ p: p, sl: sl }); }); });
+        const opts = [], seen = new Set(); myPets().forEach((p) => { if (seen.has(p.type)) return; seen.add(p.type); const own = ownedSlots(meName(), p.type); ['g0', 'g1', 'p0', 'p1'].forEach((sl) => { if (!own.has(sl)) opts.push({ p: p, sl: sl }); }); });
         if (opts.length) { const o = rnd(opts), sl = slotsOf(o.p.type), k = o.sl[0] === 'g' ? sl.g[+o.sl[1]] : sl.p[+o.sl[1]]; item = { gear: 1, petId: o.p.id, petType: o.p.type, slot: o.sl, key: k }; }
         else item = { pp: 5000 };
       } else if (rar === 'epic') {
@@ -26484,7 +26674,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       }
       await xsave({ kind: 'dbOpen', oid: oid, rar: rar, item: item });
       if (item.pet) await givePet(item.pet, item.traits, 'doglidays');
-      if (item.gear) await xsave({ kind: 'gearBuy', petId: item.petId, slot: item.slot, src: 'box', oid: oid });
+      if (item.gear) await xsave({ kind: 'gearBuy', petId: item.petId, petType: item.petType, slot: item.slot, src: 'box', oid: oid });
       if (item.food || item.pp) await window.odGrant({ food: item.food || 0, pp: item.pp || 0 }, 'doglidays');
       if (item.max && window.odSaveEvent) await window.odSaveEvent({ kind: 'petMax', petId: item.max, oid: oid, src: 'doglidays' });
     } catch (e) { boxBusy = false; return toast('Could not open the box: ' + e.message); }
@@ -26520,6 +26710,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   (function addTitle() {
     if (!window.OD_TITLES) return setTimeout(addTitle, 500);
     window.OD_TITLES.doglidays = { name: 'Christmas Doglidays', html: '<span class="od-ttl od-ttl-xmas" data-noi18n>Christmas Doglidays</span>', has: (n) => xOf(n).title };
+    window.OD_TITLES.bingchilling = { name: 'Bing Chilling', html: '<span class="od-ttl od-ttl-bing" data-noi18n>Bing Chilling</span>', has: (n) => !!xOf(n).bing };
   })();
 
   /* ================= DOGVENT CALENDAR (Dec 8 to Dec 25, one door a day, need 25 trophies) ================= */
@@ -26530,10 +26721,15 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   function dvReward(d) {
     if (d === 8) return { icon: 'fa-gift', text: 'Doglidays Box' };
     if (d === 9) return { icon: 'fa-wand-magic-sparkles', text: 'Homo Momo Christmas skin' };
-    if (d === 10) return { icon: 'fa-coins', text: '5,000 Credits' };
+    if (d === 10) return { icon: 'fa-gifts', text: '3 Doglidays Boxes' };
+    if (d === 11) return { icon: 'fa-coins', text: '5,000 Credits' };
+    if (d === 12) return { icon: 'fa-egg', text: '10 Executive Eggs (no curse)' };
+    if (d === 13) return { icon: 'fa-tree', text: 'Doglidays Dog (Exotic)' };
+    if (d === 24) return { icon: 'fa-snowflake', text: 'Title: Bing Chilling' };
     if (d === 25) return { icon: 'fa-star', text: 'Reindeer Dog (Secret)' };
-    return { icon: 'fa-sack-dollar', text: '10M Robucks' };
+    return { icon: 'fa-box-open', text: 'Cosmetics Egg, 1,000 Power Points, 50 of each egg, Doglidays Box' };
   }
+  const NEEDS_EARLIER = { 13: 1, 25: 1 };
   let dvBusy = false;
   async function claimDay(d) {
     if (dvBusy) return; dvBusy = true;
@@ -26544,12 +26740,32 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const tro = (window.odLedger ? window.odLedger().troph : 0) || 0;
       if (tro < DV_TROPHIES) throw new Error('You need at least ' + DV_TROPHIES + ' trophies to open the calendar (you have ' + tro + '). Win some battles!');
       if (xMe().days.has(d)) throw new Error('You already opened this door.');
+      if (NEEDS_EARLIER[d] && !xMe().days.size) throw new Error('To open this door you need to have opened at least 1 door on an earlier day.');
       await xsave({ kind: 'dvClaim', day: d });
       if (d === 8) { dvBusy = false; paintAll(); const nd = el('div', 'od-big-ico'); nd.innerHTML = BOX_SVG(180); await bigReward({ top: 'Dogvent Day 8', name: 'Doglidays Box', rarity: 'Christmas', color: '#ef4444', node: nd, sub: 'Open it now or later from Inventory.' }); return openBox(); }
       if (d === 9) {
         if (!myPets().some((p) => p.type === 'momo') && !(window.petsOf ? window.petsOf(meName()) : []).some((p) => p.type === 'momo')) await givePet('momo', [], 'dogvent');
         paintAll(); await bigReward({ top: 'Dogvent Day 9', name: 'Homo Momo Christmas skin', rarity: 'Skin', color: '#22c55e', node: (() => { const n = el('div'); n.innerHTML = momoXmas(baseSvg ? baseSvg('momo', 200) : '', 200); return n; })(), sub: 'Pick it on any Homo Momo\'s pet screen. It changes all of your Homo Momos.' });
-      } else if (d === 10) { await window.odGrant({ cred: 5000 }, 'dogvent'); const nd = el('div', 'od-big-ico'); nd.innerHTML = '<i class="fa-solid fa-coins"></i>'; await bigReward({ top: 'Dogvent Day 10', name: '5,000 Credits', rarity: 'Christmas', color: '#facc15', node: nd, big: false }); }
+      } else if (d === 10) { dvBusy = false; paintAll(); const nd = el('div', 'od-big-ico'); nd.innerHTML = BOX_SVG(180); await bigReward({ top: 'Dogvent Day 10', name: '3 Doglidays Boxes', rarity: 'Christmas', color: '#ef4444', node: nd, sub: 'Open them now or later from Inventory.' }); return openBox(); }
+      else if (d === 11) { await window.odGrant({ cred: 5000 }, 'dogvent'); const nd = el('div', 'od-big-ico'); nd.innerHTML = '<i class="fa-solid fa-coins"></i>'; await bigReward({ top: 'Dogvent Day 11', name: '5,000 Credits', rarity: 'Christmas', color: '#facc15', node: nd, big: false }); }
+      else if (d === 12) { const nd = el('div', 'od-big-ico'); nd.innerHTML = '<i class="fa-solid fa-egg"></i>'; await bigReward({ top: 'Dogvent Day 12', name: '10 Executive Eggs', rarity: 'Christmas', color: '#a855f7', node: nd, sub: 'These ones can never be cursed. Hatching them now!', big: false }); if (window.odOpenPrizeEggs) await window.odOpenPrizeEggs('exec', 10); }
+      else if (d === 13) { await givePet('doglidays', [], 'dogvent'); await bigReward({ top: 'Dogvent Day 13', name: 'Doglidays Dog', rarity: 'Exotic', color: '#22c55e', node: petNode('doglidays', [], 240), sub: '2M Robucks per hour. Ornament Bombs and a Christmas Star Storm in battle. Snowflakes when you chat!' }); }
+      else if (d >= 14 && d <= 23) {
+        await window.odGrant({ cosmo: 1, pp: 1000 }, 'dogvent');
+        const kinds = window.odEggKinds ? window.odEggKinds() : [], pets = [], now = Date.now();
+        kinds.forEach((_, i) => { for (let k = 0; k < 50; k++) { const t = window.odRollEggOf(i); if (t) { const pt = { id: newId() + Math.random().toString(36).slice(2, 5), type: t }; const ev = window.odRollEventTraits ? window.odRollEventTraits() : []; if (ev.length) pt.traits = ev; pets.push(pt); } } });
+        if (pets.length) {
+          await addDM({ kind: 'petGet', chatId: '__pet__', sender: meName(), pets: pets, source: 'dogvent', ms: now });
+          pets.forEach((pt) => { window.petsById[pt.id] = { id: pt.id, type: pt.type, owner: meLow(), got: now, born: now, traits: pt.traits || [] }; });
+          try { if (window.odApplyHunger) window.odApplyHunger(); } catch (e) {}
+        }
+        const best = pets.map((pt) => PETS()[pt.type]).filter((q) => q && ['Mythical', 'Exotic', 'Secret', 'Legendary'].indexOf(q.rarity) >= 0).map((q) => q.name);
+        const nd = el('div', 'od-big-ico'); nd.innerHTML = BOX_SVG(170);
+        dvBusy = false; paintAll();
+        await bigReward({ top: 'Dogvent Day ' + d, name: 'Christmas Bundle', rarity: 'Christmas', color: '#ef4444', node: nd, sub: '1 Cosmetics Egg, 1,000 Power Points, ' + pets.length + ' pets from ' + kinds.length * 50 + ' eggs' + (best.length ? ' (best: ' + Array.from(new Set(best)).slice(0, 4).join(', ') + ')' : '') + ' and a Doglidays Box.' });
+        return openBox();
+      }
+      else if (d === 24) { if (typeof refreshBadges === 'function') try { refreshBadges(); } catch (e) {} const nd = el('div', 'od-big-ico'); nd.innerHTML = '<span class="od-ttl od-ttl-bing" data-noi18n>Bing Chilling</span>'; await bigReward({ top: 'Dogvent Day 24', name: 'Title: Bing Chilling', rarity: 'Title', color: '#7dd3fc', node: nd, sub: 'Pick it in Edit Profile to show it under your name.', big: false }); }
       else if (d === 25) { await givePet('reindeer', [], 'dogvent'); await bigReward({ top: 'Merry Christmas!', name: 'Reindeer Dog', rarity: 'Secret', color: '#ef4444', node: petNode('reindeer', [], 240), sub: '15M Robucks per hour. Candy Cane Boomerangs and flying pets in battle!' }); }
       else { await giveRobucks(10e6, 'Dogvent Calendar day ' + d); const nd = el('div', 'od-big-ico'); nd.innerHTML = '<i class="fa-solid fa-sack-dollar"></i>'; await bigReward({ top: 'Dogvent Day ' + d, name: '10,000,000 Robucks', rarity: 'Christmas', color: '#22c55e', node: nd, big: false }); }
     } catch (e) { toast(e.message); }
@@ -26577,6 +26793,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const c = el('div', 'od-dv-door' + (got ? ' got' : missed ? ' missed' : now ? ' now' : ' fut') + (d === 25 ? ' big' : ''));
       c.innerHTML = '<b class="od-dv-n">' + d + '</b><span class="od-dv-ic"><i class="fa-solid ' + (got ? 'fa-check' : missed ? 'fa-xmark' : fut ? 'fa-lock' : rw.icon) + '"></i></span><small></small>';
       c.querySelector('small').textContent = got ? 'Opened: ' + rw.text : missed ? 'Missed' : fut ? 'December ' + d : rw.text;
+      if (!got && !missed && NEEDS_EARLIER[d]) c.querySelector('small').textContent += ' (open 1 earlier door first)';
       if (now) { const b = el('button', 'od-dv-open', 'Open'); b.type = 'button'; b.onclick = () => claimDay(d); c.appendChild(b); }
       g.appendChild(c);
     }
@@ -26636,54 +26853,124 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* ================= pet screen: Gadgets + Dog Powers, the Christmas skin, and a 3D pet you can spin ================= */
   let gearBusy = false;
   async function buyGear(p, slot) {
-    if (gearBusy) return; gearBusy = true;
+    if (gearBusy) return false; gearBusy = true; let ok = false;
     try {
       const kind = slot[0], need = GEAR_LVL[kind], price = GEAR_PRICE[kind], lvl = window.odPowerOf ? window.odPowerOf(p.id) : 1;
       if (lvl < need) throw new Error('This pet needs power ' + need + ' first (it is power ' + lvl + ').');
-      if ((xMe().gear[p.id] || new Set()).has(slot)) throw new Error('You already have it.');
+      if (ownedSlots(meName(), p.type).has(slot)) throw new Error('You already have it.');
       const bal = await getFreshBalance();
-      if (bal < price) throw new Error('You need ' + fmt(price) + ' Robucks (you have ' + fmt(bal) + ').');
+      if (bal < price) throw new Error('You need ' + short(price) + ' Robucks (you have ' + short(bal) + ').');
       const sl = slotsOf(p.type), D = (kind === 'g' ? GADGETS[sl.g[+slot[1]]] : POWERS[sl.p[+slot[1]]]) || {};
       await persistBalance(bal - price, { t: 'Purchase', d: (kind === 'g' ? 'Gadget ' : 'Dog Power ') + D.name + ' for ' + ((PETS()[p.type] || {}).name || 'a pet'), spent: price });
-      await xsave({ kind: 'gearBuy', petId: p.id, slot: slot, src: 'buy' });
-      toast('You got ' + D.name + '!');
+      await xsave({ kind: 'gearBuy', petId: p.id, petType: p.type, slot: slot, src: 'buy' });
+      await xsave(kind === 'g' ? { kind: 'gearSel', petType: p.type, g: slot } : { kind: 'gearSel', petType: p.type, p: slot });
+      toast('You got ' + D.name + '! All your ' + ((PETS()[p.type] || {}).name || 'pets of this kind') + ' have it now.');
+      ok = true;
     } catch (e) { toast(e.message); }
     gearBusy = false;
     try { call('odRepaintDetail'); } catch (e) {}
+    return ok;
+  }
+  async function selectGear(p, slot) {
+    await xsave(slot[0] === 'g' ? { kind: 'gearSel', petType: p.type, g: slot } : { kind: 'gearSel', petType: p.type, p: slot });
+    try { call('odRepaintDetail'); } catch (e) {}
+  }
+  /* the slot shapes: gadgets are green gems, Dog Powers are gold badges (original drawings) */
+  function gearShape(kind, icon, state) {
+    const w = el('span', 'od-gs ' + (kind === 'g' ? 'gem' : 'badge') + ' ' + state);
+    w.innerHTML = (kind === 'g'
+      ? '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 3 L57 30 L30 57 L3 30 Z" class="o"/><path d="M30 9 L51 30 L30 51 L9 30 Z" class="f"/><path d="M30 9 L51 30 L30 30 Z" class="h"/></svg>'
+      : '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 2 L37 9 L47 8 L49 18 L57 24 L53 33 L56 43 L47 47 L42 56 L32 53 L23 57 L18 48 L8 45 L9 35 L3 27 L10 20 L11 10 L21 9 Z" class="o"/><circle cx="30" cy="30" r="19" class="f"/><path d="M14 26 A17 17 0 0 1 46 22 L30 30 Z" class="h"/></svg>')
+      + (state === 'empty' ? '<b class="od-gs-plus">+</b>' : '<i class="fa-solid ' + icon + '"></i>');
+    return w;
+  }
+  function gearPopup(p, kind, mine) {
+    document.querySelectorAll('.od-gpop').forEach((x) => x.remove());
+    const sl = slotsOf(p.type), DEF = kind === 'g' ? GADGETS : POWERS, keys = kind === 'g' ? sl.g : sl.p, c = chosenSlots(p.owner, p.type), lvl = window.odPowerOf ? window.odPowerOf(p.id) : 1;
+    const m = el('div', 'od-gpop'), box = el('div', 'od-gpop-box ' + (kind === 'g' ? 'g' : 'p'));
+    box.innerHTML = '<button type="button" class="od-gpop-x" aria-label="Close" data-odx="1"><i class="fa-solid fa-xmark"></i></button><h3></h3><p class="od-gpop-sub"></p><div class="od-gpop-row"></div>';
+    box.querySelector('h3').textContent = kind === 'g' ? 'GADGET' : 'DOG POWER';
+    box.querySelector('.od-gpop-sub').textContent = (kind === 'g' ? 'Tap your pet in battle to use it. 2 uses for each pet, every battle.' : 'Always on in battle.') + ' Pick 1. Works for every ' + ((PETS()[p.type] || {}).name || 'pet of this kind') + ' you have.';
+    const row = box.querySelector('.od-gpop-row');
+    keys.forEach((gk, i) => {
+      const slot = kind + i, D = DEF[gk], has = c.own.has(slot), on = (kind === 'g' ? c.g : c.p) === slot;
+      const card = el('div', 'od-gpop-c' + (on ? ' on' : '') + (has ? '' : ' locked'));
+      card.appendChild(gearShape(kind, D.icon, has ? (on ? 'sel' : 'own') : 'locked'));
+      const nm = el('b', 'od-gpop-n', D.name), ds = el('p', 'od-gpop-d', D.desc); card.appendChild(nm); card.appendChild(ds);
+      if (on) card.appendChild(el('em', 'od-gpop-selected', 'SELECTED'));
+      else if (has && mine) { const b = el('button', 'od-gpop-btn sel', 'SELECT'); b.type = 'button'; b.onclick = async () => { b.disabled = true; await selectGear(p, slot); m.remove(); }; card.appendChild(b); }
+      else if (!has && mine) {
+        const need = GEAR_LVL[kind], b = el('button', 'od-gpop-btn buy'); b.type = 'button';
+        b.innerHTML = lvl < need ? 'POWER ' + need + ' NEEDED' : '<i class="fa-solid fa-coins"></i> ' + short(GEAR_PRICE[kind]);
+        b.disabled = lvl < need; b.onclick = async () => { b.disabled = true; if (await buyGear(p, slot)) m.remove(); else b.disabled = false; };
+        card.appendChild(b);
+      } else if (!has) card.appendChild(el('em', 'od-gpop-lk', 'NOT OWNED'));
+      row.appendChild(card);
+    });
+    m.appendChild(box);
+    m.addEventListener('click', (e) => { if (e.target === m) m.remove(); });
+    box.querySelector('.od-gpop-x').onclick = () => m.remove();
+    (document.fullscreenElement || document.body).appendChild(m);
   }
   function gearSection(p, mine) {
-    const sec = el('div', 'od-gear'), sl = slotsOf(p.type), own = (xOf(p.owner).gear[p.id]) || new Set(), lvl = window.odPowerOf ? window.odPowerOf(p.id) : 1;
-    [['g', 'Gadgets', 'Tap this pet in battle to use them (2 uses each battle).', GADGETS, sl.g], ['p', 'Dog Powers', 'Always on in battle.', POWERS, sl.p]].forEach(([k, title, hint, DEF, keys]) => {
-      const h = el('div', 'od-gear-h'); h.innerHTML = '<b></b><small></small>'; h.querySelector('b').textContent = title; h.querySelector('small').textContent = hint + ' Unlocks at power ' + GEAR_LVL[k] + ', ' + short(GEAR_PRICE[k]) + ' Robucks each.'; sec.appendChild(h);
-      const row = el('div', 'od-gear-row');
+    const sec = el('div', 'od-gear2'), sl = slotsOf(p.type), c = chosenSlots(p.owner, p.type);
+    sec.innerHTML = '<div class="od-gear2-h"><b>GEAR</b><small></small></div><div class="od-gear2-row"><div class="od-gear2-grp g"><span class="lab">GADGETS</span><div class="sl"></div></div><div class="od-gear2-grp p"><span class="lab">DOG POWERS</span><div class="sl"></div></div></div>';
+    sec.querySelector('small').textContent = 'Tap a slot to see, buy or pick. Works for all your ' + ((PETS()[p.type] || {}).name || 'pets of this kind') + '.';
+    [['g', GADGETS, sl.g], ['p', POWERS, sl.p]].forEach(([k, DEF, keys]) => {
+      const box = sec.querySelector('.od-gear2-grp.' + k + ' .sl');
       keys.forEach((gk, i) => {
-        const D = DEF[gk], has = own.has(k + i), c = el('div', 'od-gear-c' + (has ? ' own' : '') + (k === 'p' ? ' pw' : ''));
-        c.innerHTML = '<span class="od-gear-ic"><i class="fa-solid ' + D.icon + '"></i></span><b></b><small></small>'; c.querySelector('b').textContent = D.name; c.querySelector('small').textContent = D.desc;
-        if (has) c.appendChild(el('em', 'od-gear-own', 'OWNED'));
-        else if (mine) { const b = el('button', 'od-gear-buy'); b.type = 'button'; b.textContent = lvl < GEAR_LVL[k] ? 'Power ' + GEAR_LVL[k] + ' needed' : 'Buy ' + short(GEAR_PRICE[k]); b.disabled = lvl < GEAR_LVL[k]; b.onclick = () => buyGear(p, k + i); c.appendChild(b); }
-        row.appendChild(c);
+        const slot = k + i, has = c.own.has(slot), on = (k === 'g' ? c.g : c.p) === slot, D = DEF[gk];
+        const b = el('button', 'od-gear2-slot' + (on ? ' on' : '')); b.type = 'button'; b.title = D.name + ': ' + D.desc;
+        b.appendChild(gearShape(k, D.icon, has ? (on ? 'sel' : 'own') : 'empty'));
+        b.onclick = () => gearPopup(p, k, mine);
+        box.appendChild(b);
       });
-      sec.appendChild(row);
     });
     return sec;
   }
   function spin3d(center, p) {
-    const holder = center.querySelector('svg, img, .od-art, canvas, div'); if (!holder || center.querySelector('.od-3d')) return;
+    const holder = center.querySelector('svg, img, .od-art, canvas, div'); if (!holder || center.querySelector('.od-3d') || window.__no3d) return;
     const stage = el('div', 'od-3d'), rot = el('div', 'od-3d-rot');
-    const front = holder.cloneNode(true), parent = holder.parentNode;
-    const layers = 7;
-    for (let i = layers; i >= 1; i--) { const l = el('div', 'od-3d-l'); l.appendChild(holder.cloneNode(true)); l.style.transform = 'translateZ(' + (-i * 2.2) + 'px)'; l.style.filter = 'brightness(' + (0.45 + 0.04 * (layers - i)) + ')'; rot.appendChild(l); }
+    const parent = holder.parentNode;
+    /* the spinning copies are flat pictures (fast for the graphics card) instead of live drawings */
+    /* the depth copies are frozen bitmaps (one paint, then free); the live animated picture only shows when it's standing still */
+    let pic = null;
+    try {
+      const sv = holder.tagName && holder.tagName.toLowerCase() === 'svg' ? holder : holder.querySelector('svg');
+      if (sv) {
+        const r = holder.getBoundingClientRect(), W = Math.round(r.width || 220), H = Math.round(r.height || 220);
+        const c = sv.cloneNode(true); if (!c.getAttribute('xmlns')) c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        pic = new Image(); pic.draggable = false; pic.style.width = W + 'px'; pic.style.height = H + 'px';
+        const raw = new Image();
+        raw.onload = () => { try { const cv = document.createElement('canvas'), k = Math.min(2, window.devicePixelRatio || 1); cv.width = W * k; cv.height = H * k; cv.getContext('2d').drawImage(raw, 0, 0, W * k, H * k); const png = cv.toDataURL('image/png'); stage.querySelectorAll('.od-3d-l img').forEach((i) => { i.src = png; }); } catch (e) {} };
+        raw.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
+      }
+    } catch (e) { pic = null; }
+    const clone = () => (pic ? pic.cloneNode(true) : holder.cloneNode(true));
+    const front = clone();
+    const layers = 3;
+    for (let i = layers; i >= 1; i--) { const l = el('div', 'od-3d-l'); l.appendChild(clone()); l.style.transform = 'translateZ(' + (-i * 4) + 'px)'; l.style.opacity = '0.9'; rot.appendChild(l); }
     const f = el('div', 'od-3d-l front'); f.appendChild(front); rot.appendChild(f);
-    const b = el('div', 'od-3d-l back'); b.appendChild(holder.cloneNode(true)); b.style.transform = 'translateZ(' + (-(layers + 1) * 2.2) + 'px) rotateY(180deg)'; rot.appendChild(b);
+    const b = el('div', 'od-3d-l back'); b.appendChild(clone()); b.style.transform = 'translateZ(' + (-(layers + 1) * 4) + 'px) rotateY(180deg)'; rot.appendChild(b);
+    const live = el('div', 'od-3d-live');
     stage.appendChild(rot); stage.appendChild(el('small', 'od-3d-hint', 'Drag to spin'));
     parent.replaceChild(stage, holder);
+    if (pic) { live.appendChild(holder); rot.appendChild(live); }
     let ang = -18, tilt = 6, drag = false, lx = 0, ly = 0, vel = 0.25, last = 0;
-    const set = () => { rot.style.transform = 'rotateX(' + tilt + 'deg) rotateY(' + ang + 'deg)'; };
+    const set = () => { rot.style.transform = 'rotateX(' + tilt + 'deg) rotateY(' + ang + 'deg)'; const a = ((ang % 360) + 360) % 360; stage.classList.toggle('flip', a > 90 && a < 270); };
     stage.addEventListener('pointerdown', (e) => { drag = true; lx = e.clientX; ly = e.clientY; vel = 0; last = Date.now(); try { stage.setPointerCapture(e.pointerId); } catch (x) {} });
     stage.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; ang += dx * 0.6; tilt = Math.max(-25, Math.min(25, tilt - dy * 0.3)); vel = dx * 0.6; set(); });
     const up = () => { drag = false; last = Date.now(); };
     stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-    (function loop() { if (!stage.isConnected) return; if (!drag) { if (Math.abs(vel) > 0.3) vel *= 0.95; else vel = Date.now() - last > 2500 ? 0.35 : 0; ang += vel; tilt += (6 - tilt) * 0.03; set(); } requestAnimationFrame(loop); })();
+    /* it only moves while you drag it (and coasts a little after), so it costs nothing when you're just looking */
+    let raf = 0;
+    /* when it stops moving, the extra depth copies are hidden so the screen is as cheap as a normal picture */
+    const idle = (on) => stage.classList.toggle('idle', on);
+    const loop = () => { raf = 0; if (!stage.isConnected || drag) return; if (Math.abs(vel) > 0.25) { vel *= 0.94; ang += vel; tilt += (6 - tilt) * 0.06; set(); raf = requestAnimationFrame(loop); } else idle(true); };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    stage.addEventListener('pointerdown', () => idle(false));
+    stage.addEventListener('pointerup', kick); stage.addEventListener('pointercancel', kick);
+    vel = 6; kick();
     set();
   }
   (function hookDetail() {
@@ -26733,6 +27020,34 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   function paintAll() { try { lobbyButtons(); paintDogvent(); paintInv2(); } catch (e) { console.log('od45', e); } }
   setInterval(paintAll, 1500); setTimeout(paintAll, 300);
+})();
+/* ===== smoother: when a page covers the lobby, the lobby's animations stop (they were still running underneath) ===== */
+(function () {
+  let last = null;
+  function check() {
+    const L = document.querySelector('.olb'); let hidden = true;
+    if (L && L.offsetParent !== null && !document.hidden) {
+      const pts = [[innerWidth / 2, innerHeight / 2], [innerWidth * 0.2, innerHeight * 0.5], [innerWidth * 0.8, innerHeight * 0.3]];
+      hidden = !pts.some(([x, y]) => { const e = document.elementFromPoint(x, y); return e && L.contains(e); });
+    }
+    if (hidden !== last) { last = hidden; document.documentElement.classList.toggle('od-lobby-off', hidden); }
+  }
+  setInterval(check, 250); check();
+})();
+
+/* ===== Short prices everywhere: 1,500,000,000 shows as 1.5B, 25,000,000 as 25M (chat and typing boxes are left alone) ===== */
+(function () {
+  const RX = /\b\d{1,3}(?:,\d{3}){2,}\b/g;
+  const sh = (str) => { const n = Number(str.replace(/,/g, '')); if (!isFinite(n)) return str; const f = (v, u) => (Math.round(v * 100) / 100) + u; return n >= 1e15 ? f(n / 1e15, 'Q') : n >= 1e12 ? f(n / 1e12, 'T') : n >= 1e9 ? f(n / 1e9, 'B') : f(n / 1e6, 'M'); };
+  const SKIP = 'input,textarea,select,script,style,[contenteditable],.fx-msg,[data-exact],[id*="chat" i],[class*="chat" i],[id*="admin" i],.od-dm';
+  const fix = (t) => { const v = t.nodeValue; if (!v || v.indexOf(',') < 0) return; RX.lastIndex = 0; if (!RX.test(v)) return; const p = t.parentElement; if (!p || p.closest(SKIP)) return; RX.lastIndex = 0; const nv = v.replace(RX, sh); if (nv !== v) t.nodeValue = nv; };
+  const walk = (root) => { if (root.nodeType === 3) return fix(root); if (root.nodeType !== 1 || root.closest && root.closest(SKIP)) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) fix(n); };
+  let q = new Set(), sch = false;
+  const run = () => { sch = false; const l = q; q = new Set(); l.forEach((n) => { if (n.isConnected) walk(n); }); };
+  const mo = new MutationObserver((ms) => { for (const m of ms) { if (m.type === 'characterData') q.add(m.target); else m.addedNodes.forEach((n) => q.add(n)); } if (!sch && q.size) { sch = true; requestAnimationFrame(run); } });
+  const start = () => { if (!document.body) return setTimeout(start, 100); walk(document.body); mo.observe(document.body, { childList: true, subtree: true, characterData: true }); };
+  start();
+  window.odShortNum = sh;
 })();
 
 </script>
@@ -26887,31 +27202,62 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const BOTS = {
     easy: { name: 'Easy Bot', reward: 2000000, rars: ['Common', 'Uncommon'], lv: [1, 2], inc: 0.75, think: 2600, sp: 0, trophies: 5 },
     medium: { name: 'Medium Bot', reward: 3000000, rars: ['Rare', 'Epic', 'Legendary'], lv: [3, 6], inc: 1, think: 1800, sp: 0.4, trophies: 10 },
-    hard: { name: 'Hard Bot', reward: 10000000, rars: ['Mythical'], lv: [9, 11], inc: 2.5, think: 450, smart: 1, start: 700, cost: 225, sp: 1, traits: [5, 8], trophies: 50 },
-    ultra: { name: 'Ultra Hard Bot', reward: 0, rars: ['Secret', 'Seasons', 'Exotic', 'Mythical'], lv: [11, 11], inc: 3, think: 250, smart: 2, start: 1000, sp: 1, allTraits: true, best: true, cost: 250, trophies: 150 }
+    hard: { name: 'Hard Bot', reward: 10000000, rars: ['Mythical'], lv: [9, 11], inc: 2.5, think: 450, smart: 1, start: 0, cost: 225, sp: 1, traits: [1, 3], trophies: 50 },
+    ultra: { name: 'Ultra Hard Bot', reward: 0, rars: ['Secret', 'Seasons', 'Exotic', 'Mythical'], lv: [11, 11], inc: 3, think: 250, smart: 2, start: 0, sp: 1, traits: [3, 4], maxTraits: true, best: true, cost: 250, trophies: 150 }
   };
   const MIN_WIN_MS = 45000;
   /* Mythical and Exotic pets fight in their own special way */
+  /* every pet has a normal ATTACK (what it does every hit) and a SPECIAL (a different, bigger move on its own timer) */
   const STY = {
-    momo: { k: 'gun', name: 'Blaster', range: 190, every: 600, mult: 0.45 },
-    arf: { k: 'laser', name: 'Sunglass Laser (hits the whole lane)', range: 230, every: 1500, mult: 0.55 },
-    zack: { k: 'lob', name: 'Poo Lob (splash)', range: 200, every: 1300, mult: 0.9, splash: 70, pj: 'poo' },
-    lulu: { k: 'lob', name: 'Yellow Poo Bomb (big splash)', range: 220, every: 1600, mult: 1.1, splash: 95, pj: 'ypoo' },
-    mrdog: { k: 'snipe', name: 'Monocle Sniper (super long range)', range: 380, every: 1700, mult: 1.7 },
-    mrpuppy: { k: 'heart', name: 'Heart Shots (heals friends)', range: 220, every: 900, mult: 0.8, heal: 0.08 },
-    verity: { k: 'chain', name: 'Smile Lightning (jumps to 3 pets)', range: 200, every: 1100, mult: 0.9, chain: 3 },
-    d96: { k: 'meteor', name: 'Meteor Shower (splash)', range: 260, every: 1400, mult: 1, splash: 65 },
-    d97: { k: 'fire', name: 'Triple Fire Breath (hits everyone close)', range: 95, every: 800, mult: 0.8 },
-    d98: { k: 'blink', name: 'Glitch Teleport (jumps ahead, stuns)', range: RANGE, every: 1000, mult: 1, blink: 4000, stun: 600 },
-    d99: { k: 'holy', name: 'Holy Beam + Healing Aura', range: 200, every: 1100, mult: 0.8, aura: 0.04 },
-    d100: { k: 'ring', name: 'Citrus Boomerang (hits twice)', range: 240, every: 1200, mult: 0.65 },
-    reindeer: { k: 'cane', name: 'Candy Cane Boomerang (flies out and comes back, hitting on the way out and on the way back)', range: 150, every: 1200, mult: 0.7 },
-    sigma: { k: 'stare', name: 'Sigma Stare (freezes every enemy in front of him for 1.2 seconds)', range: 170, every: 1300, mult: 0.85, frz: 1200 },
-    toes: { k: 'stomp', name: 'Eight Toe Stomp (shockwave hits everyone close and knocks them back)', range: 105, every: 1200, mult: 0.9, push: 34 },
-    maple: { k: 'pee', name: 'Pee Shot (leaves a puddle: enemies who step in are slowed, your pets get faster and heal)', range: 150, every: 1100, mult: 0.8 },
-    kiwi: { k: 'eat', name: 'Eat (gets bigger and stronger with every hit)', range: RANGE, every: 1000, mult: 1 },
-    leo: { k: 'rally', name: 'Run Away (every 10 seconds your other pets get faster and hit harder)', range: RANGE, every: 1000, mult: 1 },
-    trophydog: { k: 'discount', name: 'Discount (your other pets cost 50% while he is on the ground)', range: RANGE, every: 1000, mult: 1 }
+    momo: { k: 'shot', pj: 'bullet', aname: 'Blaster', adesc: 'Shoots one bullet at a time.', range: 190, every: 600, mult: 0.45,
+      sp: { k: 'burst', name: 'Rapid Fire', desc: 'Every 6 seconds sprays 6 super fast bullets that reach almost twice as far.', every: 6000, range: 340, n: 6, mult: 0.5 } },
+    arf: { k: 'ray', bm: 'laser', aname: 'Sunglass Zap', adesc: 'A quick red zap at one enemy.', range: 200, every: 900, mult: 0.45,
+      sp: { k: 'laser', name: 'Sunglass Laser', desc: 'Every 5 seconds a giant laser hits every enemy in the lane.', every: 5000, range: 260, mult: 0.9 } },
+    zack: { k: 'shot', pj: 'poo', aname: 'Poo Fling', adesc: 'Throws poo at one enemy.', range: 180, every: 900, mult: 0.6,
+      sp: { k: 'lob', name: 'Poo Bomb', desc: 'Every 6 seconds lobs a poo bomb that splashes everyone around where it lands.', every: 6000, range: 220, mult: 1.2, splash: 80, pj: 'poo' } },
+    lulu: { k: 'shot', pj: 'ypoo', aname: 'Yellow Poo Fling', adesc: 'Throws yellow poo at one enemy.', range: 200, every: 1000, mult: 0.7,
+      sp: { k: 'lob', name: 'Mega Yellow Bomb', desc: 'Every 6 seconds a huge splash bomb that also slows everyone it hits.', every: 6000, range: 240, mult: 1.4, splash: 105, pj: 'ypoo', slow: 2000 } },
+    mrdog: { k: 'ray', bm: 'glint', aname: 'Monocle Glint', adesc: 'A short sparkle shot at one enemy.', range: 200, every: 1000, mult: 0.7,
+      sp: { k: 'snipe', name: 'Monocle Sniper', desc: 'Every 5 seconds a sniper shot from super far away that does 3x damage.', every: 5000, range: 420, mult: 2.4 } },
+    mrpuppy: { k: 'shot', pj: 'heart', aname: 'Heart Shots', adesc: 'Shoots hearts that hurt enemies.', range: 220, every: 900, mult: 0.8,
+      sp: { k: 'healall', name: 'Healing Hearts', desc: 'Every 5 seconds sends hearts to every hurt friend in its lane and heals them 15%.', every: 5000, need: 'hurt', heal: 0.15 } },
+    verity: { k: 'ray', bm: 'zap', aname: 'Smile Spark', adesc: 'A little spark at one enemy.', range: 200, every: 900, mult: 0.7,
+      sp: { k: 'chain', name: 'Smile Lightning', desc: 'Every 5 seconds lightning jumps between 4 enemies.', every: 5000, range: 220, mult: 1.2, chain: 4 } },
+    d96: { k: 'shot', pj: 'star', aname: 'Star Shot', adesc: 'Shoots a star at one enemy.', range: 240, every: 1000, mult: 0.7,
+      sp: { k: 'meteor', name: 'Meteor Shower', desc: 'Every 6 seconds 3 meteors crash down and splash everyone around them.', every: 6000, range: 280, mult: 1.1, splash: 70, n: 3 } },
+    d97: { k: 'bite', aname: 'Triple Bite', adesc: 'All three heads bite one enemy.', range: RANGE, every: 700, mult: 0.9,
+      sp: { k: 'fire', name: 'Triple Fire Breath', desc: 'Every 5 seconds breathes fire on everyone in front of it.', every: 5000, range: 120, mult: 1.3 } },
+    d98: { k: 'bite', aname: 'Glitch Hit', adesc: 'A glitchy hit on one enemy.', range: RANGE, every: 900, mult: 1,
+      sp: { k: 'blinkstun', name: 'Glitch Teleport', desc: 'Every 6 seconds teleports right up to an enemy and stuns everyone close for 1.2 seconds.', every: 6000, range: 260, stun: 1200, mult: 1.5 } },
+    d99: { k: 'ray', bm: 'holy', aname: 'Holy Beam', adesc: 'A beam of light at one enemy.', range: 200, every: 1000, mult: 0.8,
+      sp: { k: 'halo', name: 'Healing Aura', desc: 'Every 5 seconds heals every friend nearby 12% and burns close enemies.', every: 5000, need: 'any', heal: 0.12, rad: 170, mult: 0.8 } },
+    d100: { k: 'shot', pj: 'orange', aname: 'Citrus Toss', adesc: 'Throws an orange slice at one enemy.', range: 220, every: 900, mult: 0.6,
+      sp: { k: 'ring', name: 'Citrus Boomerang', desc: 'Every 5 seconds a boomerang hits every enemy in the lane twice.', every: 5000, range: 260, mult: 0.8 } },
+    reindeer: { k: 'cane', aname: 'Candy Cane Boomerang', adesc: 'Flies out and comes back, hitting on the way out and on the way back.', range: 150, every: 1200, mult: 0.7,
+      sp: { k: 'flight', name: 'Sleigh Ride', desc: 'Every 15 seconds makes one of your pets fly over everything, straight to the enemy castle.', every: 15000, need: 'any' } },
+    sigma: { k: 'ray', bm: 'stare', aname: 'Side Eye', adesc: 'A cold look that hurts one enemy.', range: 170, every: 900, mult: 0.6,
+      sp: { k: 'stare', name: 'Sigma Stare', desc: 'Every 5 seconds freezes every enemy in front of him for 1.5 seconds.', every: 5000, range: 190, mult: 1, frz: 1500 } },
+    toes: { k: 'bite', aname: 'Toe Kick', adesc: 'Kicks one enemy.', range: RANGE, every: 800, mult: 0.9,
+      sp: { k: 'stomp', name: 'Eight Toe Stomp', desc: 'Every 5 seconds a shockwave hits everyone close and knocks them back.', every: 5000, range: 120, mult: 1.2, push: 40 } },
+    maple: { k: 'shot', pj: 'pee', aname: 'Pee Shot', adesc: 'A pee shot at one enemy.', range: 150, every: 900, mult: 0.7,
+      sp: { k: 'pee', name: 'Puddle', desc: 'Every 4 seconds leaves a puddle: enemies who step in are slowed, your pets get faster and heal.', every: 4000, range: 160, mult: 0.8 } },
+    kiwi: { k: 'eat', aname: 'Eat', adesc: 'Bites one enemy and gets bigger with every bite on a pet.', range: RANGE, every: 1000, mult: 1,
+      sp: { k: 'eat', name: 'Big Gulp', desc: 'Every 7 seconds a giant bite: 3x damage and grows a lot.', every: 7000, range: RANGE, mult: 3 } },
+    leo: { k: 'bite', aname: 'Paw Swipe', adesc: 'Swipes one enemy.', range: RANGE, every: 1000, mult: 1,
+      sp: { k: 'rally', name: 'Run Away', desc: 'Every 10 seconds your other pets get faster and hit harder for 4 seconds.', every: 10000, need: 'any' } },
+    trophydog: { k: 'bite', aname: 'Trophy Bonk', adesc: 'Bonks one enemy with a trophy.', range: RANGE, every: 1000, mult: 1,
+      sp: { k: 'none', passive: 1, name: 'Discount', desc: 'While he is on the ground, your other pets cost 50% energy.' } },
+    doglidays: { k: 'lob', pj: 'ornament', aname: 'Ornament Bombs', adesc: 'Throws exploding ornaments that splash everyone close.', range: 250, every: 700, mult: 1.2, splash: 60,
+      sp: { k: 'xmas', name: 'Christmas Star Storm', desc: 'Every 6 seconds stars and snow hit every enemy in every lane, freeze them for 1.2 seconds, and heal all your pets 15%.', every: 6000, need: 'any', mult: 2, frz: 1200, heal: 0.15 } }
+  };
+  /* pets without their own style still get a special: a big super hit */
+  const GEN_SP = { k: 'super', name: 'Super Hit', desc: 'Every 8 seconds a super hit that does 2.5x damage and knocks the enemy back.', every: 8000, mult: 2.5, push: 30 };
+  Object.keys(STY).forEach((k) => { const v = STY[k]; v.name = v.sp.name + ' (' + v.sp.desc + ')'; });
+  window.odPetMoves = (type, atkName) => {
+    const v = STY[type];
+    if (v) return { atk: { name: v.aname, desc: v.adesc }, sp: { name: v.sp.name, desc: v.sp.desc } };
+    const a = atkName || ((window.odPetStats && window.odPetStats({ type: type, traits: [] }).atk) || 'Hit');
+    return { atk: { name: a, desc: 'Hits one enemy up close.' }, sp: { name: 'Super ' + a, desc: GEN_SP.desc } };
   };
   window.odBattleStyle = (type) => STY[type] || null;
 
@@ -27002,7 +27348,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       hp: o.hp, bases: [o.hp, o.hp], arfDmg: [0, 0], mapleDmg: [0, 0], puddles: [], ults: [], placing: null, dep: [0, 0], kills: [0, 0], gift1: 0, giftSeen: 0, baseHit: [0, 0], units: [], fx: [], fxId: 1, t: 0, started: Date.now(), over: false, winner: -1, uid: 1,
       cards: o.cardsBySide ? o.cardsBySide : o.role === 'guest' ? [[], o.myCards] : [o.myCards, o.oppCards || []], mySide: o.mySide != null ? o.mySide : o.role === 'guest' ? 1 : 0,
       energy: 150, orbs: [], nextOrb: 6000, ez: { lvl: 0, next: EZ[0].every }, sel: null,
-      bot: o.bot ? { key: o.bot, cfg: BOTS[o.bot], energy: (BOTS[o.bot] && BOTS[o.bot].start) || 150, spAt: 0, ez: 0, ezNext: EZ[0].every, orbNext: ORB_EVERY, think: BOTS[o.bot] && BOTS[o.bot].smart ? 300 : 1500 } : null,
+      bot: o.bot ? { key: o.bot, cfg: BOTS[o.bot], energy: (BOTS[o.bot] && typeof BOTS[o.bot].start === 'number') ? BOTS[o.bot].start : 150, spAt: 0, ez: 0, ezNext: EZ[0].every, orbNext: BOTS[o.bot] && BOTS[o.bot].smart ? 4000 : ORB_EVERY, think: BOTS[o.bot] && BOTS[o.bot].smart ? 300 : 1500 } : null,
       remote: null, cmdSeen: 0, lastSend: 0, unsub: [], paid: false, endShown: false
     };
   }
@@ -27011,7 +27357,6 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const s = card.st, u = { id: g.uid++, side: side, lane: lane, x: side === 0 ? BX[0] + 40 : BX[1] - 40, hp: s.hp, max: s.hp, dmg: s.dmg, type: card.pet.type, lvl: card.lvl, atk: s.atk, cd: 400, card: card.key, hits: 0, frz: 0, huge: 0, hurt: 0, hitAt: 0, blinkAt: 0, auraAt: 0, tr: (card.pet.traits || []).slice(0, 12) };
     u.pid = card.pet.id || '';
     try { applyPowers(g, u); } catch (e) {}
-    if (u.type === 'reindeer') u.flyAt = g.t + 2000;
     g.units.push(u); card.out = true; g.dep[side]++;
     fxAdd(g, { k: 'name', x: u.x, y: LANES[lane] - 72, txt: (PETS()[u.type] || {}).name || 'Pet', side: side, t: 1300 });
     return u;
@@ -27029,6 +27374,11 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       else if (k === 'crit') u.crit = 0.15;
       else if (k === 'thorns') u.thorns = 0.1;
       else if (k === 'survivor') u.surv = 1;
+      else if (k === 'range') u.rng = 1.25;
+      else if (k === 'sprate') u.spMul = 0.75;
+      else if (k === 'splash') u.spl = 1.3;
+      else if (k === 'fastatk') u.aspd = 1.15;
+      else if (k === 'healpow') u.healMul = 1.3;
     });
   }
   const GAD_USES = 2, GAD_CD = 6000;
@@ -27047,6 +27397,12 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     else if (gk === 'leap') { u.x = Math.max(BX[0] + 40, Math.min(BX[1] - 40, u.x + dir * 110)); u.rage = g.t + 1300; }
     else if (gk === 'rage') u.rage = g.t + 4000;
     else if (gk === 'magnet') foes(220).forEach((e) => { e.x -= Math.sign(e.x - u.x) * 50; e.slow = g.t + 2000; });
+    else if (gk === 'spnow') u.spAt = g.t;
+    else if (gk === 'mag') u.haste = g.t + 4000;
+    else if (gk === 'stink') { fxAdd(g, { k: 'boom', x: u.x + dir * 60, y: LANES[u.lane] + 6, x2: 150, txt: 'poo', side: u.side, t: 600 }); g._atk = u; foes(200).forEach((e) => { e.slow = g.t + 3000; hurt(g, e, u.dmg * 1.5); fxAdd(g, { k: 'dmg', x: e.x, y: LANES[e.lane] - 48, txt: '-' + short(u.dmg * 1.5), side: u.side, t: 600 }); }); }
+    else if (gk === 'bigheart' || gk === 'gift') { const f = gk === 'gift' ? 0.3 : 0.25; g.units.forEach((a) => { if (a.side === u.side && !a.wall && a.hp > 0 && a.hp < a.max) { a.hp = Math.min(a.max, a.hp + a.max * f); fxAdd(g, { k: 'heal', x: a.x, y: LANES[a.lane] - 54, txt: '+' + short(a.max * f), side: u.side, t: 800 }); } }); }
+    else if (gk === 'sling') { if ((baseFront(1 - u.side) - u.x) * dir > 60) u.fly = 1; }
+    else if (gk === 'snowball') g.units.forEach((e) => { if (e.side !== u.side && e.hp > 0 && !e.wall && e.lane === u.lane) { e.frz = Math.max(e.frz || 0, g.t + 2500); fxAdd(g, { k: 'meteor', x: e.x, y: LANES[e.lane] - 20, txt: 'snow', side: u.side, t: 420 }); } });
     else if (gk === 'decoy') g.units.push({ id: g.uid++, side: u.side, lane: u.lane, x: u.x + dir * 30, hp: Math.round(u.max * 0.3), max: Math.round(u.max * 0.3), dmg: Math.round(u.dmg * 0.3), type: u.type, lvl: u.lvl, atk: u.atk, cd: 400, card: '', decoy: 1, hits: 0, frz: 0, huge: 0, hurt: 0, hitAt: 0, blinkAt: 0, auraAt: 0, tr: (u.tr || []).slice() });
     fxAdd(g, { k: 'txt', x: u.x, y: y, txt: ((window.OD_GADGETS || {})[gk] || { name: 'Gadget' }).name.toUpperCase() + '!', side: u.side, t: 1100 });
     fxAdd(g, { k: 'stomp', x: u.x, y: LANES[u.lane] + 18, x2: 70, side: u.side, t: 450 });
@@ -27061,7 +27417,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const baseFront = (side) => (side === 0 ? BX[0] + 42 : BX[1] - 42);
   function hurt(g, e, d) { const a = g._atk; if (e.shield > g.t) d = 0; if (a && a.side !== e.side) { if (a.rage > g.t) d *= 2; if (a.crit && Math.random() < a.crit) { d *= 2; fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'CRIT!', side: a.side, t: 600 }); } if (a.vamp && !a.wall) a.hp = Math.min(a.max, a.hp + d * a.vamp); if (e.thorns && !a.wall && a.hp > 0) a.hp -= d * e.thorns; } if (e.surv && e.hp - d <= 0) { e.surv = 0; d = Math.max(0, e.hp - 1); fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'SURVIVED!', side: e.side, t: 900 }); } e.hp -= d; e.hurt = g.t; if (a && !e.wall && e.side !== a.side) { e.lastBy = a; if (a.type === 'arf') g.arfDmg[a.side] += d; else if (a.type === 'maple') g.mapleDmg[a.side] += d; } }
   function hitBase(g, side, d) { g.bases[side] = Math.max(0, g.bases[side] - d); g.baseHit[side] = g.t; }
-  function attack(g, u, tgt, sty) {
+  function attack(g, u, tgt, sty, isSp) {
     const dir = u.side === 0 ? 1 : -1, y = LANES[u.lane] - 26, d0 = u.dmg * (sty ? sty.mult : 1) * (u.boost > g.t && u.type !== 'leo' ? 1.25 : 1);
     const tx = tgt ? tgt.x : baseFront(1 - u.side), en = (e) => e.side !== u.side && e.hp > 0;
     u.hitAt = g.t; u.hits++; g._atk = u;
@@ -27072,10 +27428,68 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       fxAdd(g, { k: 'slash', x: tx - dir * 8, y: y + 6, side: u.side, t: 260 });
       return;
     }
-    if (u.hits === 1 || u.hits % 5 === 0) fxAdd(g, { k: 'txt', x: u.x + dir * 22, y: y - 34, txt: u.atk + '!', side: u.side, t: 900 });
+    if (!isSp && (u.hits === 1 || u.hits % 6 === 0)) fxAdd(g, { k: 'txt', x: u.x + dir * 22, y: y - 34, txt: (sty.aname || u.atk) + '!', side: u.side, t: 900 });
     const pj = (kind, x2, T) => fxAdd(g, { k: 'pj', x: u.x + dir * 20, y: y, x2: x2, y2: y, txt: kind, side: u.side, t: T || 260 });
+    const ally = (a) => a.side === u.side && !a.wall && a.hp > 0;
+    const inLane = (e, rg) => en(e) && !e.fly && e.lane === u.lane && (e.x - u.x) * dir > -8 && (e.x - u.x) * dir <= rg;
+    const hitOne = (e, d) => { hurt(g, e, d); fxAdd(g, { k: 'dmg', x: e.x, y: LANES[e.lane] - 48 - Math.random() * 12, txt: '-' + short(d), side: u.side, t: 600 }); };
     switch (sty.k) {
-      case 'gun': pj('bullet', tx, 160); dealSingle(tgt, d0); break;
+      case 'gun': case 'shot': pj(sty.pj || 'bullet', tx, sty.pj === 'bullet' ? 160 : 240); dealSingle(tgt, d0); fxAdd(g, { k: 'spark', x: tx, y: y, txt: sty.pj || 'bullet', side: u.side, t: 300, T: 300 }); break;
+      case 'ray': fxAdd(g, { k: 'beam', x: u.x + dir * 20, y: y - 6, x2: tx, y2: y - 2, txt: sty.bm || 'zap', side: u.side, t: 200 }); dealSingle(tgt, d0); fxAdd(g, { k: 'spark', x: tx, y: y, txt: sty.bm || 'zap', side: u.side, t: 300 }); break;
+      case 'bite': fxAdd(g, { k: 'bite', x: tx - dir * 6, y: y + 2, txt: u.type, side: u.side, t: 320 }); dealSingle(tgt, d0); break;
+      case 'super': {
+        fxAdd(g, { k: 'bite', x: tx - dir * 6, y: y + 2, txt: 'super', side: u.side, t: 420 });
+        fxAdd(g, { k: 'stomp', x: tx, y: y + 26, x2: 60, side: u.side, t: 420 });
+        dealSingle(tgt, d0);
+        if (tgt && !tgt.wall && !tgt.n) tgt.x = Math.max(BX[0] + 20, Math.min(BX[1] - 20, tgt.x + dir * (sty.push || 30)));
+        break;
+      }
+      case 'burst': {
+        for (let i = 0; i < (sty.n || 6); i++) { fxAdd(g, { k: 'pj', x: u.x + dir * 20, y: y + (i % 3 - 1) * 5, x2: tx, y2: y + (i % 3 - 1) * 5, txt: 'bullet', side: u.side, t: 140 + i * 70, T: 140 + i * 70 }); dealSingle(tgt, d0); }
+        fxAdd(g, { k: 'spark', x: tx, y: y, txt: 'bullet', side: u.side, t: 500, T: 500 });
+        break;
+      }
+      case 'healall': {
+        const hurtOnes = g.units.filter((a) => ally(a) && a.lane === u.lane && a.hp < a.max);
+        if (!hurtOnes.length) return false;
+        hurtOnes.forEach((a) => { const h = a.max * sty.heal * (u.healMul || 1); a.hp = Math.min(a.max, a.hp + h); fxAdd(g, { k: 'pj', x: u.x, y: y - 6, x2: a.x, y2: LANES[a.lane] - 30, txt: 'heart', side: u.side, t: 380, arc: 1 }); fxAdd(g, { k: 'heal', x: a.x, y: LANES[a.lane] - 54, txt: '+' + short(h), side: u.side, t: 800 }); });
+        break;
+      }
+      case 'blinkstun': {
+        if (!tgt) return false;
+        const nx = Math.max(BX[0] + 50, Math.min(BX[1] - 50, tgt.x - dir * 34));
+        fxAdd(g, { k: 'blink', x: u.x, y: y, x2: nx, side: u.side, t: 420 }); u.x = nx; u.mv = g.t;
+        g.units.forEach((e) => { if (en(e) && !e.fly && e.lane === u.lane && Math.abs(e.x - tgt.x) <= 80) { e.frz = Math.max(e.frz || 0, g.t + sty.stun); hitOne(e, d0); } });
+        fxAdd(g, { k: 'stomp', x: tgt.x, y: y + 26, x2: 80, side: u.side, t: 450 });
+        break;
+      }
+      case 'halo': {
+        fxAdd(g, { k: 'halo', x: u.x, y: y + 6, x2: sty.rad, side: u.side, t: 700 });
+        g.units.forEach((a) => { if (ally(a) && Math.abs(a.x - u.x) <= sty.rad && Math.abs(a.lane - u.lane) <= 1 && a.hp < a.max) { const h = a.max * sty.heal * (u.healMul || 1); a.hp = Math.min(a.max, a.hp + h); fxAdd(g, { k: 'heal', x: a.x, y: LANES[a.lane] - 54, txt: '+' + short(h), side: u.side, t: 800 }); } });
+        g.units.forEach((e) => { if (en(e) && !e.fly && e.lane === u.lane && Math.abs(e.x - u.x) <= sty.rad * 0.7) hitOne(e, d0); });
+        break;
+      }
+      case 'flight': {
+        const cand = g.units.filter((a) => ally(a) && a !== u && !a.fly && !a.decoy && !a.n && (baseFront(1 - a.side) - a.x) * (a.side === 0 ? 1 : -1) > 80);
+        if (!cand.length) return false;
+        const f = cand[Math.floor(Math.random() * cand.length)]; f.fly = 1;
+        fxAdd(g, { k: 'txt', x: f.x, y: LANES[f.lane] - 80, txt: 'FLYING!', side: u.side, t: 1000 });
+        fxAdd(g, { k: 'halo', x: f.x, y: LANES[f.lane] + 6, x2: 60, side: u.side, t: 500 });
+        break;
+      }
+      case 'rally': {
+        let nb = 0; g.units.forEach((a) => { if (ally(a) && a.type !== 'leo') { a.boost = g.t + 4000; nb++; } });
+        fxAdd(g, { k: 'txt', x: u.x, y: LANES[u.lane] - 78, txt: nb + ' pets boosted', side: u.side, t: 1200 });
+        break;
+      }
+      case 'xmas': {
+        let n = 0;
+        g.units.forEach((e) => { if (en(e) && !e.wall && !e.fly) { e.frz = Math.max(e.frz || 0, g.t + sty.frz); hitOne(e, d0); n++; fxAdd(g, { k: 'meteor', x: e.x, y: LANES[e.lane] - 20, txt: 'snow', side: u.side, t: 420 }); } });
+        if (!n) { hitBase(g, 1 - u.side, d0 * BASE_MULT * 0.5); fxAdd(g, { k: 'meteor', x: baseFront(1 - u.side), y: y, txt: 'snow', side: u.side, t: 420 }); }
+        g.units.forEach((a) => { if (ally(a) && a.hp < a.max) a.hp = Math.min(a.max, a.hp + a.max * sty.heal); });
+        fxAdd(g, { k: 'storm', x: W / 2, y: H / 2, side: u.side, t: 1200 });
+        break;
+      }
       case 'cane': {
         fxAdd(g, { k: 'cane', x: u.x + dir * 14, y: y, x2: tx, side: u.side, t: 700 });
         dealSingle(tgt, d0);
@@ -27113,7 +27527,12 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         break;
       }
       case 'holy': fxAdd(g, { k: 'beam', x: u.x + dir * 20, y: y - 8, x2: tx, y2: y, txt: 'holy', side: u.side, t: 260 }); dealSingle(tgt, d0); break;
-      case 'ring': pj('ring', tx, 300); dealSingle(tgt, d0); dealSingle(tgt, d0); break;
+      case 'ring': {
+        const end = u.x + dir * sty.range; fxAdd(g, { k: 'cane', x: u.x + dir * 14, y: y, x2: end, txt: 'ring', side: u.side, t: 800 });
+        let any = false; g.units.forEach((e) => { if (inLane(e, sty.range)) { hitOne(e, d0); hitOne(e, d0); any = true; } });
+        if (!any) { dealSingle(tgt, d0); dealSingle(tgt, d0); }
+        break;
+      }
       case 'laser': {
         const end = u.x + dir * sty.range;
         fxAdd(g, { k: 'beam', x: u.x + dir * 20, y: y - 10, x2: end, y2: y - 10, txt: 'laser', side: u.side, t: 300 });
@@ -27124,11 +27543,16 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         break;
       }
       case 'lob': case 'meteor': {
+        if (u.spl && sty.splash) sty = Object.assign({}, sty, { splash: sty.splash * u.spl });
         if (sty.k === 'lob') fxAdd(g, { k: 'pj', x: u.x + dir * 16, y: y - 10, x2: tx, y2: y, txt: sty.pj, side: u.side, t: 420, arc: 1 });
         else fxAdd(g, { k: 'meteor', x: tx, y: y, side: u.side, t: 420 });
         fxAdd(g, { k: 'boom', x: tx, y: y + 6, x2: sty.splash, txt: sty.k === 'meteor' ? 'star' : sty.pj, side: u.side, t: 420 });
         if (!tgt) { dealSingle(null, d0); break; }
-        g.units.forEach((e) => { if (en(e) && e.lane === u.lane && Math.abs(e.x - tgt.x) <= sty.splash) { hurt(g, e, d0); fxAdd(g, { k: 'dmg', x: e.x, y: y - 22 - Math.random() * 10, txt: '-' + short(d0), side: u.side, t: 600 }); } });
+        g.units.forEach((e) => { if (en(e) && e.lane === u.lane && Math.abs(e.x - tgt.x) <= sty.splash) { hurt(g, e, d0); if (sty.slow) e.slow = g.t + sty.slow; fxAdd(g, { k: 'dmg', x: e.x, y: y - 22 - Math.random() * 10, txt: '-' + short(d0), side: u.side, t: 600 }); } });
+        for (let m = 1; sty.k === 'meteor' && m < (sty.n || 1); m++) {
+          const mx = tgt.x + dir * (m % 2 ? 50 : -40) * m; fxAdd(g, { k: 'meteor', x: mx, y: y, side: u.side, t: 420 + m * 140, T: 420 + m * 140 }); fxAdd(g, { k: 'boom', x: mx, y: y + 6, x2: sty.splash, txt: 'star', side: u.side, t: 420 + m * 140, T: 420 + m * 140 });
+          g.units.forEach((e) => { if (en(e) && e.lane === u.lane && Math.abs(e.x - mx) <= sty.splash) hitOne(e, d0 * 0.7); });
+        }
         break;
       }
       case 'chain': {
@@ -27160,6 +27584,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         if (u.hits % 3 === 0) fxAdd(g, { k: 'txt', x: u.x, y: y - 60, txt: 'NOM! x' + gr.toFixed(1), side: u.side, t: 800 });
         break;
       }
+      case 'none': return false;
       case 'blink': dealSingle(tgt, d0); fxAdd(g, { k: 'slash', x: tx - dir * 8, y: y + 6, side: u.side, t: 260 }); if (tgt) tgt.frz = Math.max(tgt.frz, g.t + sty.stun); break;
       default: dealSingle(tgt, d0);
     }
@@ -27171,11 +27596,6 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     for (const u of us) {
       if (u.hp <= 0 || u.wall) continue;
       if (u.regen && u.hp < u.max) u.hp = Math.min(u.max, u.hp + u.max * u.regen * dt / 1000);
-      if (u.type === 'reindeer' && g.t >= (u.flyAt || 0)) {
-        u.flyAt = g.t + 1000;
-        const cand = us.filter((a) => a.side === u.side && a !== u && !a.wall && a.hp > 0 && !a.fly && !a.decoy && !a.n && (baseFront(1 - a.side) - a.x) * (a.side === 0 ? 1 : -1) > 80);
-        if (cand.length) { const f = cand[Math.floor(Math.random() * cand.length)]; f.fly = 1; u.flyAt = g.t + 15000; fxAdd(g, { k: 'txt', x: f.x, y: LANES[f.lane] - 80, txt: 'FLYING!', side: u.side, t: 1000 }); }
-      }
       if (u.fly) {
         const fd = u.side === 0 ? 1 : -1, stop = baseFront(1 - u.side) - fd * 30;
         u.x += fd * SPEED * 2.4 * dt / 1000; u.mv = g.t;
@@ -27184,10 +27604,21 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       }
       if (u.huge && u.huge <= g.t) { u.huge = 0; u.max = Math.round(u.max / 3); u.hp = Math.min(u.max, u.hp / 3); u.dmg = Math.round(u.dmg / 3); }
       if (u.frz > g.t) continue;
-      const sty = STY[u.type], dir = u.side === 0 ? 1 : -1, range = sty ? sty.range : RANGE, every = sty ? sty.every : HIT;
-      if (sty && sty.k === 'rally' && g.t >= (u.rallyAt || 0)) { u.rallyAt = g.t + 10000; let nb = 0; us.forEach((a) => { if (a.side === u.side && !a.wall && a.hp > 0 && a.type !== 'leo') { a.boost = g.t + 4000; nb++; } }); fxAdd(g, { k: 'txt', x: u.x, y: LANES[u.lane] - 78, txt: 'RUN AWAY! ' + nb + ' boosted', side: u.side, t: 1200 }); }
+      const sty = STY[u.type], dir = u.side === 0 ? 1 : -1, range = (sty ? sty.range : RANGE) * (u.rng && sty && sty.range > RANGE ? u.rng : 1), every = (sty ? sty.every : HIT) / (u.aspd || 1) / (u.haste > g.t ? 2 : 1);
       const bo = u.boost > g.t && u.type !== 'leo';
-      if (sty && sty.aura && g.t - u.auraAt >= 1000) { u.auraAt = g.t; us.forEach((a) => { if (a.side === u.side && !a.wall && a.hp > 0 && a.hp < a.max && a.lane === u.lane && Math.abs(a.x - u.x) <= 140) a.hp = Math.min(a.max, a.hp + a.max * sty.aura); }); }
+      /* SPECIAL: its own timer, separate from the normal attack */
+      const spc = sty ? sty.sp : GEN_SP;
+      if (u.spAt == null) u.spAt = g.t + 2500;
+      if (spc && !spc.passive && g.t >= u.spAt) {
+        let st = null, sb = 1e9; const sr = spc.range || range, fire = spc.need === 'any' || spc.need === 'hurt';
+        if (!fire) for (const e of us) { if (e.side === u.side || e.lane !== u.lane || e.hp <= 0 || e.fly) continue; const d = (e.x - u.x) * dir; if (d > -8 && d <= sr && d < sb) { sb = d; st = e; } }
+        const baseOk = (baseFront(1 - u.side) - u.x) * dir <= Math.max(sr, RANGE);
+        if (fire || st || baseOk) {
+          const ok = attack(g, u, st, Object.assign({}, sty || {}, spc, { aname: spc.name }), true) !== false;
+          if (ok) { u.spAt = g.t + spc.every * (u.spMul || 1); u.spFx = g.t; fxAdd(g, { k: 'spec', x: u.x, y: LANES[u.lane] - 40, txt: spc.name.toUpperCase(), side: u.side, t: 1100 }); }
+          else u.spAt = g.t + 700;
+        }
+      }
       let tgt = null, best = 1e9;
       /* a pet standing in front of the castle (even a little further away than the range) gets hit before the castle */
       const toBase = (baseFront(1 - u.side) - u.x) * dir, reach = toBase <= Math.max(range, RANGE) ? Math.max(range, toBase + 16) : range;
@@ -27201,11 +27632,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         u.cd -= bo ? dt * 1.65 : dt;
         if (u.cd <= 0) { u.cd += every; attack(g, u, tgt, sty); }
       } else {
-        if (sty && sty.blink && g.t >= u.blinkAt) {
-          u.blinkAt = g.t + sty.blink;
-          const nx = Math.max(BX[0] + 50, Math.min(BX[1] - 50, u.x + dir * 110));
-          fxAdd(g, { k: 'blink', x: u.x, y: LANES[u.lane] - 26, x2: nx, side: u.side, t: 300 }); u.x = nx;
-        } else u.x += dir * SPEED * (bo ? 1.6 : 1) * (u.slow > g.t ? 0.8 : 1) * (u.fast > g.t ? 1.1 : 1) * (u.spd || 1) * (u.dash > g.t ? 2 : 1) * dt / 1000;
+        u.x += dir * SPEED * (bo ? 1.6 : 1) * (u.slow > g.t ? 0.8 : 1) * (u.fast > g.t ? 1.1 : 1) * (u.spd || 1) * (u.dash > g.t ? 2 : 1) * dt / 1000;
         u.mv = g.t;
         u.cd = Math.min(u.cd, 300);
       }
@@ -27373,7 +27800,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const cards = [];
     for (let i = 0; i < DECK_MAX; i++) {
       const list = cfg.best ? Object.keys(P).filter((k) => cfg.rars.indexOf(P[k].rarity) >= 0 && k !== 'orangedog' && (!P[k].adminOnly || k === 'kiwi')) : pool(rnd(cfg.rars)); const type = rnd(list.length ? list : Object.keys(P)), lvl = cfg.lv[0] + Math.floor(Math.random() * (cfg.lv[1] - cfg.lv[0] + 1));
-      const TR = (window.PetTraits && window.PetTraits.TRAITS) || {}, tk = Object.keys(TR), tn = cfg.traits ? cfg.traits[0] + Math.floor(Math.random() * (cfg.traits[1] - cfg.traits[0] + 1)) : 0;
+      const TR = (window.PetTraits && window.PetTraits.TRAITS) || {}, tk = Object.keys(TR).filter((k) => TR[k].chance !== 0), tn = cfg.traits ? cfg.traits[0] + Math.floor(Math.random() * (cfg.traits[1] - cfg.traits[0] + 1)) : 0;
       let traits = [];
       if (cfg.allTraits) traits = tk.slice();   /* Ultra Hard: EVERY trait there is */
       else if (cfg.maxTraits) traits = tk.slice().sort((a, b) => TR[b].mult - TR[a].mult).slice(0, tn);   /* Ultra Hard: the strongest traits there are */
@@ -27490,7 +27917,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (frac < 0.5) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-8, -40); ctx.lineTo(2, -18); ctx.lineTo(-6, 4); ctx.stroke(); }
     ctx.restore();
   }
-  const SPCOL = { bullet: '#fde047', heart: '#f472b6', ring: '#fb923c', poo: '#7c2d12', ypoo: '#eab308', holy: '#fef3c7', laser: '#f43f5e', snipe: '#22d3ee', zap: '#fde047' };
+  const SPCOL = { bullet: '#fde047', heart: '#f472b6', ring: '#fb923c', poo: '#7c2d12', ypoo: '#eab308', holy: '#fef3c7', laser: '#f43f5e', snipe: '#22d3ee', zap: '#fde047', glint: '#a5f3fc', stare: '#6ee7b7', star: '#c4b5fd', orange: '#fb923c', ornament: '#ef4444', pee: '#facc15', super: '#f97316' };
   function drawFx(ctx, g, X, f) {
     const T = f.T || 600, p = 1 - Math.max(0, f.t) / T, a = Math.min(1, f.t / 220), mine = f.side === g.mySide;
     ctx.save(); ctx.globalAlpha = Math.max(0, a);
@@ -27513,10 +27940,17 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       }
       case 'pj': {
         const x = X(f.x + (f.x2 - f.x) * p), y = f.y + (f.y2 - f.y) * p - (f.arc ? Math.sin(p * Math.PI) * 60 : 0), c = SPCOL[f.txt] || '#fff';
+        /* glowing trail behind every shot */
+        for (let i = 1; i <= 4; i++) { const q = Math.max(0, p - i * 0.06), tx2 = X(f.x + (f.x2 - f.x) * q), ty2 = f.y + (f.y2 - f.y) * q - (f.arc ? Math.sin(q * Math.PI) * 60 : 0); ctx.globalAlpha = a * (0.32 - i * 0.06); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(tx2, ty2, 9 - i * 1.4, 0, Math.PI * 2); ctx.fill(); }
+        ctx.globalAlpha = a * 0.35; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = a;
         ctx.lineWidth = 3; ctx.strokeStyle = '#0f172a'; ctx.fillStyle = c;
         if (f.txt === 'heart') { ctx.translate(x, y); ctx.beginPath(); ctx.moveTo(0, 5); ctx.bezierCurveTo(-12, -4, -6, -14, 0, -7); ctx.bezierCurveTo(6, -14, 12, -4, 0, 5); ctx.fill(); ctx.stroke(); }
         else if (f.txt === 'ring') { ctx.translate(x, y); ctx.rotate(p * 20); ctx.lineWidth = 6; ctx.strokeStyle = '#0f172a'; ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.stroke(); ctx.lineWidth = 3.5; ctx.strokeStyle = c; ctx.stroke(); }
         else if (f.txt === 'bullet') { ctx.beginPath(); ctx.ellipse(x, y, 8, 3.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.globalAlpha *= 0.5; ctx.strokeStyle = c; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - (X(f.x2) > X(f.x) ? 24 : -24), y); ctx.stroke(); }
+        else if (f.txt === 'star') { ctx.translate(x, y); ctx.rotate(p * 9); ctx.beginPath(); for (let i = 0; i < 10; i++) { const an = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? 4.5 : 11; ctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke(); }
+        else if (f.txt === 'orange') { ctx.translate(x, y); ctx.rotate(p * 14); ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#fed7aa'; ctx.lineWidth = 1.5; for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(i * Math.PI / 4) * 8, Math.sin(i * Math.PI / 4) * 8); ctx.stroke(); } }
+        else if (f.txt === 'ornament') { ctx.translate(x, y); ctx.rotate(Math.sin(p * 12) * 0.4); ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fde047'; ctx.fillRect(-4, -15, 8, 5); ctx.strokeRect(-4, -15, 8, 5); ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-10, 2); ctx.quadraticCurveTo(0, -4, 10, 2); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.arc(-4, -4, 3, 0, Math.PI * 2); ctx.fill(); }
+        else if (f.txt === 'pee') { ctx.beginPath(); ctx.moveTo(x, y - 10); ctx.quadraticCurveTo(x + 8, y + 2, x, y + 7); ctx.quadraticCurveTo(x - 8, y + 2, x, y - 10); ctx.fill(); ctx.stroke(); }
         else { ctx.beginPath(); ctx.arc(x, y, f.txt === 'ypoo' ? 11 : 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.beginPath(); ctx.arc(x - 3, y - 3, 3, 0, Math.PI * 2); ctx.fill(); }
         break;
       }
@@ -27527,7 +27961,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
           ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 7; const pts = []; const n = 6; for (let i = 0; i <= n; i++) pts.push([X(f.x + (f.x2 - f.x) * i / n), f.y + (f.y2 - f.y) * i / n + (i && i < n ? (Math.random() - 0.5) * 22 : 0)]);
           ctx.beginPath(); pts.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py))); ctx.stroke(); ctx.strokeStyle = c; ctx.lineWidth = 3.5; ctx.stroke();
         } else {
-          const wdt = f.txt === 'laser' ? 12 : f.txt === 'holy' ? 10 : 5;
+          const wdt = f.txt === 'laser' ? 12 : f.txt === 'holy' ? 10 : f.txt === 'stare' ? 6 : 5;
+          ctx.globalAlpha = a * 0.3; ctx.strokeStyle = c; ctx.lineWidth = wdt * 3 + 6; ctx.beginPath(); ctx.moveTo(X(f.x), f.y); ctx.lineTo(X(f.x2), f.y2); ctx.stroke(); ctx.globalAlpha = a;
           ctx.strokeStyle = '#0f172a'; ctx.lineWidth = wdt + 5; ctx.beginPath(); ctx.moveTo(X(f.x), f.y); ctx.lineTo(X(f.x2), f.y2); ctx.stroke();
           ctx.strokeStyle = c; ctx.lineWidth = wdt; ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = wdt / 3; ctx.stroke();
         }
@@ -27543,6 +27978,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       }
       case 'meteor': {
         const x = X(f.x) + (1 - p) * -60, y = f.y - (1 - p) * 220;
+        if (f.txt === 'snow') { ctx.translate(x, y); ctx.rotate(p * 6); ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 4; ctx.lineCap = 'round'; for (let i = 0; i < 6; i++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -16); ctx.moveTo(0, -10); ctx.lineTo(-5, -14); ctx.moveTo(0, -10); ctx.lineTo(5, -14); ctx.stroke(); } ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, 0, 4, 0, Math.PI * 2); ctx.fill(); break; }
         ctx.strokeStyle = 'rgba(196,181,253,.7)'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 30, y - 60); ctx.stroke();
         ctx.fillStyle = '#ede9fe'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3; ctx.beginPath(); for (let i = 0; i < 10; i++) { const ang = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? 6 : 14; ctx.lineTo(x + Math.cos(ang) * rr, y + Math.sin(ang) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke();
         break;
@@ -27557,13 +27993,14 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         break;
       }
       case 'slash': {
-        ctx.translate(X(f.x), f.y - 20); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.arc(0, 0, 16 + p * 8, -1.2, 0.6); ctx.stroke();
+        ctx.translate(X(f.x), f.y - 20); ctx.lineCap = 'round';
+        for (let i = 0; i < 3; i++) { ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(i * 6 - 6, i * 4 - 4, 14 + p * 10, -1.2, 0.6 * Math.min(1, p * 3)); ctx.stroke(); ctx.strokeStyle = i === 1 ? '#fff' : '#e2e8f0'; ctx.lineWidth = 3.5; ctx.stroke(); }
         break;
       }
       case 'cane': {
         const x1 = X(f.x), x2 = X(f.x2), q = p < 0.5 ? p * 2 : (1 - p) * 2, cx = x1 + (x2 - x1) * q, cy = f.y - Math.sin(q * Math.PI) * 26;
         ctx.save(); ctx.translate(cx, cy); ctx.rotate(p * Math.PI * 8);
+        if (f.txt === 'ring') { ctx.lineWidth = 8; ctx.strokeStyle = '#0f172a'; ctx.beginPath(); ctx.arc(0, 0, 13, 0.3, Math.PI * 1.7); ctx.stroke(); ctx.lineWidth = 5; ctx.strokeStyle = '#fb923c'; ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = '#fef3c7'; ctx.beginPath(); ctx.arc(0, 0, 9, 0.3, Math.PI * 1.7); ctx.stroke(); ctx.restore(); break; }
         ctx.lineCap = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.moveTo(0, 12); ctx.lineTo(0, -6); ctx.arc(6, -6, 6, Math.PI, 0); ctx.stroke();
         ctx.lineWidth = 6; ctx.strokeStyle = '#dc2626'; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.moveTo(0, 12); ctx.lineTo(0, -6); ctx.arc(6, -6, 6, Math.PI, 0); ctx.stroke(); ctx.setLineDash([]);
         ctx.restore();
@@ -27596,6 +28033,51 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X(f.x), f.y, r * 0.7, 0, Math.PI * 2); ctx.stroke();
         for (let i = 0; i < 8; i++) { const an = i / 8 * Math.PI * 2 + p * 3; ctx.fillStyle = i % 2 ? '#fff' : '#f0abfc'; ctx.beginPath(); ctx.arc(X(f.x) + Math.cos(an) * r, f.y + Math.sin(an) * r, 4, 0, Math.PI * 2); ctx.fill(); }
         ctx.font = '900 15px Lilita One, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#0b1220'; ctx.lineWidth = 4; const tt = 'CAT → ' + String(f.txt || '').toUpperCase(); ctx.strokeText(tt, X(f.x), f.y - r - 6); ctx.fillText(tt, X(f.x), f.y - r - 6);
+        break;
+      }
+      case 'spark': {
+        const c = SPCOL[f.txt] || '#fff', cx = X(f.x), r = 6 + p * 22;
+        ctx.globalAlpha = a * (1 - p); ctx.strokeStyle = c; ctx.lineWidth = 3; ctx.lineCap = 'round';
+        for (let i = 0; i < 7; i++) { const an = i / 7 * Math.PI * 2 + f.id; ctx.beginPath(); ctx.moveTo(cx + Math.cos(an) * r * 0.4, f.y + Math.sin(an) * r * 0.4); ctx.lineTo(cx + Math.cos(an) * r, f.y + Math.sin(an) * r); ctx.stroke(); }
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, f.y, 5 * (1 - p) + 1, 0, Math.PI * 2); ctx.fill();
+        break;
+      }
+      case 'bite': {
+        const cx = X(f.x), open = Math.sin(Math.min(1, p * 1.4) * Math.PI) * 14, big = f.txt === 'super' ? 1.6 : 1, col = f.txt === 'super' ? '#f97316' : f.txt === 'd98' ? '#a78bfa' : '#fff';
+        ctx.translate(cx, f.y - 20); ctx.scale(big, big); ctx.lineWidth = 3; ctx.strokeStyle = '#0f172a'; ctx.fillStyle = col;
+        [-1, 1].forEach((sgn) => { ctx.beginPath(); ctx.moveTo(-16, sgn * open); for (let i = 0; i <= 4; i++) { ctx.lineTo(-16 + i * 8, sgn * open); ctx.lineTo(-12 + i * 8, sgn * (open - 8)); } ctx.lineTo(18, sgn * open); ctx.lineTo(18, sgn * (open + 5)); ctx.lineTo(-16, sgn * (open + 5)); ctx.closePath(); ctx.fill(); ctx.stroke(); });
+        if (p > 0.5) { ctx.globalAlpha = a * (1 - p) * 2; ctx.fillStyle = col; for (let i = 0; i < 5; i++) { const an = i * 1.25; ctx.beginPath(); ctx.arc(Math.cos(an) * 20 * p, Math.sin(an) * 14 * p, 3, 0, Math.PI * 2); ctx.fill(); } }
+        break;
+      }
+      case 'spec': {
+        const cx = X(f.x), r = 18 + p * 46;
+        ctx.globalAlpha = a * (1 - p * 0.7);
+        ctx.strokeStyle = mine ? '#fde047' : '#fb7185'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, f.y + 14, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(cx, f.y + 14, r * 0.72, 0, Math.PI * 2); ctx.stroke();
+        for (let i = 0; i < 8; i++) { const an = i / 8 * Math.PI * 2 + p * 4, rr = r + 6; ctx.fillStyle = i % 2 ? '#fff' : (mine ? '#fde047' : '#fb7185'); ctx.beginPath(); ctx.arc(cx + Math.cos(an) * rr, f.y + 14 + Math.sin(an) * rr, 3.5, 0, Math.PI * 2); ctx.fill(); }
+        ctx.globalAlpha = a; const sc = 1 + Math.max(0, 0.2 - p) * 2.5; ctx.translate(cx, f.y - 46 - p * 18); ctx.scale(sc, sc);
+        ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+        ctx.font = '900 11px "Lilita One",system-ui'; ctx.lineWidth = 4; ctx.strokeStyle = '#0f172a'; ctx.strokeText('SPECIAL', 0, -16); ctx.fillStyle = mine ? '#fde047' : '#fda4af'; ctx.fillText('SPECIAL', 0, -16);
+        ctx.font = '900 18px "Lilita One",system-ui'; ctx.lineWidth = 6; ctx.strokeText(f.txt, 0, 2);
+        const gr = ctx.createLinearGradient(0, -14, 0, 4); gr.addColorStop(0, '#fff'); gr.addColorStop(1, mine ? '#fbbf24' : '#f87171'); ctx.fillStyle = gr; ctx.fillText(f.txt, 0, 2);
+        break;
+      }
+      case 'halo': {
+        const cx = X(f.x), r = 14 + p * (f.x2 || 120);
+        ctx.globalAlpha = a * (1 - p);
+        const gr = ctx.createRadialGradient(cx, f.y, r * 0.2, cx, f.y, r); gr.addColorStop(0, 'rgba(254,243,199,.0)'); gr.addColorStop(0.8, 'rgba(253,224,71,.45)'); gr.addColorStop(1, 'rgba(253,224,71,0)');
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(cx, f.y, r, r * 0.4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(cx, f.y, r, r * 0.4, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#4ade80'; ctx.font = '900 16px system-ui'; ctx.textAlign = 'center';
+        for (let i = 0; i < 6; i++) { const an = i / 6 * Math.PI * 2; ctx.fillText('+', cx + Math.cos(an) * r * 0.8, f.y - 10 - p * 30 + Math.sin(an) * r * 0.3); }
+        break;
+      }
+      case 'storm': {
+        ctx.globalAlpha = Math.min(1, a) * 0.5 * (1 - p);
+        const gr = ctx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#1e3a8a'); gr.addColorStop(1, 'rgba(30,58,138,0)'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+        ctx.globalAlpha = a; ctx.fillStyle = '#fff';
+        for (let i = 0; i < 40; i++) { const sx = (i * 131.7) % W, sy = ((i * 61.3) % H) * 0.4 + p * H * 0.7; ctx.beginPath(); ctx.arc(sx, sy, 2 + (i % 3), 0, Math.PI * 2); ctx.fill(); }
+        ctx.fillStyle = '#fde047'; for (let i = 0; i < 10; i++) { const sx = (i * 197.3) % W, sy = p * H * 0.9 - (i % 4) * 40; ctx.save(); ctx.translate(sx, sy); ctx.rotate(p * 5 + i); ctx.beginPath(); for (let j = 0; j < 10; j++) { const an = j * Math.PI / 5, rr = j % 2 ? 4 : 10; ctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } ctx.closePath(); ctx.fill(); ctx.restore(); }
         break;
       }
       case 'poof': {
@@ -28292,7 +28774,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     t.querySelector('b').textContent = (PETS()[p.type] || {}).name || p.type;
     t.querySelector('.h').append(' ' + short(s.hp)); t.querySelector('.d').append(' ' + short(s.dmg)); t.querySelector('.e').innerHTML = BOLT + ' ' + s.cost;
     t.querySelector('.od-bt-lv').textContent = 'P' + s.lvl;
-    t.title = s.atk + (sty ? ' · Special: ' + sty.name : '') + (locked ? ' · Favorite pets can\'t go into Ranked' : '');
+    t.title = (sty ? sty.aname : s.atk) + (sty ? ' · Special: ' + sty.sp.name : '') + (locked ? ' · Favorite pets can\'t go into Ranked' : '');
     if (sty) { const sp = el('em', 'od-bt-sty', sty.name.split(' (')[0]); t.appendChild(sp); }
     const tn = traitNames(p.traits); if (tn.length) { const tr = el('span', 'od-bt-tr', tn.slice(0, 3).join(' · ') + (tn.length > 3 ? ' +' + (tn.length - 3) : '')); t.appendChild(tr); t.title += ' · Traits: ' + tn.join(', '); }
     const art = t.querySelector('.od-bt-art'); if (window.odLazyArt && window.odPetArt) art.appendChild(window.odLazyArt(p, 52)); else art.innerHTML = window.petSvg ? window.petSvg(p.type, 52) : '';
