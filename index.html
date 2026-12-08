@@ -5969,6 +5969,13 @@ html.od-xmas .od-auc,html.od-xmas #odRoad,html.od-xmas .od-dv{background:radial-
 .od-rdlights{position:absolute;left:4px;right:4px;top:-9px;display:flex;justify-content:space-between}
 .od-rdlights b{width:8px;height:11px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;animation:odBulb .9s ease-in-out infinite}
 .od-rdlights b.c0{color:#ef4444}.od-rdlights b.c1{color:#22c55e}.od-rdlights b.c2{color:#facc15}.od-rdlights b.c3{color:#38bdf8}
+/* change password (Settings) */
+.od-pwcard{margin-top:.9rem;padding:.8rem;border-radius:14px;background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.25);display:flex;flex-direction:column;gap:.45rem}
+.od-pwcard h4{font-weight:800;font-size:.85rem;color:#cbd5e1}
+.od-pwcard input{width:100%;padding:.6rem .7rem;border-radius:10px;background:#0f172a;color:#fff;border:1px solid #334155}
+.od-pw-go{padding:.55rem;border-radius:10px;background:#ea580c;color:#fff;font-weight:800}
+.od-pw-go:disabled{opacity:.6}
+.od-pw-msg{font-size:.78rem;font-weight:700;min-height:1em}
 </style>
 </head>
 <body class="bg-slate-950 dark:bg-slate-950 text-slate-100 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
@@ -22208,6 +22215,191 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     b.querySelector('.od-eall').style.display = editing && ED.size ? '' : 'none';
   }
   setInterval(paintBar, 2000);
+})();
+
+</script>
+<script id="od-auth46">
+/* ===== update 46: passwords are never stored where people can read them =====
+   Before: every account saved a plain SHA-256 hash of its password in Firestore, and anyone could download it.
+   Now:   new accounts use Firebase Authentication (Google keeps the password, nobody can read it). If that is turned
+          off in the Firebase console, a slow salted hash (PBKDF2, 150,000 rounds) is saved instead.
+          Old accounts are upgraded the next time they log in, and the owner's device upgrades all the others. */
+(function () {
+  'use strict';
+  const low = (s) => String(s || '').trim().toLowerCase();
+  const enc = (s) => new TextEncoder().encode(String(s));
+  const hex = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  const randHex = (n) => { const a = new Uint8Array(n); crypto.getRandomValues(a); return hex(a.buffer); };
+  const DOMAIN = '@players.orangedog.pages.dev', ITER = 150000;
+  const tsMs = (v) => { if (!v) return 0; if (typeof v.toMillis === 'function') return v.toMillis(); if (typeof v.seconds === 'number') return v.seconds * 1000; return Number(v) || 0; };
+
+  /* ---- Firebase Authentication (loaded only when needed) ---- */
+  let A = null, AUTH = null, authOff = false;
+  async function auth() {
+    if (authOff) return null;
+    try {
+      if (!A) {
+        A = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js');
+        const app = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js');
+        AUTH = A.getAuth(app.getApp());
+      }
+      return AUTH;
+    } catch (e) { authOff = true; console.log('Firebase Authentication is not available:', e && (e.code || e.message)); return null; }
+  }
+  const turnedOff = (e) => /operation-not-allowed|configuration-not-found|admin-restricted-operation|invalid-api-key|api-key-not-valid/.test(String(e && (e.code || e.message)));
+  async function authCreate(secret) {
+    const a = await auth(); if (!a) return '';
+    const email = 'u' + randHex(10) + DOMAIN;
+    try { await A.createUserWithEmailAndPassword(a, email, secret); return email; }
+    catch (e) { if (turnedOff(e)) authOff = true; console.log('Auth create:', e && e.code); return ''; }
+  }
+  async function authCheck(email, secret) {
+    const a = await auth(); if (!a) return 'unavailable';
+    try { await A.signInWithEmailAndPassword(a, email, secret); return 'ok'; }
+    catch (e) { const c = String(e && e.code); if (/wrong-password|invalid-credential|invalid-login|user-not-found/.test(c)) return 'wrong'; if (turnedOff(e)) authOff = true; return 'unavailable'; }
+  }
+
+  /* ---- the slow salted hash (used when Firebase Authentication is off) ---- */
+  async function pbk(secret, salt, iter) {
+    const key = await crypto.subtle.importKey('raw', enc(secret), 'PBKDF2', false, ['deriveBits']);
+    return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc(salt), iterations: iter }, key, 256));
+  }
+  async function makePw2(secret) { const salt = randHex(16); return 'pbk2$' + ITER + '$' + salt + '$' + await pbk(secret, salt, ITER); }
+  async function checkPw2(v, secret) { const p = String(v || '').split('$'); if (p.length !== 4 || p[0] !== 'pbk2') return false; return (await pbk(secret, p[2], Number(p[1]) || ITER)) === p[3]; }
+  window.odMakePw2 = makePw2;
+
+  /* the "secret" is the SHA-256 of the password the login box already makes, so the real password never leaves the device */
+  const accDoc = (id) => window.firebaseDoc(window.firebaseDB, 'userAccounts', id);
+  async function upgrade(acct, secret) {
+    const upd = { passwordHash: null };
+    const email = await authCreate(secret);
+    if (email) { upd.authEmail = email; upd.pw2 = null; } else upd.pw2 = await makePw2(secret);
+    try { await window.firebaseUpdateDoc(accDoc(acct.id), upd); } catch (e) { console.log('Could not upgrade the password:', e && e.code); }
+  }
+
+  /* an account with the salted hash moves to Firebase Authentication once that is turned on */
+  async function toAuth(acct, secret) {
+    const email = await authCreate(secret); if (!email) return;
+    try { await window.firebaseUpdateDoc(accDoc(acct.id), { authEmail: email, pw2: null, passwordHash: null }); } catch (e) {}
+  }
+  async function accountsNamed(target) {
+    const col = window.firebaseCollection(window.firebaseDB, 'userAccounts'), list = [];
+    try { const s = await window.firebaseGetDocs(window.firebaseQuery(col, window.firebaseWhere('nameLower', '==', target))); s.forEach((d) => { const x = d.data(); if (x && x.name && low(x.name) === target) list.push(Object.assign({ id: d.id }, x)); }); } catch (e) {}
+    if (!list.length) { const s = await window.firebaseGetDocs(col); s.forEach((d) => { const x = d.data(); if (x && x.name && low(x.name) === target) list.push(Object.assign({ id: d.id }, x)); }); }
+    return list.filter((a) => !(window.odAcctDeleted && window.odAcctDeleted(a))).sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+  }
+  async function robucksOf(name) {
+    const target = low(name); let robucks = 0, bestSeq = -1, bestT = -1;
+    try {
+      const s = await window.firebaseGetDocs(window.firebaseBalancesFor(name));
+      s.forEach((d) => { const x = d.data(); if (!x || low(x.name) !== target || typeof x.robucks !== 'number') return; const sq = typeof x.seq === 'number' ? x.seq : 0, t = typeof x.grantedMs === 'number' ? x.grantedMs : tsMs(x.grantedAt); if (sq > bestSeq || (sq === bestSeq && t >= bestT)) { bestSeq = sq; bestT = t; robucks = x.robucks; } });
+    } catch (e) {}
+    return robucks;
+  }
+  /* checks one account; 'ok', 'wrong' or 'unavailable' */
+  async function verify(acct, secret) {
+    if (acct.authEmail) return authCheck(acct.authEmail, secret);
+    if (acct.pw2) { if (!(await checkPw2(acct.pw2, secret))) return 'wrong'; if (!authOff) toAuth(acct, secret); return 'ok'; }
+    if (acct.passwordHash) { if (acct.passwordHash !== secret) return 'wrong'; upgrade(acct, secret); return 'ok'; }
+    return 'wrong';
+  }
+  window.odVerifyAccount = verify;
+
+  function install() {
+    if (!window.firebaseDB || !window.firebaseUpdateDoc || !window.authenticateAccountInDb) return setTimeout(install, 300);
+    const authFn = async function (nameInput, secret) {
+      const target = low(nameInput);
+      const list = await accountsNamed(target);
+      if (!list.length) return { success: false, error: 'No account found with that display name.' };
+      let unavailable = false;
+      for (const acct of list) {
+        const r = await verify(acct, secret);
+        if (r === 'ok') return { success: true, name: acct.name, robucks: await robucksOf(acct.name) };
+        if (r === 'unavailable') unavailable = true;
+      }
+      return { success: false, error: unavailable ? 'Can\'t check your password right now. Check your internet and try again.' : 'Incorrect password. Please try again.' };
+    };
+    authFn.__od = true; authFn.__od46 = true; window.authenticateAccountInDb = authFn;
+    /* keep ours even if an older script swaps it later */
+    setInterval(() => { if (!window.authenticateAccountInDb || !window.authenticateAccountInDb.__od46) window.authenticateAccountInDb = authFn; }, 1000);
+    window.createAccountInDb = async function (name, secret) {
+      const d = { name: name, nameLower: low(name), createdAt: window.firebaseTimestamp() };
+      const email = await authCreate(secret);
+      if (email) d.authEmail = email; else d.pw2 = await makePw2(secret);
+      const col = (c) => window.firebaseCollection(window.firebaseDB, c);
+      await window.firebaseAddDoc(col('userAccounts'), d);
+      await window.firebaseAddDoc(col('usernames'), { name: name, claimedAt: window.firebaseTimestamp() });
+      await window.firebaseAddDoc(col('userBalances'), { name: name, nameLower: low(name), robucks: 0, grantedAt: window.firebaseTimestamp() });
+    };
+  }
+  install();
+
+  /* ---- change your password (Settings) ---- */
+  async function sha(s) { return hex(await crypto.subtle.digest('SHA-256', enc(s))); }
+  window.odChangePassword = async function (oldPass, newPass) {
+    const me = window.currentUser && window.currentUser.name; if (!me) throw new Error('Log in first.');
+    if (String(newPass || '').length < 6) throw new Error('Use at least 6 characters for the new password.');
+    const oldS = await sha(oldPass), newS = await sha(newPass);
+    const list = await accountsNamed(low(me));
+    let acct = null; for (const a of list) { if ((await verify(a, oldS)) === 'ok') { acct = a; break; } }
+    if (!acct) throw new Error('Your current password is not right.');
+    const upd = { passwordHash: null };
+    const email = await authCreate(newS);
+    if (email) { upd.authEmail = email; upd.pw2 = null; } else { upd.pw2 = await makePw2(newS); upd.authEmail = null; }
+    await window.firebaseUpdateDoc(accDoc(acct.id), upd);
+    return true;
+  };
+  function settingsCard() {
+    const m = document.getElementById('settings-modal'); if (!m || !window.currentUser || !window.currentUser.name || m.querySelector('#odPwCard')) return;
+    const inp = document.getElementById('settingsNameInput'); const host = inp && inp.parentElement; if (!host || !host.parentNode) return;
+    const c = document.createElement('div'); c.id = 'odPwCard'; c.className = 'od-pwcard';
+    c.innerHTML = '<h4><i class="fa-solid fa-key"></i> Change password</h4><input type="password" class="op-input od-pw-old" placeholder="Current password" autocomplete="current-password"><input type="password" class="op-input od-pw-new" placeholder="New password (6+ characters)" autocomplete="new-password"><button type="button" class="od-pw-go">Change password</button><p class="od-pw-msg"></p>';
+    const msg = (t, ok) => { const p = c.querySelector('.od-pw-msg'); p.textContent = t; p.style.color = ok ? '#10b981' : '#f43f5e'; };
+    c.querySelector('.od-pw-go').onclick = async () => {
+      const b = c.querySelector('.od-pw-go'); b.disabled = true; msg('Checking...', true);
+      try { await window.odChangePassword(c.querySelector('.od-pw-old').value, c.querySelector('.od-pw-new').value); c.querySelector('.od-pw-old').value = ''; c.querySelector('.od-pw-new').value = ''; msg('Your password was changed.', true); }
+      catch (e) { msg(e.message, false); }
+      b.disabled = false;
+    };
+    host.parentNode.insertBefore(c, host.nextSibling);
+  }
+  setInterval(() => { try { settingsCard(); } catch (e) {} }, 1500);
+
+  /* ---- the owner's device upgrades every old account that still has the readable hash ---- */
+  async function scrubAll() {
+    const me = low(window.currentUser && window.currentUser.name);
+    if (me !== 'orangedog' || document.documentElement.classList.contains('od-locked')) return;
+    if (!window.firebaseDB || !window.firebaseUpdateDoc) return;
+    let left = 0;
+    const s = await window.firebaseGetDocs(window.firebaseCollection(window.firebaseDB, 'userAccounts'));
+    const todo = []; s.forEach((d) => { const x = d.data(); if (x && typeof x.passwordHash === 'string' && x.passwordHash) todo.push({ id: d.id, h: x.passwordHash }); });
+    for (const t of todo.slice(0, 60)) {
+      try { await window.firebaseUpdateDoc(accDoc(t.id), { pw2: await makePw2(t.h), passwordHash: null }); } catch (e) { console.log('scrub', e && e.code); return; }
+    }
+    left = Math.max(0, todo.length - 60);
+    if (left) setTimeout(() => scrubAll().catch(() => {}), 60000);
+    return todo.length;
+  }
+  window.odScrubPasswords = scrubAll;
+  setTimeout(() => { scrubAll().catch((e) => console.log('scrub', e)); }, 20000);
+})();
+
+/* ===== make opening the developer tools harder (a speed bump, not a lock: the browser menu still works) ===== */
+(function () {
+  'use strict';
+  const owner = () => String((window.currentUser && window.currentUser.name) || '').trim().toLowerCase() === 'orangedog';
+  const typing = (t) => !!(t && (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName || '')));
+  document.addEventListener('keydown', (e) => {
+    if (owner()) return;
+    const k = String(e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    const block = k === 'f12'
+      || (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c'))      /* Ctrl/Cmd + Shift + I, J, C */
+      || (e.metaKey && e.altKey && (k === 'i' || k === 'j' || k === 'c' || e.code === 'KeyI' || e.code === 'KeyJ' || e.code === 'KeyC'))   /* Mac: Cmd + Option + I, J, C */
+      || (mod && (k === 'u' || e.code === 'KeyU') && !typing(e.target));   /* view source */
+    if (block) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  /* right-click menu is off, except in text boxes so copy and paste still work */
+  document.addEventListener('contextmenu', (e) => { if (!owner() && !typing(e.target)) e.preventDefault(); }, true);
 })();
 
 </script>
