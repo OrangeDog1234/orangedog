@@ -27507,8 +27507,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       sp: { k: 'rally', name: 'Run Away', desc: 'Every 10 seconds your other pets get faster and hit harder for 4 seconds.', every: 10000, need: 'any' } },
     trophydog: { k: 'bite', aname: 'Trophy Bonk', adesc: 'Bonks one enemy with a trophy.', range: RANGE, every: 1000, mult: 1,
       sp: { k: 'none', passive: 1, name: 'Discount', desc: 'While he is on the ground, your other pets cost 50% energy.' } },
-    doglidays: { k: 'lob', pj: 'ornament', aname: 'Ornament Bombs', adesc: 'Throws exploding ornaments that splash everyone close.', range: 250, every: 700, mult: 1.2, splash: 60,
-      sp: { k: 'xmas', name: 'Christmas Star Storm', desc: 'Every 6 seconds stars and snow hit every enemy in every lane, freeze them for 1.2 seconds, and heal all your pets 15%.', every: 6000, need: 'any', mult: 2, frz: 1200, heal: 0.15 } }
+    doglidays: { k: 'lob', pj: 'ornament', aname: 'Ornament Bombs', adesc: 'Throws exploding ornaments that splash everyone close.', range: 250, every: 1400, mult: 1.2, splash: 60,
+      sp: { k: 'xmas', name: 'Christmas Star Storm', desc: 'Every 20 seconds stars and snow hit every enemy in every lane, freeze them for 1.2 seconds, and heal all your pets 15%.', every: 20000, need: 'any', mult: 2, frz: 1200, heal: 0.15 } }
   };
   STY.haru = { k: 'jump', aname: 'Jump', adesc: 'Every 2 seconds leaps high onto the closest enemy in its lane and smashes everyone around where it lands. Nothing can hit it while it is in the sky.', range: 230, every: 2000, mult: 1, splash: 70, air: 1100, baseReach: RANGE,
     sp: { k: 'jump', name: 'Moon Jump', desc: 'Every 20 seconds jumps all the way to the moon and crashes down for 3x damage, stunning and knocking back everyone around it.', every: 20000, range: 340, mult: 3, splash: 120, air: 1800, stun: 1000, push: 50, big: 1, baseReach: RANGE } };
@@ -27889,7 +27889,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         /* it only jumps onto enemy pets; next to the castle it just hops where it stands (no flying across to the castle) */
         if (!tgt && (baseFront(1 - u.side) - u.x) * dir > RANGE + 4) return false;
         const to = tgt ? Math.max(BX[0] + 30, Math.min(BX[1] - 30, tgt.x - dir * 10)) : u.x;
-        u.j0 = g.t; u.jEnd = g.t + (sty.air || 700); u.jFrom = u.x; u.jTo = to; u.jDmg = d0; u.jSpl = sty.splash || 70; u.jBase = !tgt; u.jStun = sty.stun || 0; u.jPush = sty.push || 0; u.jBig = sty.big ? 1 : 0;
+        u.jT = tgt ? tgt.id : 0; u.j0 = g.t; u.jEnd = g.t + (sty.air || 700); u.jFrom = u.x; u.jTo = to; u.jDmg = d0; u.jSpl = sty.splash || 70; u.jBase = !tgt; u.jStun = sty.stun || 0; u.jPush = sty.push || 0; u.jBig = sty.big ? 1 : 0;
         fxAdd(g, { k: 'stomp', x: u.x, y: LANES[u.lane] + 20, x2: 40, side: u.side, t: 300 });
         break;
       }
@@ -27925,9 +27925,11 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (u.hp <= 0 || u.wall) continue;
       if (u.regen && u.hp < u.max) u.hp = Math.min(u.max, u.hp + u.max * u.regen * dt / 1000);
       if (u.jEnd) {
+        /* it follows its target while in the air, so it lands right on it even if the target kept walking */
+        if (u.jT) { const jt = us.find((e) => e.id === u.jT); if (jt && jt.hp > 0 && jt.lane === u.lane) u.jTo = Math.max(BX[0] + 30, Math.min(BX[1] - 30, jt.x - (u.side === 0 ? 1 : -1) * 10)); }
         const f = Math.min(1, (g.t - u.j0) / Math.max(1, u.jEnd - u.j0)); u.x = u.jFrom + (u.jTo - u.jFrom) * f; u.jh = Math.sin(f * Math.PI); u.mv = g.t;
         if (f < 1) continue;
-        u.jEnd = 0; u.jh = 0; g._atk = u;
+        u.jEnd = 0; u.jh = 0; g._atk = u; u.lock = u.jT || 0;
         const jd = u.side === 0 ? 1 : -1;
         fxAdd(g, { k: 'stomp', x: u.x, y: LANES[u.lane] + 22, x2: u.jSpl * 1.3, side: u.side, t: 500 });
         fxAdd(g, { k: 'boom', x: u.x, y: LANES[u.lane] + 8, x2: u.jSpl, txt: u.jBig ? 'star' : 'super', side: u.side, t: 480 });
@@ -27962,7 +27964,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       let tgt = null, best = 1e9;
       /* a pet standing in front of the castle (even a little further away than the range) gets hit before the castle */
       const bRange = sty && sty.baseReach ? sty.baseReach : range, toBase = (baseFront(1 - u.side) - u.x) * dir, reach = toBase <= Math.max(bRange, RANGE) ? Math.max(range, toBase + 16) : range;
-      for (const e of us) {
+      /* Haru keeps fighting the pet it jumped on until one of them is knocked out */
+      if (u.lock) { const L = us.find((e) => e.id === u.lock); if (L && L.hp > 0 && L.lane === u.lane && !L.fly && !L.jEnd && Math.abs(L.x - u.x) <= range) { tgt = L; best = 0; } else u.lock = 0; }
+      if (!tgt) for (const e of us) {
         if (e.side === u.side || e.lane !== u.lane || e.hp <= 0 || e.fly || e.jEnd) continue;
         const d = (e.x - u.x) * dir;
         if (d > -8 && d <= reach && d < best) { best = d; tgt = e; }
