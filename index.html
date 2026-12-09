@@ -4366,7 +4366,7 @@ html.od-editing #odEditBar *:hover,html.od-editing #odEditPop *:hover{outline:no
 .od-lmrow{display:flex;justify-content:space-between;gap:.5rem}.od-lmrow span{color:#94a3b8}.od-lmrow.ok b{color:#4ade80}.od-lmrow.meh b{color:#facc15}.od-lmrow.bad b{color:#f87171}
 /* chat: only the newest messages you can see keep moving */
 #chatMessages>:not(.od-anim):not(:hover) *,#chatMessages>:not(.od-anim):not(:hover) *::before,#chatMessages>:not(.od-anim):not(:hover) *::after{animation:none!important}
-#chatMessages .fx-msg,#chatMessages .fx-msg *,#chatMessages .fx-msg::before,#chatMessages .fx-msg::after,#chatMessages .fx-msg *::before,#chatMessages .fx-msg *::after,#chatMessages .fx-prof,#chatMessages .msg-bubble,#chatMessages .msg-bubble::before,#chatMessages .msg-bubble::after{animation-iteration-count:2!important}
+/* (removed: chat effects used to stop after 2 loops, which looked frozen. Only the newest visible messages move, see above) */
 /* the chat list and its moving messages get their own drawing layers, so one shiny message doesn't redraw the whole chat */
 #chatMessages{will-change:transform}
 #chatMessages>.od-anim .fx-msg{will-change:transform;isolation:isolate}
@@ -5962,7 +5962,7 @@ html.od-xmas .od-auc,html.od-xmas #odRoad,html.od-xmas .od-dv{background:radial-
 .od-gadbtn:disabled{background:#334155;color:#94a3b8}
 .od-gadx{padding:.3rem;border-radius:10px;background:#334155;border:2px solid #0b1220;color:#fff;font-family:system-ui;font-weight:800;font-size:.8rem}
 /* ---- Reindeer Dog chat: candy cane stripes, Christmas lights, snow ---- */
-.pc-reindeer .pc-txt{font-family:var(--font-display),system-ui;font-weight:900;letter-spacing:.05em;background:linear-gradient(100deg,#ffffff 0%,#fecaca 18%,#ffffff 30%,#bbf7d0 48%,#ffffff 60%,#fde68a 78%,#ffffff 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;animation:odCane 2.4s linear 3,odMapleBob 1.8s ease-in-out 3;filter:drop-shadow(0 0 3px #ef4444) drop-shadow(0 0 6px rgba(34,197,94,.9)) drop-shadow(0 2px 0 #052e16)}
+.pc-reindeer .pc-txt{font-family:var(--font-display),system-ui;font-weight:900;letter-spacing:.05em;background:linear-gradient(100deg,#ffffff 0%,#fecaca 18%,#ffffff 30%,#bbf7d0 48%,#ffffff 60%,#fde68a 78%,#ffffff 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;animation:odCane 2.4s linear infinite,odMapleBob 1.8s ease-in-out infinite;filter:drop-shadow(0 0 3px #ef4444) drop-shadow(0 0 6px rgba(34,197,94,.9)) drop-shadow(0 2px 0 #052e16)}
 @keyframes odCane{to{background-position:-260% 0}}
 .wpc-reindeer .fx-msg{position:relative;overflow:visible!important;border:3px solid #dc2626!important;background:radial-gradient(circle 1.6px at 12px 10px,rgba(255,255,255,.9) 95%,transparent) 0 0/34px 30px,linear-gradient(135deg,#052e16,#14532d 60%,#166534)!important;box-shadow:0 0 0 2px #fff inset,0 0 18px rgba(239,68,68,.55),0 0 26px rgba(34,197,94,.35)!important;color:#f0fdf4!important}
 @keyframes odSnow5{to{background-position:0 60px,0 0}}
@@ -6008,7 +6008,7 @@ html.od-lobby-off .od-x-deco{display:none}
 @media (max-width:520px){.od-moves{grid-template-columns:1fr}}
 
 /* ---- Doglidays Dog chat: icy text, tree-green bubble, snowflake flurry ---- */
-.pc-doglidays .pc-txt{font-family:var(--font-display),system-ui;font-weight:900;letter-spacing:.04em;background:linear-gradient(100deg,#ffffff 0%,#bbf7d0 25%,#ffffff 45%,#fde68a 65%,#ffffff 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;animation:odCane 2.6s linear 3;text-shadow:none;filter:drop-shadow(0 0 4px rgba(250,204,21,.8)) drop-shadow(0 2px 0 #052e16)}
+.pc-doglidays .pc-txt{font-family:var(--font-display),system-ui;font-weight:900;letter-spacing:.04em;background:linear-gradient(100deg,#ffffff 0%,#bbf7d0 25%,#ffffff 45%,#fde68a 65%,#ffffff 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;animation:odCane 2.6s linear infinite;text-shadow:none;filter:drop-shadow(0 0 4px rgba(250,204,21,.8)) drop-shadow(0 2px 0 #052e16)}
 .wpc-doglidays .fx-msg{position:relative;overflow:visible!important;border:3px solid #facc15!important;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='white' stroke-width='2' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5'/%3E%3Cpath d='M-3-8L0-5L3-8M-3 8L0 5L3 8M-8.4-1L-4.4-2.6L-5.4-6.6M8.4 1L4.4 2.6L5.4 6.6M-8.4 1L-4.4 2.6L-5.4 6.6M8.4-1L4.4-2.6L5.4-6.6'/%3E%3C/g%3E%3C/svg%3E") 6px 4px/14px 14px no-repeat,url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='white' stroke-width='2' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5'/%3E%3Cpath d='M-3-8L0-5L3-8M-3 8L0 5L3 8M-8.4-1L-4.4-2.6L-5.4-6.6M8.4 1L4.4 2.6L5.4 6.6M-8.4 1L-4.4 2.6L-5.4 6.6M8.4-1L4.4-2.6L5.4-6.6'/%3E%3C/g%3E%3C/svg%3E") calc(100% - 8px) calc(100% - 6px)/12px 12px no-repeat,linear-gradient(160deg,#14532d,#166534 55%,#052e16)!important;box-shadow:0 0 0 2px #dcfce7 inset,0 0 18px rgba(250,204,21,.45),0 0 24px rgba(34,197,94,.4)!important;color:#f0fdf4!important;padding-left:24px!important}
 .od-dgfx{position:absolute;inset:-14px -8px;pointer-events:none;overflow:visible;z-index:3}
 .od-dgfx i.sf{position:absolute;top:-8px;width:12px;height:12px;opacity:0;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='white' stroke-width='2' stroke-linecap='round' fill='none'%3E%3Cpath d='M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5'/%3E%3Cpath d='M-3-8L0-5L3-8M-3 8L0 5L3 8M-8.4-1L-4.4-2.6L-5.4-6.6M8.4 1L4.4 2.6L5.4 6.6M-8.4 1L-4.4 2.6L-5.4 6.6M8.4-1L4.4-2.6L5.4-6.6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;animation:odLeafFall 2.2s ease-in forwards}
@@ -6055,6 +6055,36 @@ html.od-lobby-off .od-x-deco{display:none}
 .od-gpop-btn:disabled{background:#475569;color:#cbd5e1;box-shadow:none}
 @media (max-width:440px){.od-gpop-row{grid-template-columns:1fr}}
 .od-ttl-bing{background:linear-gradient(90deg,#e0f2fe,#7dd3fc,#ffffff,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;text-shadow:none}
+/* ---- lose screen: the winner's deck ---- */
+.od-btend-opp{margin:10px auto 6px;max-width:520px;padding:10px;border-radius:14px;background:rgba(2,6,23,.55);border:2px solid rgba(255,255,255,.12)}
+.od-btend-opph{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px;color:#fff;font:900 .95rem "Lilita One",system-ui}
+.od-btend-oppn{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:999px;background:#1e293b}
+.od-btend-oppn em{font-style:normal;color:#fbbf24}
+.od-btend-deck{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-height:180px;overflow:auto;color:#cbd5e1;font:700 .8rem system-ui}
+.od-btend-pet{position:relative;width:46px;height:46px;border-radius:10px;background:#0f172a;border:2px solid #334155;display:grid;place-items:center}
+.od-btend-pet .a svg{width:40px;height:40px}
+.od-btend-pet i{position:absolute;left:-3px;bottom:-5px;font:900 .6rem system-ui;font-style:normal;background:#7c3aed;color:#fff;border-radius:6px;padding:0 3px}
+.od-btend-pet u{position:absolute;right:-3px;top:-5px;font:900 .6rem system-ui;text-decoration:none;background:#f59e0b;color:#1c1006;border-radius:6px;padding:0 3px}
+.olb-mcard.off{opacity:.45;filter:grayscale(.8);cursor:not-allowed}
+/* ---- Trophy Road / Dog Pass: yellow when a reward is waiting ---- */
+.olb-tro{position:relative}
+.olb-tro.olb-ready,.olb-pass.olb-ready{background:linear-gradient(180deg,#fde047 0%,#facc15 50%,#eab308 100%)!important;color:#1c1006!important}
+.olb-tro.olb-ready b,.olb-tro.olb-ready small,.olb-pass.olb-ready b,.olb-pass.olb-ready small{color:#1c1006!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important}
+.olb-tro.olb-ready .olb-tro-bar,.olb-pass.olb-ready .olb-pass-bar{background:rgba(66,32,6,.35)!important}
+.olb-tro.olb-ready::after,.olb-pass.olb-ready::after{content:'';position:absolute;inset:-3px;border-radius:12px;box-shadow:0 0 0 3px #fff8;pointer-events:none;animation:odReadyGlow 1.2s ease-in-out infinite}
+@keyframes odReadyGlow{50%{opacity:.25}}
+
+/* ---- Haru Dog chat: cherry blossom text that keeps bouncing like it is jumping ---- */
+.pc-haru .pc-txt{font-family:var(--font-display),system-ui;font-weight:900;letter-spacing:.05em;display:inline-block;background:linear-gradient(100deg,#ffffff 0%,#fce7f3 15%,#f9a8d4 30%,#ffffff 45%,#fbcfe8 60%,#f472b6 75%,#ffffff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 2px 0 #500724) drop-shadow(0 0 5px rgba(236,72,153,.85));animation:odHaruShine 2.2s linear infinite,odHaruJump 1.1s cubic-bezier(.3,0,.4,1) infinite;transform-origin:50% 100%}
+.pc-haru .pc-txt::before{content:'';display:inline-block;width:1.05em;height:1.05em;margin-right:5px;vertical-align:-.15em;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13 -13 26 26'%3E%3Cg fill='%23fbcfe8' stroke='%23f472b6' stroke-width='.8'%3E%3Cpath d='M0 0 C-5 -4 -5 -10 0 -12 L1 -10 L2 -12 C5 -10 5 -4 0 0 Z'/%3E%3Cpath transform='rotate(72)' d='M0 0 C-5 -4 -5 -10 0 -12 L1 -10 L2 -12 C5 -10 5 -4 0 0 Z'/%3E%3Cpath transform='rotate(144)' d='M0 0 C-5 -4 -5 -10 0 -12 L1 -10 L2 -12 C5 -10 5 -4 0 0 Z'/%3E%3Cpath transform='rotate(216)' d='M0 0 C-5 -4 -5 -10 0 -12 L1 -10 L2 -12 C5 -10 5 -4 0 0 Z'/%3E%3Cpath transform='rotate(288)' d='M0 0 C-5 -4 -5 -10 0 -12 L1 -10 L2 -12 C5 -10 5 -4 0 0 Z'/%3E%3C/g%3E%3Ccircle r='2.6' fill='%23fde047'/%3E%3C/svg%3E") center/contain no-repeat;animation:odHaruSpin 3s linear infinite}
+@keyframes odHaruShine{to{background-position:-250% 0}}
+@keyframes odHaruJump{0%,100%{transform:translateY(0) scale(1.06,.92)}12%{transform:translateY(0) scale(.95,1.06)}45%{transform:translateY(-7px) scale(1,1)}70%{transform:translateY(0) scale(1.04,.95)}}
+@keyframes odHaruSpin{to{transform:rotate(360deg)}}
+.wpc-haru .fx-msg{position:relative;overflow:visible!important;border:3px solid #f9a8d4!important;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -11 12 12'%3E%3Cpath d='M0 0 C-5 -3 -5 -8 0 -10 L1 -8.5 L2 -10 C5 -8 5 -3 0 0 Z' fill='%23f9a8d4' stroke='%23ec4899' stroke-width='.6'/%3E%3C/svg%3E") 8px 6px/10px 10px no-repeat,url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -11 12 12'%3E%3Cpath d='M0 0 C-5 -3 -5 -8 0 -10 L1 -8.5 L2 -10 C5 -8 5 -3 0 0 Z' fill='%23f9a8d4' stroke='%23ec4899' stroke-width='.6'/%3E%3C/svg%3E") calc(100% - 10px) calc(100% - 6px)/9px 9px no-repeat,linear-gradient(160deg,#2e0520,#4a0a2e 55%,#1f0316)!important;box-shadow:0 0 0 2px #fff4 inset,0 0 18px rgba(236,72,153,.5)!important;color:#fdf2f8!important}
+.od-harufx{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:3}
+.od-harufx i.pt{position:absolute;bottom:40%;width:11px;height:11px;opacity:0;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -11 12 12'%3E%3Cpath d='M0 0 C-5 -3 -5 -8 0 -10 L1 -8.5 L2 -10 C5 -8 5 -3 0 0 Z' fill='%23f9a8d4' stroke='%23ec4899' stroke-width='.6'/%3E%3C/svg%3E") center/contain no-repeat;animation:odPetalPop 2.2s ease-out forwards}
+.od-harufx i.pt.fl{width:16px;height:16px;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-13 -13 26 26'%3E%3Cg fill='%23fbcfe8' stroke='%23f472b6' stroke-width='.8'%3E%3Cpath d='M0 0 C-5 -4 -5 -10 0 -12 L1 -10 L2 -12 C5 -10 5 -4 0 0 Z'/%3E%3Cpath transform='rotate(72)' d='M0 0 C-5 -4 -5 -10 0 -12 L1 -10 L2 -12 C5 -10 5 -4 0 0 Z'/%3E%3Cpath transform='rotate(144)' d='M0 0 C-5 -4 -5 -10 0 -12 L1 -10 L2 -12 C5 -10 5 -4 0 0 Z'/%3E%3Cpath transform='rotate(216)' d='M0 0 C-5 -4 -5 -10 0 -12 L1 -10 L2 -12 C5 -10 5 -4 0 0 Z'/%3E%3Cpath transform='rotate(288)' d='M0 0 C-5 -4 -5 -10 0 -12 L1 -10 L2 -12 C5 -10 5 -4 0 0 Z'/%3E%3C/g%3E%3Ccircle r='2.6' fill='%23fde047'/%3E%3C/svg%3E")}
+@keyframes odPetalPop{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.4)}12%{opacity:1;transform:translate(calc(var(--dx)*.3),var(--dy)) rotate(calc(var(--rt)*.3)) scale(1)}100%{opacity:0;transform:translate(var(--dx),40px) rotate(var(--rt)) scale(.8)}}
 </style>
 </head>
 <body class="bg-slate-950 dark:bg-slate-950 text-slate-100 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
@@ -7723,6 +7753,7 @@ html:not(.dark) .dc-q{background:#f8fafc}
                 <button id="lbTab_messages" onclick="setLbTab('messages')"><i class="fa-solid fa-comments mr-1"></i><span>Most Messages</span></button>
                 <button id="lbTab_spent" onclick="setLbTab('spent')"><i class="fa-solid fa-cart-shopping mr-1"></i><span>Most Robucks Spent</span></button>
                 <button id="lbTab_trophies" onclick="setLbTab('trophies')"><i class="fa-solid fa-trophy mr-1"></i><span>Most Trophies</span></button>
+                <button id="lbTab_pvp" onclick="setLbTab('pvp')"><i class="fa-solid fa-user-group mr-1"></i><span>Most PvP Wins</span></button>
                 <button onclick="loadLeaderboard()" class="px-3 py-2 rounded-xl text-sm font-bold dark:bg-slate-800 bg-slate-200 dark:text-slate-300 text-slate-700"><i class="fa-solid fa-rotate-right"></i></button>
                 <span id="lbMe" class="ml-auto text-sm font-extrabold text-brand-500"></span>
             </div>
@@ -11487,20 +11518,21 @@ const getDoc = function (ref) {
             } catch (e) { list.innerHTML = '<p class="text-sm text-rose-500 py-6 text-center"></p>'; list.firstChild.textContent = 'Could not load the leaderboard: ' + e.message; }
         }
         function renderLeaderboard() {
-            ['robucks', 'messages', 'spent', 'trophies'].forEach((t) => {
+            ['robucks', 'messages', 'spent', 'trophies', 'pvp'].forEach((t) => {
                 const b = document.getElementById('lbTab_' + t); if (!b) return;
                 b.className = 'px-4 py-2 rounded-xl text-sm font-extrabold transition ' + (lbTab === t ? 'bg-brand-600 text-white' : 'dark:bg-slate-800 bg-slate-200 dark:text-slate-300 text-slate-700');
             });
             const list = document.getElementById('lbList'); if (!lbData) return;
             const tro = (u) => ((window.odLedgerOf ? window.odLedgerOf(u.name) : {}).troph || 0);
-            const val = (u) => (lbTab === 'robucks' ? u.robucks : lbTab === 'spent' ? u.spent : lbTab === 'trophies' ? tro(u) : u.live + u.dm);
+            const pvp = (u) => ((window.odLedgerOf ? window.odLedgerOf(u.name) : {}).pvp || 0);
+            const val = (u) => (lbTab === 'robucks' ? u.robucks : lbTab === 'spent' ? u.spent : lbTab === 'trophies' ? tro(u) : lbTab === 'pvp' ? pvp(u) : u.live + u.dm);
             let base = lbData;
-            if (lbTab === 'trophies' && window.odLedgerAll) { const have = new Set(lbData.map((u) => u.name.toLowerCase())); base = lbData.concat(Object.keys(window.odLedgerAll()).filter((k) => k && k.indexOf('__') !== 0 && !have.has(k) && (window.odLedgerAll()[k].troph || 0) > 0).map((k) => ({ name: k, robucks: 0, spent: 0, live: 0, dm: 0 }))); }
+            if ((lbTab === 'trophies' || lbTab === 'pvp') && window.odLedgerAll) { const have = new Set(lbData.map((u) => u.name.toLowerCase())); base = lbData.concat(Object.keys(window.odLedgerAll()).filter((k) => k && k.indexOf('__') !== 0 && !have.has(k) && ((lbTab === 'pvp' ? window.odLedgerAll()[k].pvp : window.odLedgerAll()[k].troph) || 0) > 0).map((k) => ({ name: k, robucks: 0, spent: 0, live: 0, dm: 0 }))); }
             const rows = base.slice().sort((a, b) => val(b) - val(a) || (a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1));
             const me = myLowerName();
             const myRank = rows.findIndex((u) => u.name.toLowerCase() === me);
             document.getElementById('lbMe').textContent = myRank >= 0 ? 'Your rank: #' + (myRank + 1) + ' of ' + rows.length : rows.length + ' players';
-            document.getElementById('lbHeadVal').textContent = lbTab === 'robucks' ? 'Robucks' : lbTab === 'spent' ? 'Robucks Spent' : lbTab === 'trophies' ? 'Trophies' : 'Messages (Live + Direct)';
+            document.getElementById('lbHeadVal').textContent = lbTab === 'robucks' ? 'Robucks' : lbTab === 'spent' ? 'Robucks Spent' : lbTab === 'trophies' ? 'Trophies' : lbTab === 'pvp' ? 'Wins vs real players' : 'Messages (Live + Direct)';
             list.innerHTML = '';
             const medal = ['#fbbf24', '#cbd5e1', '#d97706'];
             rows.forEach((u, i) => {
@@ -11514,6 +11546,7 @@ const getDoc = function (ref) {
                 const v = document.createElement('div'); v.className = 'text-right shrink-0';
                 if (lbTab === 'robucks') { v.innerHTML = '<div class="font-display text-base font-extrabold text-amber-500"></div>'; v.firstChild.textContent = fmtRobucks(u.robucks); v.title = u.robucks.toLocaleString(); }
                 else if (lbTab === 'spent') { v.innerHTML = '<div class="font-display text-base font-extrabold text-rose-500"></div>'; v.firstChild.textContent = fmtRobucks(u.spent); v.title = u.spent.toLocaleString(); }
+                else if (lbTab === 'pvp') { v.innerHTML = '<div class="font-display text-base font-extrabold text-emerald-400"><i class="fa-solid fa-user-group"></i> <span></span></div>'; v.querySelector('span').textContent = pvp(u).toLocaleString(); }
                 else if (lbTab === 'trophies') { v.innerHTML = '<div class="font-display text-base font-extrabold text-amber-400"><i class="fa-solid fa-trophy"></i> <span></span></div>'; v.querySelector('span').textContent = tro(u).toLocaleString(); }
                 else { v.innerHTML = '<div class="font-display text-base font-extrabold text-brand-500"></div><div class="text-[10px] text-slate-400" data-noi18n></div>'; v.firstChild.textContent = (u.live + u.dm).toLocaleString(); v.lastChild.textContent = u.live.toLocaleString() + ' / ' + u.dm.toLocaleString(); }
                 r.appendChild(rk); r.appendChild(av); r.appendChild(nm); r.appendChild(v);
@@ -14858,6 +14891,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     leo: { name: 'Leo Dog', rarity: 'Seasons', sell: 50000000, rate: 550000, desc: 'Only from the Season 2 Dog Pass (level 47), Seasons rarity. In battle his Run Away fires every 10 seconds: your other pets on the ground get a burst of speed, attack speed and damage. Leo Dogs never boost each other.' },
     reindeer: { name: 'Reindeer Dog', rarity: 'Secret', sell: 1, rate: 15000000, adminOnly: true, noTrade: true, desc: 'The Christmas Doglidays Secret. ATTACK: Candy Cane Boomerang that comes back. SPECIAL: Sleigh Ride, every 15 seconds one of your pets flies straight to the enemy castle. Equip him for Christmas chat and a candy cane profile picture. Can not be traded or given away.' },
     doglidays: { name: 'Doglidays Dog', rarity: 'Exotic', sell: 100000000, rate: 2000000, adminOnly: true, desc: 'A living Christmas tree pup from the Dogvent Calendar, covered in lights and snow. ATTACK: Ornament Bombs that splash. SPECIAL: Christmas Star Storm hits and freezes every enemy in every lane and heals all your pets. Equip it for snowflake chat.' },
+    haru: { name: 'Haru Dog', rarity: 'Mythical', sell: 100000000, rate: 800000, desc: 'A spring pup that never stops bouncing. ATTACK: Jump, every 2 seconds it leaps high onto the closest enemy and smashes everyone around where it lands (nothing can hit it while it is in the sky). SPECIAL: Moon Jump. Equip it for cherry blossom chat.' },
     trophydog: { name: 'Trophy Master Dog', rarity: 'Secret', sell: 1, rate: 20830000, desc: 'Only from the Trophy Road at 15,000 trophies. In battle his Discount makes your other pets cost half. Equip it and your chat erupts like a crimson volcano.' },
     sigma: { name: 'Sigma Dog', rarity: 'Mythical', sell: 100000000, rate: 800000, desc: 'The most handsome dog alive. In battle: Sigma Stare (freezes the enemies in front of him). Every step he takes makes that walking sound. Equip him and his face flashes on screen when you chat.' },
     toes: { name: 'Eight Toes Dog', rarity: 'Mythical', sell: 100000000, rate: 550000, desc: 'A dog that is just a big toe. In battle: Eight Toe Stomp (a shockwave that hits everyone close and knocks them back). Equip it for stinky green chat text.' },
@@ -16346,7 +16380,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* =====================================================================
      PET CHAT EFFECTS
      ===================================================================== */
-  const MYTH_CLASS = { d96: 'pc-m96', d97: 'pc-m97', d98: 'pc-m98', d99: 'pc-m99', d100: 'pc-m100', momo: 'pc-galaxy', verity: 'pc-verity', lulu: 'pc-lulu', zack: 'pc-zack', arf: 'pc-arf', mrdog: 'pc-mrdog', mrpuppy: 'pc-mrpuppy', trophydog: 'pc-trophy', kiwi: 'pc-kiwi', maple: 'pc-maple', sigma: 'pc-sigma', toes: 'pc-toes', reindeer: 'pc-reindeer', doglidays: 'pc-doglidays' };
+  const MYTH_CLASS = { d96: 'pc-m96', d97: 'pc-m97', d98: 'pc-m98', d99: 'pc-m99', d100: 'pc-m100', momo: 'pc-galaxy', verity: 'pc-verity', lulu: 'pc-lulu', zack: 'pc-zack', arf: 'pc-arf', mrdog: 'pc-mrdog', mrpuppy: 'pc-mrpuppy', trophydog: 'pc-trophy', kiwi: 'pc-kiwi', maple: 'pc-maple', sigma: 'pc-sigma', toes: 'pc-toes', reindeer: 'pc-reindeer', doglidays: 'pc-doglidays', haru: 'pc-haru' };
   function chatClassFor(type) {
     if (!type) return null; if (MYTH_CLASS[type]) return MYTH_CLASS[type];
     const r = PET[type].rarity;
@@ -16362,7 +16396,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const t = m.textContent.trim(); if (!t) return;
     m.textContent = ''; const sp = el('span', 'pc-txt', t); m.appendChild(sp);
   }
-  const ALL_PC = ['pc-uncommon', 'pc-rare', 'pc-epic', 'pc-legendary', 'pc-m96', 'pc-m97', 'pc-m98', 'pc-m99', 'pc-m100', 'pc-galaxy', 'pc-verity', 'pc-lulu', 'pc-zack', 'pc-arf', 'pc-mrdog', 'pc-mrpuppy', 'pc-trophy', 'pc-kiwi', 'pc-maple', 'pc-sigma', 'pc-toes', 'pc-reindeer', 'pc-doglidays'];
+  const ALL_PC = ['pc-uncommon', 'pc-rare', 'pc-epic', 'pc-legendary', 'pc-m96', 'pc-m97', 'pc-m98', 'pc-m99', 'pc-m100', 'pc-galaxy', 'pc-verity', 'pc-lulu', 'pc-zack', 'pc-arf', 'pc-mrdog', 'pc-mrpuppy', 'pc-trophy', 'pc-kiwi', 'pc-maple', 'pc-sigma', 'pc-toes', 'pc-reindeer', 'pc-doglidays', 'pc-haru'];
   Object.keys(window.MYTH2 || {}).forEach((n) => { MYTH_CLASS['d' + n] = 'pc-m' + n; ALL_PC.push('pc-m' + n); });
   const PK = {
     sand: (c) => '<svg viewBox="0 0 10 10" width="6" height="6"><circle cx="5" cy="5" r="4" fill="' + c + '"/></svg>',
@@ -16478,6 +16512,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     else if (type === 'maple') { if (window.odMapleFx) window.odMapleFx(m); }
     else if (type === 'sigma') { if (window.odSigmaFx) window.odSigmaFx(m); }
     else if (type === 'toes') { if (window.odToesFx) window.odToesFx(m); }
+    else if (type === 'haru') { if (window.odHaruFx) window.odHaruFx(m); }
     else if (type === 'reindeer') { if (window.odReindeerFx) window.odReindeerFx(m); }
     else if (type === 'doglidays') { if (window.odDoglidaysFx) window.odDoglidaysFx(m); }
     else if (type === 'verity') particles(m, 'smiley', 6);
@@ -23505,7 +23540,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   window.odCredCost = (rar) => CRED_COST[rar] || 0;
 
   /* ---------- battle stats: the more a pet makes, the stronger it is; +10% per power level ---------- */
-  const SPECIAL_ATK = { leo: 'Run Away', kiwi: 'Eat', trophydog: 'Trophy Smash', momo: 'Galaxy Howl', arf: 'Sus Sunglass Beam', zack: 'Poo Storm', lulu: 'Yellow Poo Bomb', mrdog: 'Royal Monocle Laser', mrpuppy: 'Heart Barrage', orangedog: 'Citrus Slam', verity: 'Smile Shock', lemon: 'Sour Squirt', mrcat: 'Hairball Toss', mrbear: 'Bear Hug', mrfish: 'Fin Slap', mrbird: 'Peck Attack', mrduck: 'Quack Attack', mrparrot: 'Copycat Squawk', social: 'Friendly Tackle', doglidays: 'Ornament Bombs', reindeer: 'Candy Cane Boomerang' };
+  const SPECIAL_ATK = { leo: 'Run Away', kiwi: 'Eat', trophydog: 'Trophy Smash', momo: 'Galaxy Howl', arf: 'Sus Sunglass Beam', zack: 'Poo Storm', lulu: 'Yellow Poo Bomb', mrdog: 'Royal Monocle Laser', mrpuppy: 'Heart Barrage', orangedog: 'Citrus Slam', verity: 'Smile Shock', lemon: 'Sour Squirt', mrcat: 'Hairball Toss', mrbear: 'Bear Hug', mrfish: 'Fin Slap', mrbird: 'Peck Attack', mrduck: 'Quack Attack', mrparrot: 'Copycat Squawk', social: 'Friendly Tackle', doglidays: 'Ornament Bombs', reindeer: 'Candy Cane Boomerang', haru: 'Jump' };
   const ATKS = ['Bark Blast', 'Tail Whip', 'Zoomies Charge', 'Paw Punch', 'Howl Wave', 'Bone Toss', 'Fetch Smash', 'Chomp', 'Belly Flop', 'Sniff Strike', 'Fur Tornado', 'Puppy Eyes', 'Growl Rumble', 'Slobber Splash', 'Dig Ambush', 'Wag Slam', 'Pounce', 'Snout Boop', 'Ear Flap', 'Squeaky Toy Bomb'];
   const hashS = (s) => { let h = 2166136261 >>> 0; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
   const ADJ = ['Mega', 'Turbo', 'Fluffy', 'Thunder', 'Shadow', 'Crystal', 'Blazing', 'Frosty', 'Cosmic', 'Wild', 'Royal', 'Sneaky', 'Golden', 'Rocket', 'Ninja', 'Giga', 'Spicy', 'Hyper', 'Storm', 'Lucky'];
@@ -23528,10 +23563,14 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   window.odPetStats = function (p, lvl) {
     const L = Math.max(1, Math.min(MAXP, lvl || powerOf(p.id)));
     const r = baseRate(p), mult = 1 + 0.1 * (L - 1);
-    const BAL = { arf: 0.55, trophydog: 0.32, kiwi: 0.5, leo: 0.6, doglidays: 1.5 };   // Arf Dog makes a lot of money but shouldn't win every battle by itself
+    const BAL = { arf: 0.55, trophydog: 0.32, kiwi: 0.5, leo: 0.6, doglidays: 1.5, haru: 1.6 };   // Arf Dog makes a lot of money but shouldn't win every battle by itself
+    const HPX = { haru: 2.2 };   /* Haru Dog: a big hit, and even more health than that */
     const dmg0 = 15 * Math.pow(r / 1000, 0.4) * (BAL[p.type] || 1);
-    const dmg = Math.round(dmg0 * mult), hp = Math.round(dmg0 * 10 * mult);
-    const cost = p.type === 'doglidays' ? 450 : Math.min(1000, Math.max(50, Math.round((50 + dmg0 * 1.6) / 25) * 25));
+    const dmg = Math.round(dmg0 * mult), hp = Math.round(dmg0 * 10 * mult * (HPX[p.type] || 1));
+    /* energy cost: only the kind of pet decides it, traits do not make it cost more */
+    const c0 = 15 * Math.pow(baseRate({ type: p.type, traits: [] }) / 1000, 0.4) * (BAL[p.type] || 1);
+    const FIXED = { doglidays: 450, haru: 300 };
+    const cost = FIXED[p.type] || Math.min(1000, Math.max(50, Math.round((50 + c0 * 1.6) / 25) * 25));
     return { lvl: L, dmg: dmg, hp: hp, cost: cost, atk: window.odAttackName(p.type), rate: r };
   };
 
@@ -23547,7 +23586,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     for (let i = pending.length - 1; i >= 0; i--) { const k = pending[i].x.kind + '|' + pending[i].x.ms + '|' + low(pending[i].x.sender) + '|' + (pending[i].x.oid || pending[i].x.petId || pending[i].x.deal || ''); if (ids.has(k) || Date.now() - pending[i].at > 180000) pending.splice(i, 1); else take(pending[i].x); }
     ev.sort((a, b) => (a.ms || 0) - (b.ms || 0));
     const U = {}, power = {};
-    const u = (w) => U[w] || (U[w] = { pp: 0, cred: 0, eggs: 0, opens: {}, pick: null, feat: new Set(), deck: null, deckMs: 0, wins: [], troph: 0, claimed: new Set(), tour: false });
+    const u = (w) => U[w] || (U[w] = { pp: 0, cred: 0, eggs: 0, opens: {}, pick: null, feat: new Set(), deck: null, deckMs: 0, wins: [], troph: 0, pvp: 0, claimed: new Set(), tour: false });
     const reset = window.resetAt || {};
     ev.forEach((x) => {
       const w = low(x.sender); if (!w) return;
@@ -23556,7 +23595,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       switch (x.kind) {
         case 'ppGet': if (n > 0 && (n <= 100000 || (x.src === 'admin' && n <= 1e9) || (x.src === 'trophy' && n <= 10000))) s.pp += n; break;
         case 'credGet': if (n > 0 && n <= 100000) s.cred += n; break;
-        case 'trophy': if (n > 0 && n <= 150) s.troph += n; break;
+        case 'trophy': if (n > 0 && n <= 150) { s.troph += n; if (n === 25 && /^(ranked|friend|endgame)$/.test(x.src || '')) s.pvp++; } break;   /* a 25 trophy battle against a real person is a win */
         case 'trophySet': {   /* the owner sets a player's trophies: every Trophy Road reward up to that amount is gone (counts as used) */
           if (w !== 'orangedog' || !x.name || !(n >= 0) || n > 1e7) break;
           if (reset[low(x.name)] && (x.ms || 0) < reset[low(x.name)]) break;
@@ -24130,6 +24169,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   window.odRoadNext = () => { const t = L().troph || 0, ms = milestones(); const i = ms.findIndex((a) => a > t); return i < 0 ? { prev: ROAD_MAX, next: ROAD_MAX } : { prev: i ? ms[i - 1] : 0, next: ms[i] }; };
   window.odTrophies = () => L().troph || 0;
+  /* how many Trophy Road rewards you reached but have not claimed yet */
+  window.odRoadUnclaimed = () => { const t = L().troph || 0; let n = 0; for (const a of milestones()) { if (a > t) break; if (!claimed(a)) n++; } return n; };
   const claimed = (at) => L().claimed && L().claimed.has(at);
   window.odEggsUnlocked = () => isOwner() || claimed(10);
   window.odGamingUnlocked = () => isOwner() || claimed(50);
@@ -25092,9 +25133,11 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     { id: 'ultra', name: 'Ultra Hard Bot', sub: 'Win 150 trophies', ic: 'fa-skull', c: 'p' },
     { id: 'friend', name: 'Real Player', sub: 'PLAY sends your code to Live Chat', ic: 'fa-user-group', c: 'y' },
     { id: 'doubles', name: 'Doubles', sub: '2 vs 2 · 6 lanes · 4 players', ic: 'fa-people-group', c: 'b' },
-    { id: 'ranked', name: 'Ranked', sub: 'Winner takes the loser\'s deck', ic: 'fa-skull-crossbones', c: 'k' }
+    { id: 'endgame', name: 'Endgame', sub: 'Winner takes the loser\'s deck', ic: 'fa-skull-crossbones', c: 'k' },
+    { id: 'ranked', name: 'Ranked', sub: 'Temporarily unavailable', ic: 'fa-lock', c: 'k', off: true }
   ];
-  const getMode = () => { let m = 'medium'; try { m = localStorage.getItem('od_lobby_mode') || 'medium'; } catch (e) {} return MODES.find((x) => x.id === m) || MODES[1]; };
+  const isStake = (id) => id === 'endgame';   /* Endgame plays exactly like Ranked (Ranked itself is switched off for now) */
+  const getMode = () => { let m = 'medium'; try { m = localStorage.getItem('od_lobby_mode') || 'medium'; } catch (e) {} const f = MODES.find((x) => x.id === m && !x.off); return f || MODES[1]; };
   const setMode = (id) => { try { localStorage.setItem('od_lobby_mode', id); } catch (e) {} paint(true); };
 
   const BTN = (cls, icon, label, fn) => { const b = el('button', 'olb-btn ' + cls); b.type = 'button'; b.innerHTML = '<span class="olb-btn-ic">' + icon + '</span><b></b><i class="olb-badge"></i>'; b.querySelector('b').textContent = label; b.onclick = (e) => { e.stopPropagation(); fn(); }; return b; };
@@ -25163,10 +25206,10 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     /* real players: stay in the Lobby, send the code to Live Chat and wait. The battle opens by itself when someone joins. */
     const rm = window.odBattleRoom ? window.odBattleRoom() : null;
     if (rm && rm.role === 'host' && rm.status === 'wait') { note('Your code ' + rm.code + ' was sent again to Live Chat.', true); }
-    Promise.resolve(call('odHostAndInvite', m.id === 'ranked', m.id === 'doubles')).then(() => paint(true));
+    Promise.resolve(call('odHostAndInvite', isStake(m.id), m.id === 'doubles')).then(() => paint(true));
   }
   const optsNow = () => (window.odBattleOpts ? window.odBattleOpts() : { mode: 'original', infinite: false, modes: [{ id: 'original', name: 'Original', hp: 100000 }, { id: 'big', name: 'Big Bases', hp: 500000 }, { id: 'mega', name: 'Mega Bases', hp: 1000000 }] });
-  const optsText = (m) => { const o = optsNow(), md = o.modes.find((x) => x.id === o.mode) || o.modes[0]; return md.name + (o.infinite && m.id !== 'ranked' ? ' · Infinite' : ''); };
+  const optsText = (m) => { const o = optsNow(), md = o.modes.find((x) => x.id === o.mode) || o.modes[0]; return md.name + (o.infinite && !isStake(m.id) ? ' · Infinite' : ''); };
   function openModes() {
     let o = document.getElementById('odModes'); if (o) o.remove();
     o = el('div', 'olb-ov'); o.id = 'odModes';
@@ -25176,23 +25219,23 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const paintCards = () => {
       g.innerHTML = ''; const cur = getMode().id;
       MODES.forEach((m) => {
-        const b = el('button', 'olb-mcard c-' + m.c + (m.id === cur ? ' on' : '')); b.type = 'button';
+        const b = el('button', 'olb-mcard c-' + m.c + (m.id === cur ? ' on' : '') + (m.off ? ' off' : '')); b.type = 'button';
         b.innerHTML = '<span class="olb-mcard-ic"><i class="fa-solid ' + m.ic + '"></i></span><b></b><small></small>';
         b.querySelector('b').textContent = m.name; b.querySelector('small').textContent = m.sub;
-        b.onclick = () => { call('odPlaySfx', 'play'); setMode(m.id); paintCards(); paintOpts(); };
+        b.onclick = () => { if (m.off) { note(m.name + ' is temporarily unavailable. Try Endgame, it works the same way.', false); return; } call('odPlaySfx', 'play'); setMode(m.id); paintCards(); paintOpts(); };
         g.appendChild(b);
       });
     };
     box.appendChild(g);
     const opts = el('div', 'olb-opts'); box.appendChild(opts);
     const paintOpts = () => {
-      const op = optsNow(), ranked = getMode().id === 'ranked';
+      const op = optsNow(), ranked = isStake(getMode().id);
       opts.innerHTML = '<h4>BASES</h4><div class="olb-opts-row"></div><h4>INFINITE MODE</h4><div class="olb-opts-row inf"></div>';
       const c1 = opts.querySelector('.olb-opts-row');
       op.modes.forEach((md) => { const c = el('button', 'olb-optc' + (op.mode === md.id ? ' on' : '')); c.type = 'button'; c.innerHTML = '<b></b><small></small>'; c.querySelector('b').textContent = md.name; c.querySelector('small').textContent = fmt(md.hp) + ' HP'; c.onclick = () => { call('odPlaySfx', 'play'); call('odSetBattleOpts', { mode: md.id }); paintOpts(); paint(true); }; c1.appendChild(c); });
       const c2 = opts.querySelector('.inf');
       [[false, 'Off', 'Up to 20 pets'], [true, 'On', 'All your pets fight']].forEach(([v, t, sub]) => { const c = el('button', 'olb-optc' + (!!op.infinite === v ? ' on' : '')); c.type = 'button'; c.innerHTML = '<b></b><small></small>'; c.querySelector('b').textContent = t; c.querySelector('small').textContent = sub; c.disabled = ranked && v; c.onclick = () => { call('odPlaySfx', 'play'); call('odSetBattleOpts', { infinite: v }); paintOpts(); paint(true); }; c2.appendChild(c); });
-      if (ranked) opts.appendChild(el('p', 'olb-optnote', 'Ranked is always 20 pets (no Infinite Mode).'));
+      if (ranked) opts.appendChild(el('p', 'olb-optnote', 'Endgame is always 20 pets (no Infinite Mode).'));
     };
     paintCards(); paintOpts();
     const done = el('button', 'olb-done', 'DONE'); done.type = 'button'; done.onclick = () => { call('odPlaySfx', 'play'); o.remove(); }; box.appendChild(done);
@@ -25256,6 +25299,13 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     q('.olb-pass-bar i').style.width = Math.round(S.inLevel / ((window.OD_S2 && window.OD_S2.XP_PER) || 300) * 100) + '%';
     q('.olb-pass-bar em').textContent = S.level >= 50 ? 'MAX' : S.inLevel + '/' + ((window.OD_S2 && window.OD_S2.XP_PER) || 300);
     const pb = q('.olb-pass .olb-badge'); pb.textContent = S.ready ? S.ready : ''; pb.classList.toggle('on', S.ready > 0);
+    /* unclaimed rewards: the button turns yellow (like a reward waiting for you) */
+    q('.olb-pass').classList.toggle('olb-ready', S.ready > 0);
+    const ru = window.odRoadUnclaimed ? window.odRoadUnclaimed() : 0, tb = q('.olb-tro');
+    tb.classList.toggle('olb-ready', ru > 0);
+    let tbg = tb.querySelector('.olb-badge'); if (!tbg) { tbg = el('i', 'olb-badge'); tb.appendChild(tbg); }
+    tbg.textContent = ru ? ru : ''; tbg.classList.toggle('on', ru > 0);
+    if (ru > 0) q('.olb-tro small').textContent = ru + ' reward' + (ru > 1 ? 's' : '') + ' to claim!';
     const qbb = q('.olb-btn.quests .olb-badge'); qbb.textContent = qr ? qr : ''; qbb.classList.toggle('on', qr > 0);
     /* battle box */
     q('.olb-mode').className = 'olb-mode c-' + mode.c;
@@ -26299,6 +26349,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       [P('Golden Armor', 'fa-shield', '+25% health.', { hp: 1.25 }), P('Champion', 'fa-medal', 'Below half health it does 50% more damage.', { lowRage: 1.5 })]],
     doglidays: [[G('Snowball Fight', 'fa-snowflake', 'Throws snowballs that freeze every enemy in its lane for 2.5 seconds.', [['frz', 999, 2500]]), G('Present Drop', 'fa-gift', 'Drops presents that heal all your pets 30%.', [['teamHeal', 0.3]])],
       [P('Tinsel Power', 'fa-burst', 'Its Ornament Bombs splash a 30% bigger area.', { spl: 1.3 }), P('Star on Top', 'fa-star', 'Christmas Star Storm comes back 25% faster.', { spMul: 0.75 })]],
+    haru: [[G('Sky Hop', 'fa-arrow-up', 'Bounces far ahead and lands safely: nothing can hurt it for 1 second.', [['leap', 150], ['shield', 1000]]), G('Ground Pound', 'fa-hammer', 'Slams into the ground: close enemies take 2x damage and are stunned for 1 second.', [['dmg', 150, 2], ['frz', 150, 1000]])],
+      [P('Bouncy Paws', 'fa-paw', 'Jumps 25% more often.', { aspd: 1.25 }), P('Heavy Landing', 'fa-burst', 'Its landings smash a 40% bigger area.', { spl: 1.4 })]],
     orangedog: [[G('Orange Peel', 'fa-person-falling', 'Drops orange peels: close enemies slip back and are slowed for 2 seconds.', [['push', 150, 70], ['slow', 150, 2000]]), G('Vitamin Boost', 'fa-lemon', 'Shares vitamins: heals 20% and all your pets get a 3 second boost.', [['heal', 0.2], ['teamBoost', 3000]])],
       [P('Zesty', 'fa-pepper-hot', '+15% damage.', { dmg: 1.15 }), P('Fresh Juice', 'fa-glass-water', 'Heals 1.2% of its health every second.', { regen: 0.012 })]],
     lemon: [[G('Sour Face', 'fa-face-grimace', 'Makes a face so sour that close enemies freeze for 1.5 seconds.', [['frz', 160, 1500]]), G('Lemon Squeeze', 'fa-lemon', 'Squirts lemon juice: close enemies take 1.8x damage and are slowed.', [['dmg', 120, 1.8], ['slow', 120, 2000]])],
@@ -26533,6 +26585,49 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       + '<g fill="#fff"><circle cx="12" cy="20" r="1.8"><animate attributeName="cy" values="10;100" dur="5s" repeatCount="indefinite"/></circle><circle cx="106" cy="30" r="1.6"><animate attributeName="cy" values="8;100" dur="6.5s" repeatCount="indefinite"/></circle><circle cx="20" cy="60" r="1.3"><animate attributeName="cy" values="20;104" dur="4.4s" repeatCount="indefinite"/></circle><circle cx="100" cy="70" r="1.5"><animate attributeName="cy" values="30;104" dur="5.6s" repeatCount="indefinite"/></circle></g></svg>';
   }
   window.odDoglidaysSvg = doglidaysSvg;
+  /* ================= HARU DOG (Mythical): Homo Momo's round shape, a cherry blossom spring pup ================= */
+  let hn = 0;
+  function haruSvg(s) {
+    const u = 'hr' + (++hn), petal = (x, y, r, c) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')"><path d="M0 0 C-4 -3 -4 -8 0 -10 C4 -8 4 -3 0 0 Z" fill="' + (c || '#f9a8d4') + '"/></g>';
+    const flower = (x, y, sc) => '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')">' + [0, 72, 144, 216, 288].map((a) => '<path transform="rotate(' + a + ')" d="M0 0 C-5 -4 -5 -10 0 -12 L1 -10 L2 -12 C5 -10 5 -4 0 0 Z" fill="#fbcfe8" stroke="#f472b6" stroke-width=".8"/>').join('') + '<circle r="2.6" fill="#fde047"/></g>';
+    return '<svg viewBox="0 0 120 120" width="' + s + '" height="' + s + '" xmlns="http://www.w3.org/2000/svg"><defs>'
+      + '<radialGradient id="' + u + 'f" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ffe4ec"/><stop offset="1" stop-color="#f9a8c9"/></radialGradient>'
+      + '<radialGradient id="' + u + 'a" cx="50%" cy="50%" r="50%"><stop offset=".5" stop-color="#f9a8d4" stop-opacity="0"/><stop offset=".85" stop-color="#f9a8d4" stop-opacity=".4"/><stop offset="1" stop-color="#f9a8d4" stop-opacity="0"/></radialGradient></defs>'
+      + '<circle cx="60" cy="62" r="56" fill="url(#' + u + 'a)"/>'
+      + '<ellipse cx="60" cy="110" rx="30" ry="5" fill="rgba(0,0,0,.25)"><animate attributeName="rx" values="30;22;30" dur="1s" repeatCount="indefinite"/></ellipse>'
+      + '<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="1s" calcMode="spline" keySplines=".3 0 .7 1;.3 0 .7 1" repeatCount="indefinite"/>'
+      /* curly tail */
+      + '<path d="M86 84 C100 82 102 70 94 68 C88 67 88 74 93 75" fill="none" stroke="#f9a8c9" stroke-width="6" stroke-linecap="round"/>'
+      /* body, belly, springy paws */
+      + '<ellipse cx="60" cy="88" rx="29" ry="21" fill="url(#' + u + 'f)"/><ellipse cx="60" cy="92" rx="15" ry="13" fill="#fff"/>'
+      + '<ellipse cx="46" cy="105" rx="9" ry="5.5" fill="#f472b6"/><ellipse cx="74" cy="105" rx="9" ry="5.5" fill="#f472b6"/>'
+      + '<ellipse cx="46" cy="104" rx="4" ry="2" fill="#fbcfe8"/><ellipse cx="74" cy="104" rx="4" ry="2" fill="#fbcfe8"/>'
+      /* floppy ears */
+      + '<path d="M33 31 C20 34 17 46 26 50 C34 48 40 40 42 34 Z" fill="#f472b6"/><path d="M87 31 C100 34 103 46 94 50 C86 48 80 40 78 34 Z" fill="#f472b6"/>'
+      /* head + muzzle */
+      + '<circle cx="60" cy="50" r="27" fill="url(#' + u + 'f)"/><ellipse cx="60" cy="61" rx="15" ry="11" fill="#fff"/>'
+      /* happy closed eyes like it is about to jump */
+      + '<path d="M44 47 q5 -6 10 0" stroke="#4a1d34" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M66 47 q5 -6 10 0" stroke="#4a1d34" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      + '<ellipse cx="42" cy="55" rx="4.5" ry="2.6" fill="#fb7185" opacity=".6"/><ellipse cx="78" cy="55" rx="4.5" ry="2.6" fill="#fb7185" opacity=".6"/>'
+      + '<ellipse cx="60" cy="56" rx="4.6" ry="3.4" fill="#4a1d34"/><path d="M53 62 q7 7 14 0" stroke="#4a1d34" stroke-width="2.2" fill="#fb7185" stroke-linecap="round"/>'
+      /* cherry blossoms on the head and a petal scarf */
+      + flower(80, 30, 1) + flower(70, 24, 0.6)
+      + '<path d="M38 72 Q60 81 82 72 L82 77 Q60 87 38 77 Z" fill="#fbcfe8"/>' + flower(60, 80, 0.55)
+      + '</g>'
+      /* drifting petals */
+      + '<g>' + petal(14, 30, 20) + petal(104, 22, -30) + petal(10, 80, 60, '#fbcfe8') + petal(108, 86, -10, '#fbcfe8') + '<animateTransform attributeName="transform" type="translate" values="0 -4;3 6;0 -4" dur="4s" repeatCount="indefinite"/></g>'
+      + '</svg>';
+  }
+  window.odHaruSvg = haruSvg;
+  /* Haru Dog chat: a burst of cherry blossom petals and a spring */
+  window.odHaruFx = function (m) {
+    try {
+      const b = m.closest('.fx-msg') || m; if (!b || b.__hfx) return; b.__hfx = 1;
+      const box = el('span', 'od-harufx'); box.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 18; i++) { const f = el('i', i % 3 ? 'pt' : 'pt fl'); f.style.left = (10 + Math.random() * 80) + '%'; f.style.animationDelay = (Math.random() * 0.5) + 's'; f.style.setProperty('--dx', (Math.random() * 140 - 70) + 'px'); f.style.setProperty('--dy', (-40 - Math.random() * 60) + 'px'); f.style.setProperty('--rt', (Math.random() * 540 - 270) + 'deg'); box.appendChild(f); }
+      b.appendChild(box); setTimeout(() => box.remove(), 2600);
+    } catch (e) {}
+  };
   /* the Christmas candy cane profile picture (shown as your profile picture while Reindeer Dog is equipped) */
   const CANE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><radialGradient id="cb" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#166534"/><stop offset="1" stop-color="#052e16"/></radialGradient><clipPath id="cc"><path d="M86 176 V74 A30 30 0 0 1 146 74 V86 H124 V74 A8 8 0 0 0 108 74 V176 Z"/></clipPath></defs>'
     + '<rect width="200" height="200" fill="url(#cb)"/><g fill="#fff" opacity=".85"><circle cx="24" cy="30" r="3"/><circle cx="170" cy="40" r="2.5"/><circle cx="40" cy="150" r="2"/><circle cx="176" cy="150" r="3"/><circle cx="60" cy="70" r="1.6"/><circle cx="150" cy="120" r="1.8"/></g>'
@@ -26565,6 +26660,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const next = function (type, size) {
       if (type === 'reindeer') return reindeerSvg(size || 120);
       if (type === 'doglidays') return doglidaysSvg(size || 120);
+      if (type === 'haru') return haruSvg(size || 120);
       if (type === 'momo' && meLow() && xMe().skin === 'xmas') return momoXmas(prev.apply(this, arguments), size || 120);
       return prev.apply(this, arguments);
     };
@@ -27242,7 +27338,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 
 </script>
 <script id="od-battle28">
-/* ===== Battle: tower defense with your pets (bots, friends, Ranked) — v29 ===== */
+/* ===== Battle: tower defense with your pets (bots, friends, Endgame) — v29 ===== */
 (function () {
   'use strict';
   const low = (s) => String(s || '').trim().toLowerCase();
@@ -27323,6 +27419,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     doglidays: { k: 'lob', pj: 'ornament', aname: 'Ornament Bombs', adesc: 'Throws exploding ornaments that splash everyone close.', range: 250, every: 700, mult: 1.2, splash: 60,
       sp: { k: 'xmas', name: 'Christmas Star Storm', desc: 'Every 6 seconds stars and snow hit every enemy in every lane, freeze them for 1.2 seconds, and heal all your pets 15%.', every: 6000, need: 'any', mult: 2, frz: 1200, heal: 0.15 } }
   };
+  STY.haru = { k: 'jump', aname: 'Jump', adesc: 'Every 2 seconds leaps high onto the closest enemy in its lane and smashes everyone around where it lands. Nothing can hit it while it is in the sky.', range: 230, every: 2000, mult: 1, splash: 70, air: 700,
+    sp: { k: 'jump', name: 'Moon Jump', desc: 'Every 7 seconds jumps all the way to the moon and crashes down for 3x damage, stunning and knocking back everyone around it.', every: 7000, range: 340, mult: 3, splash: 120, air: 1400, stun: 1000, push: 50, big: 1 } };
   /* pets without their own style still get a special: a big super hit */
   const GEN_SP = { k: 'super', name: 'Super Hit', desc: 'Every 8 seconds a super hit that does 2.5x damage and knocks the enemy back.', every: 8000, mult: 2.5, push: 30 };
   Object.keys(STY).forEach((k) => { const v = STY[k]; v.name = v.sp.name + ' (' + v.sp.desc + ')'; });
@@ -27462,7 +27560,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const foes = (r) => g.units.filter((e) => e.side !== u.side && e.hp > 0 && !e.wall && e.lane === u.lane && Math.abs(e.x - u.x) <= r);
     /* the gadget's steps, exactly as its description says */
     const D = gearDef(u.type, gk); if (!D || !D.fx) return false;
-    const inR = (e, rad) => e.side !== u.side && e.hp > 0 && !e.wall && !e.fly && e.lane === u.lane && (rad >= 999 || Math.abs(e.x - u.x) <= rad);
+    const inR = (e, rad) => e.side !== u.side && e.hp > 0 && !e.wall && !(e.fly || e.jEnd) && e.lane === u.lane && (rad >= 999 || Math.abs(e.x - u.x) <= rad);
     const friends = (lane) => g.units.filter((a) => a.side === u.side && !a.wall && a.hp > 0 && (!lane || a.lane === u.lane));
     g._atk = u;
     D.fx.forEach(([op, a1, a2]) => {
@@ -27495,7 +27593,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const hasDiscount = (g, side) => g.units.some((u) => u.side === side && u.type === 'trophydog' && u.hp > 0);
   const costOf = (g, side, c) => (c.pet.type !== 'trophydog' && hasDiscount(g, side) ? Math.ceil(c.st.cost / 2) : c.st.cost);
   const baseFront = (side) => (side === 0 ? BX[0] + 42 : BX[1] - 42);
-  function hurt(g, e, d) { const a = g._atk; if (e.shield > g.t) d = 0; if (a && a.side !== e.side && e.dodge && d > 0 && Math.random() < e.dodge) { fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'MISS', side: e.side, t: 500 }); return; } if (a && a.side !== e.side) { if (a.rage > g.t) d *= 2; if (a.lowRage && a.hp < a.max / 2) d *= a.lowRage; if (!e.wall) { if (a.slowHit) e.slow = Math.max(e.slow || 0, g.t + a.slowHit); if (a.frzHit && Math.random() < a.frzHit) e.frz = Math.max(e.frz || 0, g.t + 600); if (a.knock && !e.n) e.x = Math.max(BX[0] + 20, Math.min(BX[1] - 20, e.x + (a.side === 0 ? 1 : -1) * a.knock)); } if (a.crit && Math.random() < a.crit) { d *= (a.critX || 2); fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'CRIT!', side: a.side, t: 600 }); } if (a.vamp && !a.wall) a.hp = Math.min(a.max, a.hp + d * a.vamp); if (e.thorns && !a.wall && a.hp > 0) a.hp -= d * e.thorns; } if (e.surv && e.hp - d <= 0) { e.surv = 0; d = Math.max(0, e.hp - 1); fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'SURVIVED!', side: e.side, t: 900 }); } e.hp -= d; e.hurt = g.t; if (a && !e.wall && e.side !== a.side) { e.lastBy = a; if (a.type === 'arf') g.arfDmg[a.side] += d; else if (a.type === 'maple') g.mapleDmg[a.side] += d; } }
+  function hurt(g, e, d) { const a = g._atk; if (e.jEnd && a && a.side !== e.side) return; if (e.shield > g.t) d = 0; if (a && a.side !== e.side && e.dodge && d > 0 && Math.random() < e.dodge) { fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'MISS', side: e.side, t: 500 }); return; } if (a && a.side !== e.side) { if (a.rage > g.t) d *= 2; if (a.lowRage && a.hp < a.max / 2) d *= a.lowRage; if (!e.wall) { if (a.slowHit) e.slow = Math.max(e.slow || 0, g.t + a.slowHit); if (a.frzHit && Math.random() < a.frzHit) e.frz = Math.max(e.frz || 0, g.t + 600); if (a.knock && !e.n) e.x = Math.max(BX[0] + 20, Math.min(BX[1] - 20, e.x + (a.side === 0 ? 1 : -1) * a.knock)); } if (a.crit && Math.random() < a.crit) { d *= (a.critX || 2); fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'CRIT!', side: a.side, t: 600 }); } if (a.vamp && !a.wall) a.hp = Math.min(a.max, a.hp + d * a.vamp); if (e.thorns && !a.wall && a.hp > 0) a.hp -= d * e.thorns; } if (e.surv && e.hp - d <= 0) { e.surv = 0; d = Math.max(0, e.hp - 1); fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'SURVIVED!', side: e.side, t: 900 }); } e.hp -= d; e.hurt = g.t; if (a && !e.wall && e.side !== a.side) { e.lastBy = a; if (a.type === 'arf') g.arfDmg[a.side] += d; else if (a.type === 'maple') g.mapleDmg[a.side] += d; } }
   function hitBase(g, side, d) { g.bases[side] = Math.max(0, g.bases[side] - d); g.baseHit[side] = g.t; }
   function attack(g, u, tgt, sty, isSp) {
     const dir = u.side === 0 ? 1 : -1, y = LANES[u.lane] - 26, d0 = u.dmg * (sty ? sty.mult : 1) * (u.boost > g.t && u.type !== 'leo' ? 1.25 : 1) * (isSp && u.spDmg ? u.spDmg : 1);
@@ -27511,7 +27609,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (!isSp && (u.hits === 1 || u.hits % 6 === 0)) fxAdd(g, { k: 'txt', x: u.x + dir * 22, y: y - 34, txt: (sty.aname || u.atk) + '!', side: u.side, t: 900 });
     const pj = (kind, x2, T) => fxAdd(g, { k: 'pj', x: u.x + dir * 20, y: y, x2: x2, y2: y, txt: kind, side: u.side, t: T || 260 });
     const ally = (a) => a.side === u.side && !a.wall && a.hp > 0;
-    const inLane = (e, rg) => en(e) && !e.fly && e.lane === u.lane && (e.x - u.x) * dir > -8 && (e.x - u.x) * dir <= rg;
+    const inLane = (e, rg) => en(e) && !(e.fly || e.jEnd) && e.lane === u.lane && (e.x - u.x) * dir > -8 && (e.x - u.x) * dir <= rg;
     const hitOne = (e, d) => { hurt(g, e, d); fxAdd(g, { k: 'dmg', x: e.x, y: LANES[e.lane] - 48 - Math.random() * 12, txt: '-' + short(d), side: u.side, t: 600 }); };
     switch (sty.k) {
       case 'gun': case 'shot': pj(sty.pj || 'bullet', tx, sty.pj === 'bullet' ? 160 : 240); dealSingle(tgt, d0); fxAdd(g, { k: 'spark', x: tx, y: y, txt: sty.pj || 'bullet', side: u.side, t: 300, T: 300 }); break;
@@ -27539,14 +27637,14 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         if (!tgt) return false;
         const nx = Math.max(BX[0] + 50, Math.min(BX[1] - 50, tgt.x - dir * 34));
         fxAdd(g, { k: 'blink', x: u.x, y: y, x2: nx, side: u.side, t: 420 }); u.x = nx; u.mv = g.t;
-        g.units.forEach((e) => { if (en(e) && !e.fly && e.lane === u.lane && Math.abs(e.x - tgt.x) <= 80) { e.frz = Math.max(e.frz || 0, g.t + sty.stun); hitOne(e, d0); } });
+        g.units.forEach((e) => { if (en(e) && !(e.fly || e.jEnd) && e.lane === u.lane && Math.abs(e.x - tgt.x) <= 80) { e.frz = Math.max(e.frz || 0, g.t + sty.stun); hitOne(e, d0); } });
         fxAdd(g, { k: 'stomp', x: tgt.x, y: y + 26, x2: 80, side: u.side, t: 450 });
         break;
       }
       case 'halo': {
         fxAdd(g, { k: 'halo', x: u.x, y: y + 6, x2: sty.rad, side: u.side, t: 700 });
         g.units.forEach((a) => { if (ally(a) && Math.abs(a.x - u.x) <= sty.rad && Math.abs(a.lane - u.lane) <= 1 && a.hp < a.max) { const h = a.max * sty.heal * (u.healMul || 1); a.hp = Math.min(a.max, a.hp + h); fxAdd(g, { k: 'heal', x: a.x, y: LANES[a.lane] - 54, txt: '+' + short(h), side: u.side, t: 800 }); } });
-        g.units.forEach((e) => { if (en(e) && !e.fly && e.lane === u.lane && Math.abs(e.x - u.x) <= sty.rad * 0.7) hitOne(e, d0); });
+        g.units.forEach((e) => { if (en(e) && !(e.fly || e.jEnd) && e.lane === u.lane && Math.abs(e.x - u.x) <= sty.rad * 0.7) hitOne(e, d0); });
         break;
       }
       case 'flight': {
@@ -27564,7 +27662,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       }
       case 'xmas': {
         let n = 0;
-        g.units.forEach((e) => { if (en(e) && !e.wall && !e.fly) { e.frz = Math.max(e.frz || 0, g.t + sty.frz); hitOne(e, d0); n++; fxAdd(g, { k: 'meteor', x: e.x, y: LANES[e.lane] - 20, txt: 'snow', side: u.side, t: 420 }); } });
+        g.units.forEach((e) => { if (en(e) && !e.wall && !(e.fly || e.jEnd)) { e.frz = Math.max(e.frz || 0, g.t + sty.frz); hitOne(e, d0); n++; fxAdd(g, { k: 'meteor', x: e.x, y: LANES[e.lane] - 20, txt: 'snow', side: u.side, t: 420 }); } });
         if (!n) { hitBase(g, 1 - u.side, d0 * BASE_MULT * 0.5); fxAdd(g, { k: 'meteor', x: baseFront(1 - u.side), y: y, txt: 'snow', side: u.side, t: 420 }); }
         g.units.forEach((a) => { if (ally(a) && a.hp < a.max) a.hp = Math.min(a.max, a.hp + a.max * sty.heal); });
         fxAdd(g, { k: 'storm', x: W / 2, y: H / 2, side: u.side, t: 1200 });
@@ -27574,7 +27672,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         fxAdd(g, { k: 'cane', x: u.x + dir * 14, y: y, x2: tx, side: u.side, t: 700 });
         dealSingle(tgt, d0);
         /* on the way back it hits every enemy between the target and the Reindeer Dog */
-        g.units.forEach((e) => { if (en(e) && !e.fly && e.lane === u.lane && (e.x - u.x) * dir > -8 && (e.x - u.x) * dir <= Math.abs(tx - u.x) + 8) { hurt(g, e, d0 * 0.5); fxAdd(g, { k: 'dmg', x: e.x, y: y - 30, txt: '-' + short(d0 * 0.5), side: u.side, t: 600 }); } });
+        g.units.forEach((e) => { if (en(e) && !(e.fly || e.jEnd) && e.lane === u.lane && (e.x - u.x) * dir > -8 && (e.x - u.x) * dir <= Math.abs(tx - u.x) + 8) { hurt(g, e, d0 * 0.5); fxAdd(g, { k: 'dmg', x: e.x, y: y - 30, txt: '-' + short(d0 * 0.5), side: u.side, t: 600 }); } });
         break;
       }
       case 'stare': {
@@ -27664,6 +27762,14 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         if (u.hits % 3 === 0) fxAdd(g, { k: 'txt', x: u.x, y: y - 60, txt: 'NOM! x' + gr.toFixed(1), side: u.side, t: 800 });
         break;
       }
+      case 'jump': {
+        /* leaps into the sky (can not be hit up there) and lands on the target */
+        if (u.jEnd) return false;
+        const to = tgt ? Math.max(BX[0] + 30, Math.min(BX[1] - 30, tgt.x - dir * 10)) : baseFront(1 - u.side) - dir * 30;
+        u.j0 = g.t; u.jEnd = g.t + (sty.air || 700); u.jFrom = u.x; u.jTo = to; u.jDmg = d0; u.jSpl = sty.splash || 70; u.jBase = !tgt; u.jStun = sty.stun || 0; u.jPush = sty.push || 0; u.jBig = sty.big ? 1 : 0;
+        fxAdd(g, { k: 'stomp', x: u.x, y: LANES[u.lane] + 20, x2: 40, side: u.side, t: 300 });
+        break;
+      }
       case 'none': return false;
       case 'blink': dealSingle(tgt, d0); fxAdd(g, { k: 'slash', x: tx - dir * 8, y: y + 6, side: u.side, t: 260 }); if (tgt) tgt.frz = Math.max(tgt.frz, g.t + sty.stun); break;
       default: dealSingle(tgt, d0);
@@ -27676,6 +27782,18 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     for (const u of us) {
       if (u.hp <= 0 || u.wall) continue;
       if (u.regen && u.hp < u.max) u.hp = Math.min(u.max, u.hp + u.max * u.regen * dt / 1000);
+      if (u.jEnd) {
+        const f = Math.min(1, (g.t - u.j0) / Math.max(1, u.jEnd - u.j0)); u.x = u.jFrom + (u.jTo - u.jFrom) * f; u.jh = Math.sin(f * Math.PI); u.mv = g.t;
+        if (f < 1) continue;
+        u.jEnd = 0; u.jh = 0; g._atk = u;
+        const jd = u.side === 0 ? 1 : -1;
+        fxAdd(g, { k: 'stomp', x: u.x, y: LANES[u.lane] + 22, x2: u.jSpl * 1.3, side: u.side, t: 500 });
+        fxAdd(g, { k: 'boom', x: u.x, y: LANES[u.lane] + 8, x2: u.jSpl, txt: u.jBig ? 'star' : 'super', side: u.side, t: 480 });
+        let hitAny = false;
+        us.forEach((e) => { if (e.side !== u.side && e.hp > 0 && !(e.fly || e.jEnd) && !e.jEnd && e.lane === u.lane && Math.abs(e.x - u.x) <= u.jSpl) { hitAny = true; hurt(g, e, u.jDmg); if (u.jStun) e.frz = Math.max(e.frz || 0, g.t + u.jStun); if (u.jPush && !e.wall && !e.n) e.x = Math.max(BX[0] + 20, Math.min(BX[1] - 20, e.x + Math.sign(e.x - u.x || jd) * u.jPush)); fxAdd(g, { k: 'dmg', x: e.x, y: LANES[e.lane] - 50, txt: '-' + short(u.jDmg), side: u.side, t: 650 }); } });
+        if (u.jBase || (!hitAny && (baseFront(1 - u.side) - u.x) * jd <= 60)) { const bd = u.jDmg * BASE_MULT * (u.baseDmg || 1); hitBase(g, 1 - u.side, bd); fxAdd(g, { k: 'dmg', x: u.x + jd * 20, y: LANES[u.lane] - 50, txt: '-' + short(bd), side: u.side, t: 650 }); }
+        continue;
+      }
       if (u.fly) {
         const fd = u.side === 0 ? 1 : -1, stop = baseFront(1 - u.side) - fd * 30;
         u.x += fd * SPEED * 2.4 * dt / 1000; u.mv = g.t;
@@ -27691,7 +27809,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (u.spAt == null) u.spAt = g.t + 2500;
       if (spc && !spc.passive && g.t >= u.spAt) {
         let st = null, sb = 1e9; const sr = spc.range || range, fire = spc.need === 'any' || spc.need === 'hurt';
-        if (!fire) for (const e of us) { if (e.side === u.side || e.lane !== u.lane || e.hp <= 0 || e.fly) continue; const d = (e.x - u.x) * dir; if (d > -8 && d <= sr && d < sb) { sb = d; st = e; } }
+        if (!fire) for (const e of us) { if (e.side === u.side || e.lane !== u.lane || e.hp <= 0 || e.fly || e.jEnd) continue; const d = (e.x - u.x) * dir; if (d > -8 && d <= sr && d < sb) { sb = d; st = e; } }
         const baseOk = (baseFront(1 - u.side) - u.x) * dir <= Math.max(sr, RANGE);
         if (fire || st || baseOk) {
           const ok = attack(g, u, st, Object.assign({}, sty || {}, spc, { aname: spc.name }), true) !== false;
@@ -27703,7 +27821,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       /* a pet standing in front of the castle (even a little further away than the range) gets hit before the castle */
       const toBase = (baseFront(1 - u.side) - u.x) * dir, reach = toBase <= Math.max(range, RANGE) ? Math.max(range, toBase + 16) : range;
       for (const e of us) {
-        if (e.side === u.side || e.lane !== u.lane || e.hp <= 0 || e.fly) continue;
+        if (e.side === u.side || e.lane !== u.lane || e.hp <= 0 || e.fly || e.jEnd) continue;
         const d = (e.x - u.x) * dir;
         if (d > -8 && d <= reach && d < best) { best = d; tgt = e; }
       }
@@ -28176,7 +28294,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (window.odXmasOn && window.odXmasOn()) { const tt = performance.now() / 1000; ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.85)'; for (let i = 0; i < (LITE ? 28 : 60); i++) { const sx = ((i * 97.3 + Math.sin(tt * .6 + i) * 22 + tt * 14) % W + W) % W, sy = ((i * 53.7 + tt * (22 + (i % 7) * 6)) % H); ctx.beginPath(); ctx.arc(sx, sy, 1.2 + (i % 3) * .8, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
     const now = performance.now(), tNow = g.role === 'guest' ? (g.remote ? g.remote.t : 0) : g.t;
     if (g.placing) { ctx.save(); ctx.fillStyle = g.placing === 'ult' ? 'rgba(244,63,94,' + (0.18 + 0.1 * Math.sin(now / 120)) + ')' : 'rgba(148,163,184,.22)'; if (g.placing === 'ult') LANES.forEach((ly) => ctx.fillRect(BX[0] + 46, ly - 30, BX[1] - BX[0] - 92, 76)); else ctx.fillRect(BX[0] + 90, LANES[0] - 40, W / 2 - BX[0] - 90, LANES[LANES.length - 1] - LANES[0] + 90); ctx.fillStyle = '#fff'; ctx.font = '900 22px "Lilita One",system-ui'; ctx.textAlign = 'center'; ctx.lineWidth = 6; ctx.strokeStyle = '#0b1220'; const tx = g.placing === 'ult' ? 'TAP A LANE' : 'TAP WHERE TO PUT YOUR WALL'; ctx.strokeText(tx, W / 2, 96); ctx.fillText(tx, W / 2, 96); ctx.restore(); }
-    if (g.sel != null) LANES.forEach((ly, i) => { ctx.save(); ctx.fillStyle = 'rgba(250,204,21,' + (0.14 + 0.08 * Math.sin(now / 160)) + ')'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(BX[0] + 46, ly - 30, BX[1] - BX[0] - 92, 76, 14) : ctx.rect(BX[0] + 46, ly - 30, BX[1] - BX[0] - 92, 76); ctx.fill(); ctx.stroke(); ctx.restore(); });
+    if (g.sel != null) LANES.forEach((ly, i) => { ctx.save(); ctx.fillStyle = 'rgba(250,204,21,' + (0.14 + 0.08 * Math.sin(now / 160)) + ')'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(BX[0] + 46, ly - 30, BX[1] - BX[0] - 92, 76, 14) : ctx.rect(BX[0] + 46, ly - 30, BX[1] - BX[0] - 92, 76); ctx.fill(); ctx.stroke(); ctx.setLineDash([]); const kx = W / 2; ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(kx, ly + 8, 17, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#facc15'; ctx.stroke(); ctx.fillStyle = '#fde047'; ctx.font = '900 19px "Lilita One",system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), kx, ly + 9); ctx.restore(); });
     [0, 1].forEach((side) => tower(ctx, X(BX[side]), side === g.mySide, g.bases[side] / g.hp, (g.role === 'guest' ? (g.remote && g.remote.bh && g.remote.bh[side] ? 0 : 999) : tNow - g.baseHit[side]), now));
     (g.puddles || []).forEach((q) => { ctx.save(); const px = X(q.x), py = LANES[q.lane] + 22; ctx.globalAlpha = 0.85; ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.ellipse(px, py, 28, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#ca8a04'; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(px - 6, py - 2, 6, 2, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); });
     /* units, back lanes first so the front ones overlap */
@@ -28184,7 +28302,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     let sigmaWalk = false;
     list.forEach((u) => {
       let ux = u.x; if (u.px != null && u.at) { const f = Math.min(1, (now - u.at) / 170); ux = u.px + (u.x - u.px) * f; }
-      const x = X(ux), gy0 = LANES[u.lane] + 26, gy = gy0 - (u.fly ? 46 + Math.sin(now / 160 + u.id) * 6 : 0), mine = u.side === g.mySide;
+      const jh = u.jEnd ? (u.jh || 0) : u.air ? Math.sin(Math.min(1, (now - u.airT) / 700) * Math.PI) : 0;
+      const x = X(ux), gy0 = LANES[u.lane] + 26, gy = gy0 - (u.fly ? 46 + Math.sin(now / 160 + u.id) * 6 : 0) - jh * 120, mine = u.side === g.mySide;
+      if (jh > 0.02) { ctx.save(); ctx.globalAlpha = 0.35 * (1 - jh * 0.6); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(x, gy0 + 4, 26 - jh * 12, 7 - jh * 3, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 0.5 * jh; ctx.strokeStyle = '#fbcfe8'; ctx.lineWidth = 3; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.moveTo(x, gy0); ctx.lineTo(x, gy + 6); ctx.stroke(); ctx.restore(); }
       if (u.fly) { ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(x, gy0 + 4, 22, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fde68a'; for (let k = 0; k < 4; k++) { ctx.globalAlpha = 0.8 - k * 0.18; ctx.beginPath(); ctx.arc(x - (u.side === g.mySide ? 1 : -1) * (18 + k * 12), gy - 20 + Math.sin(now / 90 + k) * 4, 4 - k * 0.6, 0, Math.PI * 2); ctx.fill(); } ctx.restore(); }
       if (u.shield > g.t) { ctx.save(); ctx.strokeStyle = 'rgba(56,189,248,.9)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, gy - 26, 38, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
       if (u.wall || u.type === 'wall') { wallArt(ctx, x, LANES[u.lane], u.hp / u.max); hpBar(ctx, x, LANES[u.lane] - 60, 56, u.hp / u.max, mine, ''); return; }
@@ -28296,7 +28416,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   function stopLoop() { if (stopTick) stopTick(); stopTick = null; if (raf) cancelAnimationFrame(raf); raf = 0; }
 
   /* ---------- player actions ---------- */
-  function pickCard(key) { const g = G; if (!g || g.over) return; g.sel = g.sel === key ? null : key; paintHud(); }
+  function pickCard(key) { const g = G; if (!g || g.over) return; g.sel = g.sel === key ? null : key; paintHud(); if (g.sel != null && !g.keyHint) { g.keyHint = 1; btMsg('Tap a lane or press ' + (LANES.length > 3 ? '1 to 6' : '1, 2 or 3') + ' to place it.'); } }
   const btMsg = (t) => { const m = document.getElementById('odBtMsg'); if (m) { m.textContent = t; clearTimeout(m.__t); m.__t = setTimeout(() => { m.textContent = ''; }, 1800); } };
   function gadgetTap(g, lane, wx, ev) {
     const mine = g.units.filter((u) => u.side === g.mySide && !u.wall && u.hp > 0 && u.lane === lane && Math.abs(u.x - wx) < 46);
@@ -28399,7 +28519,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* ---------- online sync: the host runs the battle, the guest sees it ---------- */
   function sendState(g) {
     const t = g.t;
-    const u = g.units.map((x) => [x.id, x.side, x.lane, Math.round(x.x), Math.round(x.hp), Math.round(x.max), x.wall ? 'wall' : x.type, x.lvl, (x.frz > t ? 1 : 0) | (x.huge ? 2 : 0) | (x.wall ? 4 : 0) | (t - x.hitAt < 180 ? 8 : 0) | (t - x.hurt < 150 ? 16 : 0) | (x.fly ? 32 : 0) | (x.shield > t ? 64 : 0), x.tr && x.tr.length ? x.tr.slice(0, 6) : 0, x.grow ? Math.round(x.grow * 100) / 100 : 0, x.n || 0, x.pid || 0]);
+    const u = g.units.map((x) => [x.id, x.side, x.lane, Math.round(x.x), Math.round(x.hp), Math.round(x.max), x.wall ? 'wall' : x.type, x.lvl, (x.frz > t ? 1 : 0) | (x.huge ? 2 : 0) | (x.wall ? 4 : 0) | (t - x.hitAt < 180 ? 8 : 0) | (t - x.hurt < 150 ? 16 : 0) | (x.fly ? 32 : 0) | (x.shield > t ? 64 : 0) | (x.jEnd ? 128 : 0), x.tr && x.tr.length ? x.tr.slice(0, 6) : 0, x.grow ? Math.round(x.grow * 100) / 100 : 0, x.n || 0, x.pid || 0]);
     const cd = {}, out = {}; (g.doubles ? g.cards[0].concat(g.cards[1]) : g.cards[1]).forEach((c) => { if (c.cd > t) cd[c.key] = Math.round(c.cd - t); if (c.out) out[c.key] = 1; });
     const fx = g.fx.filter((f) => !f.sent || f.t > 60).slice(-40).map((f) => { f.sent = 1; return [f.id, f.k, Math.round(f.x), Math.round(f.y), Math.round(f.x2 || 0), Math.round(f.y2 || 0), f.txt || '', f.side, Math.round(f.t), f.T || 0, f.arc ? 1 : 0]; });
     rset(g.base + '/st', { mc: [Math.round(g.mapleDmg[0]), Math.round(g.mapleDmg[1])], pd: g.puddles.map((q) => [q.id, q.side, q.lane, Math.round(q.x)]), eg0: g.gift0, ac: [Math.round(g.arfDmg[0]), Math.round(g.arfDmg[1])], eg: g.gift1, dc: g.dep, t: Math.round(t), b: [Math.round(g.bases[0]), Math.round(g.bases[1])], bh: [t - g.baseHit[0] < 200 ? 1 : 0, t - g.baseHit[1] < 200 ? 1 : 0], u: u, cd: cd, out: out, fx: fx, over: g.over ? 1 : 0, w: g.winner }).catch(() => {});
@@ -28413,7 +28533,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (s.dc) g.dep = s.dc;
     const egv = g.mySide === 0 ? s.eg0 : s.eg;
     if (typeof egv === 'number' && egv > g.giftSeen) { const d = egv - g.giftSeen; g.giftSeen = egv; g.energy += d; floatText('+' + d, 'en'); }
-    g.units = (s.u || []).map((a) => { const p = prev.get(a[0]); return { id: a[0], side: a[1], lane: a[2], x: a[3], hp: a[4], max: a[5], type: a[6], lvl: a[7], fl: a[8] || 0, wall: !!((a[8] || 0) & 4), tr: Array.isArray(a[9]) ? a[9] : [], grow: a[10] || 0, n: a[11] || 0, pid: a[12] || '', fly: ((a[8] || 0) & 32) ? 1 : 0, shield: ((a[8] || 0) & 64) ? 1e15 : 0, px: p ? (p.px != null && p.at ? p.px + (p.x - p.px) * Math.min(1, (now - p.at) / 170) : p.x) : a[3], at: now }; });
+    g.units = (s.u || []).map((a) => { const p = prev.get(a[0]); return { id: a[0], side: a[1], lane: a[2], x: a[3], hp: a[4], max: a[5], type: a[6], lvl: a[7], fl: a[8] || 0, wall: !!((a[8] || 0) & 4), tr: Array.isArray(a[9]) ? a[9] : [], grow: a[10] || 0, n: a[11] || 0, pid: a[12] || '', fly: ((a[8] || 0) & 32) ? 1 : 0, shield: ((a[8] || 0) & 64) ? 1e15 : 0, air: ((a[8] || 0) & 128) ? 1 : 0, airT: ((a[8] || 0) & 128) ? (p && p.air ? p.airT : now) : 0, px: p ? (p.px != null && p.at ? p.px + (p.x - p.px) * Math.min(1, (now - p.at) / 170) : p.x) : a[3], at: now }; });
     const seen = g.fxSeen || (g.fxSeen = new Set());
     (s.fx || []).forEach((f) => { if (seen.has(f[0])) return; seen.add(f[0]); g.fx.push({ id: f[0], k: f[1], x: f[2], y: f[3], x2: f[4], y2: f[5], txt: f[6], side: f[7], t: f[8], T: f[9], arc: f[10] }); if (f[1] === 'ult') cutscene(g, f[7], Number(f[6]) || 0, f[0]); });
     if (seen.size > 800) g.fxSeen = new Set(Array.from(seen).slice(-300));
@@ -28431,6 +28551,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const rw = box.querySelector('.od-btend-rw');
     const tp = el('p', 'od-btend-tro'); box.querySelector('.od-btend-in').insertBefore(tp, box.querySelector('.od-btend-btn'));
     try { awardTrophies(g, won, secs, tp); } catch (e) { console.log('trophies', e); }
+    if (!won) try { showOppDeck(g, box.querySelector('.od-btend-in'), box.querySelector('.od-btend-btn')); } catch (e) {}
     try { if (!g.toldEnd) { g.toldEnd = true; const a = g.dep[0], b = g.dep[1], lo = Math.min(a, b), hi = Math.max(a, b); const fair = g.bot ? (Date.now() - g.started >= MIN_WIN_MS) : (secs >= 60 && lo >= 5 && lo / hi >= 0.4); window.dispatchEvent(new CustomEvent('od-battle-end', { detail: { won: won, bot: g.bot ? g.bot.key : '', pvp: !g.bot, ranked: !!g.ranked, secs: secs, fair: fair, types: (g.myTypes || []).slice(0, 500), kills: g.kills ? (g.kills[g.mySide] || 0) : 0 } })); } } catch (e) { console.log('battle end', e); }
     box.querySelector('.od-btend-btn').onclick = () => { leave(); musicOff(); paintLobby(); closeBattle(); if (window.odGoLobby) window.odGoLobby(); };
     const arena = document.getElementById('odBtArena'); if (arena) arena.appendChild(box);
@@ -28446,10 +28567,29 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
           rw.textContent = '+' + fmt(reward) + ' Robucks!';
         }
       } else if (!g.bot && !g.ranked) rw.textContent = won ? 'Nice! (Friend battles don\'t give Robucks.)' : 'Good game! (Friend battles don\'t give Robucks.)';
-      else if (g.ranked) rw.textContent = won ? 'You won Ranked! Taking ' + g.oppName + '\'s deck pets...' : 'You lost Ranked. ' + g.oppName + ' gets the ' + g.cards[g.mySide].length + ' pets from your deck. (Your other pets are safe.)';
-      if (g.ranked) { await rankedTransfer(g, won); if (won) rw.textContent = 'You won Ranked! ' + g.oppName + '\'s deck pets are now yours. Check your inventory!'; }
+      else if (g.ranked) rw.textContent = won ? 'You won Endgame! Taking ' + g.oppName + '\'s deck pets...' : 'You lost Endgame. ' + g.oppName + ' gets the ' + g.cards[g.mySide].length + ' pets from your deck. (Your other pets are safe.)';
+      if (g.ranked) { await rankedTransfer(g, won); if (won) rw.textContent = 'You won Endgame! ' + g.oppName + '\'s deck pets are now yours. Check your inventory!'; }
     } catch (e) { rw.textContent = e.message; }
     if (g.role === 'host' && g.base) setTimeout(() => { try { rt().remove(R(g.base)).catch(() => {}); } catch (e) {} }, 60000);
+  }
+  /* when you lose: who beat you, how many trophies they have, and the pets in their deck */
+  async function showOppDeck(g, host, before) {
+    const sec = el('div', 'od-btend-opp'); host.insertBefore(sec, before);
+    const names = g.bot ? [] : String(g.oppName || '').split(' + ').map((x) => x.trim()).filter(Boolean);
+    const head = el('div', 'od-btend-opph');
+    if (g.bot) head.appendChild(el('b', null, g.bot.cfg.name + '\'s deck'));
+    else names.forEach((n) => { const t = (window.odLedgerOf ? window.odLedgerOf(n).troph : 0) || 0, c = el('span', 'od-btend-oppn'); c.innerHTML = '<b></b><em><i class="fa-solid fa-trophy"></i> <span></span></em>'; c.querySelector('b').textContent = n; c.querySelector('span').textContent = fmt(t); head.appendChild(c); });
+    sec.appendChild(head);
+    const list = el('div', 'od-btend-deck'); sec.appendChild(list);
+    let view = (g.cards[1 - g.mySide] || []).map((c) => [c.pet.type, c.lvl || 1, (c.pet.traits || []).length]);
+    if (!view.length && g.base) { list.textContent = 'Loading their deck...'; view = (await once(g.base + '/view0', 5000)) || []; list.textContent = ''; }
+    if (!view.length) { list.textContent = 'Could not load their deck.'; return; }
+    view.slice(0, 40).forEach(([type, lvl, nt]) => {
+      const P = PETS()[type] || {}, c = el('div', 'od-btend-pet'); c.title = (P.name || type) + ' · Power ' + lvl + (nt ? ' · ' + nt + ' traits' : '');
+      c.innerHTML = '<span class="a"></span><i>P' + Math.max(1, Math.min(11, +lvl || 1)) + '</i>' + (nt ? '<u>' + Math.min(99, +nt || 0) + '</u>' : '');
+      const a = c.querySelector('.a'); if (window.petSvg) a.innerHTML = window.petSvg(type, 40);
+      list.appendChild(c);
+    });
   }
   /* trophies: bots pay on a win; real people get 25 for a win and 5 for a loss, but only if BOTH really played
      (stops farming with a second account that just sits there) */
@@ -28465,7 +28605,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     }
     if (n > 0) {
       tp.innerHTML = '<i class="fa-solid fa-trophy"></i> +' + n + ' trophies';
-      if (window.odSaveEvent) window.odSaveEvent({ kind: 'trophy', n: n, src: g.bot ? 'bot:' + g.bot.key : (g.ranked ? 'ranked' : 'friend'), room: g.code || '' }).catch(() => {});
+      if (window.odSaveEvent) window.odSaveEvent({ kind: 'trophy', n: n, src: g.bot ? 'bot:' + g.bot.key : (g.ranked ? 'endgame' : 'friend'), room: g.code || '' }).catch(() => {});
     } else tp.textContent = why || (g.bot && !won ? 'Win to get trophies.' : '');
   }
   async function rankedTransfer(g, won) {
@@ -28476,7 +28616,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (snap) (snap.kinded || snap).forEach((d) => { const x = d.data(); if (x && x.kind === 'rankedStake' && x.room === g.code && low(x.sender) === low(loser) && Array.isArray(x.ids)) ids = x.ids; });
       if (!ids) await new Promise((r) => setTimeout(r, 1000));
     }
-    if (!ids) { if (won) throw new Error('Could not find ' + loser + '\'s Ranked deck. Ask them to stay online for a moment.'); return; }
+    if (!ids) { if (won) throw new Error('Could not find ' + loser + '\'s Endgame deck. Ask them to stay online for a moment.'); return; }
     const t = Date.now(), docs = [];
     ids.slice(0, DECK_MAX).forEach((id, i) => { const p = (window.petsById || {})[id]; if (p && p.owner === low(loser)) docs.push({ kind: 'petMove', chatId: '__pet__', sender: meName(), petId: id, from: low(loser), to: low(winner), ranked: true, room: g.code, ms: t + i }); });
     if (!docs.length) return;
@@ -28499,7 +28639,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   function myCardsOrErr(pets, ranked) {
     if (!pets.length) throw new Error('Pick pets for your deck first (up to 20).');
-    if (ranked) { const fav = pets.filter((p) => isFav(p.id)); if (fav.length) throw new Error('Favorite pets can\'t go into Ranked (you could lose them). Take them out of your deck, or unfavorite them.'); }
+    if (ranked) { const fav = pets.filter((p) => isFav(p.id)); if (fav.length) throw new Error('Favorite pets can\'t go into Endgame (you could lose them). Take them out of your deck, or unfavorite them.'); }
     return cardsFrom(pets.slice(0, ranked ? DECK_MAX : 2000));
   }
   const hpOf = () => (MODES.find((m) => m.id === mode) || MODES[0]).hp;
@@ -28592,7 +28732,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const meta = f.meta;
       if (low(meta.host) === meLow()) throw new Error('That is your own room. Send the code to a friend!');
       if (meta.status !== 'wait') throw new Error('Someone already joined that battle.');
-      if (meta.ranked) { hideLoading(); if (!(await confirmRanked(meta.host))) return; showLoading('Joining ' + meta.host + '\'s Ranked battle...'); }
+      if (meta.ranked) { hideLoading(); if (!(await confirmRanked(meta.host))) return; showLoading('Joining ' + meta.host + '\'s Endgame battle...'); }
       else showLoading('Joining ' + meta.host + '\'s battle...');
       mode = meta.mode || mode;
       if (meta.doubles) { await joinDoubles(code, f.base, meta); return; }
@@ -28729,6 +28869,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     room = null; paintPill();
     const gName = (r.guest && r.guest.name) || 'Friend';
     const g = startGame({ role: 'host', hp: r.meta.hp || hpOf(), myCards: r.myCards, oppCards: opp, oppName: gName, ranked: r.ranked, code: r.code, base: r.base });
+    /* so the other player can see my deck at the end */
+    rset(r.base + '/view0', (r.myCards || []).map((c) => [c.pet.type, c.lvl || 1, (c.pet.traits || []).length])).catch(() => {});
     r.unsub.forEach((f) => g.unsub.push(f)); clearInterval(r.pickT);
     g.unsub.push(watch(r.base + '/cmd', (cmds) => {
       if (!cmds || G !== g) return;
@@ -28780,8 +28922,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   function confirmRanked(host) {
     return new Promise((res) => {
       const m = el('div', 'od-revmodal od-rankq');
-      m.innerHTML = '<div class="od-revbox"><div class="od-revhead"><h3 style="color:#f43f5e"><i class="fa-solid fa-skull-crossbones"></i> Ranked battle</h3></div><p class="od-revtxt"></p><div class="od-rankq-btns"><button type="button" class="od-rq-no">Cancel</button><button type="button" class="od-rq-yes">I understand, battle!</button></div></div>';
-      m.querySelector('.od-revtxt').textContent = 'Ranked is 1 vs 1 with 20 pets. If you LOSE, ' + (host ? host : 'the other player') + ' gets ALL the pets in your deck (forever). If you WIN, you get theirs. Pets that get knocked out in the battle are fine; only the loser\'s deck changes owner. Favorite pets can\'t be used.';
+      m.innerHTML = '<div class="od-revbox"><div class="od-revhead"><h3 style="color:#f43f5e"><i class="fa-solid fa-skull-crossbones"></i> Endgame battle</h3></div><p class="od-revtxt"></p><div class="od-rankq-btns"><button type="button" class="od-rq-no">Cancel</button><button type="button" class="od-rq-yes">I understand, battle!</button></div></div>';
+      m.querySelector('.od-revtxt').textContent = 'Endgame is 1 vs 1 with 20 pets. If you LOSE, ' + (host ? host : 'the other player') + ' gets ALL the pets in your deck (forever). If you WIN, you get theirs. Pets that get knocked out in the battle are fine; only the loser\'s deck changes owner. Favorite pets can\'t be used.';
       const done = (v) => { m.remove(); res(v); };
       m.querySelector('.od-rq-no').onclick = () => done(false); m.querySelector('.od-rq-yes').onclick = () => done(true);
       (document.fullscreenElement || document.body).appendChild(m);
@@ -28811,7 +28953,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (!show) { if (p) p.remove(); return; }
     if (!p) { p = el('div', 'od-btpill'); p.id = 'odBtRoomPill'; document.body.appendChild(p); }
     p.innerHTML = '<i class="fa-solid fa-khanda"></i><span></span><button type="button" class="o">Open</button><button type="button" class="c">Cancel</button>';
-    p.querySelector('span').textContent = (room.ranked ? 'Ranked room ' : 'Battle room ') + room.code + ': waiting for a player';
+    p.querySelector('span').textContent = (room.ranked ? 'Endgame room ' : 'Battle room ') + room.code + ': waiting for a player';
     p.querySelector('.o').onclick = () => openBattle(); p.querySelector('.c').onclick = () => cancelRoom();
   }
 
@@ -28854,7 +28996,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     t.querySelector('b').textContent = (PETS()[p.type] || {}).name || p.type;
     t.querySelector('.h').append(' ' + short(s.hp)); t.querySelector('.d').append(' ' + short(s.dmg)); t.querySelector('.e').innerHTML = BOLT + ' ' + s.cost;
     t.querySelector('.od-bt-lv').textContent = 'P' + s.lvl;
-    t.title = (sty ? sty.aname : s.atk) + (sty ? ' · Special: ' + sty.sp.name : '') + (locked ? ' · Favorite pets can\'t go into Ranked' : '');
+    t.title = (sty ? sty.aname : s.atk) + (sty ? ' · Special: ' + sty.sp.name : '') + (locked ? ' · Favorite pets can\'t go into Endgame' : '');
     if (sty) { const sp = el('em', 'od-bt-sty', sty.name.split(' (')[0]); t.appendChild(sp); }
     const tn = traitNames(p.traits); if (tn.length) { const tr = el('span', 'od-bt-tr', tn.slice(0, 3).join(' · ') + (tn.length > 3 ? ' +' + (tn.length - 3) : '')); t.appendChild(tr); t.title += ' · Traits: ' + tn.join(', '); }
     const art = t.querySelector('.od-bt-art'); if (window.odLazyArt && window.odPetArt) art.appendChild(window.odLazyArt(p, 52)); else art.innerHTML = window.petSvg ? window.petSvg(p.type, 52) : '';
@@ -28881,7 +29023,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const mrow = el('div', 'od-bt-chips');
     MODES.forEach((md) => { const b = el('button', 'od-chip' + (mode === md.id ? ' on' : '')); b.type = 'button'; b.innerHTML = '<b></b><small></small>'; b.querySelector('b').textContent = md.name; b.querySelector('small').textContent = fmt(md.hp) + ' HP'; b.onclick = () => { mode = md.id; saveOpts(); paintLobby(); }; mrow.appendChild(b); });
     play.appendChild(mrow);
-    const inf = el('label', 'od-bt-inf'); inf.innerHTML = '<input type="checkbox"> <span><b>Infinite Mode</b> · use all ' + pets.length + ' of your pets instead of 20 (not in Ranked)</span>';
+    const inf = el('label', 'od-bt-inf'); inf.innerHTML = '<input type="checkbox"> <span><b>Infinite Mode</b> · use all ' + pets.length + ' of your pets instead of 20 (not in Endgame)</span>';
     inf.querySelector('input').checked = infinite; inf.querySelector("input").onchange = (e) => { infinite = e.target.checked; saveOpts(); paintLobby(); }; play.appendChild(inf);
     play.appendChild(el('h3', null, 'Play vs a bot'));
     const brow = el('div', 'od-bt-bots');
@@ -28903,8 +29045,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       jr.append(inp, jb); fr.append(cb, jr); play.appendChild(fr);
       play.appendChild(el('p', 'od-bt-note', 'Friend battles are just for fun (no Robucks). When someone joins, you both get 30 seconds to pick your pets.'));
       const rk = el('div', 'od-bt-ranked');
-      rk.innerHTML = '<h4><i class="fa-solid fa-skull-crossbones"></i> Ranked</h4><p>1 vs 1, only 20 pets. The winner takes the loser\'s deck pets! Join a Ranked room with its code above.</p>';
-      const rb = el('button', 'od-bt-btn red', 'Create a Ranked room'); rb.onclick = () => createRoom(true); rk.appendChild(rb); play.appendChild(rk);
+      rk.innerHTML = '<h4><i class="fa-solid fa-skull-crossbones"></i> Endgame</h4><p>1 vs 1, only 20 pets. The winner takes the loser\'s deck pets! Join a Endgame room with its code above.</p>';
+      const rb = el('button', 'od-bt-btn red', 'Create a Endgame room'); rb.onclick = () => createRoom(true); rk.appendChild(rb); play.appendChild(rk);
     }
     const msg = el('p', 'text-sm font-bold od-bt-msg'); msg.id = 'odBtLobbyMsg'; play.appendChild(msg);
     const help = el('div', 'od-bt-help');
@@ -28951,7 +29093,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         const locked = r.ranked && isFav(p.id);
         grid.appendChild(petTile(p, r.useAll || deck.has(p.id), locked, () => {
           if (r.useAll || r.locked) return;
-          if (locked) return btPickMsg('Favorite pets can\'t go into Ranked.');
+          if (locked) return btPickMsg('Favorite pets can\'t go into Endgame.');
           if (deck.has(p.id)) deck.delete(p.id); else { if (deck.size >= DECK_MAX) return btPickMsg('Your deck is full (20).'); deck.add(p.id); }
           saveDeck(); paintPickGrid(); count(); sendDeck(false);
         }));
@@ -29018,7 +29160,12 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   window.addEventListener('resize', () => setTimeout(fitField, 50));
   window.addEventListener('orientationchange', () => setTimeout(fitField, 300));
   window.addEventListener('beforeunload', (e) => { if (G && !G.over) { e.preventDefault(); e.returnValue = 'You are in a battle!'; return e.returnValue; } });
-  document.addEventListener('keydown', (e) => { if (!G || G.over) return; if (G.sel != null && /^[1-6]$/.test(e.key) && Number(e.key) <= LANES.length) deployTo(Number(e.key) - 1); if ((e.key === 'a' || e.key === 'A') && !/input|textarea/i.test((e.target || {}).tagName || '')) useSpecial(); });
+  /* pick a pet at the bottom, then press 1 2 3 (top, middle, bottom lane); doubles uses 1 to 6. Number row and number pad both work. */
+  document.addEventListener('keydown', (e) => {
+    if (!G || G.over) return;
+    if (/input|textarea|select/i.test((e.target || {}).tagName || '') || (e.target && e.target.isContentEditable)) return;
+    const m = /^(?:Digit|Numpad)([1-6])$/.exec(e.code || '') || /^([1-6])$/.exec(e.key || '');
+    if (m && G.sel != null && Number(m[1]) <= LANES.length) { e.preventDefault(); deployTo(Number(m[1]) - 1); return; } if (e.key === 'a' || e.key === 'A') useSpecial(); });
   window.odBattleState = () => (G ? { role: G.role, units: G.units.length, bases: G.bases.slice(), energy: G.energy, over: G.over, winner: G.winner, mySide: G.mySide, cards: G.cards[G.mySide].length, t: G.t } : null);
   window.odBattleDebug = () => G;
   window.odUseGadgetDbg = (side, uid, gk) => (G ? useGadget(G, side, uid, gk) : false);
