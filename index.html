@@ -23,6 +23,469 @@
   } catch (e) {}
 })();
 </script>
+<script id="od-db">/* ===== which database the game uses =====
+   Firebase until the owner presses "Switch the game to Supabase" in Admin Abuse; then every device moves over by itself. */
+window.OD_SUPABASE = {"url": "https://oylbamdmukrfrpaewiel.supabase.co", "key": "sb_publishable_t14LohFOA_ir1eQxwsj9Cg_YI6GvMxo"};
+(function () {
+  var C = window.OD_SUPABASE || {};
+  var ok = /^https:\/\/[^\s]+$/.test(C.url || '') && String(C.key || '').length > 30;
+  window.OD_SB_READY = ok || !!window.OD_SUPABASE_TEST;
+  var be = 'firebase';
+  try { be = localStorage.getItem('od_backend') || 'firebase'; } catch (e) {}
+  if (typeof window.__OD_TEST_BACKEND === 'string') be = window.__OD_TEST_BACKEND;
+  if (!ok && typeof window.__OD_TEST_BACKEND !== 'string') be = 'firebase';
+  window.OD_BACKEND = be;
+  if (be === 'supabase') {
+    var V = 'https://www.gstatic.com/firebasejs/10.8.0/';
+    var map = { imports: {} };
+    map.imports[V + 'firebase-firestore.js'] = 'data:text/javascript;base64,LyogRmlyZXN0b3JlIGNhbGxzIGFuc3dlcmVkIGJ5IFN1cGFiYXNlIChzZWUgc2Jjb3JlLmpzKSAqLwpsZXQgQzsKdHJ5IHsgQyA9IGF3YWl0IHdpbmRvdy5fX29kU0JJbml0KCk7IH0gY2F0Y2ggKGUpIHsgKHdpbmRvdy5fX29kU0JGYWlsIHx8IGNvbnNvbGUuZXJyb3IpKCdTdXBhYmFzZSBkaWQgbm90IGxvYWQnLCBlKTsgdGhyb3cgZTsgfQpjb25zdCBGID0gQy5mczsKZXhwb3J0IGNvbnN0IGdldEZpcmVzdG9yZSA9ICgpID0+ICh7IF9fb2RTQjogdHJ1ZSB9KTsKZXhwb3J0IGNvbnN0IGluaXRpYWxpemVGaXJlc3RvcmUgPSAoKSA9PiAoeyBfX29kU0I6IHRydWUgfSk7CmV4cG9ydCBjb25zdCBwZXJzaXN0ZW50TG9jYWxDYWNoZSA9ICgpID0+ICh7fSk7CmV4cG9ydCBjb25zdCBwZXJzaXN0ZW50TXVsdGlwbGVUYWJNYW5hZ2VyID0gKCkgPT4gKHt9KTsKZXhwb3J0IGNvbnN0IHBlcnNpc3RlbnRTaW5nbGVUYWJNYW5hZ2VyID0gKCkgPT4gKHt9KTsKZXhwb3J0IGNvbnN0IG1lbW9yeUxvY2FsQ2FjaGUgPSAoKSA9PiAoe30pOwpleHBvcnQgY29uc3QgQ0FDSEVfU0laRV9VTkxJTUlURUQgPSAtMTsKZXhwb3J0IGNvbnN0IGNvbGxlY3Rpb24gPSBGLmNvbGxlY3Rpb24sIGRvYyA9IEYuZG9jLCB3aGVyZSA9IEYud2hlcmUsIG9yZGVyQnkgPSBGLm9yZGVyQnksIGxpbWl0ID0gRi5saW1pdCwgb3IgPSBGLm9yLCBhbmQgPSBGLmFuZCwgcXVlcnkgPSBGLnF1ZXJ5OwpleHBvcnQgY29uc3QgZ2V0RG9jcyA9IEYuZ2V0RG9jcywgZ2V0RG9jc0Zyb21DYWNoZSA9IEYuZ2V0RG9jc0Zyb21DYWNoZSwgZ2V0RG9jc0Zyb21TZXJ2ZXIgPSBGLmdldERvY3MsIGdldERvYyA9IEYuZ2V0RG9jLCBnZXREb2NGcm9tU2VydmVyID0gRi5nZXREb2MsIGdldENvdW50RnJvbVNlcnZlciA9IEYuZ2V0Q291bnRGcm9tU2VydmVyLCBvblNuYXBzaG90ID0gRi5vblNuYXBzaG90OwpleHBvcnQgY29uc3QgYWRkRG9jID0gRi5hZGREb2MsIHNldERvYyA9IEYuc2V0RG9jLCB1cGRhdGVEb2MgPSBGLnVwZGF0ZURvYywgZGVsZXRlRG9jID0gRi5kZWxldGVEb2MsIHdyaXRlQmF0Y2ggPSBGLndyaXRlQmF0Y2gsIHJ1blRyYW5zYWN0aW9uID0gRi5ydW5UcmFuc2FjdGlvbjsKZXhwb3J0IGNvbnN0IHNlcnZlclRpbWVzdGFtcCA9IEYuc2VydmVyVGltZXN0YW1wLCBkZWxldGVGaWVsZCA9IEYuZGVsZXRlRmllbGQsIGRvY3VtZW50SWQgPSBGLmRvY3VtZW50SWQsIFRpbWVzdGFtcCA9IEYuVGltZXN0YW1wOwo=';
+    map.imports[V + 'firebase-database.js'] = 'data:text/javascript;base64,LyogUmVhbHRpbWUgRGF0YWJhc2UgY2FsbHMgYW5zd2VyZWQgYnkgU3VwYWJhc2UgKHNlZSBzYmNvcmUuanMpICovCmxldCBDOwp0cnkgeyBDID0gYXdhaXQgd2luZG93Ll9fb2RTQkluaXQoKTsgfSBjYXRjaCAoZSkgeyAod2luZG93Ll9fb2RTQkZhaWwgfHwgY29uc29sZS5lcnJvcikoJ1N1cGFiYXNlIGRpZCBub3QgbG9hZCcsIGUpOyB0aHJvdyBlOyB9CmNvbnN0IFIgPSBDLnJ0OwpleHBvcnQgY29uc3QgZ2V0RGF0YWJhc2UgPSBSLmdldERhdGFiYXNlLCByZWYgPSBSLnJlZiwgcXVlcnkgPSBSLnF1ZXJ5LCBvcmRlckJ5S2V5ID0gUi5vcmRlckJ5S2V5LCBvcmRlckJ5Q2hpbGQgPSBSLm9yZGVyQnlDaGlsZDsKZXhwb3J0IGNvbnN0IGxpbWl0VG9MYXN0ID0gUi5saW1pdFRvTGFzdCwgbGltaXRUb0ZpcnN0ID0gUi5saW1pdFRvRmlyc3QsIGVuZEF0ID0gUi5lbmRBdCwgc3RhcnRBdCA9IFIuc3RhcnRBdDsKZXhwb3J0IGNvbnN0IHNldCA9IFIuc2V0LCByZW1vdmUgPSBSLnJlbW92ZSwgdXBkYXRlID0gUi51cGRhdGUsIGdldCA9IFIuZ2V0LCBvblZhbHVlID0gUi5vblZhbHVlLCBvbkRpc2Nvbm5lY3QgPSBSLm9uRGlzY29ubmVjdCwgc2VydmVyVGltZXN0YW1wID0gUi5zZXJ2ZXJUaW1lc3RhbXA7Cg==';
+    document.write('<script type="importmap">' + JSON.stringify(map) + '<\/script>');
+  }
+  window.__odSBFail = function (msg, e) {
+    console.error(msg, e);
+    var show = function () { if (document.getElementById('odSBFail')) return; var d = document.createElement('div'); d.id = 'odSBFail'; d.style.cssText = 'position:fixed;inset:auto 12px 12px 12px;z-index:2147483647;background:#7f1d1d;color:#fff;font:700 14px system-ui;padding:12px 14px;border-radius:12px;box-shadow:0 8px 30px #0008'; d.textContent = 'Could not connect to the game\'s database. Check your internet and refresh the page.'; document.body.appendChild(d); };
+    if (document.body) show(); else window.addEventListener('DOMContentLoaded', show);
+  };
+  /* is the game on Supabase now? (checked when the page opens and every minute) */
+  if (!ok || typeof window.__OD_TEST_BACKEND === 'string') return;
+  /* the new "publishable" keys go only in the apikey header */
+  function hdr() { var h = { apikey: C.key, 'Content-Type': 'application/json' }; if (!/^sb_/.test(C.key)) h.Authorization = 'Bearer ' + C.key; return h; }
+  function check() {
+    fetch(C.url.replace(/\/$/, '') + '/rest/v1/rpc/od_rt_get', { method: 'POST', headers: hdr(), body: JSON.stringify({ p: 'meta/backend' }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        if (!Array.isArray(rows)) return;
+        var v = null; rows.forEach(function (x) { if (x && x.path === 'meta/backend') v = x.val; });
+        var want = v === 'supabase' ? 'supabase' : 'firebase';
+        if (want !== be) { try { localStorage.setItem('od_backend', want); } catch (e) {} location.reload(); }
+      }).catch(function () {});
+  }
+  check(); setInterval(check, 60000);
+})();
+</script>
+<script id="od-sbcore">/* ===== Supabase connection: the website's saved data (od_docs) and live data (od_rt) =====
+   The game was written for Firebase. These pieces answer the exact same calls (collection, query,
+   onSnapshot, ref, onValue, ...) but talk to Supabase, so the rest of the game did not have to change. */
+(function () {
+  'use strict';
+  if (window.__odSBInit) return;
+  const CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+  let P = null;
+  window.__odSBInit = () => P || (P = start());
+
+  /* ---------- small helpers ---------- */
+  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
+  const ID_CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  const autoId = () => { let s = ''; const a = new Uint8Array(20); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => { a[i] = Math.random() * 256; }); for (let i = 0; i < 20; i++) s += ID_CH[a[i] % 62]; return s; };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  /* ---------- Timestamp (same shape as Firebase's) ---------- */
+  function Timestamp(seconds, nanoseconds) { this.seconds = seconds; this.nanoseconds = nanoseconds || 0; }
+  Timestamp.prototype.toMillis = function () { return this.seconds * 1000 + Math.floor(this.nanoseconds / 1e6); };
+  Timestamp.prototype.toDate = function () { return new Date(this.toMillis()); };
+  Timestamp.prototype.isEqual = function (o) { return !!o && typeof o.toMillis === 'function' && o.toMillis() === this.toMillis(); };
+  Timestamp.prototype.valueOf = function () { return String(this.toMillis()).padStart(16, '0'); };
+  Timestamp.prototype.toString = function () { return 'Timestamp(seconds=' + this.seconds + ', nanoseconds=' + this.nanoseconds + ')'; };
+  Timestamp.fromMillis = (ms) => new Timestamp(Math.floor(ms / 1000), Math.round((ms - Math.floor(ms / 1000) * 1000) * 1e6));
+  Timestamp.fromDate = (d) => Timestamp.fromMillis(d.getTime());
+  Timestamp.now = () => Timestamp.fromMillis(Date.now() + (window.__odSBSkew || 0));
+  const SENT = Object.freeze({ __odServerTime: true });
+
+  /* data going to the database: Timestamps become {__ts: ms}, serverTimestamp() becomes {__st: 1} */
+  function enc(v) {
+    if (v === SENT) return { __st: 1 };
+    if (v === undefined || typeof v === 'function') return undefined;
+    if (v instanceof Date) return { __ts: v.getTime() };
+    if (v && typeof v === 'object' && typeof v.toMillis === 'function' && typeof v.seconds === 'number') return { __ts: v.toMillis() };
+    if (Array.isArray(v)) return v.map((x) => { const e = enc(x); return e === undefined ? null : e; });
+    if (isObj(v)) { const o = {}; for (const k in v) { const e = enc(v[k]); if (e !== undefined) o[k] = e; } return o; }
+    if (typeof v === 'number' && !isFinite(v)) return null;
+    return v;
+  }
+  /* data coming back: {__ts: ms} becomes a Timestamp again */
+  function dec(v) {
+    if (Array.isArray(v)) return v.map(dec);
+    if (isObj(v)) {
+      const ks = Object.keys(v);
+      if (ks.length === 1 && ks[0] === '__ts' && typeof v.__ts === 'number') return Timestamp.fromMillis(v.__ts);
+      const o = {}; for (const k of ks) o[k] = dec(v[k]); return o;
+    }
+    return v;
+  }
+
+  /* ---------- same rules as the database, for the copy saved on this device and for live changes ---------- */
+  const getF = (o, f) => (f === '__name__' ? undefined : String(f).split('.').reduce((a, k) => (a == null || typeof a !== 'object' ? undefined : a[k]), o));
+  const cv = (v) => (isObj(v) && typeof v.__ts === 'number' && Object.keys(v).length === 1 ? v.__ts : v);
+  const sameType = (a, b) => (a === null ? 'null' : Array.isArray(a) ? 'array' : typeof a) === (b === null ? 'null' : Array.isArray(b) ? 'array' : typeof b);
+  const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function test(id, d, c) {
+    if (c.k === 'or') return c.a.some((x) => test(id, d, x));
+    if (c.k !== 'where') return true;
+    const raw = c.f === '__name__' ? id : getF(d, c.f), v = c.v;
+    if (c.op === '==') return raw !== undefined && eq(raw, v);
+    if (c.op === '!=') return raw !== undefined && !eq(raw, v);
+    if (c.op === 'in') return raw !== undefined && Array.isArray(v) && v.some((x) => eq(raw, x));
+    if (c.op === 'not-in') return raw !== undefined && Array.isArray(v) && !v.some((x) => eq(raw, x));
+    if (c.op === 'array-contains') return Array.isArray(raw) && raw.some((x) => eq(x, v));
+    if (c.op === 'array-contains-any') return Array.isArray(raw) && Array.isArray(v) && raw.some((x) => v.some((y) => eq(x, y)));
+    if (raw === undefined || raw === null) return false;
+    const a = cv(raw), b = cv(v); if (!sameType(a, b)) return false;
+    switch (c.op) { case '<': return a < b; case '<=': return a <= b; case '>': return a > b; case '>=': return a >= b; }
+    return true;
+  }
+  function cmpVal(a, b) { a = cv(a); b = cv(b); if (a === b) return 0; if (a === undefined || a === null) return -1; if (b === undefined || b === null) return 1; if (typeof a !== typeof b) return String(typeof a) < String(typeof b) ? -1 : 1; if (typeof a === 'object') { const x = JSON.stringify(a), y = JSON.stringify(b); return x < y ? -1 : x > y ? 1 : 0; } return a < b ? -1 : 1; }
+  function runLocal(q, rows) {
+    const where = q.cons.filter((c) => c.k === 'where' || c.k === 'or'), order = q.cons.filter((c) => c.k === 'order'), lim = q.cons.find((c) => c.k === 'limit');
+    let r = rows.filter((x) => where.every((c) => test(x.id, x.d, c)) && order.every((o) => o.f === '__name__' || (getF(x.d, o.f) !== undefined && getF(x.d, o.f) !== null)));
+    r.sort((x, y) => { for (const o of order) { const c = o.f === '__name__' ? (x.id < y.id ? -1 : x.id > y.id ? 1 : 0) : cmpVal(getF(x.d, o.f), getF(y.d, o.f)); if (c) return o.d === 'desc' ? -c : c; } return x.id < y.id ? -1 : x.id > y.id ? 1 : 0; });
+    if (lim) r = r.slice(0, lim.n);
+    return r;
+  }
+
+  /* ---------- copy of the saved data on this device (so old data is not downloaded again every visit) ---------- */
+  function makeCache() {
+    const mem = new Map(), loaded = new Map(), dirty = new Map();
+    let dbp = null, flushT = null;
+    const idb = () => dbp || (dbp = new Promise((res) => { try { const r = indexedDB.open('od-sb-cache', 1); r.onupgradeneeded = () => r.result.createObjectStore('docs', { keyPath: 'k' }); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } }));
+    const col = (c) => { let m = mem.get(c); if (!m) { m = new Map(); mem.set(c, m); } return m; };
+    function load(c) {
+      if (loaded.has(c)) return loaded.get(c);
+      const p = idb().then((db) => new Promise((res) => {
+        if (!db) return res();
+        try {
+          const m = col(c), tx = db.transaction('docs', 'readonly'), st = tx.objectStore('docs'), rq = st.openCursor(IDBKeyRange.bound(c + '\u0001', c + '\u0001￿'));
+          rq.onsuccess = () => { const cur = rq.result; if (!cur) return res(); const v = cur.value; if (!m.has(v.id) && !(dirty.get(c) && dirty.get(c).has(v.id))) m.set(v.id, v.d); cur.continue(); };
+          rq.onerror = () => res();
+        } catch (e) { res(); }
+      }));
+      loaded.set(c, p); return p;
+    }
+    function flush() {
+      flushT = null;
+      const work = []; dirty.forEach((ids, c) => ids.forEach((id) => work.push([c, id, col(c).get(id)]))); dirty.clear();
+      if (!work.length) return;
+      idb().then((db) => { if (!db) return; try { const tx = db.transaction('docs', 'readwrite'), st = tx.objectStore('docs'); work.forEach(([c, id, d]) => { const k = c + '\u0001' + id; if (d === undefined) st.delete(k); else st.put({ k: k, c: c, id: id, d: d }); }); } catch (e) {} });
+    }
+    const mark = (c, id) => { let s = dirty.get(c); if (!s) { s = new Set(); dirty.set(c, s); } s.add(id); if (!flushT) flushT = setTimeout(flush, 800); };
+    return {
+      load: load,
+      put(c, id, d) { col(c).set(id, d); mark(c, id); },
+      del(c, id) { col(c).delete(id); mark(c, id); },
+      rows(c) { const out = []; col(c).forEach((d, id) => out.push({ id: id, d: d })); return out; },
+      get(c, id) { return col(c).get(id); }
+    };
+  }
+
+  /* ---------- start ---------- */
+  async function start() {
+    const cfg = window.OD_SUPABASE || {};
+    let create = window.__SB_CREATE;
+    if (!create) create = (await import(CDN)).createClient;
+    const sb = create(cfg.url, cfg.key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, realtime: { params: { eventsPerSecond: 40 } } });
+    const core = { sb: sb, Timestamp: Timestamp, SENT: SENT, enc: enc, dec: dec, autoId: autoId };
+    core.rpc = async function (fn, args, range) {
+      let last = null;
+      for (let i = 0; i < 4; i++) {
+        let q = sb.rpc(fn, args); if (range) q = q.range(range[0], range[1]);
+        let res; try { res = await q; } catch (e) { res = { error: e }; }
+        if (!res.error) return res.data;
+        last = res.error;
+        const msg = String((last && (last.message || last.details)) || '');
+        if (last && (last.code === 'P0002' || /No document to update/.test(msg))) throw Object.assign(new Error('No document to update.'), { code: 'not-found' });
+        if (last && /^(4|2|P)/.test(String(last.code || '')) && !/fetch|network|timeout/i.test(msg)) break;   /* a real error, not the internet */
+        await sleep(400 * (i + 1));
+      }
+      throw Object.assign(new Error((last && last.message) || 'The database did not answer.'), { code: (last && last.code) || 'unavailable' });
+    };
+    core.rpcAll = async function (fn, args, limit) {
+      const PAGE = 1000, out = [];
+      for (let from = 0; ; from += PAGE) {
+        const to = limit != null ? Math.min(from + PAGE, limit) - 1 : from + PAGE - 1;
+        if (limit != null && from >= limit) break;
+        const rows = (await core.rpc(fn, args, [from, to])) || [];
+        rows.forEach((r) => out.push(r));
+        if (rows.length < to - from + 1) break;
+      }
+      return out;
+    };
+    /* how far this device's clock is from the server's (for Timestamp.now) */
+    core.rpc('od_now', {}).then((ms) => { if (typeof ms === 'number') window.__odSBSkew = ms - Date.now(); }).catch(() => {});
+    core.cache = makeCache();
+    /* ---------- live changes ---------- */
+    const chans = new Map(); let chanN = 0;
+    core.listen = function (key, opts, onRow, onReconnect) {
+      let ch = chans.get(key);
+      if (!ch) {
+        ch = { fns: new Set(), recs: new Set(), had: false, ch: null };
+        const c = sb.channel('od' + (++chanN) + '-' + key.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 60));
+        c.on('postgres_changes', opts, (p) => { ch.fns.forEach((f) => { try { f(p); } catch (e) { console.error(e); } }); });
+        c.subscribe((status) => {
+          if (status === 'SUBSCRIBED') { if (ch.had) ch.recs.forEach((f) => { try { f(); } catch (e) {} }); ch.had = true; }
+          else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') { ch.lost = true; }
+        });
+        ch.ch = c; chans.set(key, ch);
+      }
+      ch.fns.add(onRow); if (onReconnect) ch.recs.add(onReconnect);
+      return () => { ch.fns.delete(onRow); if (onReconnect) ch.recs.delete(onReconnect); if (!ch.fns.size) { chans.delete(key); try { sb.removeChannel(ch.ch); } catch (e) {} } };
+    };
+    /* when the tab comes back after sleeping, everything listening catches up */
+    const wakers = new Set(); core.onWake = (f) => { wakers.add(f); return () => wakers.delete(f); };
+    let hiddenAt = 0;
+    document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > 20000) wakers.forEach((f) => { try { f(); } catch (e) {} }); });
+    window.addEventListener('online', () => wakers.forEach((f) => { try { f(); } catch (e) {} }));
+    core.fs = makeFS(core); core.rt = makeRT(core);
+    window.__odSB = core;
+    return core;
+  }
+
+  /* =================================== saved data (Firestore calls) =================================== */
+  function makeFS(core) {
+    const { cache } = core;
+    const listeners = new Map();   /* collection -> Set of listeners */
+    const colRef = (name) => ({ type: 'collection', id: name, path: name, name: name, cons: [], __col: name });
+    const docRef = (c, id) => ({ type: 'document', id: id, path: c + '/' + id, col: c, parent: colRef(c), __doc: true });
+    function collection(db, name, ...rest) { if (rest.length) name = [name].concat(rest).join('/'); return colRef(name); }
+    function doc(a, b, c) {
+      if (a && a.type === 'collection') return docRef(a.path, b || autoId());
+      if (c !== undefined) return docRef(b, c);
+      const s = String(b || '').split('/'); if (s.length >= 2) return docRef(s.slice(0, -1).join('/'), s[s.length - 1]);
+      return docRef(b, autoId());
+    }
+    const where = (f, op, v) => ({ k: 'where', f: typeof f === 'string' ? f : '__name__', op: op, v: enc(v) });
+    const orderBy = (f, d) => ({ k: 'order', f: typeof f === 'string' ? f : '__name__', d: d === 'desc' ? 'desc' : 'asc' });
+    const limit = (n) => ({ k: 'limit', n: n });
+    const or = (...a) => ({ k: 'or', a: a });
+    const and = (...a) => a;
+    function query(ref, ...cons) {
+      const flat = []; cons.forEach((c) => (Array.isArray(c) ? c.forEach((x) => flat.push(x)) : c && flat.push(c)));
+      const name = ref.__col || ref.name || ref.path;
+      return { type: 'query', name: name, __col: name, cons: (ref.cons || []).concat(flat), _query: { path: { segments: [name], canonicalString: () => name } } };
+    }
+    const qOf = (ref) => (ref.type === 'query' ? ref : { type: 'query', name: ref.path, __col: ref.path, cons: [] });
+    const serverArgs = (q) => ({ p_coll: q.name, p_where: q.cons.filter((c) => c.k === 'where' || c.k === 'or'), p_order: q.cons.filter((c) => c.k === 'order').map((o) => ({ f: o.f, d: o.d })), p_limit: null });
+
+    /* snapshot objects that look like Firebase's */
+    function mkDoc(c, id, d, meta) {
+      const m = meta || { fromCache: false, hasPendingWrites: false };
+      return { id: id, ref: docRef(c, id), metadata: m, exists: () => d !== undefined && d !== null, data: () => (d === undefined || d === null ? undefined : dec(d)), get: (f) => { const v = getF(d, f); return v === undefined ? undefined : dec(v); } };
+    }
+    function mkSnap(q, list, changes, fromCache) {
+      const docs = list.map((x) => mkDoc(q.name, x.id, x.d, { fromCache: !!fromCache, hasPendingWrites: false }));
+      return { docs: docs, size: docs.length, empty: !docs.length, query: q, metadata: { fromCache: !!fromCache, hasPendingWrites: false }, forEach(fn, self) { docs.forEach(fn, self); }, docChanges() { return changes || docs.map((d, i) => ({ type: 'added', doc: d, oldIndex: -1, newIndex: i })); } };
+    }
+
+    async function serverQuery(q) {
+      const lim = q.cons.find((c) => c.k === 'limit');
+      const rows = await core.rpcAll('od_query', serverArgs(q), lim ? lim.n : null);
+      return rows.map((r) => ({ id: r.id, d: r.data }));
+    }
+    async function getDocs(ref) {
+      const q = qOf(ref), rows = await serverQuery(q);
+      rows.forEach((r) => cache.put(q.name, r.id, r.d));
+      return mkSnap(q, rows, null, false);
+    }
+    async function getDocsFromCache(ref) {
+      const q = qOf(ref); await cache.load(q.name);
+      return mkSnap(q, runLocal(q, cache.rows(q.name)), null, true);
+    }
+    async function getDoc(ref) {
+      const d = await core.rpc('od_get', { p_coll: ref.col, p_id: ref.id });
+      if (d == null) cache.del(ref.col, ref.id); else cache.put(ref.col, ref.id, d);
+      return mkDoc(ref.col, ref.id, d == null ? undefined : d);
+    }
+    async function getCountFromServer(ref) {
+      const q = qOf(ref), n = await core.rpc('od_count', { p_coll: q.name, p_where: serverArgs(q).p_where });
+      return { data: () => ({ count: Number(n) || 0 }) };
+    }
+
+    /* a change to one document reaches everything listening (my own writes right away, others' from the live feed) */
+    function deliver(c, id, d) {
+      if (d === null || d === undefined) cache.del(c, id); else cache.put(c, id, d);
+      const set = listeners.get(c); if (set) set.forEach((L) => { try { L.change(id, d); } catch (e) { console.error(e); } });
+    }
+    core.fsDeliver = deliver;
+    let liveDocs = null, liveDel = null;
+    const liveRow = (p) => { const r = p.new || {}; if (r.coll && r.id) deliver(r.coll, r.id, r.data); };
+    function watchCol(c, L) {
+      let set = listeners.get(c); if (!set) { set = new Set(); listeners.set(c, set); }
+      set.add(L);
+      const un1 = core.listen('d:' + c, { event: '*', schema: 'public', table: 'od_docs', filter: 'coll=eq.' + c }, (p) => { if (p.eventType === 'DELETE') { const o = p.old || {}; if (o.coll === c && o.id) deliver(c, o.id, null); } else liveRow(p); }, () => L.resync());
+      if (!liveDel) liveDel = core.listen('d:__del', { event: 'DELETE', schema: 'public', table: 'od_docs' }, (p) => { const o = p.old || {}; if (o.coll && o.id && listeners.has(o.coll)) deliver(o.coll, o.id, null); });
+      const un2 = core.onWake(() => L.resync());
+      return () => { set.delete(L); un1(); un2(); };
+    }
+
+    function onSnapshot(ref, a, b, c) {
+      let next = a, error = b;
+      if (a && typeof a === 'object' && !a.next && typeof b === 'function') { next = b; error = c; }   /* onSnapshot(ref, options, next, error) */
+      if (a && typeof a === 'object' && typeof a.next === 'function') { next = a.next.bind(a); error = a.error && a.error.bind(a); }
+      let stopped = false, stop = () => {};
+      if (ref.__doc) {
+        let cur;   /* undefined = not loaded yet */
+        const emit = () => { if (!stopped) next(mkDoc(ref.col, ref.id, cur === null ? undefined : cur)); };
+        const L = { change(id, d) { if (id !== ref.id) return; const nd = d === undefined ? null : d; if (cur !== undefined && eq(cur, nd)) return; cur = nd; emit(); }, resync() { core.rpc('od_get', { p_coll: ref.col, p_id: ref.id }).then((d) => L.change(ref.id, d == null ? null : d)).catch(() => {}); } };
+        stop = watchCol(ref.col, L);
+        core.rpc('od_get', { p_coll: ref.col, p_id: ref.id }).then((d) => { if (cur === undefined) { cur = d == null ? null : d; if (d != null) cache.put(ref.col, ref.id, d); emit(); } }).catch((e) => { if (error && !stopped) error(e); });
+        return () => { stopped = true; stop(); };
+      }
+      const q = qOf(ref), lim = q.cons.find((x) => x.k === 'limit');
+      const pool = new Map();   /* every document I know of that matches */
+      let shown = [], ready = false, pend = null;
+      const view = () => runLocal(q, Array.from(pool, ([id, d]) => ({ id: id, d: d })));
+      function publish(first) {
+        if (stopped) return;
+        const nv = view(), changes = [], old = new Map(shown.map((x, i) => [x.id, { x: x, i: i }])), now = new Map(nv.map((x, i) => [x.id, i]));
+        shown.forEach((x, i) => { if (!now.has(x.id)) changes.push({ type: 'removed', doc: mkDoc(q.name, x.id, x.d), oldIndex: i, newIndex: -1 }); });
+        nv.forEach((x, i) => { const o = old.get(x.id); if (!o) changes.push({ type: 'added', doc: mkDoc(q.name, x.id, x.d), oldIndex: -1, newIndex: i }); else if (!eq(o.x.d, x.d)) changes.push({ type: 'modified', doc: mkDoc(q.name, x.id, x.d), oldIndex: o.i, newIndex: i }); });
+        shown = nv;
+        if (!first && !changes.length) return;
+        next(mkSnap(q, nv, changes, false));
+      }
+      const L = {
+        change(id, d) {
+          if (!ready) { (pend || (pend = [])).push([id, d]); return; }
+          const ok = d !== null && d !== undefined && q.cons.every((c) => (c.k === 'where' || c.k === 'or' ? test(id, d, c) : true));
+          if (ok) pool.set(id, d); else if (pool.has(id)) { pool.delete(id); if (lim && pool.size < lim.n) { L.resync(); return; } } else return;
+          clearTimeout(L.t); L.t = setTimeout(() => publish(false), 16);
+        },
+        resync() { serverQuery(q).then((rows) => { if (stopped) return; pool.clear(); rows.forEach((r) => { pool.set(r.id, r.d); cache.put(q.name, r.id, r.d); }); publish(false); }).catch(() => {}); }
+      };
+      stop = watchCol(q.name, L);
+      serverQuery(q).then((rows) => {
+        if (stopped) return;
+        rows.forEach((r) => { pool.set(r.id, r.d); cache.put(q.name, r.id, r.d); });
+        ready = true; const p = pend; pend = null;
+        if (p) p.forEach(([id, d]) => { const ok = d !== null && d !== undefined && q.cons.every((c) => (c.k === 'where' || c.k === 'or' ? test(id, d, c) : true)); if (ok) pool.set(id, d); else pool.delete(id); });
+        publish(true);
+      }).catch((e) => { if (error && !stopped) error(e); else console.log('Supabase read failed', e); });
+      return () => { stopped = true; clearTimeout(L.t); stop(); };
+    }
+
+    /* ---------- writes ---------- */
+    async function addDoc(ref, data) {
+      const id = autoId(), out = await core.rpc('od_put', { p_coll: ref.path, p_id: id, p_data: enc(data), p_merge: false });
+      deliver(ref.path, id, out); return docRef(ref.path, id);
+    }
+    async function setDoc(ref, data, opt) {
+      const out = await core.rpc('od_put', { p_coll: ref.col, p_id: ref.id, p_data: enc(data), p_merge: !!(opt && (opt.merge || opt.mergeFields)) });
+      deliver(ref.col, ref.id, out);
+    }
+    async function updateDoc(ref, a, ...more) {
+      let patch = a; if (typeof a === 'string') { patch = {}; const all = [a].concat(more); for (let i = 0; i < all.length; i += 2) patch[all[i]] = all[i + 1]; }
+      const out = await core.rpc('od_update', { p_coll: ref.col, p_id: ref.id, p_patch: enc(patch) });
+      deliver(ref.col, ref.id, out);
+    }
+    async function deleteDoc(ref) { await core.rpc('od_del', { p_coll: ref.col, p_id: ref.id }); deliver(ref.col, ref.id, null); }
+    function writeBatch() {
+      const ops = [];
+      const b = {
+        set(r, d, opt) { ops.push({ op: opt && (opt.merge || opt.mergeFields) ? 'merge' : 'set', c: r.col, id: r.id, d: enc(d) }); return b; },
+        update(r, d) { ops.push({ op: 'update', c: r.col, id: r.id, d: enc(d) }); return b; },
+        delete(r) { ops.push({ op: 'del', c: r.col, id: r.id }); return b; },
+        async commit() { if (!ops.length) return; const out = await core.rpc('od_batch', { p_ops: ops }); (out || []).forEach((x) => deliver(x.c, x.id, x.d)); }
+      };
+      return b;
+    }
+    async function runTransaction(db, fn) {
+      const t = { get: (r) => getDoc(r), set(r, d, o) { pend.push(() => setDoc(r, d, o)); return t; }, update(r, d) { pend.push(() => updateDoc(r, d)); return t; }, delete(r) { pend.push(() => deleteDoc(r)); return t; } }, pend = [];
+      const res = await fn(t); for (const f of pend) await f(); return res;
+    }
+    const serverTimestamp = () => SENT;
+    const deleteField = () => null;
+    const documentId = () => '__name__';
+    return { collection, doc, where, orderBy, limit, or, and, query, getDocs, getDocsFromCache, getDoc, getCountFromServer, onSnapshot, addDoc, setDoc, updateDoc, deleteDoc, writeBatch, runTransaction, serverTimestamp, deleteField, documentId, Timestamp };
+  }
+
+  /* =================================== live data (Realtime Database calls) =================================== */
+  function makeRT(core) {
+    const clean = (p) => String(p == null ? '' : p).split('/').filter(Boolean).join('/');
+    const TWO = { battles: 1, typing: 1, blockblast: 1 };
+    const grpOf = (p) => { const s = clean(p).split('/'); if (TWO[s[0]]) return s.length >= 2 ? s[0] + '/' + s[1] : null; return s[0] || null; };
+    const rel = (a, b) => a === b || b.startsWith(a + '/') || a.startsWith(b + '/');
+    const segs = (p) => (p ? p.split('/') : []);
+    function extract(v, path) { let o = v; for (const k of path) { if (o == null || typeof o !== 'object') return null; o = o[k]; } return o === undefined ? null : o; }
+    function prune(v) { if (!isObj(v)) return v; const o = {}; for (const k in v) { const x = prune(v[k]); if (x !== null && x !== undefined) o[k] = x; } return Object.keys(o).length ? o : null; }
+    function jset(t, path, v) { if (!path.length) return v; const o = isObj(t) ? Object.assign({}, t) : {}; if (path.length === 1) { if (v === null || v === undefined) delete o[path[0]]; else o[path[0]] = v; return o; } o[path[0]] = jset(o[path[0]], path.slice(1), v); return o; }
+    /* puts the value at path Q together from every stored piece, oldest write first */
+    function compute(Q, rows) {
+      const list = Array.from(rows.values()).sort((a, b) => a.seq - b.seq); let v = null;
+      for (const r of list) {
+        if (r.path === Q || Q.startsWith(r.path + '/')) v = clone(extract(r.val, segs(Q.slice(r.path.length + 1))));
+        else if (r.path.startsWith(Q + '/')) v = jset(v, segs(r.path.slice(Q.length + 1)), clone(r.val));
+      }
+      return prune(v);
+    }
+    function applyCons(v, cons) {
+      if (!cons || !cons.length || !isObj(v)) return v;
+      let ks = Object.keys(v).sort();
+      cons.forEach((c) => { if (c.t === 'endAt') ks = ks.filter((k) => k <= String(c.v)); if (c.t === 'startAt') ks = ks.filter((k) => k >= String(c.v)); if (c.t === 'last') ks = ks.slice(-c.v); if (c.t === 'first') ks = ks.slice(0, c.v); });
+      if (!ks.length) return null; const o = {}; ks.forEach((k) => { o[k] = v[k]; }); return o;
+    }
+    function snapOf(key, v) {
+      const val = v === undefined ? null : v;
+      return {
+        key: key, val: () => clone(val), exportVal: () => clone(val), exists: () => val !== null, hasChildren: () => isObj(val) && Object.keys(val).length > 0,
+        numChildren: () => (isObj(val) ? Object.keys(val).length : 0),
+        child: (p) => snapOf(segs(clean(p)).slice(-1)[0] || key, extract(val, segs(clean(p)))),
+        forEach(fn) { if (!isObj(val)) return false; for (const k of Object.keys(val).sort()) { if (fn(snapOf(k, val[k])) === true) return true; } return false; }
+      };
+    }
+    const keyOf = (p) => { const s = segs(p); return s.length ? s[s.length - 1] : null; };
+    const getDatabase = () => ({ __odRT: true });
+    const ref = (db, p) => { const c = clean(p); return { path: c, key: keyOf(c), cons: [], toString: () => c, __rt: true }; };
+    const query = (r, ...cons) => ({ path: r.path, key: r.key, cons: (r.cons || []).concat(cons.filter(Boolean)), __rt: true });
+    const orderByKey = () => null;
+    const orderByChild = () => null;
+    const limitToLast = (n) => ({ t: 'last', v: n });
+    const limitToFirst = (n) => ({ t: 'first', v: n });
+    const endAt = (v) => ({ t: 'endAt', v: v });
+    const startAt = (v) => ({ t: 'startAt', v: v });
+
+    const watchers = new Set();
+    function deliverRow(row) { watchers.forEach((w) => { if (rel(row.path, w.Q)) { try { w.row(row); } catch (e) { console.error(e); } } }); }
+    async function fetchRows(r) {
+      const last = (r.cons || []).find((c) => c && c.t === 'last'), first = (r.cons || []).find((c) => c && c.t === 'first'), end = (r.cons || []).find((c) => c && c.t === 'endAt');
+      const rows = await core.rpcAll('od_rt_get', { p: r.path, p_last: last ? last.v : null, p_first: first ? first.v : null, p_end: end ? String(end.v) : null });
+      return rows.map((x) => ({ path: x.path, val: x.val, seq: Number(x.seq) || 0 }));
+    }
+    async function set(r, v) {
+      const val = v === undefined ? null : JSON.parse(JSON.stringify(v));
+      const seq = await core.rpc('od_rt_set', { p: r.path, v: val });
+      deliverRow({ path: r.path, val: val, seq: Number(seq) || 0, mine: true });
+    }
+    const remove = (r) => set(r, null);
+    async function update(r, obj) { for (const k of Object.keys(obj || {})) await set({ path: clean(r.path + '/' + k) }, obj[k]); }
+    async function get(r) { const rows = new Map(); (await fetchRows(r)).forEach((x) => rows.set(x.path, x)); return snapOf(r.key, applyCons(compute(r.path, rows), r.cons)); }
+    function onValue(r, cb, err) {
+      if (typeof err === 'object') err = null;
+      const Q = r.path, rows = new Map(); let last, ready = false, stopped = false, pend = [];
+      const emit = (force) => { if (stopped) return; const v = applyCons(compute(Q, rows), r.cons), j = JSON.stringify(v); if (!force && j === last) return; last = j; cb(snapOf(r.key, v)); };
+      const w = { Q: Q, row(x) { if (!ready) { pend.push(x); return; } const o = rows.get(x.path); if (o && o.seq > x.seq) return; rows.set(x.path, x); clearTimeout(w.t); w.t = setTimeout(() => emit(false), 10); } };
+      watchers.add(w);
+      const g = grpOf(Q);
+      const un = core.listen('r:' + (g || '*'), Object.assign({ event: '*', schema: 'public', table: 'od_rt' }, g ? { filter: 'grp=eq.' + g } : {}), (p) => { const n = p.new; if (n && n.path) deliverRow({ path: n.path, val: n.val, seq: Number(n.seq) || 0 }); }, () => resync());
+      const unW = core.onWake(() => resync());
+      function resync() { fetchRows(r).then((list) => { if (stopped) return; list.forEach((x) => { const o = rows.get(x.path); if (!o || o.seq <= x.seq) rows.set(x.path, x); }); emit(false); }).catch(() => {}); }
+      fetchRows(r).then((list) => { if (stopped) return; list.forEach((x) => rows.set(x.path, x)); ready = true; pend.forEach((x) => { const o = rows.get(x.path); if (!o || o.seq <= x.seq) rows.set(x.path, x); }); pend = []; emit(true); }).catch((e) => { if (err && !stopped) err(e); });
+      return () => { stopped = true; clearTimeout(w.t); watchers.delete(w); un(); unW(); };
+    }
+    /* "when I leave": done when the tab closes (Supabase has no server-side version) */
+    const leaving = new Map();
+    function sendLeaving() {
+      const cfg = window.OD_SUPABASE || {}; if (!cfg.url) return;
+      leaving.forEach((v, p) => { try { fetch(cfg.url.replace(/\/$/, '') + '/rest/v1/rpc/od_rt_set', { method: 'POST', keepalive: true, headers: Object.assign({ apikey: cfg.key, 'Content-Type': 'application/json' }, /^sb_/.test(cfg.key) ? {} : { Authorization: 'Bearer ' + cfg.key }), body: JSON.stringify({ p: p, v: v }) }); } catch (e) {} });
+    }
+    window.addEventListener('pagehide', sendLeaving);
+    function onDisconnect(r) {
+      return { set: async (v) => { leaving.set(r.path, v === undefined ? null : JSON.parse(JSON.stringify(v))); }, remove: async () => { leaving.set(r.path, null); }, update: async (o) => { Object.keys(o || {}).forEach((k) => leaving.set(clean(r.path + '/' + k), o[k])); }, cancel: async () => { leaving.delete(r.path); } };
+    }
+    const serverTimestamp = () => Date.now() + (window.__odSBSkew || 0);
+    return { getDatabase, ref, query, orderByKey, orderByChild, limitToLast, limitToFirst, endAt, startAt, set, remove, update, get, onValue, onDisconnect, serverTimestamp };
+  }
+})();
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script id="od-phone">/* phones: always sideways, and the page is drawn like a small laptop screen so everything fits (no zooming in) */
@@ -6092,6 +6555,10 @@ html.od-lobby-off .od-x-deco{display:none}
 .od-bt-santa .fill{background:linear-gradient(180deg,#4ade80,#15803d)!important}
 .od-bt-santa.ready .fill{background:linear-gradient(90deg,#fecaca,#ef4444,#16a34a,#ef4444,#fecaca)!important}
 .od-bt-santa .od-ult-ic svg{display:block}
+/* Admin Abuse: Move to Supabase */
+.od-mv-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.od-mv-btns button:disabled{opacity:.5;cursor:not-allowed}
+.od-mv-msg{font-weight:800;min-height:1.2em}
 </style>
 </head>
 <body class="bg-slate-950 dark:bg-slate-950 text-slate-100 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
@@ -7168,7 +7635,7 @@ html:not(.dark) .dc-q{background:#f8fafc}
                             <div class="w-3 h-3 rounded-full bg-emerald-500 animate-ping" id="activeIndicator"></div>
                             <div>
                                 <h3 id="activeChatTitle" class="font-bold text-base dark:text-white text-slate-900">Public Live Feed</h3>
-                                <p id="activeChatSub" class="text-xs text-slate-500 dark:text-slate-400">All messages stream live across devices using Firebase Cloud Storage</p>
+                                <p id="activeChatSub" class="text-xs text-slate-500 dark:text-slate-400">All messages stream live across devices</p>
                             </div>
                         </div>
                         <span id="chatStatusBadge" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-brand-500/10 text-brand-500 border border-brand-500/20">
@@ -8758,7 +9225,7 @@ const getDoc = function (ref) {
 
             if (isGlobal) {
                 if (titleEl) titleEl.textContent = "Public Live Feed";
-                if (subEl) subEl.textContent = "All messages stream live across devices using Firebase Cloud Storage";
+                if (subEl) subEl.textContent = "All messages stream live across devices";
                 if (indicator) indicator.className = "w-3 h-3 rounded-full bg-emerald-500 animate-ping";
 
                 try {
@@ -13115,7 +13582,7 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#fx-dock,#fx-d
     'Play with real people! Create a room or join with a 6-letter code. Finish tasks, find the impostor, and vote them off the ship. 3 to 10 players. Win a game for 5,000 Robucks!': ['和真人一起玩！创建房间或用 6 位字母代码加入。完成任务、找出内鬼，把他投出飞船。3 到 10 名玩家。赢一局可得 5,000 Robucks！', '本物のプレイヤーと遊ぼう！部屋を作るか、6文字のコードで参加。タスクをこなしてインポスターを見つけ、宇宙船から追放しよう。3〜10人。勝つと 5,000 Robucks！'],
     'Community Chat & Direct Messages': ['社区聊天与私信', 'コミュニティチャット＆DM'], 'Global Chat': ['全球聊天', '全体チャット'], 'Direct Messages': ['私信', 'ダイレクトメッセージ'],
     'Search User by Display Name': ['按显示名称搜索用户', '表示名でユーザーを検索'], 'No recent direct chats yet. Search a user above to message them!': ['还没有私聊记录。在上方搜索用户来发消息吧！', 'まだDMはありません。上でユーザーを検索してメッセージを送ろう！'],
-    'Public Live Feed': ['公共实时频道', '公開ライブフィード'], 'All messages stream live across devices using Firebase Cloud Storage': ['所有消息通过 Firebase 在各设备间实时同步', 'すべてのメッセージは Firebase で全端末にリアルタイム配信されます'],
+    'Public Live Feed': ['公共实时频道', '公開ライブフィード'], 'All messages stream live across devices': ['所有消息通过 Firebase 在各设备间实时同步', 'すべてのメッセージは Firebase で全端末にリアルタイム配信されます'],
     'Chatting as': ['当前身份', 'チャット中：'], 'System:': ['系统：', 'システム：'],
     'Welcome to Orange Dog Live Chat! Messages sent here reach all connected website users live across all screens.': ['欢迎来到 Orange Dog 实时聊天！在这里发送的消息会实时发给所有在线用户。', 'Orange Dog ライブチャットへようこそ！ここで送ったメッセージは、接続中の全員にリアルタイムで届きます。'],
     'Send': ['发送', '送信'], 'Release Updates': ['版本更新', 'リリース情報'], 'Updates:': ['更新：', 'アップデート：'], 'Update 3, 4, 5, 6, 7 & 8 Roadmap': ['第 3、4、5、6、7、8 次更新', 'アップデート 3・4・5・6・7・8'],
@@ -22375,7 +22842,10 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     } catch (e) { authOff = true; console.log('Firebase Authentication is not available:', e && (e.code || e.message)); return null; }
   }
   const turnedOff = (e) => /operation-not-allowed|configuration-not-found|admin-restricted-operation|invalid-api-key|api-key-not-valid/.test(String(e && (e.code || e.message)));
+  /* on Supabase, new passwords use the salted hash; old Firebase Authentication accounts are moved over when they log in */
+  const SUPA = () => window.OD_BACKEND === 'supabase';
   async function authCreate(secret) {
+    if (SUPA()) return '';
     const a = await auth(); if (!a) return '';
     const email = 'u' + randHex(10) + DOMAIN;
     try { await A.createUserWithEmailAndPassword(a, email, secret); return email; }
@@ -22407,6 +22877,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 
   /* an account with the salted hash moves to Firebase Authentication once that is turned on */
   async function toAuth(acct, secret) {
+    if (SUPA()) return;
     const email = await authCreate(secret); if (!email) return;
     try { await window.firebaseUpdateDoc(accDoc(acct.id), { authEmail: email, pw2: null, passwordHash: null }); } catch (e) {}
   }
@@ -22426,7 +22897,11 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   /* checks one account; 'ok', 'wrong' or 'unavailable' */
   async function verify(acct, secret) {
-    if (acct.authEmail) return authCheck(acct.authEmail, secret);
+    if (acct.authEmail) {
+      const r = await authCheck(acct.authEmail, secret);
+      if (r === 'ok' && SUPA()) { try { await window.firebaseUpdateDoc(accDoc(acct.id), { pw2: await makePw2(secret), authEmail: null }); } catch (e) {} }
+      return r;
+    }
     if (acct.pw2) { if (!(await checkPw2(acct.pw2, secret))) return 'wrong'; if (!authOff) toAuth(acct, secret); return 'ok'; }
     if (acct.passwordHash) { if (acct.passwordHash !== secret) return 'wrong'; upgrade(acct, secret); return 'ok'; }
     return 'wrong';
@@ -27425,6 +27900,146 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     sec.append(b, box); wrap.appendChild(sec);
   }
   if (typeof window.openAbusePanel === 'function') { const prev = window.openAbusePanel; window.openAbusePanel = function () { const r = prev.apply(this, arguments); try { addSection(); } catch (e) {} return r; }; }
+})();
+
+</script>
+<script id="od-sbmigrate">
+/* ===== Admin Abuse > "Move to Supabase" (owner only) =====
+   1. Copy everything: every account, Robucks balance, pet, trophy, message ... is copied from Firebase into Supabase.
+      It goes in small batches and remembers where it stopped, so if Firebase's daily limit runs out it carries on tomorrow.
+   2. Switch the game to Supabase: shuts the game for a moment, copies whatever changed since step 1, then every
+      device moves to Supabase by itself (within a minute). 3. If something is wrong, "Switch back to Firebase". */
+(function () {
+  'use strict';
+  const low = (s) => String(s || '').trim().toLowerCase();
+  const meName = () => (window.currentUser && window.currentUser.name) || '';
+  const isOwner = () => low(meName()) === 'orangedog';
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const fmt = (n) => Math.round(Number(n) || 0).toLocaleString();
+  const FSURL = 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+  const COLS = ['userAccounts', 'userBalances', 'usernames', 'bannedUsers', 'lbStats', 'readStats', 'songFiles', 'chatMessages', 'directMessages'];
+  const LIVE = ['chat2', 'blockblast/best'];
+  const KEY = 'od_sbmove';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || { cols: {}, live: {}, started: 0 }; } catch (e) { return { cols: {}, live: {}, started: 0 }; } };
+  const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+  let busy = false, box = null;
+
+  function say(t, ok) { if (!box) return; const p = box.querySelector('.od-mv-msg'); if (p) { p.textContent = t; p.style.color = ok === false ? '#f87171' : ok ? '#4ade80' : ''; } }
+  const quota = (e) => /resource-exhausted|quota|exceeded/i.test(String(e && (e.code || e.message)));
+
+  /* sends rows to Supabase in pieces of about 1.5 MB */
+  async function push(core, rows) {
+    let chunk = [], size = 0;
+    const flush = async () => { if (!chunk.length) return; await core.rpc('od_import', { p_rows: chunk }); chunk = []; size = 0; };
+    for (const r of rows) { const j = JSON.stringify(r).length; if (size + j > 1.5e6) await flush(); chunk.push(r); size += j; }
+    await flush();
+  }
+  /* copies one collection page by page (sorted by document id, so it can continue where it stopped) */
+  async function copyCol(FS, core, name, st, since) {
+    const c = st.cols[name] || (st.cols[name] = { last: '', n: 0, done: false });
+    if (c.done && !since) return;
+    let last = since ? '' : c.last;
+    for (;;) {
+      const cons = [];
+      if (since) cons.push(FS.where('createdAt', '>=', FS.Timestamp.fromMillis(since)), FS.orderBy('createdAt'));
+      else cons.push(FS.orderBy(FS.documentId()));
+      if (last) cons.push(FS.startAfter(last));
+      cons.push(FS.limit(400));
+      const s = await FS.getDocs(FS.query(FS.collection(window.firebaseDB, name), ...cons));
+      const rows = s.docs.map((d) => ({ c: name, id: d.id, d: core.enc(d.data()) }));
+      await push(core, rows);
+      if (since) { last = s.docs.length ? s.docs[s.docs.length - 1] : last; }
+      else { c.last = last = s.docs.length ? s.docs[s.docs.length - 1].id : last; c.n += rows.length; if (s.docs.length < 400) c.done = true; save(st); }
+      say('Copying ' + name + ': ' + fmt(since ? rows.length : c.n) + ' done...');
+      if (s.docs.length < 400) return;
+    }
+  }
+  async function copyLive(core, st) {
+    for (const path of LIVE) {
+      if (st.live[path]) continue;
+      const snap = await window.rt.get(window.rt.ref(window.rt.db, path)); const v = snap.val();
+      if (v && typeof v === 'object') {
+        const keys = Object.keys(v);
+        for (let i = 0; i < keys.length; i += 200) { const o = {}; keys.slice(i, i + 200).forEach((k) => { o[path + '/' + k] = v[k]; }); await core.rpc('od_rt_update', { p: o }); }
+      }
+      st.live[path] = true; save(st);
+    }
+  }
+  async function copyAll(since) {
+    const FS = await import(FSURL), core = await window.__odSBInit(), st = load();
+    if (!st.started) { st.started = Date.now(); save(st); }
+    for (const name of COLS) {
+      if (since && (name === 'directMessages' || name === 'chatMessages')) await copyCol(FS, core, name, st, since);
+      else if (since) { st.cols[name] = { last: '', n: 0, done: false }; await copyCol(FS, core, name, st, 0); }
+      else await copyCol(FS, core, name, st, 0);
+    }
+    if (!since) await copyLive(core, st);
+    return st;
+  }
+  async function doCopy() {
+    if (busy) return; busy = true; paint();
+    try { await copyAll(0); const st = load(); st.copied = Date.now(); save(st); say('Everything is copied to Supabase. Now press "Switch the game to Supabase".', true); }
+    catch (e) { console.log('copy', e); say(quota(e) ? 'Firebase\'s free limit for today is used up. Press Copy again tomorrow: it carries on where it stopped.' : 'Stopped: ' + (e.message || e) + '. Press Copy again to carry on.', false); }
+    busy = false; paint();
+  }
+  async function doSwitch() {
+    if (busy) return; const st = load(); if (!st.copied) return say('Copy everything first.', false);
+    if (!confirm('Switch the whole game to Supabase now? The game closes for everyone for about a minute, then everyone moves over by themselves.')) return;
+    busy = true; paint();
+    try {
+      const FS = await import(FSURL), core = await window.__odSBInit(), since = Math.min(st.started, st.copied) - 10 * 60000;
+      say('Closing the game for a moment...');
+      await FS.addDoc(FS.collection(window.firebaseDB, 'directMessages'), { kind: 'shutdown', chatId: '__admin__', sender: meName(), action: 'start', message: 'Orange Dog is moving to a new server. Refresh the page in a minute!', ms: Date.now(), createdAt: FS.serverTimestamp() });
+      await new Promise((r) => setTimeout(r, 5000));
+      say('Copying the last changes...');
+      await copyAll(since);
+      /* open the game again on Supabase, then tell every device to move */
+      await core.rpc('od_put', { p_coll: 'directMessages', p_id: core.autoId(), p_data: { kind: 'shutdown', chatId: '__admin__', sender: meName(), action: 'stop', message: '', ms: Date.now() + 1000, createdAt: { __st: 1 } }, p_merge: false });
+      await core.rpc('od_rt_set', { p: 'meta/backend', v: 'supabase' });
+      st.switched = Date.now(); save(st);
+      say('Done! The game is on Supabase now. Reloading...', true);
+      try { localStorage.setItem('od_backend', 'supabase'); } catch (e) {}
+      setTimeout(() => location.reload(), 1500);
+    } catch (e) { console.log('switch', e); say((quota(e) ? 'Firebase\'s free limit for today is used up, so the last changes could not be copied. ' : 'Stopped: ' + (e.message || e) + '. ') + 'The game is still on Firebase. Turn off Shut Down and try again later.', false); }
+    busy = false; paint();
+  }
+  async function doBack() {
+    if (busy) return;
+    if (!confirm('Move the game back to Firebase? Anything that happened on Supabase stays on Supabase and is not copied back.')) return;
+    busy = true; paint();
+    try { const core = await window.__odSBInit(); await core.rpc('od_rt_set', { p: 'meta/backend', v: 'firebase' }); try { localStorage.setItem('od_backend', 'firebase'); } catch (e) {} say('Moved back to Firebase. Reloading...', true); setTimeout(() => location.reload(), 1500); }
+    catch (e) { say('Could not switch: ' + (e.message || e), false); }
+    busy = false; paint();
+  }
+  function paint() {
+    if (!box) return;
+    const st = load(), on = window.OD_BACKEND === 'supabase', ready = !!window.OD_SB_READY;
+    const info = box.querySelector('.od-mv-info');
+    const done = COLS.filter((n) => st.cols[n] && st.cols[n].done).length, n = COLS.reduce((a, k) => a + ((st.cols[k] && st.cols[k].n) || 0), 0);
+    info.textContent = !ready ? 'Supabase is not connected yet (the Project URL and anon key are missing).' : on ? 'The game is running on Supabase.' : 'The game is running on Firebase. Copied so far: ' + fmt(n) + ' items (' + done + ' of ' + COLS.length + ' parts finished).';
+    box.querySelector('.od-mv-copy').disabled = busy || !ready || on;
+    box.querySelector('.od-mv-go').disabled = busy || !ready || on || !st.copied;
+    box.querySelector('.od-mv-back').classList.toggle('hidden', !on);
+    box.querySelector('.od-mv-back').disabled = busy;
+  }
+  function addSection() {
+    const m = document.getElementById('abuseModal'); if (!m || !isOwner() || document.getElementById('odMoveSec')) return;
+    const wrap = m.querySelector('.op-agrid'); if (!wrap) return;
+    const sec = el('div', 'op-asec'); sec.id = 'odMoveSec';
+    const h = el('h4', 'op-asec-h'); h.innerHTML = '<i class="fa-solid fa-database"></i> <span>Move to Supabase</span>'; sec.appendChild(h);
+    sec.appendChild(el('p', 'op-hub-l', 'Copies every account, Robucks balance, pet, trophy and message from Firebase to Supabase, then moves the whole game there. Nobody loses anything.'));
+    box = el('div', 'od-mv');
+    box.innerHTML = '<p class="od-mv-info op-hub-l"></p><div class="od-mv-btns"></div><p class="od-mv-msg op-hub-l"></p>';
+    const bs = box.querySelector('.od-mv-btns');
+    const b1 = el('button', 'op-btn op-btn-abuse op-btn-lg od-mv-copy', '1. Copy everything to Supabase'); b1.onclick = doCopy;
+    const b2 = el('button', 'op-btn op-btn-abuse op-btn-lg od-mv-go', '2. Switch the game to Supabase'); b2.onclick = doSwitch;
+    const b3 = el('button', 'op-btn op-btn-lg od-mv-back', 'Switch back to Firebase'); b3.onclick = doBack;
+    bs.append(b1, b2, b3);
+    sec.appendChild(box); wrap.insertBefore(sec, wrap.firstChild);
+    paint();
+  }
+  window.odMoveToSupabase = { copy: doCopy, switchNow: doSwitch, back: doBack, state: load };
+  if (typeof window.openAbusePanel === 'function') { const prev = window.openAbusePanel; window.openAbusePanel = function () { const r = prev.apply(this, arguments); try { addSection(); } catch (e) { console.log(e); } return r; }; }
 })();
 
 </script>
