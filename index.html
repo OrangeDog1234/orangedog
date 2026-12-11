@@ -6607,6 +6607,10 @@ html.od-lobby-off .od-x-deco{display:none}
 .od-mv-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .od-mv-btns button:disabled{opacity:.5;cursor:not-allowed}
 .od-mv-msg{font-weight:800;min-height:1.2em}
+.od-bp-max-go{margin-top:10px;background:linear-gradient(180deg,#c084fc,#7c3aed)}
+.od-bp-max-go small{font-size:.85rem}
+.od-bp-max-go span{font-size:1.5rem}
+.od-bp-max-go.poor{filter:grayscale(.6) brightness(.8)}
 </style>
 </head>
 <body class="bg-slate-950 dark:bg-slate-950 text-slate-100 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
@@ -23735,7 +23739,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     rs.onclick = () => { day.value = '5'; tm.value = '19:00'; saveMega({ day: 5, h: 19, m: 0 }, res); };
     row.append(go, rs);
     sec.append(now, day, tm, row, res);
-    wrap.appendChild(sec);
+    /* near the top, so it is easy to find */
+    const mv = document.getElementById('odMoveSec');
+    if (mv && mv.parentNode === wrap) wrap.insertBefore(sec, mv.nextSibling); else wrap.insertBefore(sec, wrap.firstChild);
     paintMegaAdmin();
   }
   function hookAbuse() {
@@ -24281,6 +24287,28 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     upBusy = false; refresh();
   }
   window.odUpgradePet = upgrade;
+  /* Upgrade to Max Power: every level up to 11 in one go, paying for each level with Power Points */
+  const maxCost = (lvl) => { let t = 0; for (let l = lvl + 1; l <= MAXP; l++) t += POWER_COST[l]; return t; };
+  window.odMaxPowerCost = (id) => maxCost(powerOf(id));
+  async function upgradeMax(id) {
+    if (upBusy) return; upBusy = true;
+    try {
+      const p = (window.petsById || {})[id];
+      if (!p || p.owner !== meLow()) throw new Error('You do not own that pet.');
+      const cur = powerOf(id); if (cur >= MAXP) throw new Error('This pet is already at max power (11)!');
+      const cost = maxCost(cur), have = mine().pp;
+      if (have < cost) throw new Error('You need ' + fmt(cost) + ' Power Points to go straight to power 11 (you have ' + fmt(have) + ').');
+      const t0 = Date.now(), steps = [];
+      /* one saved step per level (in order), so every device counts it the same way */
+      for (let l = cur + 1; l <= MAXP; l++) steps.push(save({ kind: 'petPower', petId: id, to: l, ms: t0 + (l - cur) }));
+      await Promise.all(steps);
+      for (let l = cur + 1; l <= MAXP; l++) { try { window.dispatchEvent(new CustomEvent('od-pet-upgraded', { detail: { id: id, to: l } })); } catch (e) {} }
+      try { if (window.odPlaySfx) window.odPlaySfx('up'); } catch (e) {}
+      say('odPowMsg', 'MAX POWER! This pet is now power 11.', true);
+    } catch (e) { say('odPowMsg', e.message, false); }
+    upBusy = false; refresh();
+  }
+  window.odUpgradePetMax = upgradeMax;
   /* Brawl-style power panel (right side of the pet screen) + "Upgrade to Power Level X?" window */
   const SPEC_TXT = (type) => { const sty = window.odBattleStyle && window.odBattleStyle(type); return sty ? sty.name : ''; };
   function upConfirm(p) {
@@ -24343,6 +24371,18 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         const pb = el('div', 'od-bp-pp'); pb.innerHTML = '<i></i><span></span>'; pb.querySelector('i').style.width = Math.min(100, Math.round(have / need * 100)) + '%'; pb.querySelector('span').textContent = fmt(Math.min(have, need)) + ' / ' + fmt(need) + ' Power Points'; s.appendChild(pb);
         const b = el('button', 'od-bp-go' + (have < need ? ' poor' : '')); b.type = 'button'; b.innerHTML = '<small>UPGRADE</small><span><i class="od-ppi"></i><b></b></span>'; b.querySelector('b').textContent = fmt(need);
         b.onclick = () => upConfirm(p); s.appendChild(b);
+        if (lvl + 1 < MAXP) {
+          const all = maxCost(lvl);
+          const mb = el('button', 'od-bp-go od-bp-max-go' + (have < all ? ' poor' : '')); mb.type = 'button';
+          mb.innerHTML = '<small>UPGRADE TO MAX POWER</small><span><i class="od-ppi"></i><b></b></span>'; mb.querySelector('b').textContent = fmt(all);
+          mb.onclick = async () => {
+            if (mine().pp < all) { say('odPowMsg', 'You need ' + fmt(all) + ' Power Points to go straight to power 11 (you have ' + fmt(mine().pp) + ').', false); return; }
+            if (!confirm('Upgrade this pet from power ' + lvl + ' straight to power 11 for ' + fmt(all) + ' Power Points?')) return;
+            mb.disabled = true; await upgradeMax(p.id);
+            try { const big = document.querySelector('#odPetDetail .od-bx-art'); if (big) { big.classList.remove('od-lvup'); void big.offsetWidth; big.classList.add('od-lvup'); } } catch (e) {}
+          };
+          s.appendChild(mb);
+        }
       } else s.appendChild(el('div', 'od-bp-maxed', 'MAX POWER'));
       const m = el('p', 'text-sm font-bold'); m.id = 'odPowMsg'; s.appendChild(m);
     } else s.appendChild(el('p', 'od-bp-note', 'Power ' + lvl + ' of ' + MAXP));
@@ -27789,6 +27829,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     return sec;
   }
   function spin3d(center, p) {
+    if (!window.__od3dOn) return;   /* the owner asked for no spinning pet: the pet just shows normally */
     const holder = center.querySelector('svg, img, .od-art, canvas, div'); if (!holder || center.querySelector('.od-3d') || window.__no3d) return;
     const stage = el('div', 'od-3d'), rot = el('div', 'od-3d-rot');
     const parent = holder.parentNode;
