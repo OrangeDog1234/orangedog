@@ -311,7 +311,7 @@ window.OD_SUPABASE = {"url": "https://oylbamdmukrfrpaewiel.supabase.co", "key": 
     core.fsDeliver = deliver;
     /* other players' saved changes: asked for every few seconds in ONE small request (no live messages used).
        My own changes show instantly (they are delivered as soon as the database says OK). */
-    let since = 0, pollT = null, polling = false, quiet = 0, lastAny = Date.now();
+    let since = 0, pollT = null, polling = false, quiet = 0, lastAny = Date.now(), pollFails = 0;
     const watched = () => Array.from(listeners.keys()).filter((c) => listeners.get(c).size);
     async function pollOnce() {
       const cols = watched(); if (!cols.length) return;
@@ -326,7 +326,8 @@ window.OD_SUPABASE = {"url": "https://oylbamdmukrfrpaewiel.supabase.co", "key": 
     function schedule(ms) { clearTimeout(pollT); pollT = setTimeout(loop, ms); }
     async function loop() {
       if (polling) return; polling = true; let n = 0;
-      try { n = (await pollOnce()) || 0; } catch (e) {}
+      try { n = (await pollOnce()) || 0; pollFails = 0; try { if (window.odSyncOk) window.odSyncOk(); } catch (x) {} }
+      catch (e) { if (++pollFails >= 3) { try { if (window.odSyncProblem) window.odSyncProblem(e); } catch (x) {} } }
       polling = false;
       if (!watched().length) return;
       const idle = Date.now() - lastAny > 30000;
@@ -23643,10 +23644,29 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 
   /* =================== MEGA EVENT =================== */
   const MEGA_LEN = 5 * 60000, MEGA_N = 25;
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  /* when it happens (Japan time). The owner can change it in Admin Abuse. day: 0 = Sunday ... 6 = Saturday, 7 = every day */
+  const MEGA_DEF = { day: 5, h: 19, m: 0, ms: 0 };
+  let megaCfg = (() => { try { const c = JSON.parse(localStorage.getItem('od_megacfg') || 'null'); if (c && c.day >= 0 && c.day <= 7 && c.h >= 0 && c.h < 24 && c.m >= 0 && c.m < 60) return c; } catch (e) {} return Object.assign({}, MEGA_DEF); })();
+  const isOwnerName = (n) => low(n) === 'orangedog';
+  let cfgSnap = null;
+  function readMegaCfg() {
+    const snap = window.__liveSnap && window.__liveSnap('directMessages'); if (!snap || snap === cfgSnap) return; cfgSnap = snap;
+    let best = null;
+    (snap.kinded || snap).forEach((d) => { const x = d.data(); if (!x || x.kind !== 'megaTime' || !isOwnerName(x.sender)) return; if (!best || (x.ms || 0) >= best.ms) best = x; });
+    if (!best) return;
+    const day = Math.floor(Number(best.day)), h = Math.floor(Number(best.h)), m = Math.floor(Number(best.m));
+    if (!(day >= 0 && day <= 7 && h >= 0 && h < 24 && m >= 0 && m < 60)) return;
+    if (megaCfg.day === day && megaCfg.h === h && megaCfg.m === m && megaCfg.ms === (best.ms || 0)) return;
+    megaCfg = { day: day, h: h, m: m, ms: best.ms || 0 };
+    try { localStorage.setItem('od_megacfg', JSON.stringify(megaCfg)); } catch (e) {}
+    try { paintMegaAdmin(); } catch (e) {}
+  }
   function megaForDay(d) {
-    if (new Date(d * DAY).getUTCDay() !== 5) return [];   /* only on Fridays, at 19:00 Japan time */
+    const c = megaCfg;
+    if (c.day !== 7 && new Date(d * DAY).getUTCDay() !== c.day) return [];
     const r = rng(mix(d, 77)), dayStart = d * DAY - JST;
-    const start = dayStart + 19 * HOUR;
+    const start = dayStart + c.h * HOUR + c.m * 60000;
     const all = Object.keys(TR()).sort(), pick = [];
     while (pick.length < Math.min(MEGA_N, all.length)) { const t = all[Math.floor(r() * all.length)]; if (pick.indexOf(t) < 0) pick.push(t); }
     return pick.map((t, i) => ({ id: 'mega' + d + '_' + i, idx: i, trait: t, start: start, until: start + MEGA_LEN, mega: true, auto: true }));
@@ -23666,9 +23686,65 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const time = new Date(e.start).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     const today = dayOf(e.start) === dayOf(now);
     p.classList.toggle('live', live);
-    p.textContent = live ? 'MEGA EVENT LIVE · 25 trait events · ' + fmtLeft(e.until - now) + ' left' : 'Mega Event ' + (today ? 'today' : dayOf(e.start) === dayOf(now) + 1 ? 'tomorrow' : 'on Friday') + ' at ' + time + ' (25 trait events for 5 min)';
+    p.textContent = live ? 'MEGA EVENT LIVE · 25 trait events · ' + fmtLeft(e.until - now) + ' left' : 'Mega Event ' + (today ? 'today' : dayOf(e.start) === dayOf(now) + 1 ? 'tomorrow' : 'on ' + DAYS[new Date(e.start).getDay()]) + ' at ' + time + ' (25 trait events for 5 min)';
   }
-  setInterval(() => { try { paintPill(); } catch (e) {} }, 1000);
+  setInterval(() => { try { readMegaCfg(); } catch (e) {} try { paintPill(); } catch (e) {} }, 1000);
+
+  /* ----- Admin Abuse: change when the Mega Event happens ----- */
+  const pad = (n) => (n < 10 ? '0' : '') + n;
+  function cfgText(c) { return (c.day === 7 ? 'Every day' : 'Every ' + DAYS[c.day]) + ' at ' + pad(c.h) + ':' + pad(c.m) + ' Japan time'; }
+  function paintMegaAdmin() {
+    const now = document.getElementById('odMegaNow'); if (!now) return;
+    now.textContent = 'Right now: ' + cfgText(megaCfg) + '.';
+    const nx = window.odMegaToday(); if (nx) now.textContent += ' Next one: ' + new Date(nx.start).toLocaleString([], { weekday: 'long', hour: 'numeric', minute: '2-digit' }) + ' (your time).';
+  }
+  async function saveMega(c, res) {
+    const say = (t, ok) => { res.textContent = t; res.style.color = ok ? '#4ade80' : '#f87171'; };
+    const nx = window.odMegaToday(), t = Date.now();
+    if (nx && nx.start <= t && t < nx.until && !confirm('The Mega Event is happening right now. Changing the time ends it early. Change it anyway?')) return;
+    try {
+      const doc = { kind: 'megaTime', chatId: '__admin__', sender: meName(), day: c.day, h: c.h, m: c.m, ms: Date.now() };
+      await addDM(doc);
+      megaCfg = { day: c.day, h: c.h, m: c.m, ms: doc.ms };
+      try { localStorage.setItem('od_megacfg', JSON.stringify(megaCfg)); } catch (e) {}
+      paintMegaAdmin(); paintPill();
+      say('Saved! Mega Event: ' + cfgText(megaCfg) + '. Everyone sees it within a few seconds.', true);
+    } catch (e) { say('Could not save: ' + (e.message || e), false); }
+  }
+  function addMegaSection() {
+    const m = document.getElementById('abuseModal'); if (!m || !isOwnerName(meName()) || document.getElementById('odMegaSec')) return;
+    const wrap = m.querySelector('.op-agrid'); if (!wrap) return;
+    const sec = el('div', 'op-asec'); sec.id = 'odMegaSec';
+    const h = el('h4', 'op-asec-h'); h.innerHTML = '<i class="fa-solid fa-calendar-days"></i> <span>Mega Event time</span>'; sec.appendChild(h);
+    sec.appendChild(el('p', 'op-hub-l', 'Pick the day and the time (Japan time) for the Mega Event: 25 trait events at once for 5 minutes.'));
+    const now = el('p', 'op-sm'); now.id = 'odMegaNow'; now.setAttribute('data-noi18n', '');
+    const day = el('select', 'op-input'); day.id = 'odMegaDay';
+    DAYS.forEach((n, i) => { const o = el('option', null, n); o.value = String(i); day.appendChild(o); });
+    const ev = el('option', null, 'Every day'); ev.value = '7'; day.appendChild(ev);
+    const tm = el('input', 'op-input'); tm.id = 'odMegaTime'; tm.type = 'time'; tm.step = '60';
+    day.value = String(megaCfg.day); tm.value = pad(megaCfg.h) + ':' + pad(megaCfg.m);
+    const row = el('div', 'op-btnrow');
+    const go = el('button', 'op-btn op-btn-abuse', 'Save time'); go.id = 'odMegaGo';
+    const rs = el('button', 'op-btn op-btn-g', 'Normal (Friday 19:00)');
+    const res = el('p', 'text-sm font-bold'); res.id = 'odMegaRes';
+    go.onclick = () => {
+      const mt = /^(\d{1,2}):(\d{2})/.exec(tm.value || '');
+      if (!mt || +mt[1] > 23 || +mt[2] > 59) { res.textContent = 'Pick a time first.'; res.style.color = '#f87171'; return; }
+      saveMega({ day: Number(day.value), h: +mt[1], m: +mt[2] }, res);
+    };
+    rs.onclick = () => { day.value = '5'; tm.value = '19:00'; saveMega({ day: 5, h: 19, m: 0 }, res); };
+    row.append(go, rs);
+    sec.append(now, day, tm, row, res);
+    wrap.appendChild(sec);
+    paintMegaAdmin();
+  }
+  function hookAbuse() {
+    if (typeof window.openAbusePanel !== 'function' || window.openAbusePanel.__odMega) return false;
+    const prev = window.openAbusePanel;
+    window.openAbusePanel = function () { const r = prev.apply(this, arguments); try { addMegaSection(); } catch (e) { console.log(e); } return r; };
+    window.openAbusePanel.__odMega = true; return true;
+  }
+  if (!hookAbuse()) document.addEventListener('DOMContentLoaded', hookAbuse);
 
   /* =================== MERCHANT =================== */
   const RANK = { Common: 1, Uncommon: 2, Rare: 3, Epic: 4, Legendary: 5, Mythical: 6, Exotic: 7, Secret: 8, 'Seasons': 9, Limited: 6 };
@@ -24015,20 +24091,25 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     pill.textContent = t;
     pill.classList.toggle('hidden', !t || document.documentElement.classList.contains('od-locked'));
   }
+  const SB = () => window.OD_BACKEND === 'supabase';
   const why = (e) => {
-    const c = (e && e.code) || '';
-    if (c === 'resource-exhausted') return 'Firebase\'s free daily limit is used up. Other devices can\'t get new messages or items until it resets (5 PM Japan time).';
-    if (c === 'permission-denied') return 'The database refused a change. Other devices won\'t see it.';
-    return 'Can\'t reach the database right now. Trying again...';
+    const c = String((e && e.code) || ''), m = String((e && e.message) || e || '');
+    if (c === 'resource-exhausted' || /quota|exhausted/i.test(m)) return SB() ? 'Supabase\'s free limit is used up for now. Your stuff is safe.' : 'Firebase\'s free daily limit is used up. Other devices can\'t get new messages or items until it resets (5 PM Japan time).';
+    if (c === 'permission-denied' || c === '42501') return 'The database refused a change. Other devices won\'t see it.';
+    if (navigator.onLine === false) return 'You are offline. Your stuff is safe on this device and uploads when you are back online.';
+    if (c === 'unavailable' || c === 'deadline-exceeded' || /fetch|network|timeout|timed out|load failed|ERR_/i.test(m))
+      return 'Can\'t connect to ' + (SB() ? 'Supabase' : 'Firebase') + ' right now. Your Wi-Fi or network (for example a school network) may be blocking it. Your stuff is safe. Trying again...';
+    return 'The database had a problem (' + (c || m.slice(0, 60) || 'unknown') + '). Your stuff is safe. Trying again...';
   };
   window.odTrackWrite = function (pr, label) {
     let done = false, counted = false; const me = ++pid;
     const t = setTimeout(() => { if (!done) { counted = true; waiting++; pend.set(me, label || ''); paint(); } }, 20000);
-    pr.then(() => { done = true; clearTimeout(t); if (counted) { waiting--; pend.delete(me); paint(); } }, (e) => { done = true; clearTimeout(t); if (counted) { waiting--; pend.delete(me); } console.log('Save failed:', label, e); failed = why(e).replace('Can\'t reach the database right now. Trying again...', 'A change could not be saved') + (label ? ' (' + label + ')' : ''); paint(); setTimeout(() => { failed = ''; paint(); }, 15000); });
+    pr.then(() => { if (problemAt || problem) window.odSyncOk(); done = true; clearTimeout(t); if (counted) { waiting--; pend.delete(me); paint(); } }, (e) => { done = true; clearTimeout(t); if (counted) { waiting--; pend.delete(me); } console.log('Save failed:', label, e); failed = why(e).replace(/ Trying again\.\.\.$/, '').replace('Your stuff is safe.', 'A change could not be saved.') + (label ? ' (' + label + ')' : ''); paint(); setTimeout(() => { failed = ''; paint(); }, 15000); });
     return pr;
   };
-  window.odSyncProblem = function (e) { const msg = why(e); problemAt = Date.now(); const show = () => { if (problemAt && Date.now() - problemAt >= 0) { problem = msg; paint(); } }; if (e && (e.code === 'resource-exhausted' || e.code === 'permission-denied')) show(); else setTimeout(() => { if (problemAt) show(); }, 8000); };
+  window.odSyncProblem = function (e) { const msg = why(e); problemAt = Date.now(); const show = () => { if (problemAt && Date.now() - problemAt >= 0) { problem = msg; paint(); } }; if (e && (e.code === 'resource-exhausted' || e.code === 'permission-denied')) show(); else setTimeout(() => { if (problemAt) show(); }, 20000); };
   window.odSyncOk = function () { if (!problemAt && !problem) return; problemAt = 0; problem = ''; paint(); };
+  window.odSyncWhy = why;
   window.addEventListener('online', paint); window.addEventListener('offline', paint);
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   window.odSyncState = () => ({ waiting: waiting, failed: failed, problem: problem });
