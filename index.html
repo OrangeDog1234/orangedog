@@ -27974,60 +27974,123 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   function say(t, ok) { if (!box) return; const p = box.querySelector('.od-mv-msg'); if (p) { p.textContent = t; p.style.color = ok === false ? '#f87171' : ok ? '#4ade80' : ''; } }
   const quota = (e) => /resource-exhausted|quota|exceeded/i.test(String(e && (e.code || e.message)));
 
-  /* sends rows to Supabase in pieces of about 1.5 MB */
+  /* gives up on a request that takes too long instead of waiting forever */
+  function timed(pr, ms, what) { let t; return Promise.race([pr, new Promise((_, rej) => { t = setTimeout(() => rej(Object.assign(new Error(what), { slow: 1 })), ms); })]).finally(() => clearTimeout(t)); }
+  /* sends rows to Supabase in small pieces (about 400 KB) */
   async function push(core, rows) {
     let chunk = [], size = 0;
-    const flush = async () => { if (!chunk.length) return; await core.rpc('od_import', { p_rows: chunk }); chunk = []; size = 0; };
-    for (const r of rows) { const j = JSON.stringify(r).length; if (size + j > 1.5e6) await flush(); chunk.push(r); size += j; }
+    const flush = async () => { if (!chunk.length) return; try { await timed(core.rpc('od_import', { p_rows: chunk }), 90000, 'Supabase did not answer'); } catch (e) { const x = e instanceof Error ? e : new Error(String((e && e.message) || e)); x.fromSB = 1; x.message = 'Supabase said: ' + x.message; throw x; } chunk = []; size = 0; };
+    for (const r of rows) { const j = JSON.stringify(r).length; if (size + j > 4e5) await flush(); chunk.push(r); size += j; }
     await flush();
   }
+  /* big documents (songs) are fetched a few at a time, small ones 400 at a time */
+  const START = { songFiles: 2 };
+  let tick = null, tickMsg = '', tickAt = 0;
+  function status(t) { tickMsg = t; tickAt = Date.now(); say(t); }
+  function startTick() { clearInterval(tick); tick = setInterval(() => { const s = Math.round((Date.now() - tickAt) / 1000); if (s >= 5) say(tickMsg + ' (waiting ' + s + 's)'); }, 1000); }
   /* copies one collection page by page (sorted by document id, so it can continue where it stopped) */
   async function copyCol(FS, core, name, st, since) {
     const c = st.cols[name] || (st.cols[name] = { last: '', n: 0, done: false });
     if (c.done && !since) return;
-    let last = since ? '' : c.last;
+    let last = since ? '' : c.last, lim = c.lim || START[name] || 400, slow = 0, sinceN = 0;
+    const get = FS.getDocsFromServer || FS.getDocs;
     for (;;) {
       const cons = [];
       if (since) cons.push(FS.where('createdAt', '>=', FS.Timestamp.fromMillis(since)), FS.orderBy('createdAt'));
       else cons.push(FS.orderBy(FS.documentId()));
       if (last) cons.push(FS.startAfter(last));
-      cons.push(FS.limit(400));
-      const s = await FS.getDocs(FS.query(FS.collection(window.firebaseDB, name), ...cons));
+      cons.push(FS.limit(lim));
+      let s;
+      try { s = await timed(get(FS.query(FS.collection(window.firebaseDB, name), ...cons)), 45000, 'Firebase did not answer'); }
+      catch (e) {
+        if (!e.slow) throw e;
+        if (++slow >= 4) throw new Error('Firebase stopped answering. Usually that means its free limit for today is used up');
+        lim = Math.max(1, Math.floor(lim / 4)); c.lim = lim; save(st);
+        status('Copying ' + name + ': Firebase is slow, trying smaller pieces (' + lim + ' at a time)...'); continue;
+      }
+      slow = 0;
       const rows = s.docs.map((d) => ({ c: name, id: d.id, d: core.enc(d.data()) }));
       await push(core, rows);
-      if (since) { last = s.docs.length ? s.docs[s.docs.length - 1] : last; }
-      else { c.last = last = s.docs.length ? s.docs[s.docs.length - 1].id : last; c.n += rows.length; if (s.docs.length < 400) c.done = true; save(st); }
-      say('Copying ' + name + ': ' + fmt(since ? rows.length : c.n) + ' done...');
-      if (s.docs.length < 400) return;
+      /* pick the next page size so one page is about 1.5 MB */
+      const bytes = rows.reduce((t, r) => t + JSON.stringify(r.d).length, 0) || 1;
+      const full = s.docs.length >= lim;
+      if (rows.length) lim = Math.max(1, Math.min(400, Math.round(rows.length * 1.5e6 / bytes)));
+      if (since) { sinceN += rows.length; last = s.docs.length ? s.docs[s.docs.length - 1] : last; }
+      else { c.last = last = s.docs.length ? s.docs[s.docs.length - 1].id : last; c.n += rows.length; c.lim = lim; if (!full) c.done = true; save(st); }
+      const total = COLS.reduce((t, k) => t + ((st.cols[k] && st.cols[k].n) || 0), 0), all = st.total || 0;
+      const of = (n, m) => fmt(n) + (m ? ' of ' + fmt(Math.max(m, n)) : '');
+      status('Copying ' + name + ' (' + (COLS.indexOf(name) + 1) + ' of ' + COLS.length + '): ' + of(since ? sinceN : c.n, since ? 0 : st.counts && st.counts[name]) + ' done. ' +
+        (all ? 'All together: ' + of(total, all) + ' (' + Math.min(100, Math.floor(total * 100 / all)) + '%)' : fmt(total) + ' items so far') + '...');
+      if (!full) return;
+    }
+  }
+  const denied = (e) => !!e && !e.fromSB && /permission|denied|unauthori/i.test(String(e.code || '') + ' ' + String(e.message || e));
+  async function readLive(path) {
+    const R = window.rt, ref = R.ref(R.db, path);
+    try { return (await timed(R.get(ref), 45000, 'Firebase did not answer')).val(); }
+    catch (e) {
+      if (!denied(e)) throw e;
+      /* rules that only allow reading the newest messages: take the newest ones */
+      for (const n of [500, 200, 100, 50]) {
+        try { return (await timed(R.get(R.query(ref, R.orderByKey(), R.limitToLast(n))), 45000, 'Firebase did not answer')).val(); } catch (e2) { if (!denied(e2)) throw e2; }
+      }
+      throw e;
     }
   }
   async function copyLive(core, st) {
     for (const path of LIVE) {
       if (st.live[path]) continue;
-      const snap = await window.rt.get(window.rt.ref(window.rt.db, path)); const v = snap.val();
+      status('Copying ' + path + '...');
+      let v;
+      try { v = await readLive(path); }
+      catch (e) { if (!denied(e)) throw e; (st.skipped = st.skipped || {})[path] = 1; st.live[path] = true; save(st); continue; }
       if (v && typeof v === 'object') {
         const keys = Object.keys(v);
-        for (let i = 0; i < keys.length; i += 200) { const o = {}; keys.slice(i, i + 200).forEach((k) => { o[path + '/' + k] = v[k]; }); await core.rpc('od_rt_update', { p: o }); }
+        for (let i = 0; i < keys.length; i += 200) { const o = {}; keys.slice(i, i + 200).forEach((k) => { o[path + '/' + k] = v[k]; }); try { await core.rpc('od_rt_update', { p: o }); } catch (e) { const x = e instanceof Error ? e : new Error(String((e && e.message) || e)); x.fromSB = 1; x.message = 'Supabase said: ' + x.message; throw x; } }
       }
       st.live[path] = true; save(st);
     }
   }
+  /* counts how many items each part has (cheap: about 1 read per 1,000 items) */
+  async function countAll(FS, st) {
+    if (!FS.getCountFromServer) return;
+    st.counts = st.counts || {};
+    for (const name of COLS) {
+      if (st.counts[name] != null) continue;
+      status('Counting how much there is to copy: ' + name + '...');
+      try { const r = await timed(FS.getCountFromServer(FS.collection(window.firebaseDB, name)), 30000, 'slow'); st.counts[name] = r.data().count; save(st); }
+      catch (e) { return; }
+    }
+    st.total = COLS.reduce((t, k) => t + (st.counts[k] || 0), 0); save(st);
+  }
   async function copyAll(since) {
     const FS = await import(FSURL), core = await window.__odSBInit(), st = load();
     if (!st.started) { st.started = Date.now(); save(st); }
+    if (!since) await countAll(FS, st);
     for (const name of COLS) {
-      if (since && (name === 'directMessages' || name === 'chatMessages')) await copyCol(FS, core, name, st, since);
-      else if (since) { st.cols[name] = { last: '', n: 0, done: false }; await copyCol(FS, core, name, st, 0); }
-      else await copyCol(FS, core, name, st, 0);
+      if (st.skipped && st.skipped[name]) continue;
+      try {
+        if (since && (name === 'directMessages' || name === 'chatMessages')) await copyCol(FS, core, name, st, since);
+        else if (since) { st.cols[name] = { last: '', n: 0, done: false }; await copyCol(FS, core, name, st, 0); }
+        else await copyCol(FS, core, name, st, 0);
+      } catch (e) {
+        if (!denied(e)) { const x = e instanceof Error ? e : new Error(String((e && e.message) || e)); try { x.message = name + ': ' + x.message; } catch (e2) {} throw x; }
+        /* Firebase's rules don't let this part be read: skip it and carry on with the rest */
+        (st.skipped = st.skipped || {})[name] = 1; save(st);
+      }
     }
     if (!since) await copyLive(core, st);
     return st;
   }
   async function doCopy() {
-    if (busy) return; busy = true; paint();
-    try { await copyAll(0); const st = load(); st.copied = Date.now(); save(st); say('Everything is copied to Supabase. Now press "Switch the game to Supabase".', true); }
+    if (busy) return; busy = true; paint(); startTick(); status('Starting the copy...');
+    try {
+      await copyAll(0); const st = load(); st.copied = Date.now(); save(st);
+      const sk = Object.keys(st.skipped || {});
+      say(sk.length ? 'Copied everything except: ' + sk.join(', ') + ' (Firebase\'s rules would not let these be read). Send this message to Claude before switching.' : 'Everything is copied to Supabase. Now press "Switch the game to Supabase".', !sk.length);
+    }
     catch (e) { console.log('copy', e); say(quota(e) ? 'Firebase\'s free limit for today is used up. Press Copy again tomorrow: it carries on where it stopped.' : 'Stopped: ' + (e.message || e) + '. Press Copy again to carry on.', false); }
-    busy = false; paint();
+    clearInterval(tick); busy = false; paint();
   }
   async function doSwitch() {
     if (busy) return; const st = load(); if (!st.copied) return say('Copy everything first.', false);
