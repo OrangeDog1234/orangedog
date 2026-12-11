@@ -31,9 +31,10 @@ window.OD_SUPABASE = {"url": "https://oylbamdmukrfrpaewiel.supabase.co", "key": 
   var ok = /^https:\/\/[^\s]+$/.test(C.url || '') && String(C.key || '').length > 30;
   window.OD_SB_READY = ok || !!window.OD_SUPABASE_TEST;
   var be = 'firebase';
-  try { be = localStorage.getItem('od_backend') || 'firebase'; } catch (e) {}
+  try { be = localStorage.getItem('od_backend2') || 'firebase'; } catch (e) {}
   if (typeof window.__OD_TEST_BACKEND === 'string') be = window.__OD_TEST_BACKEND;
   if (!ok && typeof window.__OD_TEST_BACKEND !== 'string') be = 'firebase';
+  var FORCE_FIREBASE = false;
   window.OD_BACKEND = be;
   if (be === 'supabase') {
     var V = 'https://www.gstatic.com/firebasejs/10.8.0/';
@@ -48,7 +49,7 @@ window.OD_SUPABASE = {"url": "https://oylbamdmukrfrpaewiel.supabase.co", "key": 
     if (document.body) show(); else window.addEventListener('DOMContentLoaded', show);
   };
   /* is the game on Supabase now? (checked when the page opens and every minute) */
-  if (!ok || typeof window.__OD_TEST_BACKEND === 'string') return;
+  if (!ok || typeof window.__OD_TEST_BACKEND === 'string' || FORCE_FIREBASE) return;
   /* the new "publishable" keys go only in the apikey header */
   function hdr() { var h = { apikey: C.key, 'Content-Type': 'application/json' }; if (!/^sb_/.test(C.key)) h.Authorization = 'Bearer ' + C.key; return h; }
   function check() {
@@ -57,8 +58,8 @@ window.OD_SUPABASE = {"url": "https://oylbamdmukrfrpaewiel.supabase.co", "key": 
       .then(function (rows) {
         if (!Array.isArray(rows)) return;
         var v = null; rows.forEach(function (x) { if (x && x.path === 'meta/backend') v = x.val; });
-        var want = v === 'supabase' ? 'supabase' : 'firebase';
-        if (want !== be) { try { localStorage.setItem('od_backend', want); } catch (e) {} location.reload(); }
+        var want = v === 'supabase2' ? 'supabase' : 'firebase';   /* only the second, checked move counts */
+        if (want !== be) { try { localStorage.setItem('od_backend2', want); } catch (e) {} location.reload(); }
       }).catch(function () {});
   }
   check(); setInterval(check, 60000);
@@ -18854,6 +18855,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (x.kind === 'traitEvent' && isOwnerName(x.sender) && x.eventId && T[x.trait] && typeof x.until === 'number') ev[x.eventId] = { id: x.eventId, trait: x.trait, until: x.until, start: x.ms || 0, ms: x.ms || 0 };
       else if (x.kind === 'traitEventEnd' && isOwnerName(x.sender) && x.eventId) { ended.add(x.eventId); endMs[x.eventId] = Math.min(endMs[x.eventId] || Infinity, x.ms || 0); }
       else if (x.kind === 'shutdown' && isOwnerName(x.sender) && x.mode === 'tab') { if (x.action === 'start' && !firstParse && fresh.length && fresh[fresh.length - 1] === x && Math.abs(Date.now() - (x.ms || 0)) < 10 * 60000) tabShut = { message: String(x.message || '') }; }
+      else if (x.kind === 'shutdown' && /^Orange Dog is moving to a new server/.test(String(x.message || ''))) { /* the shutdown from the Supabase move: ignored, the game is back on Firebase */ }
       else if (x.kind === 'shutdown' && isOwnerName(x.sender) && (!sd || (x.ms || 0) >= sd.ms)) sd = { on: x.action === 'start', message: String(x.message || ''), ms: x.ms || 0 };
       else if (x.kind === 'report' && x.reportId && x.sender && x.target) reps.push({ id: x.reportId, by: String(x.sender), target: String(x.target), reason: String(x.reason || ''), ms: x.ms || 0 });
       else if (x.kind === 'reportReview' && isOwnerName(x.sender) && x.reportId) { const p = rev[x.reportId]; if (!p || (x.ms || 0) >= p.ms) rev[x.reportId] = { done: x.done !== false, ms: x.ms || 0 }; }
@@ -28116,7 +28118,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const FSURL = 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
   const COLS = ['userAccounts', 'userBalances', 'usernames', 'bannedUsers', 'lbStats', 'readStats', 'songFiles', 'chatMessages', 'directMessages'];
   const LIVE = ['chat2', 'blockblast/best'];
-  const KEY = 'od_sbmove';
+  const KEY = 'od_sbmove2';   /* the second try starts from zero */
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || { cols: {}, live: {}, started: 0 }; } catch (e) { return { cols: {}, live: {}, started: 0 }; } };
   const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
   let busy = false, box = null;
@@ -28218,56 +28220,91 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (!st.started) { st.started = Date.now(); save(st); }
     if (!since) await countAll(FS, st);
     for (const name of COLS) {
-      if (st.skipped && st.skipped[name]) continue;
       try {
         if (since && (name === 'directMessages' || name === 'chatMessages')) await copyCol(FS, core, name, st, since);
         else if (since) { st.cols[name] = { last: '', n: 0, done: false }; await copyCol(FS, core, name, st, 0); }
         else await copyCol(FS, core, name, st, 0);
       } catch (e) {
-        if (!denied(e)) { const x = e instanceof Error ? e : new Error(String((e && e.message) || e)); try { x.message = name + ': ' + x.message; } catch (e2) {} throw x; }
-        /* Firebase's rules don't let this part be read: skip it and carry on with the rest */
-        (st.skipped = st.skipped || {})[name] = 1; save(st);
+        /* nothing is skipped any more: if a part can't be copied, the copy stops and says which part */
+        const x = e instanceof Error ? e : new Error(String((e && e.message) || e)); try { x.message = name + ': ' + x.message; } catch (e2) {} throw x;
       }
     }
     if (!since) await copyLive(core, st);
     return st;
   }
+  /* ----- the check: Supabase must have every item Firebase has, and the big lists must load ----- */
+  async function verify(FS, core) {
+    const bad = [];
+    for (const name of COLS) {
+      status('Checking ' + name + '...');
+      let fb;
+      try { fb = (await timed(FS.getCountFromServer(FS.collection(window.firebaseDB, name)), 45000, 'Firebase did not answer')).data().count; }
+      catch (e) { throw new Error('Could not count ' + name + ' on Firebase (' + (e.message || e) + ')'); }
+      const sb = Number(await timed(core.rpc('od_count', { p_coll: name, p_where: [] }), 60000, 'Supabase did not answer')) || 0;
+      if (sb < fb) bad.push(name + ': Firebase ' + fmt(fb) + ', Supabase ' + fmt(sb));
+    }
+    if (bad.length) throw new Error('Supabase is missing items. ' + bad.join('; '));
+    /* load the biggest list the way the game does, to be sure it does not time out */
+    status('Checking that everything loads fast enough...');
+    const t0 = Date.now();
+    const marks = (await timed(core.rpc('od_marks', { p_coll: 'directMessages' }), 60000, 'Supabase did not answer')) || [];
+    const starts = [''].concat(marks); let n = 0, k = 0;
+    const work = async () => { while (k < starts.length) { const i = k++; const rows = (await timed(core.rpc('od_page', { p_coll: 'directMessages', p_after: starts[i], p_upto: i + 1 < starts.length ? starts[i + 1] : null, p_n: 1000 }), 60000, 'Supabase did not answer')) || []; n += rows.length; } };
+    await Promise.all(Array.from({ length: Math.min(6, starts.length) }, work));
+    return { secs: Math.round((Date.now() - t0) / 1000), n: n };
+  }
+  async function doCheck() {
+    if (busy) return; busy = true; paint(); startTick();
+    try {
+      const FS = await import(FSURL), core = await window.__odSBInit();
+      const r = await verify(FS, core); const st = load(); st.checked = Date.now(); save(st);
+      say('All good: Supabase has everything, and everyone\'s stuff (' + fmt(r.n) + ' items) loads in ' + r.secs + ' seconds. You can switch now.', true);
+    } catch (e) { const st = load(); st.checked = 0; save(st); say('Not ready: ' + (e.message || e) + '. Press Copy again, then Check again.', false); }
+    clearInterval(tick); busy = false; paint();
+  }
   async function doCopy() {
     if (busy) return; busy = true; paint(); startTick(); status('Starting the copy...');
     try {
-      await copyAll(0); const st = load(); st.copied = Date.now(); save(st);
-      const sk = Object.keys(st.skipped || {});
-      say(sk.length ? 'Copied everything except: ' + sk.join(', ') + ' (Firebase\'s rules would not let these be read). Send this message to Claude before switching.' : 'Everything is copied to Supabase. Now press "Switch the game to Supabase".', !sk.length);
+      await copyAll(0); const st = load(); st.copied = Date.now(); st.checked = 0; save(st);
+      clearInterval(tick); busy = false; paint();
+      return doCheck();
     }
     catch (e) { console.log('copy', e); say(quota(e) ? 'Firebase\'s free limit for today is used up. Press Copy again tomorrow: it carries on where it stopped.' : 'Stopped: ' + (e.message || e) + '. Press Copy again to carry on.', false); }
     clearInterval(tick); busy = false; paint();
   }
   async function doSwitch() {
-    if (busy) return; const st = load(); if (!st.copied) return say('Copy everything first.', false);
+    if (busy) return; const st = load(); if (!st.copied || !st.checked) return say('Copy everything and pass the check first.', false);
     if (!confirm('Switch the whole game to Supabase now? The game closes for everyone for about a minute, then everyone moves over by themselves.')) return;
     busy = true; paint();
     try {
       const FS = await import(FSURL), core = await window.__odSBInit(), since = Math.min(st.started, st.copied) - 10 * 60000;
       say('Closing the game for a moment...');
-      await FS.addDoc(FS.collection(window.firebaseDB, 'directMessages'), { kind: 'shutdown', chatId: '__admin__', sender: meName(), action: 'start', message: 'Orange Dog is moving to a new server. Refresh the page in a minute!', ms: Date.now(), createdAt: FS.serverTimestamp() });
+      await FS.addDoc(FS.collection(window.firebaseDB, 'directMessages'), { kind: 'shutdown', chatId: '__admin__', sender: meName(), action: 'start', message: 'Orange Dog is moving to Supabase. Refresh the page in a minute!', ms: Date.now(), createdAt: FS.serverTimestamp() });
       await new Promise((r) => setTimeout(r, 5000));
-      say('Copying the last changes...');
-      await copyAll(since);
+      try {
+        say('Copying the last changes...');
+        await copyAll(since);
+        await verify(FS, core);
+      } catch (e) {
+        /* something is missing: open the game again on Firebase and do NOT move */
+        try { await FS.addDoc(FS.collection(window.firebaseDB, 'directMessages'), { kind: 'shutdown', chatId: '__admin__', sender: meName(), action: 'stop', message: '', ms: Date.now() + 1000, createdAt: FS.serverTimestamp() }); } catch (e2) {}
+        throw new Error('Did not switch, the game stays on Firebase and is open again. ' + (e.message || e));
+      }
       /* open the game again on Supabase, then tell every device to move */
       await core.rpc('od_put', { p_coll: 'directMessages', p_id: core.autoId(), p_data: { kind: 'shutdown', chatId: '__admin__', sender: meName(), action: 'stop', message: '', ms: Date.now() + 1000, createdAt: { __st: 1 } }, p_merge: false });
-      await core.rpc('od_rt_set', { p: 'meta/backend', v: 'supabase' });
+      await core.rpc('od_rt_set', { p: 'meta/backend', v: 'supabase2' });
       st.switched = Date.now(); save(st);
       say('Done! The game is on Supabase now. Reloading...', true);
-      try { localStorage.setItem('od_backend', 'supabase'); } catch (e) {}
+      try { localStorage.setItem('od_backend2', 'supabase'); } catch (e) {}
       setTimeout(() => location.reload(), 1500);
-    } catch (e) { console.log('switch', e); say((quota(e) ? 'Firebase\'s free limit for today is used up, so the last changes could not be copied. ' : 'Stopped: ' + (e.message || e) + '. ') + 'The game is still on Firebase. Turn off Shut Down and try again later.', false); }
+    } catch (e) { console.log('switch', e); say((quota(e) ? 'Firebase\'s free limit for today is used up, so the last changes could not be copied. ' : 'Stopped: ' + (e.message || e) + '. ') + 'The game is still on Firebase.', false); }
     busy = false; paint();
   }
   async function doBack() {
     if (busy) return;
     if (!confirm('Move the game back to Firebase? Anything that happened on Supabase stays on Supabase and is not copied back.')) return;
     busy = true; paint();
-    try { const core = await window.__odSBInit(); await core.rpc('od_rt_set', { p: 'meta/backend', v: 'firebase' }); try { localStorage.setItem('od_backend', 'firebase'); } catch (e) {} say('Moved back to Firebase. Reloading...', true); setTimeout(() => location.reload(), 1500); }
+    try { const core = await window.__odSBInit(); await core.rpc('od_rt_set', { p: 'meta/backend', v: 'firebase' }); try { localStorage.setItem('od_backend2', 'firebase'); } catch (e) {} say('Moved back to Firebase. Reloading...', true); setTimeout(() => location.reload(), 1500); }
     catch (e) { say('Could not switch: ' + (e.message || e), false); }
     busy = false; paint();
   }
@@ -28278,7 +28315,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const done = COLS.filter((n) => st.cols[n] && st.cols[n].done).length, n = COLS.reduce((a, k) => a + ((st.cols[k] && st.cols[k].n) || 0), 0);
     info.textContent = !ready ? 'Supabase is not connected yet (the Project URL and anon key are missing).' : on ? 'The game is running on Supabase.' : 'The game is running on Firebase. Copied so far: ' + fmt(n) + ' items (' + done + ' of ' + COLS.length + ' parts finished).';
     box.querySelector('.od-mv-copy').disabled = busy || !ready || on;
-    box.querySelector('.od-mv-go').disabled = busy || !ready || on || !st.copied;
+    box.querySelector('.od-mv-go').disabled = busy || !ready || on || !st.copied || !st.checked;
+    box.querySelector('.od-mv-chk').disabled = busy || !ready || on || !st.copied;
     box.querySelector('.od-mv-back').classList.toggle('hidden', !on);
     box.querySelector('.od-mv-back').disabled = busy;
   }
@@ -28292,9 +28330,10 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     box.innerHTML = '<p class="od-mv-info op-hub-l"></p><div class="od-mv-btns"></div><p class="od-mv-msg op-hub-l"></p>';
     const bs = box.querySelector('.od-mv-btns');
     const b1 = el('button', 'op-btn op-btn-abuse op-btn-lg od-mv-copy', '1. Copy everything to Supabase'); b1.onclick = doCopy;
-    const b2 = el('button', 'op-btn op-btn-abuse op-btn-lg od-mv-go', '2. Switch the game to Supabase'); b2.onclick = doSwitch;
+    const bc = el('button', 'op-btn op-btn-lg od-mv-chk', '2. Check Supabase has everything'); bc.onclick = doCheck;
+    const b2 = el('button', 'op-btn op-btn-abuse op-btn-lg od-mv-go', '3. Switch the game to Supabase'); b2.onclick = doSwitch;
     const b3 = el('button', 'op-btn op-btn-lg od-mv-back', 'Switch back to Firebase'); b3.onclick = doBack;
-    bs.append(b1, b2, b3);
+    bs.append(b1, bc, b2, b3);
     sec.appendChild(box); wrap.insertBefore(sec, wrap.firstChild);
     paint();
   }
