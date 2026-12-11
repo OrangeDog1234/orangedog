@@ -279,7 +279,35 @@ window.OD_SUPABASE = {"url": "https://oylbamdmukrfrpaewiel.supabase.co", "key": 
       return { docs: docs, size: docs.length, empty: !docs.length, query: q, metadata: { fromCache: !!fromCache, hasPendingWrites: false }, forEach(fn, self) { docs.forEach(fn, self); }, docChanges() { return changes || docs.map((d, i) => ({ type: 'added', doc: d, oldIndex: -1, newIndex: i })); } };
     }
 
+    /* a whole collection (everyone's pets, items, messages): load it in 1000-row pieces, 6 at the same time,
+       each piece found by its id (fast, never times out). Falls back to the old way if the database is not updated yet. */
+    let pagesOk = true;
+    async function loadWhole(name) {
+      if (!pagesOk) return null;
+      let marks;
+      try { marks = (await core.rpc('od_marks', { p_coll: name })) || []; }
+      catch (e) { if (/PGRST202|Could not find the function|does not exist/i.test(String(e.code) + ' ' + String(e.message))) { pagesOk = false; return null; } throw e; }
+      const starts = [''].concat(marks), parts = new Array(starts.length);
+      let next = 0;
+      const worker = async () => {
+        while (next < starts.length) {
+          const k = next++, upto = k + 1 < starts.length ? starts[k + 1] : null, got = [];
+          let after = starts[k];
+          for (;;) {
+            const rows = (await core.rpc('od_page', { p_coll: name, p_after: after, p_upto: upto, p_n: 1000 })) || [];
+            rows.forEach((r) => got.push(r));
+            if (rows.length < 1000) break;
+            after = rows[rows.length - 1].id;   /* more were added since: keep going */
+          }
+          parts[k] = got;
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(6, starts.length) }, worker));
+      const out = []; parts.forEach((p) => p.forEach((r) => out.push(r)));
+      return out;
+    }
     async function serverQuery(q) {
+      if (!q.cons.length) { const all = await loadWhole(q.name); if (all) return all.map((r) => ({ id: r.id, d: r.data })); }
       const lim = q.cons.find((c) => c.k === 'limit');
       const rows = await core.rpcAll('od_query', serverArgs(q), lim ? lim.n : null);
       return rows.map((r) => ({ id: r.id, d: r.data }));
