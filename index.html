@@ -213,27 +213,30 @@ window.OD_SUPABASE = {"url": "https://oylbamdmukrfrpaewiel.supabase.co", "key": 
     /* how far this device's clock is from the server's (for Timestamp.now) */
     core.rpc('od_now', {}).then((ms) => { if (typeof ms === 'number') window.__odSBSkew = ms - Date.now(); }).catch(() => {});
     core.cache = makeCache();
-    /* ---------- live changes ---------- */
+    /* ---------- live messages (Supabase "broadcast": straight from one player to the others, nothing saved,
+       and the sender does not get its own message back, so it uses as few of the monthly messages as possible) ---------- */
     const chans = new Map(); let chanN = 0;
-    core.listen = function (key, opts, onRow, onReconnect) {
-      let ch = chans.get(key);
-      if (!ch) {
-        ch = { fns: new Set(), recs: new Set(), had: false, ch: null };
-        const c = sb.channel('od' + (++chanN) + '-' + key.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 60));
-        c.on('postgres_changes', opts, (p) => { ch.fns.forEach((f) => { try { f(p); } catch (e) { console.error(e); } }); });
-        c.subscribe((status) => {
-          if (status === 'SUBSCRIBED') { if (ch.had) ch.recs.forEach((f) => { try { f(); } catch (e) {} }); ch.had = true; }
-          else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') { ch.lost = true; }
-        });
-        ch.ch = c; chans.set(key, ch);
-      }
-      ch.fns.add(onRow); if (onReconnect) ch.recs.add(onReconnect);
-      return () => { ch.fns.delete(onRow); if (onReconnect) ch.recs.delete(onReconnect); if (!ch.fns.size) { chans.delete(key); try { sb.removeChannel(ch.ch); } catch (e) {} } };
+    function chan(topic) {
+      let ch = chans.get(topic);
+      if (ch) return ch;
+      ch = { fns: new Set(), recs: new Set(), had: false, ready: false, queue: [], users: 0 };
+      const c = sb.channel('od-' + topic.replace(/[^a-zA-Z0-9_:-]/g, '_').slice(0, 80), { config: { broadcast: { self: false, ack: false } } });
+      c.on('broadcast', { event: 'm' }, (msg) => { const p = msg && msg.payload; if (p) ch.fns.forEach((f) => { try { f(p); } catch (e) { console.error(e); } }); });
+      c.subscribe((status) => {
+        if (status === 'SUBSCRIBED') { ch.ready = true; const q = ch.queue; ch.queue = []; q.forEach((p) => { try { c.send({ type: 'broadcast', event: 'm', payload: p }); } catch (e) {} }); if (ch.had) ch.recs.forEach((f) => { try { f(); } catch (e) {} }); ch.had = true; }
+        else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') ch.ready = false;
+      });
+      ch.c = c; chans.set(topic, ch); return ch;
+    }
+    core.bcSend = function (topic, payload) { const ch = chan(topic); if (ch.ready) { try { ch.c.send({ type: 'broadcast', event: 'm', payload: payload }); } catch (e) {} } else { ch.queue.push(payload); if (ch.queue.length > 50) ch.queue.shift(); } };
+    core.bcListen = function (topic, onMsg, onReconnect) {
+      const ch = chan(topic); ch.fns.add(onMsg); if (onReconnect) ch.recs.add(onReconnect); ch.users++;
+      return () => { ch.fns.delete(onMsg); if (onReconnect) ch.recs.delete(onReconnect); ch.users--; };
     };
     /* when the tab comes back after sleeping, everything listening catches up */
     const wakers = new Set(); core.onWake = (f) => { wakers.add(f); return () => wakers.delete(f); };
     let hiddenAt = 0;
-    document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > 20000) wakers.forEach((f) => { try { f(); } catch (e) {} }); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt) wakers.forEach((f) => { try { f(); } catch (e) {} }); });
     window.addEventListener('online', () => wakers.forEach((f) => { try { f(); } catch (e) {} }));
     core.fs = makeFS(core); core.rt = makeRT(core);
     window.__odSB = core;
@@ -306,17 +309,36 @@ window.OD_SUPABASE = {"url": "https://oylbamdmukrfrpaewiel.supabase.co", "key": 
       const set = listeners.get(c); if (set) set.forEach((L) => { try { L.change(id, d); } catch (e) { console.error(e); } });
     }
     core.fsDeliver = deliver;
-    let liveDocs = null, liveDel = null;
-    const liveRow = (p) => { const r = p.new || {}; if (r.coll && r.id) deliver(r.coll, r.id, r.data); };
+    /* other players' saved changes: asked for every few seconds in ONE small request (no live messages used).
+       My own changes show instantly (they are delivered as soon as the database says OK). */
+    let since = 0, pollT = null, polling = false, quiet = 0, lastAny = Date.now();
+    const watched = () => Array.from(listeners.keys()).filter((c) => listeners.get(c).size);
+    async function pollOnce() {
+      const cols = watched(); if (!cols.length) return;
+      if (!since) since = (await core.rpc('od_now', {})) - 4000;
+      const rows = (await core.rpc('od_changes', { p_since: since, p_colls: cols })) || [];
+      let mx = since;
+      rows.forEach((x) => { const m = Number(x.ms) || 0; if (m > mx) mx = m; deliver(x.coll, x.id, x.data === undefined ? null : x.data); });
+      since = Math.max(since, mx - 1500);
+      if (rows.length) lastAny = Date.now();
+      return rows.length;
+    }
+    function schedule(ms) { clearTimeout(pollT); pollT = setTimeout(loop, ms); }
+    async function loop() {
+      if (polling) return; polling = true; let n = 0;
+      try { n = (await pollOnce()) || 0; } catch (e) {}
+      polling = false;
+      if (!watched().length) return;
+      const idle = Date.now() - lastAny > 30000;
+      schedule(n >= 2000 ? 50 : document.hidden ? 15000 : idle ? 5000 : 2500);
+    }
+    core.onWake(() => schedule(10));
     function watchCol(c, L) {
       let set = listeners.get(c); if (!set) { set = new Set(); listeners.set(c, set); }
       set.add(L);
-      const un1 = core.listen('d:' + c, { event: '*', schema: 'public', table: 'od_docs', filter: 'coll=eq.' + c }, (p) => { if (p.eventType === 'DELETE') { const o = p.old || {}; if (o.coll === c && o.id) deliver(c, o.id, null); } else liveRow(p); }, () => L.resync());
-      if (!liveDel) liveDel = core.listen('d:__del', { event: 'DELETE', schema: 'public', table: 'od_docs' }, (p) => { const o = p.old || {}; if (o.coll && o.id && listeners.has(o.coll)) deliver(o.coll, o.id, null); });
-      const un2 = core.onWake(() => L.resync());
-      return () => { set.delete(L); un1(); un2(); };
+      if (!pollT && !polling) schedule(2500);
+      return () => { set.delete(L); };
     }
-
     function onSnapshot(ref, a, b, c) {
       let next = a, error = b;
       if (a && typeof a === 'object' && !a.next && typeof b === 'function') { next = b; error = c; }   /* onSnapshot(ref, options, next, error) */
@@ -450,10 +472,22 @@ window.OD_SUPABASE = {"url": "https://oylbamdmukrfrpaewiel.supabase.co", "key": 
       const rows = await core.rpcAll('od_rt_get', { p: r.path, p_last: last ? last.v : null, p_first: first ? first.v : null, p_end: end ? String(end.v) : null });
       return rows.map((x) => ({ path: x.path, val: x.val, seq: Number(x.seq) || 0 }));
     }
+    /* battle moves and "is typing" only go to the other players (nothing saved, nothing to download later);
+       everything else is saved, then the other players are told about it */
+    const EPH = /^(battles\/[^/]+|typing\/__battle_[^/]+)\/(st|cmd|dcmd)(\/|$)|^typing\/(?!__battle_|__odRefresh)/;
+    const POLLED = { presence: 1 };   /* who is online: checked every 30 seconds instead of live */
+    let ephN = 0;
+    const ephSeq = () => 1e15 + (++ephN);
     async function set(r, v) {
-      const val = v === undefined ? null : JSON.parse(JSON.stringify(v));
-      const seq = await core.rpc('od_rt_set', { p: r.path, v: val });
-      deliverRow({ path: r.path, val: val, seq: Number(seq) || 0, mine: true });
+      const val = v === undefined ? null : JSON.parse(JSON.stringify(v)), g = grpOf(r.path);
+      if (EPH.test(r.path)) {
+        const row = { path: r.path, val: val, seq: ephSeq(), e: 1 };
+        deliverRow(row); if (g) core.bcSend('rt:' + g, { path: row.path, val: val, e: 1 });
+        return;
+      }
+      const seq = Number(await core.rpc('od_rt_set', { p: r.path, v: val })) || 0;
+      deliverRow({ path: r.path, val: val, seq: seq });
+      if (g && !POLLED[g]) core.bcSend('rt:' + g, { path: r.path, val: val, seq: seq });
     }
     const remove = (r) => set(r, null);
     async function update(r, obj) { for (const k of Object.keys(obj || {})) await set({ path: clean(r.path + '/' + k) }, obj[k]); }
@@ -462,19 +496,32 @@ window.OD_SUPABASE = {"url": "https://oylbamdmukrfrpaewiel.supabase.co", "key": 
       if (typeof err === 'object') err = null;
       const Q = r.path, rows = new Map(); let last, ready = false, stopped = false, pend = [];
       const emit = (force) => { if (stopped) return; const v = applyCons(compute(Q, rows), r.cons), j = JSON.stringify(v); if (!force && j === last) return; last = j; cb(snapOf(r.key, v)); };
-      const w = { Q: Q, row(x) { if (!ready) { pend.push(x); return; } const o = rows.get(x.path); if (o && o.seq > x.seq) return; rows.set(x.path, x); clearTimeout(w.t); w.t = setTimeout(() => emit(false), 10); } };
+      const w = { Q: Q, row(x) {
+        if (!ready) { pend.push(x); return; }
+        const o = rows.get(x.path); if (o && !o.e && !x.e && o.seq > x.seq) return;
+        /* a saved write higher up replaces the quick (unsaved) values below it */
+        if (!x.e) rows.forEach((y, k) => { if (y.e && k.startsWith(x.path + '/')) rows.delete(k); });
+        rows.set(x.path, x); clearTimeout(w.t); w.t = setTimeout(() => emit(false), 0);
+      } };
       watchers.add(w);
       const g = grpOf(Q);
-      const un = core.listen('r:' + (g || '*'), Object.assign({ event: '*', schema: 'public', table: 'od_rt' }, g ? { filter: 'grp=eq.' + g } : {}), (p) => { const n = p.new; if (n && n.path) deliverRow({ path: n.path, val: n.val, seq: Number(n.seq) || 0 }); }, () => resync());
+      let un = () => {}, pollT = null;
+      if (g && POLLED[g]) {
+        const tick = () => { resync(); pollT = setTimeout(tick, document.hidden ? 120000 : 30000); };
+        pollT = setTimeout(tick, 30000);
+      } else if (g) {
+        un = core.bcListen('rt:' + g, (p) => { if (p && p.path) deliverRow({ path: p.path, val: p.val === undefined ? null : p.val, seq: p.e ? ephSeq() : Number(p.seq) || 0, e: p.e ? 1 : 0 }); }, () => resync());
+      }
       const unW = core.onWake(() => resync());
       function resync() { fetchRows(r).then((list) => { if (stopped) return; list.forEach((x) => { const o = rows.get(x.path); if (!o || o.seq <= x.seq) rows.set(x.path, x); }); emit(false); }).catch(() => {}); }
       fetchRows(r).then((list) => { if (stopped) return; list.forEach((x) => rows.set(x.path, x)); ready = true; pend.forEach((x) => { const o = rows.get(x.path); if (!o || o.seq <= x.seq) rows.set(x.path, x); }); pend = []; emit(true); }).catch((e) => { if (err && !stopped) err(e); });
-      return () => { stopped = true; clearTimeout(w.t); watchers.delete(w); un(); unW(); };
+      return () => { stopped = true; clearTimeout(w.t); clearTimeout(pollT); watchers.delete(w); un(); unW(); };
     }
     /* "when I leave": done when the tab closes (Supabase has no server-side version) */
     const leaving = new Map();
     function sendLeaving() {
       const cfg = window.OD_SUPABASE || {}; if (!cfg.url) return;
+      leaving.forEach((v, p) => { const g = grpOf(p); if (g && !POLLED[g]) core.bcSend('rt:' + g, { path: p, val: v, seq: 1e14 }); });
       leaving.forEach((v, p) => { try { fetch(cfg.url.replace(/\/$/, '') + '/rest/v1/rpc/od_rt_set', { method: 'POST', keepalive: true, headers: Object.assign({ apikey: cfg.key, 'Content-Type': 'application/json' }, /^sb_/.test(cfg.key) ? {} : { Authorization: 'Bearer ' + cfg.key }), body: JSON.stringify({ p: p, v: v }) }); } catch (e) {} });
     }
     window.addEventListener('pagehide', sendLeaving);
@@ -28621,7 +28668,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       }
       if (u.hp <= 0) { us.splice(i, 1); if (!u.wall) { const c = cardByKey(g, u.side, u.card); if (c) { c.out = false; c.cd = g.t + CARD_CD; } killReward(g, 1 - u.side, u); } fxAdd(g, { k: 'poof', x: u.x, y: LANES[u.lane] - 20, side: u.side, t: 500 }); }
     }
-    for (let i = g.fx.length - 1; i >= 0; i--) { g.fx[i].t -= dt; if (g.fx[i].t <= 0) g.fx.splice(i, 1); }
+    for (let i = g.fx.length - 1; i >= 0; i--) { g.fx[i].t -= dt; if (g.fx[i].t <= 0 && (g.fx[i].sent || !g.base || g.fx[i].t < -1500)) g.fx.splice(i, 1); }   /* online: a quick effect waits until the other player was sent it */
     if (g.fx.length > 90) g.fx.splice(0, g.fx.length - 90);
     for (let i = g.ults.length - 1; i >= 0; i--) { const ul = g.ults[i]; if (g.t >= ul.at) { g.ults.splice(i, 1); g.units.forEach((e) => { if (e.side !== ul.side && e.lane === ul.lane && !e.wall && e.hp > 0) { e.hp = 0; fxAdd(g, { k: 'boom', x: e.x, y: LANES[e.lane] + 6, x2: 70, txt: 'laser', side: ul.side, t: 420 }); } }); } }
     santaStep(g);
@@ -29271,7 +29318,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     document.querySelectorAll('#odBtCards .od-btcard').forEach((b) => {
       const c = g.cards[my].find((x) => x.key === b.dataset.k); if (!c) return;
       const cd = g.role === 'guest' ? (g.remote && g.remote.cd && g.remote.cd[c.key]) || 0 : Math.max(0, c.cd - tNow);
-      const out = g.role === 'guest' ? !!(g.remote && g.remote.out && g.remote.out[c.key]) : c.out;
+      const out = g.role === 'guest' ? !!((g.remote && g.remote.out && g.remote.out[c.key]) || (g.pendOut && performance.now() - (g.pendOut[c.key] || -1e9) < 1500)) : c.out;
       const busy = out || cd > 0;
       const cost = costOf(g, my, c);
       if (b.__cost !== cost) { b.__cost = cost; b.querySelector('.od-btc-cost').innerHTML = BOLT + cost; b.classList.toggle('disc', cost < c.st.cost); }
@@ -29301,7 +29348,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         if (g.role !== 'guest') { step(g, 50); botStep(g, 50); }
         localEnergy(g, 50);
       }
-      if (g.role === 'host' && !g.over && now - g.lastSend > 130) { g.lastSend = now; sendState(g); }
+      if (g.role === 'host' && !g.over && now - g.lastSend > SEND_MS) { g.lastSend = now; sendState(g); }
       if (g.over && !g.endShown) { g.endShown = true; if (g.role === 'host') sendState(g); finish(g); }
       if (g.role === 'guest') { for (let i = g.fx.length - 1; i >= 0; i--) { g.fx[i].t -= 50; if (g.fx[i].t <= 0) g.fx.splice(i, 1); } }
       paintHud();
@@ -29344,8 +29391,11 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (cost > g.energy) return btMsg('Not enough energy! Tap the falling energy to collect more.');
     const sentType = c.pet && c.pet.type;
     if (g.role === 'guest') {
-      const r = g.remote || {}; if ((r.out && r.out[c.key]) || (r.cd && r.cd[c.key] > 0)) return btMsg('That pet is still fighting or resting.');
+      const r = g.remote || {}; if ((r.out && r.out[c.key]) || (r.cd && r.cd[c.key] > 0) || (g.pendOut && performance.now() - (g.pendOut[c.key] || -1e9) < 1500)) return btMsg('That pet is still fighting or resting.');
       g.energy -= cost; sendCmd(g, { k: c.key, l: lane }); (g.myTypes = g.myTypes || []).push(sentType);
+      /* shows right away on my screen (the real pet arrives with the next update) */
+      (g.pendOut = g.pendOut || {})[c.key] = performance.now();
+      const sx = g.mySide === 0 ? BX[0] + 40 : BX[1] - 40; g.fx.push({ id: 'p' + performance.now(), k: 'poof', x: sx, y: LANES[lane] + 6, side: g.mySide, t: 450, T: 450 });
     } else {
       if (c.out || c.cd > g.t) return btMsg('That pet is still fighting or resting.');
       g.energy -= cost; spawn(g, g.mySide, c, lane); (g.myTypes = g.myTypes || []).push(sentType);
@@ -29428,12 +29478,18 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   function sendCmd(g, c) { g.cmdSeq = (g.cmdSeq || 0) + 1; rset(g.base + (g.doubles ? '/dcmd/' + g.seat : '/cmd') + '/' + g.cmdSeq, Object.assign({ t: Date.now() }, c)).catch(() => {}); }
 
   /* ---------- online sync: the host runs the battle, the guest sees it ---------- */
+  /* the battle is sent 4 times a second (pets glide smoothly in between), and not at all when nothing changed */
+  const SEND_MS = 250;
   function sendState(g) {
     const t = g.t;
     const u = g.units.map((x) => [x.id, x.side, x.lane, Math.round(x.x), Math.round(x.hp), Math.round(x.max), x.wall ? 'wall' : x.type, x.lvl, (x.frz > t ? 1 : 0) | (x.huge ? 2 : 0) | (x.wall ? 4 : 0) | (t - x.hitAt < 180 ? 8 : 0) | (t - x.hurt < 150 ? 16 : 0) | (x.fly ? 32 : 0) | (x.shield > t ? 64 : 0) | (x.jEnd ? 128 : 0) | (x.party > t ? 256 : 0), x.tr && x.tr.length ? x.tr.slice(0, 6) : 0, x.grow ? Math.round(x.grow * 100) / 100 : 0, x.n || 0, x.pid || 0]);
     const cd = {}, out = {}; (g.doubles ? g.cards[0].concat(g.cards[1]) : g.cards[1]).forEach((c) => { if (c.cd > t) cd[c.key] = Math.round(c.cd - t); if (c.out) out[c.key] = 1; });
-    const fx = g.fx.filter((f) => !f.sent || f.t > 60).slice(-40).map((f) => { f.sent = 1; return [f.id, f.k, Math.round(f.x), Math.round(f.y), Math.round(f.x2 || 0), Math.round(f.y2 || 0), f.txt || '', f.side, Math.round(f.t), f.T || 0, f.arc ? 1 : 0]; });
-    rset(g.base + '/st', { sc: [Math.round(g.santaDmg[0]), Math.round(g.santaDmg[1])], dl: LANES.map((_, l) => (g.dead[l] ? 1 : 0)), bm: g.bombs.map((b) => [b.lane, Math.round(b.x), Math.max(0, Math.round(b.at - g.t))]), mc: [Math.round(g.mapleDmg[0]), Math.round(g.mapleDmg[1])], pd: g.puddles.map((q) => [q.id, q.side, q.lane, Math.round(q.x)]), eg0: g.gift0, ac: [Math.round(g.arfDmg[0]), Math.round(g.arfDmg[1])], eg: g.gift1, dc: g.dep, t: Math.round(t), b: [Math.round(g.bases[0]), Math.round(g.bases[1])], bh: [t - g.baseHit[0] < 200 ? 1 : 0, t - g.baseHit[1] < 200 ? 1 : 0], u: u, cd: cd, out: out, fx: fx, over: g.over ? 1 : 0, w: g.winner }).catch(() => {});
+    const fx = g.fx.filter((f) => !f.sent).slice(-40).map((f) => { f.sent = 1; return [f.id, f.k, Math.round(f.x), Math.round(f.y), Math.round(f.x2 || 0), Math.round(f.y2 || 0), f.txt || '', f.side, Math.round(f.t > 0 ? f.t : Math.min(f.T || 300, 220)), f.T || 0, f.arc ? 1 : 0]; });
+    const st = { sc: [Math.round(g.santaDmg[0]), Math.round(g.santaDmg[1])], dl: LANES.map((_, l) => (g.dead[l] ? 1 : 0)), bm: g.bombs.map((b) => [b.lane, Math.round(b.x), Math.max(0, Math.round(b.at - g.t))]), mc: [Math.round(g.mapleDmg[0]), Math.round(g.mapleDmg[1])], pd: g.puddles.map((q) => [q.id, q.side, q.lane, Math.round(q.x)]), eg0: g.gift0, ac: [Math.round(g.arfDmg[0]), Math.round(g.arfDmg[1])], eg: g.gift1, dc: g.dep, t: Math.round(t), b: [Math.round(g.bases[0]), Math.round(g.bases[1])], bh: [t - g.baseHit[0] < 200 ? 1 : 0, t - g.baseHit[1] < 200 ? 1 : 0], u: u, cd: cd, out: out, fx: fx, over: g.over ? 1 : 0, w: g.winner };
+    const key = JSON.stringify(Object.assign({}, st, { t: 0 })), nowR = performance.now();
+    if (key === g.lastStKey && !fx.length && !g.over && nowR - (g.lastStReal || 0) < 1000) return;   /* nothing new: skip (but still say hello every second) */
+    g.lastStKey = key; g.lastStReal = nowR;
+    rset(g.base + '/st', st).catch(() => {});
   }
   function applyState(g, s) {
     if (!s || g.over) return;
