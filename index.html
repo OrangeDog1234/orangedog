@@ -28239,7 +28239,13 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       status('Checking ' + name + '...');
       let fb;
       try { fb = (await timed(FS.getCountFromServer(FS.collection(window.firebaseDB, name)), 45000, 'Firebase did not answer')).data().count; }
-      catch (e) { throw new Error('Could not count ' + name + ' on Firebase (' + (e.message || e) + ')'); }
+      catch (e) {
+        /* Firebase can't count right now (usually its daily limit): use what the copy itself saw instead.
+           The copy goes through each part in order until the very end, so "finished" plus its number is exact. */
+        const c = (load().cols || {})[name];
+        if (!c || !c.done) throw new Error(name + ' has not finished copying yet');
+        fb = c.n;
+      }
       const sb = Number(await timed(core.rpc('od_count', { p_coll: name, p_where: [] }), 60000, 'Supabase did not answer')) || 0;
       if (sb < fb) bad.push(name + ': Firebase ' + fmt(fb) + ', Supabase ' + fmt(sb));
     }
