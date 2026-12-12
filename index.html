@@ -26,6 +26,9 @@
 <script id="od-db">/* ===== which database the game uses =====
    Firebase until the owner presses "Switch the game to Supabase" in Admin Abuse; then every device moves over by itself. */
 window.OD_SUPABASE = {"url": "https://oylbamdmukrfrpaewiel.supabase.co", "key": "sb_publishable_t14LohFOA_ir1eQxwsj9Cg_YI6GvMxo"};
+/* the owner and the co-owners: they all get everything in Admin Abuse */
+window.OD_OWNERS = ['orangedog', 'chatgpt'];
+window.odOwnerName = function (n) { return window.OD_OWNERS.indexOf(String(n || '').trim().toLowerCase()) >= 0; };
 (function () {
   var C = window.OD_SUPABASE || {};
   var ok = /^https:\/\/[^\s]+$/.test(C.url || '') && String(C.key || '').length > 30;
@@ -9521,8 +9524,8 @@ const getDoc = function (ref) {
                             if (t >= latestT) { latestT = t; isBanned = data.banned !== false; banBy = String(data.by || '').trim().toLowerCase(); banByName = String(data.by || '').trim(); banMsg = String(data.message || '').trim(); }
                         }
                     });
-                    if (isBanned && myName === 'orangedog') isBanned = false;
-                    if (isBanned && isAdminUser() && banBy && banBy !== 'orangedog') isBanned = false;
+                    if (isBanned && odOwnerName(myName)) isBanned = false;
+                    if (isBanned && isAdminUser() && banBy && !odOwnerName(banBy)) isBanned = false;
 
                     window.__nameBan = { on: isBanned, by: banByName, msg: banMsg };
                     window.odApplyBanScreen();
@@ -9807,7 +9810,7 @@ const getDoc = function (ref) {
         }
 
         function isOwner() {
-            return !!(window.currentUser && window.currentUser.name && window.currentUser.name.trim().toLowerCase() === 'orangedog');
+            return !!(window.currentUser && window.currentUser.name && odOwnerName(window.currentUser.name));
         }
 
         function escapeHtml(v) {
@@ -9931,7 +9934,7 @@ const getDoc = function (ref) {
             return;
             Object.keys(latest).forEach(k => {
                 const r = latest[k];
-                if (r.status !== 'pending' || k === 'orangedog') return;
+                if (r.status !== 'pending' || odOwnerName(k)) return;
                 const card = document.createElement('div');
                 card.className = 'rounded-2xl p-4 bg-slate-900 border border-amber-500/40 shadow-2xl text-white space-y-3';
                 const who = document.createElement('div');
@@ -9963,10 +9966,10 @@ const getDoc = function (ref) {
                 if (x.kind === 'adminRequest' && x.sender && x.reqId) {
                     const k = low(x.sender);
                     (reqs[k] = reqs[k] || []).push({ id: x.reqId, t: x.createdMs || 0, name: x.sender });
-                } else if (x.kind === 'adminDecision' && x.target && x.reqId && x.sender && low(x.sender) === 'orangedog') {
+                } else if (x.kind === 'adminDecision' && x.target && x.reqId && x.sender && odOwnerName(low(x.sender))) {
                     decided[x.reqId] = x.decision;
                     if (x.decision === 'approved') { const k = low(x.target); grant[k] = Math.max(grant[k] || 0, x.decidedMs || 0); }
-                } else if (x.kind === 'adminRevoke' && x.target && x.sender && low(x.sender) === 'orangedog' && typeof x.ms === 'number') {
+                } else if (x.kind === 'adminRevoke' && x.target && x.sender && odOwnerName(low(x.sender)) && typeof x.ms === 'number') {
                     const k = low(x.target); revoke[k] = Math.max(revoke[k] === undefined ? -1 : revoke[k], x.ms);
                 } else if ((x.kind === 'managerSet' || x.kind === 'managerRevoke') && x.target && x.sender && typeof x.ms === 'number') {
                     mgrDocs.push(x);
@@ -9976,12 +9979,12 @@ const getDoc = function (ref) {
             Object.keys(grant).forEach((k) => { if (revoke[k] === undefined || grant[k] > revoke[k]) approved.add(k); });
             const mset = {}, mrev = {};
             mgrDocs.forEach((x) => {
-                const by = low(x.sender); if (by !== 'orangedog' && !approved.has(by)) return;
+                const by = low(x.sender); if (!odOwnerName(by) && !approved.has(by)) return;
                 const k = low(x.target);
                 if (x.kind === 'managerSet') mset[k] = Math.max(mset[k] || 0, x.ms); else mrev[k] = Math.max(mrev[k] || 0, x.ms);
             });
             const managers = new Set();
-            Object.keys(mset).forEach((k) => { if (!(mrev[k] >= mset[k]) && !approved.has(k) && k !== 'orangedog') managers.add(k); });
+            Object.keys(mset).forEach((k) => { if (!(mrev[k] >= mset[k]) && !approved.has(k) && !odOwnerName(k)) managers.add(k); });
             const latest = {};
             Object.keys(reqs).forEach((k) => {
                 const r = reqs[k].sort((a, b) => b.t - a.t)[0];
@@ -9992,7 +9995,7 @@ const getDoc = function (ref) {
 
         function isProtectedName(n) {
             const k = String(n).trim().toLowerCase();
-            return k === 'orangedog' || !!(window.approvedAdmins && window.approvedAdmins.has(k));
+            return odOwnerName(k) || !!(window.approvedAdmins && window.approvedAdmins.has(k));
         }
 
         async function freshAdmins() {
@@ -10179,7 +10182,7 @@ const getDoc = function (ref) {
                 await refreshTimeoutsNow();
                 const target = await window.resolveCanonicalName(raw);
                 if (!target) throw new Error('User not found with that display name.');
-                if (target.toLowerCase() === 'orangedog') throw new Error("You can't time out OrangeDog.");
+                if (odOwnerName(target.toLowerCase())) throw new Error("You can't time out OrangeDog.");
                 await freshAdmins();
                 if (isProtectedName(target) && !isOwner()) throw new Error("You can't time out an admin or the owner.");
                 if (target.toLowerCase() === me.toLowerCase()) throw new Error("You can't time out yourself.");
@@ -10240,8 +10243,8 @@ const getDoc = function (ref) {
         function computeMyTimeout() {
             const me = myLowerName();
             let u = 0, why = '', by = '', msg = '';
-            if (me && me !== 'orangedog') {
-                window.allTimeouts.forEach(x => { if (x.name.trim().toLowerCase() === me && typeof x.until === 'number' && x.until > u && (x.startedMs || 0) > ((window.allUntimeouts || {})[me] || 0) && (!isAdminUser() || x.reason === 'swear' || String(x.by || '').trim().toLowerCase() === 'orangedog')) { u = x.until; why = x.reason || ''; by = x.by || ''; msg = x.msg || ''; } });
+            if (me && !odOwnerName(me)) {
+                window.allTimeouts.forEach(x => { if (x.name.trim().toLowerCase() === me && typeof x.until === 'number' && x.until > u && (x.startedMs || 0) > ((window.allUntimeouts || {})[me] || 0) && (!isAdminUser() || x.reason === 'swear' || odOwnerName(x.by))) { u = x.until; why = x.reason || ''; by = x.by || ''; msg = x.msg || ''; } });
             }
             window.myTimeoutUntil = u; window.myTimeoutReason = why; window.myTimeoutBy = by; window.myTimeoutMsg = msg;
             tickTimeout();
@@ -10991,7 +10994,7 @@ const getDoc = function (ref) {
             try {
                 const target = await window.resolveCanonicalName(raw);
                 if (!target) throw new Error('User not found with that display name.');
-                if (target.toLowerCase() === 'orangedog') throw new Error("You can't time out the owner.");
+                if (odOwnerName(target.toLowerCase())) throw new Error("You can't time out the owner.");
                 await freshAdmins();
                 if (isProtectedName(target) && !isOwner()) throw new Error("Only the owner can time out an admin.");
                 const now = Date.now();
@@ -11195,7 +11198,7 @@ const getDoc = function (ref) {
                 const target = await window.resolveCanonicalName(raw);
                 if (!target) throw new Error('User not found with that display name.');
                 const k = target.toLowerCase();
-                if (k === 'orangedog') throw new Error('The owner is already the owner.');
+                if (odOwnerName(k)) throw new Error('The owner is already the owner.');
                 await freshAdmins();
                 const isAdm = window.approvedAdmins.has(k);
                 const col = window.firebaseCollection(window.firebaseDB, 'directMessages');
@@ -11243,7 +11246,7 @@ const getDoc = function (ref) {
                 if (document.getElementById('adminMgmtName').value.trim() !== raw) return;
                 if (!target) { st.textContent = 'User not found.'; setAdminMgmtButtons(false, false); return; }
                 const k = target.toLowerCase();
-                if (k === 'orangedog') { st.textContent = target + ' is the owner.'; setAdminMgmtButtons(false, false); return; }
+                if (odOwnerName(k)) { st.textContent = target + ' is the owner.'; setAdminMgmtButtons(false, false); return; }
                 await freshAdmins();
                 if (document.getElementById('adminMgmtName').value.trim() !== raw) return;
                 if (window.approvedAdmins.has(k)) { st.textContent = target + ' is an admin. You can remove their admin.'; setAdminMgmtButtons(false, true); }
@@ -11332,7 +11335,7 @@ const getDoc = function (ref) {
                 const target = await window.resolveCanonicalName(raw);
                 if (!target) throw new Error('User not found with that display name.');
                 await freshAdmins();
-                if (target.toLowerCase() === 'orangedog') throw new Error("The owner can't be trolled.");
+                if (odOwnerName(target.toLowerCase())) throw new Error("The owner can't be trolled.");
                 if (isProtectedName(target) && !isOwner()) throw new Error("Admins can't be trolled (only the owner can troll an admin).");
                 try { parseProtection(await window.firebaseGetDocs(window.firebaseCollection(window.firebaseDB, 'directMessages'))); } catch (e3) {}
                 if (window.protectedUsers.has(target.toLowerCase()) && !isOwner()) throw new Error(target + " has Protection, so they can't be trolled.");
@@ -11383,8 +11386,8 @@ const getDoc = function (ref) {
             seenScares.add(id);
             if (typeof x.createdMs !== 'number' || Math.abs(Date.now() - x.createdMs) > 20000) return;
             if (isOwner()) return;
-            if (isAdminUser() && String(x.sender || '').trim().toLowerCase() !== 'orangedog') return;
-            if (window.protectedUsers && window.protectedUsers.has(myLowerName()) && String(x.sender || '').trim().toLowerCase() !== 'orangedog') return;
+            if (isAdminUser() && !odOwnerName(x.sender)) return;
+            if (window.protectedUsers && window.protectedUsers.has(myLowerName()) && !odOwnerName(x.sender)) return;
             const who = x.sender || 'Someone';
             if (x.kind === 'jumpscare') { showJumpscare(); showTrollBanner('You were jumpscared by ' + who + '!'); }
             else if (x.kind === 'flashbang') { showFlashbang(); setTimeout(() => showTrollBanner('You were flashbanged by ' + who + '!'), 2400); }
@@ -11658,8 +11661,8 @@ const getDoc = function (ref) {
                 else if (x.kind === 'auraWin' && notReset(x)) aura.add(x.sender.trim().toLowerCase());
                 else if (x.kind === 'textColor' && x.color && notReset(x)) { const k = x.sender.trim().toLowerCase(); if (!tc[k] || (x.ms || 0) >= tc[k].ms) tc[k] = { c: x.color, ms: x.ms || 0 }; }
                 else if (x.kind === 'daddyBot' && x.target && me && x.target.trim().toLowerCase() === me && typeof x.createdMs === 'number') {
-                    if (me === 'orangedog') return;
-                    if (isAdminUser() && String(x.sender || '').trim().toLowerCase() !== 'orangedog') return;
+                    if (odOwnerName(me)) return;
+                    if (isAdminUser() && !odOwnerName(x.sender)) return;
                     daddy = Math.max(daddy, x.createdMs + DADDY_MS);
                 }
             });
@@ -11886,7 +11889,7 @@ const getDoc = function (ref) {
         }
         async function swearTimeout() {
             const me = window.currentUser && window.currentUser.name;
-            if (!me || myLowerName() === 'orangedog') return;
+            if (!me || odOwnerName(myLowerName())) return;
             const t = Date.now(), entry = { name: me, by: 'AutoMod', startedMs: t, until: t + 10 * 60 * 1000, reason: 'swear' };
             window.allTimeouts = (window.allTimeouts || []).concat([entry]);
             computeMyTimeout();
@@ -12040,7 +12043,7 @@ const getDoc = function (ref) {
         function parseResets(snap) {
             const r = {};
             const del = {};
-            snap.forEach((d) => { const x = d.data(); if (x && x.kind === 'accountReset' && x.target) { const k = String(x.target).trim().toLowerCase(); r[k] = Math.max(r[k] || 0, x.ms || 0); } else if (x && x.kind === 'accountDelete' && x.target && String(x.sender || '').trim().toLowerCase() === 'orangedog') { const k = String(x.target).trim().toLowerCase(); del[k] = Math.max(del[k] || 0, x.ms || 0); r[k] = Math.max(r[k] || 0, x.ms || 0); } });
+            snap.forEach((d) => { const x = d.data(); if (x && x.kind === 'accountReset' && x.target) { const k = String(x.target).trim().toLowerCase(); r[k] = Math.max(r[k] || 0, x.ms || 0); } else if (x && x.kind === 'accountDelete' && x.target && odOwnerName(x.sender)) { const k = String(x.target).trim().toLowerCase(); del[k] = Math.max(del[k] || 0, x.ms || 0); r[k] = Math.max(r[k] || 0, x.ms || 0); } });
             window.resetAt = r; window.deletedAt = del;
             try { if (window.odCheckDeleted) window.odCheckDeleted(); } catch (e) {}
             const me = myLowerName(), mine = r[me];
@@ -12655,7 +12658,7 @@ const getDoc = function (ref) {
                 return;
             }
 
-            if (targetName.toLowerCase() === ADMIN_NAME) {
+            if (odOwnerName(targetName)) {
                 feedback.textContent = "The admin account cannot be banned.";
                 feedback.className = "text-xs font-bold text-rose-500 mt-2 block";
                 return;
@@ -13145,7 +13148,7 @@ const getDoc = function (ref) {
             const n = String(name).trim().toLowerCase();
             let h = '';
             const role = (t, c) => `<i class="fa-solid fa-circle-check ${c} ml-1" title="${t}"></i><span class="ml-1 text-[9px] font-extrabold uppercase tracking-wide ${c}">${t}</span>`;
-            if (n === 'orangedog') h += role('Owner', 'text-sky-400');
+            if (odOwnerName(n)) h += role('Owner', 'text-sky-400');
             if (window.passMaxed && window.passMaxed.has(n)) {
                 if (!h) h += '<i class="fa-solid fa-circle-check text-orange-500 ml-1" title="Dog Pass Level 50"></i>';
                 h += '<i class="fa-solid fa-crown text-amber-400 ml-1" title="Dog Pass Level 50"></i>';
@@ -15525,7 +15528,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     snap.forEach((d) => {
       const x = d.data(); if (!x || !x.kind) return;
       if (x.kind === 'petGet' && x.sender && x.spawnId) bought.add(low(x.sender) + '|' + x.spawnId);
-      if (x.kind === 'petRemove' && x.petId && low(x.sender) === 'orangedog') ev.push({ t: x.ms || 0, k: 'remove', x: x });
+      if (x.kind === 'petRemove' && x.petId && odOwnerName(low(x.sender))) ev.push({ t: x.ms || 0, k: 'remove', x: x });
       if (x.kind === 'petGet' && x.sender && Array.isArray(x.pets)) { if (x.source === 'store') x.pets.forEach((p) => { if (p && p.type === 'orangedog') sold++; }); if (notReset(x) && (!x.dropId || (window.odDropValid && window.odDropValid.has(d.id)))) ev.push({ t: x.ms || 0, k: 'get', x: x }); }
       else if ((x.kind === 'aucList' || x.kind === 'aucCancel' || x.kind === 'aucBuy') && x.lid && x.sender && notReset(x)) ev.push({ t: x.ms || 0, k: x.kind, x: x });
       else if (x.kind === 'petMove' && x.petId) ev.push({ t: x.ms || 0, k: 'move', x: x });
@@ -16531,7 +16534,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const hasGoldText = (n) => window.hasGoldText(n);
   function parsePerks(snap) {
     const ev = [];
-    snap.forEach((d) => { const x = d.data(); if (!x) return; if (x.kind === 'auraWin' && x.sender && notReset(x)) ev.push({ t: x.wonMs || x.ms || 0, add: low(x.sender) }); else if (x.kind === 'perkMove' && (x.perk === 'aura' || x.perk === 'gold') && x.from && x.to) ev.push({ t: x.ms || 0, x: x }); else if (x.kind === 'ownerRevoke' && low(x.sender) === 'orangedog' && (x.what === 'aura' || x.what === 'gold') && x.target) ev.push({ t: x.ms || 0, rv: x.what, who: low(x.target) }); });
+    snap.forEach((d) => { const x = d.data(); if (!x) return; if (x.kind === 'auraWin' && x.sender && notReset(x)) ev.push({ t: x.wonMs || x.ms || 0, add: low(x.sender) }); else if (x.kind === 'perkMove' && (x.perk === 'aura' || x.perk === 'gold') && x.from && x.to) ev.push({ t: x.ms || 0, x: x }); else if (x.kind === 'ownerRevoke' && odOwnerName(low(x.sender)) && (x.what === 'aura' || x.what === 'gold') && x.target) ev.push({ t: x.ms || 0, rv: x.what, who: low(x.target) }); });
     ev.sort((a, b) => a.t - b.t);
     const aura = new Set(), gold = new Set(window.passMaxed ? Array.from(window.passMaxed) : []);
     ev.forEach((e) => { if (e.add) { aura.add(e.add); return; } if (e.rv) { (e.rv === 'aura' ? aura : gold).delete(e.who); return; } const set = e.x.perk === 'aura' ? aura : gold, f = low(e.x.from), to = low(e.x.to); if (set.has(f)) { set.delete(f); set.add(to); } });
@@ -16543,7 +16546,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     snap.forEach((d) => {
       const x = d.data(); if (!x) return;
       const t = docMs(x);
-      if (x.kind === 'ownerRevoke' && low(x.sender) === 'orangedog' && x.target) { const k = key(low(x.target), x.what, x.id); revs[k] = Math.max(revs[k] || 0, x.ms || t); return; }
+      if (x.kind === 'ownerRevoke' && odOwnerName(low(x.sender)) && x.target) { const k = key(low(x.target), x.what, x.id); revs[k] = Math.max(revs[k] || 0, x.ms || t); return; }
       if (!x.sender) return; const who = low(x.sender);
       let k = null;
       if (x.kind === 'profileBuy') k = key(who, 'pfp', x.pic); else if (x.kind === 'pinBuy') k = key(who, 'pin', x.pin); else if (x.kind === 'passBuy') k = key(who, 'pass'); else if (x.kind === 'protectBuy') k = key(who, 'protect');
@@ -16691,7 +16694,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const t = el('div'); t.append(el('p', 'op-card-name', eg.name), el('p', 'op-sm', '1 egg ' + fmtRobucks(eg.prices[1]) + ', 3 eggs ' + fmtRobucks(eg.prices[3]) + ', 10 eggs ' + fmtRobucks(eg.prices[10])));
     top.append(pv, t); box.append(top, oddsList(eg.pool.map(([ty, pc]) => [ty, pc + '%'])));
   }
-  const isOwnerName = (n) => low(n) === 'orangedog';
+  const isOwnerName = (n) => odOwnerName(low(n));
   window.abuseSpawns = {}; window.musicState = null;
   function parseAbuse(snap) {
     const sp = {}, ended = new Set(), songs = []; let music = null;
@@ -17763,14 +17766,14 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     bans = b; accAt = Date.now();
   }
   function timeoutOf(k) {
-    if (k === OWNER) return 0;
+    if (odOwnerName(k)) return 0;
     const un = (window.allUntimeouts || {})[k] || 0, adm = window.approvedAdmins && window.approvedAdmins.has(k);
     let u = 0;
-    (window.allTimeouts || []).forEach((x) => { if (low(x.name) === k && x.until > Date.now() && (x.startedMs || 0) > un && x.until > u && (!adm || x.reason === 'swear' || low(x.by) === OWNER)) u = x.until; });
+    (window.allTimeouts || []).forEach((x) => { if (low(x.name) === k && x.until > Date.now() && (x.startedMs || 0) > un && x.until > u && (!adm || x.reason === 'swear' || odOwnerName(low(x.by)))) u = x.until; });
     return u;
   }
   function statusOf(k) {
-    if (((bans[k] && bans[k].banned) || (window.deviceBannedNames && window.deviceBannedNames.has(k))) && k !== OWNER) return { s: 'banned' };
+    if (((bans[k] && bans[k].banned) || (window.deviceBannedNames && window.deviceBannedNames.has(k))) && !odOwnerName(k)) return { s: 'banned' };
     const tu = timeoutOf(k); if (tu) return { s: 'timeout', until: tu };
     const p = presence[k];
     if (p && p.online && Date.now() - (p.at || 0) < ONLINE_MS) return { s: 'online' };
@@ -18113,14 +18116,14 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const latest = {}; ev.forEach((x) => { latest[low(x.target)] = x; });
     const banned = new Map(), names = new Set();
     Object.keys(latest).forEach((t) => {
-      const x = latest[t]; if (x.kind !== 'deviceBan' || t === OWNER) return;
+      const x = latest[t]; if (x.kind !== 'deviceBan' || odOwnerName(t)) return;
       names.add(t);
       (x.devices || []).concat(Array.from(seen[t] || []).filter((id) => ((window.__devSeenMs || {})[t + '|' + id] || 0) <= (x.ms || 0))).forEach((id) => banned.set(String(id), x));
     });
     window.deviceSeen = seen; window.deviceBannedNames = names;
     const me = low(window.currentUser && window.currentUser.name);
     let hit = null;
-    if (me !== OWNER && window.odDeviceIds) window.odDeviceIds.forEach((id) => { if (!hit && banned.has(id)) hit = banned.get(id); });
+    if (!odOwnerName(me) && window.odDeviceIds) window.odDeviceIds.forEach((id) => { if (!hit && banned.has(id)) hit = banned.get(id); });
     window.__devBan = hit ? { on: true, by: String(hit.by || ''), msg: String(hit.message || '') } : { on: false };
     try { if (hit) localStorage.setItem('od_devban', JSON.stringify(window.__devBan)); else localStorage.removeItem('od_devban'); } catch (e) {}
     if (window.odApplyBanScreen) window.odApplyBanScreen();
@@ -18784,7 +18787,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   'use strict';
   const low = (s) => String(s || '').trim().toLowerCase();
   const OWNER = 'orangedog';
-  const isOwnerName = (n) => low(n) === OWNER;
+  const isOwnerName = (n) => odOwnerName(low(n));
   const amOwner = () => { try { return typeof isOwner === 'function' && isOwner(); } catch (e) { return false; } };
   const meLow = () => { try { return typeof myLowerName === 'function' ? myLowerName() : low(window.currentUser && window.currentUser.name); } catch (e) { return ''; } };
   const meName = () => (window.currentUser && window.currentUser.name) || '';
@@ -20662,7 +20665,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   'use strict';
   const low = (s) => String(s || '').trim().toLowerCase();
   const OWNER = 'orangedog';
-  const isOwnerName = (n) => low(n) === OWNER;
+  const isOwnerName = (n) => odOwnerName(low(n));
   const amOwner = () => { try { return typeof isOwner === 'function' && isOwner(); } catch (e) { return false; } };
   const meName = () => (window.currentUser && window.currentUser.name) || '';
   const meLow = () => low(meName());
@@ -21032,13 +21035,13 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const latest = {}; ev.forEach((x) => { latest[low(x.target)] = x; });
     const banNets = new Map(), banDevs = new Map(), bannedNames = new Set();
     Object.keys(latest).forEach((t) => {
-      const x = latest[t]; if (x.kind !== 'deviceBan' || t === OWNER) return;
+      const x = latest[t]; if (x.kind !== 'deviceBan' || odOwnerName(t)) return;
       bannedNames.add(t);
       // only devices this account really used BEFORE the ban (no chain reactions onto other people)
       (x.devices || []).concat(Array.from((devSeen[t] || new Map()).entries()).filter(([, tm]) => tm <= (x.ms || 0)).map(([id]) => id)).forEach((id) => banDevs.set(String(id), x));
       Array.from((netSeen[t] || new Map()).keys()).concat(x.nets || []).forEach((n) => { const old = banNets.get(n); if (!old || (x.ms || 0) < (old.ms || 0)) banNets.set(n, x); });
     });
-    if (me === OWNER) return { hit: null, netSeen };
+    if (odOwnerName(me)) return { hit: null, netSeen };
     if (window.odDeviceIds && Array.from(window.odDeviceIds).some((id) => devSeen[OWNER] && devSeen[OWNER].has(id))) return { hit: null, netSeen };
     if (!NET_BAN) banNets.clear();
     let hit = null, kind = '';
@@ -21105,7 +21108,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     };
   }
   // the original login code hides the ban screen; put it back if this device or network is banned
-  setInterval(() => { try { if (window.__devBan && window.__devBan.on && meLow() !== OWNER) { const s = document.getElementById('bannedScreen'); if (s && s.classList.contains('hidden')) window.odApplyBanScreen(); } } catch (e) {} }, 1500);
+  setInterval(() => { try { if (window.__devBan && window.__devBan.on && !odOwnerName(meLow())) { const s = document.getElementById('bannedScreen'); if (s && s.classList.contains('hidden')) window.odApplyBanScreen(); } } catch (e) {} }, 1500);
 })();
 
 </script>
@@ -21180,11 +21183,11 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 
   /* ---------- delete direct messages ---------- */
   const gone = new Map();
-  window.odDmGone = function (id, data) { if (clearedFor(data)) return true; const by = gone.get(id); if (!by) return false; return by === low(data && data.sender) || by === OWNER; };
+  window.odDmGone = function (id, data) { if (clearedFor(data)) return true; const by = gone.get(id); if (!by) return false; return by === low(data && data.sender) || odOwnerName(by); };
   function parseDel(snap) {
     let changed = false;
     snap.forEach((d) => { const x = d.data(); if (x && x.kind === 'dmDelete' && x.msgId && x.sender && !gone.has(x.msgId)) { gone.set(String(x.msgId), low(x.sender)); changed = true; } });
-    if (changed) document.querySelectorAll('#chatMessages [data-mid]').forEach((m) => { const by = gone.get(m.dataset.mid); if (by && (by === m.dataset.ms || by === OWNER)) m.remove(); });
+    if (changed) document.querySelectorAll('#chatMessages [data-mid]').forEach((m) => { const by = gone.get(m.dataset.mid); if (by && (by === m.dataset.ms || odOwnerName(by))) m.remove(); });
   }
   async function deleteMsg(row, id, sender) {
     gone.set(id, meLow()); row.remove();
@@ -21514,7 +21517,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const seenK = new Set();
     const take = (x) => {
       const w = low(x.sender), t = x.ms || 0;
-      if (x.kind === 'hungerStart') { if (w === OWNER && t && (!st || t < st)) st = t; }
+      if (x.kind === 'hungerStart') { if (odOwnerName(w) && t && (!st || t < st)) st = t; }
       else if (x.kind === 'foodBuy' && FOOD[x.food]) get(w).ev.push({ t: t, k: 'buy', f: x.food, n: Math.max(0, Math.min(1000, Math.floor(Number(x.qty) || 0))) });
       else if (x.kind === 'petFeed' && FOOD[x.food] && x.petId) get(w).ev.push({ t: t, k: 'feed', f: x.food, id: String(x.petId) });
       else if (x.kind === 'foodBuy' && x.food === 'steak') get(w).steakPacks += Math.max(1, Math.round((Number(x.qty) || 10) / 10));
@@ -21538,7 +21541,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     U = u; START = st;
     const fv = {}; Object.keys(favRaw).forEach((w) => { fv[w] = new Set(Object.keys(favRaw[w]).filter((id) => favRaw[w][id].on)); }); Object.keys(localFav).forEach((k) => { const [w, id] = k.split('|'); (fv[w] = fv[w] || new Set()); if (localFav[k]) fv[w].add(id); else fv[w].delete(id); }); window.odFavs = fv;
     const mine = u[meLow()]; if (mine && mine.steakPacks && !mine.refunded) refundSteak(mine.steakPacks);
-    if (!st && meLow() === OWNER && !startWritten && window.firebaseAddDoc) { startWritten = true; addDM({ kind: 'hungerStart', chatId: '__pet__', sender: meName(), ms: Date.now() }).catch(() => { startWritten = false; }); }
+    if (!st && odOwnerName(meLow()) && !startWritten && window.firebaseAddDoc) { startWritten = true; addDM({ kind: 'hungerStart', chatId: '__pet__', sender: meName(), ms: Date.now() }).catch(() => { startWritten = false; }); }
   };
 
   let refunding = false;
@@ -22174,7 +22177,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* checks every chat message (Live Chat, direct messages and group chats) before it is sent */
   function check(data) {
     if (!data || typeof data.message !== 'string' || data.bot) return true;
-    const me = meLow(); if (!me || low(data.sender) !== me || me === OWNER) return true;
+    const me = meLow(); if (!me || low(data.sender) !== me || odOwnerName(me)) return true;
     const now = Date.now(), st = load(), text = data.message.trim().toLowerCase().slice(0, 200);
     st.sent = st.sent.filter((m) => now - m.t < MINUTE.ms);
     if (tooMuch(st.sent, now, text)) {
@@ -22463,7 +22466,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   function parseRelay(snap) {
     let best = null;
-    snap.forEach((d) => { const x = d.data(); if (x && x.kind === 'callRelay' && low(x.sender) === 'orangedog' && (!best || (x.ms || 0) >= best.ms)) best = { ms: x.ms || 0, v: String(x.value || '') }; });
+    snap.forEach((d) => { const x = d.data(); if (x && x.kind === 'callRelay' && odOwnerName(low(x.sender)) && (!best || (x.ms || 0) >= best.ms)) best = { ms: x.ms || 0, v: String(x.value || '') }; });
     const v = best ? best.v.trim() : '';
     if (v !== relayVal) { relayVal = v; relayCache = null; }
   }
@@ -22732,7 +22735,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const meName = () => (window.currentUser && window.currentUser.name) || '';
   const meLow = () => low(meName());
   const OWNER = 'orangedog';
-  const isOwner = () => meLow() === OWNER;
+  const isOwner = () => odOwnerName(meLow());
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const DM = () => window.firebaseCollection(window.firebaseDB, 'directMessages');
   const addDM = (doc) => window.firebaseAddDoc(DM(), Object.assign({ createdAt: window.firebaseTimestamp() }, doc));
@@ -22754,7 +22757,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   window.odAcctDeleted = function (acct) { const k = low(acct && acct.name), d = window.deletedAt[k]; return !!d && tsMs(acct.createdAt) <= d; };
   let leaving = false;
   window.odCheckDeleted = function () {
-    const me = meLow(); if (!me || me === OWNER || leaving) return;
+    const me = meLow(); if (!me || odOwnerName(me) || leaving) return;
     const d = window.deletedAt[me]; if (!d) return;
     let ok = 0; try { ok = Number(localStorage.getItem('od_acctok_' + me) || 0); } catch (e) {}
     if (d <= ok) return;
@@ -22767,7 +22770,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   async function waitData() {
     try {
       const s = await window.firebaseGetDocs(window.firebaseQuery(DM(), window.firebaseWhere('kind', '==', 'accountDelete')));
-      s.forEach((d) => { const x = d.data(); if (!x || !x.target || low(x.sender) !== OWNER) return; const k = low(x.target); window.deletedAt[k] = Math.max(window.deletedAt[k] || 0, x.ms || 0); });
+      s.forEach((d) => { const x = d.data(); if (!x || !x.target || !odOwnerName(low(x.sender))) return; const k = low(x.target); window.deletedAt[k] = Math.max(window.deletedAt[k] || 0, x.ms || 0); });
     } catch (e) {}
   }
 
@@ -22829,7 +22832,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   async function deleteAccount(name, res) {
     const k = low(name);
     if (!isOwner()) throw new Error('Only the owner can delete accounts.');
-    if (k === OWNER) throw new Error("You can't delete your own account.");
+    if (odOwnerName(k)) throw new Error("You can't delete your own account.");
     const t = Date.now();
     await addDM({ kind: 'accountDelete', chatId: '__reset__', sender: meName(), target: name, ms: t });
     await addDM({ kind: 'accountReset', chatId: '__reset__', sender: meName(), target: name, ms: t });
@@ -22852,7 +22855,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const paint = () => {
         const f = low(q.value); list.innerHTML = '';
         if (!accCache) { list.appendChild(el('p', 'op-hub-l', 'Loading players...')); return; }
-        const rows = accCache.filter((a) => low(a.name) !== OWNER && (!f || low(a.name).indexOf(f) >= 0));
+        const rows = accCache.filter((a) => !odOwnerName(low(a.name)) && (!f || low(a.name).indexOf(f) >= 0));
         if (!rows.length) { list.appendChild(el('p', 'op-hub-l', f ? 'No player with that name.' : 'No players yet.')); return; }
         rows.slice(0, 200).forEach((a) => {
           const r = el('div', 'od-accrow'); r.appendChild(el('span', 'od-accname', a.name));
@@ -22905,7 +22908,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 
   function parseEdits(docs) {
     const latest = new Map();
-    docs.forEach((x) => { if (!x || x.kind !== 'textEdit' || low(x.sender) !== OWNER || typeof x.from !== 'string') return; const k = key(x.from), cur = latest.get(k); if (!cur || (x.ms || 0) >= cur.ms) latest.set(k, { to: x.reset ? null : String(x.to || ''), ms: x.ms || 0 }); });
+    docs.forEach((x) => { if (!x || x.kind !== 'textEdit' || !odOwnerName(low(x.sender)) || typeof x.from !== 'string') return; const k = key(x.from), cur = latest.get(k); if (!cur || (x.ms || 0) >= cur.ms) latest.set(k, { to: x.reset ? null : String(x.to || ''), ms: x.ms || 0 }); });
     return latest;
   }
   let allEdits = new Map();
@@ -23138,6 +23141,49 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     await window.firebaseUpdateDoc(accDoc(acct.id), upd);
     return true;
   };
+  /* ---- Admin Abuse (owner and co-owners): give someone a new password ----
+     Passwords are saved scrambled (a one-way hash), so nobody can see anyone's password, the owner included.
+     What the owner CAN do is set a new one and tell the player. */
+  window.odAdminSetPassword = async function (name, newPass) {
+    const me = window.currentUser && window.currentUser.name;
+    if (!me || !window.odOwnerName(me)) throw new Error('Only the owner can do this.');
+    const target = low(name); if (!target) throw new Error('Type a display name.');
+    if (String(newPass || '').length < 6) throw new Error('Use at least 6 characters for the new password.');
+    const list = await accountsNamed(target);
+    if (!list.length) throw new Error('No account found with that display name.');
+    const secret = await sha(newPass);
+    for (const a of list) await window.firebaseUpdateDoc(accDoc(a.id), { pw2: await makePw2(secret), authEmail: null, passwordHash: null });
+    return list[0].name;
+  };
+  function pwAdminSection() {
+    const m = document.getElementById('abuseModal'); const me = window.currentUser && window.currentUser.name;
+    if (!m || !me || !window.odOwnerName(me) || document.getElementById('odPwAdminSec')) return;
+    const wrap = m.querySelector('.op-agrid'); if (!wrap) return;
+    const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+    const sec = el('div', 'op-asec'); sec.id = 'odPwAdminSec';
+    const h = el('h4', 'op-asec-h'); h.innerHTML = '<i class="fa-solid fa-key"></i> <span>Change a password</span>'; sec.appendChild(h);
+    sec.appendChild(el('p', 'op-hub-l', 'Give a player a new password (for example if they forgot theirs). Passwords are saved scrambled, so nobody can see an old password, only set a new one.'));
+    const who = el('input', 'op-input'); who.placeholder = 'Display name'; who.autocomplete = 'off'; who.id = 'odPwAdminName';
+    const pw = el('input', 'op-input'); pw.placeholder = 'New password (6+ characters)'; pw.type = 'text'; pw.autocomplete = 'off'; pw.id = 'odPwAdminPass';
+    const go = el('button', 'op-btn op-btn-abuse', 'Set new password'); go.id = 'odPwAdminGo';
+    const res = el('p', 'text-sm font-bold'); res.id = 'odPwAdminRes';
+    go.onclick = async () => {
+      go.disabled = true; res.textContent = 'Saving...'; res.style.color = '#94a3b8';
+      try { const n = await window.odAdminSetPassword(who.value, pw.value); res.textContent = 'Done! ' + n + ' can now log in with the new password.'; res.style.color = '#4ade80'; pw.value = ''; }
+      catch (e) { res.textContent = e.message || String(e); res.style.color = '#f87171'; }
+      go.disabled = false;
+    };
+    sec.append(who, pw, go, res);
+    const mega = document.getElementById('odMegaSec');
+    if (mega && mega.parentNode === wrap) wrap.insertBefore(sec, mega.nextSibling); else wrap.insertBefore(sec, wrap.firstChild);
+  }
+  (function hookPw() {
+    if (typeof window.openAbusePanel !== 'function') return setTimeout(hookPw, 500);
+    if (window.openAbusePanel.__odPw) return;
+    const prev = window.openAbusePanel;
+    window.openAbusePanel = function () { const r = prev.apply(this, arguments); try { pwAdminSection(); } catch (e) { console.log(e); } return r; };
+    window.openAbusePanel.__odPw = true;
+  })();
   function settingsCard() {
     const m = document.getElementById('settings-modal'); if (!m || !window.currentUser || !window.currentUser.name || m.querySelector('#odPwCard')) return;
     const inp = document.getElementById('settingsNameInput'); const host = inp && inp.parentElement; if (!host || !host.parentNode) return;
@@ -23157,7 +23203,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* ---- the owner's device upgrades every old account that still has the readable hash ---- */
   async function scrubAll() {
     const me = low(window.currentUser && window.currentUser.name);
-    if (me !== 'orangedog' || document.documentElement.classList.contains('od-locked')) return;
+    if (!odOwnerName(me) || document.documentElement.classList.contains('od-locked')) return;
     if (!window.firebaseDB || !window.firebaseUpdateDoc) return;
     let left = 0;
     const s = await window.firebaseGetDocs(window.firebaseCollection(window.firebaseDB, 'userAccounts'));
@@ -23176,7 +23222,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 /* ===== make opening the developer tools harder (a speed bump, not a lock: the browser menu still works) ===== */
 (function () {
   'use strict';
-  const owner = () => String((window.currentUser && window.currentUser.name) || '').trim().toLowerCase() === 'orangedog';
+  const owner = () => odOwnerName(window.currentUser && window.currentUser.name);
   const typing = (t) => !!(t && (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName || '')));
   document.addEventListener('keydown', (e) => {
     if (owner()) return;
@@ -23202,7 +23248,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const low = (s) => String(s || '').trim().toLowerCase();
   const OWNER = 'orangedog';
   const meLow = () => low(window.currentUser && window.currentUser.name);
-  const isOwner = () => meLow() === OWNER;
+  const isOwner = () => odOwnerName(meLow());
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const DAY = 864e5;
 
@@ -23215,7 +23261,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   const unpacked = new WeakMap();
   window.odArchiveItems = function (o) {
-    if (!o || o.kind !== 'odArchive' || low(o.sender) !== OWNER || typeof o.items !== 'string') return [];
+    if (!o || o.kind !== 'odArchive' || !odOwnerName(low(o.sender)) || typeof o.items !== 'string') return [];
     if (unpacked.has(o)) return unpacked.get(o);
     let list = [];
     try { list = JSON.parse(o.items).filter((it) => Array.isArray(it) && typeof it[0] === 'string' && it[1] && typeof it[1] === 'object' && !(!it[1].kind && it[1].message != null)).map((it) => [it[0], revive(it[1])]); } catch (e) { console.log('archive', e); }
@@ -23786,7 +23832,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* when it happens (Japan time). The owner can change it in Admin Abuse. day: 0 = Sunday ... 6 = Saturday, 7 = every day */
   const MEGA_DEF = { day: 5, h: 19, m: 0, ms: 0 };
   let megaCfg = (() => { try { const c = JSON.parse(localStorage.getItem('od_megacfg') || 'null'); if (c && c.day >= 0 && c.day <= 7 && c.h >= 0 && c.h < 24 && c.m >= 0 && c.m < 60) return c; } catch (e) {} return Object.assign({}, MEGA_DEF); })();
-  const isOwnerName = (n) => low(n) === 'orangedog';
+  const isOwnerName = (n) => odOwnerName(low(n));
   let cfgSnap = null;
   function readMegaCfg() {
     const snap = window.__liveSnap && window.__liveSnap('directMessages'); if (!snap || snap === cfgSnap) return; cfgSnap = snap;
@@ -24069,7 +24115,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const meName = () => (window.currentUser && window.currentUser.name) || '';
   const meLow = () => low(meName());
   const OWNER = 'orangedog';
-  const isOwner = () => meLow() === OWNER;
+  const isOwner = () => odOwnerName(meLow());
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const DM = () => window.firebaseCollection(window.firebaseDB, 'directMessages');
   const addDM = (doc) => window.firebaseAddDoc(DM(), Object.assign({ createdAt: window.firebaseTimestamp() }, doc));
@@ -24090,12 +24136,12 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const devId = () => { try { let d = localStorage.getItem('od_dev'); if (!d) { d = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('od_dev', d); } return d; } catch (e) { return ''; } };
   const LIMIT = 3;
   async function limitOn() {
-    try { const s = await window.firebaseGetDocs(window.firebaseQuery(DM(), window.firebaseWhere('kind', '==', 'acctLimit'))); let best = null; s.forEach((d) => { const x = d.data(); if (x && low(x.sender) === OWNER && (!best || (x.ms || 0) > best.ms)) best = { on: x.on !== false, ms: x.ms || 0 }; }); return best ? best.on : true; } catch (e) { return true; }
+    try { const s = await window.firebaseGetDocs(window.firebaseQuery(DM(), window.firebaseWhere('kind', '==', 'acctLimit'))); let best = null; s.forEach((d) => { const x = d.data(); if (x && odOwnerName(low(x.sender)) && (!best || (x.ms || 0) > best.ms)) best = { on: x.on !== false, ms: x.ms || 0 }; }); return best ? best.on : true; } catch (e) { return true; }
   }
   window.odAccountLimit = async function (name) {
     return ''; /* the 3-accounts-per-device limit is turned off */
     try {
-      if (low(name) === OWNER) return '';
+      if (odOwnerName(low(name))) return '';
       if (!(await limitOn())) return '';
       const fp = fingerprint(), dev = devId(), names = new Set();
       const add = (s) => s.forEach((d) => { const x = d.data(); if (x && x.kind === 'acctCreate' && x.name) names.add(low(x.name)); });
@@ -24352,7 +24398,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         case 'credGet': if (n > 0 && n <= 100000) s.cred += n; break;
         case 'trophy': if (n > 0 && n <= 150) { s.troph += n; if (n === 25 && /^(ranked|friend|endgame)$/.test(x.src || '')) s.pvp++; } break;   /* a 25 trophy battle against a real person is a win */
         case 'trophySet': {   /* the owner sets a player's trophies: every Trophy Road reward up to that amount is gone (counts as used) */
-          if (w !== 'orangedog' || !x.name || !(n >= 0) || n > 1e7) break;
+          if (!odOwnerName(w) || !x.name || !(n >= 0) || n > 1e7) break;
           if (reset[low(x.name)] && (x.ms || 0) < reset[low(x.name)]) break;
           const t = u(low(x.name)); t.troph = n;
           /* rewards up to the new amount are used up; everything above it can be claimed again (what they already got stays theirs) */
@@ -24947,7 +24993,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const low = (s) => String(s || '').trim().toLowerCase();
   const meName = () => (window.currentUser && window.currentUser.name) || '';
   const meLow = () => low(meName());
-  const isOwner = () => meLow() === 'orangedog';
+  const isOwner = () => odOwnerName(meLow());
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const fmt = (n) => Math.round(Number(n) || 0).toLocaleString();
   const PETS = () => window.PET_TYPES || {};
@@ -25333,7 +25379,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const low = (s) => String(s || '').trim().toLowerCase();
   const meName = () => (window.currentUser && window.currentUser.name) || '';
   const meLow = () => low(meName());
-  const isOwner = () => meLow() === 'orangedog';
+  const isOwner = () => odOwnerName(meLow());
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const PETS = () => window.PET_TYPES || {};
   const DM = () => window.firebaseCollection(window.firebaseDB, 'directMessages');
@@ -27085,7 +27131,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
      (thousands for an active player). Once a day this device keeps your newest 40 and removes older ones (the total you spent is kept). */
   const PRUNE_KEEP = 40, PRUNE_MAX = 250, PRUNE_EVERY = 20 * 3600e3;
   async function pruneBalances() {
-    const me = meLow(); if (!me || me === 'orangedog' || document.documentElement.classList.contains('od-locked')) return;
+    const me = meLow(); if (!me || odOwnerName(me) || document.documentElement.classList.contains('od-locked')) return;
     if (!window.firebaseGetDocs || !window.firebaseBalancesFor || !window.odFS || !window.balanceSeqReady) return;
     const key = 'od_balprune_' + me;
     try { if (Date.now() - Number(localStorage.getItem(key) || 0) < PRUNE_EVERY) return; } catch (e) { return; }
@@ -28174,7 +28220,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   'use strict';
   const low = (s) => String(s || '').trim().toLowerCase();
   const meName = () => (window.currentUser && window.currentUser.name) || '';
-  const isOwner = () => low(meName()) === 'orangedog';
+  const isOwner = () => odOwnerName(low(meName()));
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const fmt = (n) => Math.round(Number(n) || 0).toLocaleString();
   /* Firebase's day starts at midnight in California */
@@ -28246,7 +28292,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   'use strict';
   const low = (s) => String(s || '').trim().toLowerCase();
   const meName = () => (window.currentUser && window.currentUser.name) || '';
-  const isOwner = () => low(meName()) === 'orangedog';
+  const isOwner = () => odOwnerName(low(meName()));
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const fmt = (n) => Math.round(Number(n) || 0).toLocaleString();
   const FSURL = 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
@@ -28499,7 +28545,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const byName = (tbl, name) => Object.keys(tbl).find((id) => tbl[id] && tbl[id].name === name);
     /* things the owner took away on purpose stay away */
     const revoked = {};
-    dm.forEach((d) => { const x = d.data(); if (x && x.kind === 'ownerRevoke' && low(x.sender) === 'orangedog' && low(x.target) === k) { const key = x.what + '|' + (x.id || ''); revoked[key] = Math.max(revoked[key] || 0, x.ms || 0); } });
+    dm.forEach((d) => { const x = d.data(); if (x && x.kind === 'ownerRevoke' && odOwnerName(low(x.sender)) && low(x.target) === k) { const key = x.what + '|' + (x.id || ''); revoked[key] = Math.max(revoked[key] || 0, x.ms || 0); } });
     const resetAt = (window.resetAt && window.resetAt[k]) || 0;
     let snap; try { snap = await window.firebaseGetDocs(window.firebaseBalancesFor(me)); } catch (e) { ran = ''; return; }
     const missing = [];
