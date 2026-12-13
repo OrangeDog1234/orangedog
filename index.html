@@ -158,7 +158,7 @@ window.odOwnerName = function (n) {
   function makeCache() {
     const mem = new Map(), loaded = new Map(), dirty = new Map();
     let dbp = null, flushT = null;
-    const idb = () => dbp || (dbp = new Promise((res) => { try { const r = indexedDB.open('od-sb-cache', 1); r.onupgradeneeded = () => r.result.createObjectStore('docs', { keyPath: 'k' }); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } }));
+    const idb = () => dbp || (dbp = new Promise((res) => { try { const r = indexedDB.open('od-sb-cache2', 1); r.onupgradeneeded = () => r.result.createObjectStore('docs', { keyPath: 'k' }); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } }));
     const col = (c) => { let m = mem.get(c); if (!m) { m = new Map(); mem.set(c, m); } return m; };
     function load(c) {
       if (loaded.has(c)) return loaded.get(c);
@@ -312,7 +312,7 @@ window.odOwnerName = function (n) {
           parts[k] = got;
         }
       };
-      await Promise.all(Array.from({ length: Math.min(6, starts.length) }, worker));
+      await Promise.all(Array.from({ length: Math.min(8, starts.length) }, worker));
       const out = []; parts.forEach((p) => p.forEach((r) => out.push(r)));
       return out;
     }
@@ -6701,6 +6701,7 @@ html:not(.dark) .od-own-row{background:#f8fafc;border-color:#e2e8f0}
 .od-own-row .op-btn{padding:6px 10px;font-size:12px}
 .od-own-add{display:flex;gap:8px}
 .od-own-add .op-input{flex:1;min-width:0}
+.od-loadpill{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;background:#0f172a;color:#fde68a;border:1px solid #f59e0b;padding:8px 14px;border-radius:999px;font-weight:800;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none}
 </style>
 </head>
 <body class="bg-slate-950 dark:bg-slate-950 text-slate-100 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
@@ -8772,7 +8773,7 @@ const getDoc = function (ref) {
         /* ---- directMessages sync: old events come from this device's saved copy, only new ones are downloaded ----
            (downloading every event on every visit used up Firebase's 50,000 free reads a day, and then nothing synced) */
         (function () {
-            const KEY = 'od_dmsync', MARGIN = 2 * 60000, FULL_EVERY = 45 * 864e5;   /* times are the server's own clock, so 2 minutes of overlap is plenty */
+            const KEY = window.OD_BACKEND === 'supabase' ? 'od_dmsync_sb2' : 'od_dmsync', MARGIN = 2 * 60000, FULL_EVERY = 45 * 864e5;   /* each database keeps its own saved copy */   /* times are the server's own clock, so 2 minutes of overlap is plenty */
             const tms = (x) => { const c = x && x.createdAt; return (c && (c.toMillis ? c.toMillis() : typeof c.seconds === 'number' ? c.seconds * 1000 : 0)) || 0; };
             const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && v.v === 1 && v.ms > 0 ? v : null; } catch (e) { return null; } };
             const save = (st) => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
@@ -8819,7 +8820,7 @@ const getDoc = function (ref) {
                     if (mode === 'inc' && code !== 'resource-exhausted' && code !== 'unavailable' && code !== 'deadline-exceeded') mode = 'full';
                     setTimeout(start, Math.min(60000, 3000 * (++retry)));
                 };
-                const handle = (s, full) => { ok(); let raw = s.docChanges(); if (mode === 'inc') notePacks(raw.map((c) => c.doc)); const ch = filt(raw); remember(s, ch, full); if (!ch.length && seeded) return; seeded = true; next(mkSnap(s.metadata, s.query, ch)); };
+                const handle = (s, full) => { ok(); if (!(s.metadata && s.metadata.fromCache)) { if (!window.odDataReady) { window.odDataReady = true; try { window.dispatchEvent(new Event('od-data-ready')); } catch (e) {} } } let raw = s.docChanges(); if (mode === 'inc') notePacks(raw.map((c) => c.doc)); const ch = filt(raw); remember(s, ch, full); if (!ch.length && seeded) return; seeded = true; next(mkSnap(s.metadata, s.query, ch)); };
                 async function start() {
                     if (stopped) return;
                     if (mode !== 'full' && !seeded) {
@@ -28596,6 +28597,29 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   window.odRepairPurchases = () => { ran = ''; return repair(); };
   setInterval(() => { repair().catch(() => {}); }, 15000);
+})();
+
+/* ===== while your stuff is still loading: show it, and don't let claims or buys happen on a half-loaded account ===== */
+(function () {
+  const t0 = Date.now();
+  const ready = () => !!window.odDataReady || Date.now() - t0 > 120000;
+  let pill = null;
+  function paint() {
+    const logged = !!(window.currentUser && window.currentUser.name);
+    const show = logged && !window.odDataReady;
+    if (show && !pill) { pill = document.createElement('div'); pill.className = 'od-loadpill'; pill.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Loading your stuff...</span>'; document.body.appendChild(pill); }
+    if (pill) pill.style.display = show ? '' : 'none';
+  }
+  setInterval(paint, 500);
+  window.addEventListener('od-data-ready', paint);
+  const RISKY = /\b(claim|buy|equip|collect|redeem|purchase)\b/i;
+  document.addEventListener('click', (e) => {
+    if (ready()) return;
+    const b = e.target && e.target.closest && e.target.closest('button, [role="button"], .op-btn');
+    if (!b || !RISKY.test(b.textContent || '')) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    try { if (typeof adminToast === 'function') adminToast('Still loading your stuff. Try again in a moment.'); } catch (x) {}
+  }, true);
 })();
 
 </script>
