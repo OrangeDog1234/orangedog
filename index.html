@@ -28,7 +28,14 @@
 window.OD_SUPABASE = {"url": "https://oylbamdmukrfrpaewiel.supabase.co", "key": "sb_publishable_t14LohFOA_ir1eQxwsj9Cg_YI6GvMxo"};
 /* the owner and the co-owners: they all get everything in Admin Abuse */
 window.OD_OWNERS = ['orangedog', 'chatgpt'];
-window.odOwnerName = function (n) { return window.OD_OWNERS.indexOf(String(n || '').trim().toLowerCase()) >= 0; };
+/* the main owner (orangedog) can take owner powers away from anyone else, or give them; see owners54.js */
+window.__odOwnerOv = (function () { try { return JSON.parse(localStorage.getItem('od_owner_ov') || '{}') || {}; } catch (e) { return {}; } })();
+window.odOwnerName = function (n) {
+  var k = String(n || '').trim().toLowerCase(); if (!k) return false;
+  if (k === 'orange' + 'dog') return true;   // the main owner, always
+  var o = window.__odOwnerOv[k]; if (o) return !!o.on;
+  return window.OD_OWNERS.indexOf(k) >= 0;
+};
 (function () {
   var C = window.OD_SUPABASE || {};
   var ok = /^https:\/\/[^\s]+$/.test(C.url || '') && String(C.key || '').length > 30;
@@ -511,8 +518,10 @@ window.odOwnerName = function (n) { return window.OD_OWNERS.indexOf(String(n || 
     const POLLED = { presence: 1 };   /* who is online: checked every 30 seconds instead of live */
     let ephN = 0;
     const ephSeq = () => 1e15 + (++ephN);
+    /* Firebase's "server time" placeholder becomes the real time */
+    function svFix(v) { if (v && typeof v === 'object') { if (v['.sv'] === 'timestamp') return Date.now(); Object.keys(v).forEach((k) => { v[k] = svFix(v[k]); }); } return v; }
     async function set(r, v) {
-      const val = v === undefined ? null : JSON.parse(JSON.stringify(v)), g = grpOf(r.path);
+      const val = v === undefined ? null : svFix(JSON.parse(JSON.stringify(v))), g = grpOf(r.path);
       if (EPH.test(r.path)) {
         const row = { path: r.path, val: val, seq: ephSeq(), e: 1 };
         deliverRow(row); if (g) core.bcSend('rt:' + g, { path: row.path, val: val, e: 1 });
@@ -6684,6 +6693,15 @@ html:not(.dark) .od-dnd-t{color:#0f172a}
 .od-bt-quit.sure{background:#dc2626!important;color:#fff!important}
 /* taps on phones and tablets react right away (no double-tap-zoom wait) */
 button,a,[onclick],[role="button"],.op-btn,input[type="button"],label{touch-action:manipulation}
+.od-own-list{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.od-own-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(15,23,42,.5);border:1px solid rgba(148,163,184,.2)}
+html:not(.dark) .od-own-row{background:#f8fafc;border-color:#e2e8f0}
+.od-own-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.od-own-st{font-size:11px;font-weight:800;color:#f87171}
+.od-own-st.on{color:#4ade80}
+.od-own-row .op-btn{padding:6px 10px;font-size:12px}
+.od-own-add{display:flex;gap:8px}
+.od-own-add .op-input{flex:1;min-width:0}
 </style>
 </head>
 <body class="bg-slate-950 dark:bg-slate-950 text-slate-100 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
@@ -16268,7 +16286,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         s.forEach((d) => { const x = d.data(); if (x && x.name) set[low(x.name)] = String(x.name).trim(); });
         tplAll = Object.values(set); tplAt = Date.now();
       }
-      if (window.rt) { try { const v = (await window.rt.get(window.rt.ref(window.rt.db, 'presence'))).val() || {}; const o = {}; Object.keys(v).forEach((k) => { const x = v[k]; if (x && x.name && (!x.t || Date.now() - x.t < 180000)) o[low(x.name)] = 1; }); tplOnline = o; } catch (e) {} }
+      if (window.rt) { try { const v = (await window.rt.get(window.rt.ref(window.rt.db, 'presence'))).val() || {}; const o = {}; Object.keys(v).forEach((k) => { const x = v[k]; const at = typeof (x && x.at) === 'number' ? x.at : 0; if (x && x.name && x.online && Date.now() - at < 180000) o[low(x.name)] = 1; }); tplOnline = o; } catch (e) {} }
     } catch (e) { box.innerHTML = ''; box.appendChild(el('p', 'op-sm', 'Could not load players: ' + e.message)); return; }
     renderTradePlayers();
   }
@@ -17776,10 +17794,17 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (((bans[k] && bans[k].banned) || (window.deviceBannedNames && window.deviceBannedNames.has(k))) && !odOwnerName(k)) return { s: 'banned' };
     const tu = timeoutOf(k); if (tu) return { s: 'timeout', until: tu };
     const p = presence[k];
-    if (p && p.online && Date.now() - (p.at || 0) < ONLINE_MS) return { s: 'online' };
-    return { s: 'offline', at: p && p.at };
+    const at = p ? atMs(p.at) : 0;
+    if (p && p.online && Date.now() - at < ONLINE_MS) return { s: 'online' };
+    return { s: 'offline', at: at > 0 ? at : 0 };
+  }
+  function atMs(v) {
+    if (typeof v === 'number') return v;
+    if (v && typeof v === 'object') { if (typeof v.__ts === 'number') return v.__ts; if (typeof v.toMillis === 'function') return v.toMillis(); if (typeof v.seconds === 'number') return v.seconds * 1000; return 0; }
+    const n = Number(v); if (isFinite(n)) return n; const t = Date.parse(v); return isFinite(t) ? t : 0;
   }
   function ago(ms) {
+    ms = atMs(ms); if (!(ms > 0)) return 'a while ago';
     const d = Date.now() - ms; if (d < 60000) return 'just now';
     const m = Math.floor(d / 60000); if (m < 60) return m + 'm ago';
     const h = Math.floor(m / 60); if (h < 24) return h + 'h ago';
@@ -28646,6 +28671,138 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   if (!hook()) document.addEventListener('DOMContentLoaded', hook);
   setTimeout(hook, 1500);
   setTimeout(paint, 2000);
+})();
+
+</script>
+<script id="od-owners54">
+/* ===== Admin Abuse: who is an owner, and "everyone has to log in again" ===== */
+(function () {
+  const low = (s) => String(s || '').trim().toLowerCase();
+  const meName = () => (window.currentUser && window.currentUser.name) || '';
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const addDM = (doc) => window.firebaseAddDoc(window.firebaseCollection(window.firebaseDB, 'directMessages'), Object.assign({ createdAt: window.firebaseTimestamp() }, doc));
+  const MAIN = 'orange' + 'dog';   /* only the main owner (written this way so it stays just OrangeDog) */
+  const isMain = () => low(meName()) === MAIN;
+
+  /* ---- when did I log in on this device? (an old session counts as 0) ---- */
+  const LK = (k) => 'od_login_ms_' + k;
+  let lastName = low(meName()), startedWith = lastName;
+  setInterval(() => {
+    const k = low(meName());
+    if (k && k !== lastName && k !== startedWith) { try { localStorage.setItem(LK(k), String(Date.now())); } catch (e) {} }
+    lastName = k;
+  }, 500);
+  const loginMs = (k) => { try { return Number(localStorage.getItem(LK(k)) || 0); } catch (e) { return 0; } };
+
+  /* ---- read the owner list changes and the "log in again" orders ---- */
+  let seenSnap = null, out = false;
+  function scan() {
+    const snap = window.__liveSnap && window.__liveSnap('directMessages'); if (!snap || snap === seenSnap) return; seenSnap = snap;
+    const ov = {}; let force = null;
+    (snap.kinded || snap).forEach((d) => {
+      const x = d.data(); if (!x) return;
+      if (x.kind === 'ownerAccess' && low(x.sender) === MAIN && x.target) { const k = low(x.target); if (k !== MAIN && (!ov[k] || (x.ms || 0) >= ov[k].ms)) ov[k] = { on: !!x.on, ms: x.ms || 0 }; }
+      else if (x.kind === 'forceLogout' && (!force || (x.ms || 0) >= force.ms)) force = { ms: x.ms || 0, by: low(x.sender), x: x };
+    });
+    window.__odOwnerOv = ov; try { localStorage.setItem('od_owner_ov', JSON.stringify(ov)); } catch (e) {}
+    /* the order only counts if an owner gave it (checked now, with the owner list above) */
+    if (force && window.odOwnerName(force.by)) { window.__odForce = force; check(); }
+    try { paintOwners(); } catch (e) {}
+  }
+  function check() {
+    const f = window.__odForce, k = low(meName()); if (!f || !k || out) return;
+    if (f.by === k) return;                      /* the owner who pressed it stays logged in */
+    if (loginMs(k) >= f.ms) return;              /* logged in again after the order */
+    out = true;
+    try { const theme = (window.currentUser && window.currentUser.theme) || 'dark'; localStorage.setItem('orangeDogUserData', JSON.stringify({ theme: theme })); localStorage.removeItem('orangeDogRecentDMs'); } catch (e) {}
+    try { if (typeof adminToast === 'function') adminToast('The owner logged everyone out. Please log in again.'); } catch (e) {}
+    setTimeout(() => location.reload(), 1500);
+  }
+  setInterval(() => { try { scan(); check(); } catch (e) {} }, 2000);
+
+  /* ---- Admin Abuse sections ---- */
+  function say(res, t, ok) { res.textContent = t; res.style.color = ok ? '#4ade80' : '#f87171'; }
+  function ownersList() {
+    const ov = window.__odOwnerOv || {}, set = new Set((window.OD_OWNERS || []).concat(Object.keys(ov)));
+    set.delete(MAIN);
+    return Array.from(set).sort();
+  }
+  function paintOwners() {
+    const box = document.getElementById('odOwnList'); if (!box) return;
+    box.innerHTML = '';
+    const row0 = el('div', 'od-own-row'); row0.append(el('b', null, 'OrangeDog'), el('span', 'od-own-st on', 'Main owner (can\'t be removed)')); box.appendChild(row0);
+    ownersList().forEach((k) => {
+      const on = window.odOwnerName(k);
+      const r = el('div', 'od-own-row'); const n = el('b', null, k); n.setAttribute('data-noi18n', '');
+      const st = el('span', 'od-own-st' + (on ? ' on' : ''), on ? 'Has owner powers' : 'Powers removed');
+      const b = el('button', 'op-btn ' + (on ? 'op-btn-g' : 'op-btn-abuse'), on ? 'Remove powers' : 'Give back');
+      b.onclick = () => setOwner(k, !on);
+      r.append(n, st, b); box.appendChild(r);
+    });
+  }
+  async function setOwner(name, on) {
+    const res = document.getElementById('odOwnRes');
+    try {
+      if (!isMain()) throw new Error('Only OrangeDog can change who is an owner.');
+      const k = low(name); if (!k) throw new Error('Type a display name.');
+      if (k === MAIN) throw new Error('OrangeDog is the main owner and can\'t be removed.');
+      const ms = Date.now();
+      await addDM({ kind: 'ownerAccess', chatId: '__admin__', sender: meName(), target: name, on: !!on, ms: ms });
+      window.__odOwnerOv[k] = { on: !!on, ms: ms }; try { localStorage.setItem('od_owner_ov', JSON.stringify(window.__odOwnerOv)); } catch (e) {}
+      paintOwners();
+      if (res) say(res, on ? name + ' now has owner powers (Admin Abuse, admin panel, everything).' : name + ' no longer has owner powers. Their Admin Abuse and admin panel are gone within a few seconds.', true);
+    } catch (e) { if (res) say(res, e.message || String(e), false); }
+  }
+  async function forceAll(res, btn) {
+    if (!btn.dataset.sure) { btn.dataset.sure = '1'; btn.textContent = 'Press again to log everyone out'; setTimeout(() => { delete btn.dataset.sure; btn.textContent = 'Log everyone out'; }, 4000); return; }
+    delete btn.dataset.sure; btn.disabled = true;
+    try {
+      const ms = Date.now();
+      try { localStorage.setItem(LK(low(meName())), String(ms + 1)); } catch (e) {}
+      await addDM({ kind: 'forceLogout', chatId: '__admin__', sender: meName(), ms: ms });
+      say(res, 'Done! Everyone else is logged out within a few seconds and has to log in again. You stay logged in.', true);
+    } catch (e) { say(res, 'Could not do it: ' + (e.message || e), false); }
+    btn.disabled = false; btn.textContent = 'Log everyone out';
+  }
+  function addSections() {
+    const m = document.getElementById('abuseModal'); if (!m || !window.odOwnerName(meName())) return;
+    const wrap = m.querySelector('.op-agrid'); if (!wrap) return;
+    const after = document.getElementById('odPwAdminSec') || document.getElementById('odMegaSec');
+    const put = (sec) => { if (after && after.parentNode === wrap) wrap.insertBefore(sec, after.nextSibling); else wrap.insertBefore(sec, wrap.firstChild); };
+    if (!document.getElementById('odLogoutSec')) {
+      const sec = el('div', 'op-asec'); sec.id = 'odLogoutSec';
+      const h = el('h4', 'op-asec-h'); h.innerHTML = '<i class="fa-solid fa-right-from-bracket"></i> <span>Everyone logs in again</span>'; sec.appendChild(h);
+      sec.appendChild(el('p', 'op-hub-l', 'Logs out every player on every device. They have to type their name and password again. You stay logged in.'));
+      const b = el('button', 'op-btn op-btn-abuse', 'Log everyone out'); b.id = 'odLogoutGo';
+      const res = el('p', 'text-sm font-bold'); res.id = 'odLogoutRes';
+      b.onclick = () => forceAll(res, b);
+      sec.append(b, res); put(sec);
+    }
+    if (isMain() && !document.getElementById('odOwnSec')) {
+      const sec = el('div', 'op-asec'); sec.id = 'odOwnSec';
+      const h = el('h4', 'op-asec-h'); h.innerHTML = '<i class="fa-solid fa-crown"></i> <span>Owners</span>'; sec.appendChild(h);
+      sec.appendChild(el('p', 'op-hub-l', 'Owners get everything: Admin Abuse, the admin panel and all the owner powers. Remove someone\'s powers, give them back, or make someone new an owner.'));
+      const list = el('div', 'od-own-list'); list.id = 'odOwnList';
+      const add = el('div', 'od-own-add');
+      const inp = el('input', 'op-input'); inp.placeholder = 'Display name'; inp.id = 'odOwnName'; inp.autocomplete = 'off';
+      const ab = el('button', 'op-btn op-btn-abuse', 'Make owner'); ab.id = 'odOwnAdd'; ab.onclick = () => { setOwner(inp.value, true); inp.value = ''; };
+      add.append(inp, ab);
+      const res = el('p', 'text-sm font-bold'); res.id = 'odOwnRes';
+      sec.append(list, add, res); put(sec); paintOwners();
+    }
+  }
+  (function hook() {
+    if (typeof window.openAbusePanel !== 'function') return setTimeout(hook, 500);
+    if (window.openAbusePanel.__od54) return;
+    const prev = window.openAbusePanel;
+    window.openAbusePanel = function () { const r = prev.apply(this, arguments); try { addSections(); } catch (e) { console.log(e); } return r; };
+    window.openAbusePanel.__od54 = true;
+  })();
+  /* someone whose owner powers were taken away: close the panels right away */
+  setInterval(() => {
+    const k = low(meName()); if (!k || window.odOwnerName(k)) return;
+    const m = document.getElementById('abuseModal'); if (m && !m.classList.contains('hidden')) m.classList.add('hidden');
+  }, 2000);
 })();
 
 </script>
