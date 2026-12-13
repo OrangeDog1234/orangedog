@@ -28,11 +28,10 @@
 window.OD_SUPABASE = {"url": "https://oylbamdmukrfrpaewiel.supabase.co", "key": "sb_publishable_t14LohFOA_ir1eQxwsj9Cg_YI6GvMxo"};
 /* the owner and the co-owners: they all get everything in Admin Abuse */
 window.OD_OWNERS = ['orangedog', 'chatgpt'];
-/* the main owner (orangedog) can take owner powers away from anyone else, or give them; see owners54.js */
+/* any owner can take owner powers away from another owner, or give them; see owners54.js */
 window.__odOwnerOv = (function () { try { return JSON.parse(localStorage.getItem('od_owner_ov') || '{}') || {}; } catch (e) { return {}; } })();
 window.odOwnerName = function (n) {
   var k = String(n || '').trim().toLowerCase(); if (!k) return false;
-  if (k === 'orange' + 'dog') return true;   // the main owner, always
   var o = window.__odOwnerOv[k]; if (o) return !!o.on;
   return window.OD_OWNERS.indexOf(k) >= 0;
 };
@@ -28681,8 +28680,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const meName = () => (window.currentUser && window.currentUser.name) || '';
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const addDM = (doc) => window.firebaseAddDoc(window.firebaseCollection(window.firebaseDB, 'directMessages'), Object.assign({ createdAt: window.firebaseTimestamp() }, doc));
-  const MAIN = 'orange' + 'dog';   /* only the main owner (written this way so it stays just OrangeDog) */
-  const isMain = () => low(meName()) === MAIN;
+  const isMain = () => window.odOwnerName(meName());   /* every owner can manage the owners */
 
   /* ---- when did I log in on this device? (an old session counts as 0) ---- */
   const LK = (k) => 'od_login_ms_' + k;
@@ -28698,11 +28696,20 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   let seenSnap = null, out = false;
   function scan() {
     const snap = window.__liveSnap && window.__liveSnap('directMessages'); if (!snap || snap === seenSnap) return; seenSnap = snap;
-    const ov = {}; let force = null;
+    let force = null; const acc = [];
     (snap.kinded || snap).forEach((d) => {
       const x = d.data(); if (!x) return;
-      if (x.kind === 'ownerAccess' && low(x.sender) === MAIN && x.target) { const k = low(x.target); if (k !== MAIN && (!ov[k] || (x.ms || 0) >= ov[k].ms)) ov[k] = { on: !!x.on, ms: x.ms || 0 }; }
+      if (x.kind === 'ownerAccess' && x.target) acc.push(x);
       else if (x.kind === 'forceLogout' && (!force || (x.ms || 0) >= force.ms)) force = { ms: x.ms || 0, by: low(x.sender), x: x };
+    });
+    /* replay the changes in order: a change only counts if the person who made it was an owner at that moment */
+    const ov = {}, on = new Set(window.OD_OWNERS || []);
+    acc.sort((a, b) => (a.ms || 0) - (b.ms || 0)).forEach((x) => {
+      if (!on.has(low(x.sender))) return;
+      const k = low(x.target);
+      if (!x.on && on.size <= 1 && on.has(k)) return;   /* never leave the game with no owner */
+      if (x.on) on.add(k); else on.delete(k);
+      ov[k] = { on: !!x.on, ms: x.ms || 0 };
     });
     window.__odOwnerOv = ov; try { localStorage.setItem('od_owner_ov', JSON.stringify(ov)); } catch (e) {}
     /* the order only counts if an owner gave it (checked now, with the owner list above) */
@@ -28724,28 +28731,29 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   function say(res, t, ok) { res.textContent = t; res.style.color = ok ? '#4ade80' : '#f87171'; }
   function ownersList() {
     const ov = window.__odOwnerOv || {}, set = new Set((window.OD_OWNERS || []).concat(Object.keys(ov)));
-    set.delete(MAIN);
     return Array.from(set).sort();
   }
   function paintOwners() {
     const box = document.getElementById('odOwnList'); if (!box) return;
     box.innerHTML = '';
-    const row0 = el('div', 'od-own-row'); row0.append(el('b', null, 'OrangeDog'), el('span', 'od-own-st on', 'Main owner (can\'t be removed)')); box.appendChild(row0);
+    const me = low(meName());
     ownersList().forEach((k) => {
       const on = window.odOwnerName(k);
       const r = el('div', 'od-own-row'); const n = el('b', null, k); n.setAttribute('data-noi18n', '');
       const st = el('span', 'od-own-st' + (on ? ' on' : ''), on ? 'Has owner powers' : 'Powers removed');
       const b = el('button', 'op-btn ' + (on ? 'op-btn-g' : 'op-btn-abuse'), on ? 'Remove powers' : 'Give back');
       b.onclick = () => setOwner(k, !on);
+      if (k === me) { b.disabled = true; b.title = 'You can\'t remove yourself'; st.textContent = 'You'; }
       r.append(n, st, b); box.appendChild(r);
     });
   }
   async function setOwner(name, on) {
     const res = document.getElementById('odOwnRes');
     try {
-      if (!isMain()) throw new Error('Only OrangeDog can change who is an owner.');
+      if (!isMain()) throw new Error('Only owners can change who is an owner.');
       const k = low(name); if (!k) throw new Error('Type a display name.');
-      if (k === MAIN) throw new Error('OrangeDog is the main owner and can\'t be removed.');
+      if (!on && k === low(meName())) throw new Error('You can\'t remove yourself.');
+      if (!on && window.odOwnerName(k) && ownersList().filter((n) => window.odOwnerName(n)).length <= 1) throw new Error('There has to be at least one owner.');
       const ms = Date.now();
       await addDM({ kind: 'ownerAccess', chatId: '__admin__', sender: meName(), target: name, on: !!on, ms: ms });
       window.__odOwnerOv[k] = { on: !!on, ms: ms }; try { localStorage.setItem('od_owner_ov', JSON.stringify(window.__odOwnerOv)); } catch (e) {}
@@ -28781,7 +28789,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (isMain() && !document.getElementById('odOwnSec')) {
       const sec = el('div', 'op-asec'); sec.id = 'odOwnSec';
       const h = el('h4', 'op-asec-h'); h.innerHTML = '<i class="fa-solid fa-crown"></i> <span>Owners</span>'; sec.appendChild(h);
-      sec.appendChild(el('p', 'op-hub-l', 'Owners get everything: Admin Abuse, the admin panel and all the owner powers. Remove someone\'s powers, give them back, or make someone new an owner.'));
+      sec.appendChild(el('p', 'op-hub-l', 'Owners get everything: Admin Abuse, the admin panel and all the owner powers. Any owner can remove another owner\'s powers, give them back, or make someone new an owner.'));
       const list = el('div', 'od-own-list'); list.id = 'odOwnList';
       const add = el('div', 'od-own-add');
       const inp = el('input', 'op-input'); inp.placeholder = 'Display name'; inp.id = 'odOwnName'; inp.autocomplete = 'off';
