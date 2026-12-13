@@ -39,11 +39,11 @@ window.odOwnerName = function (n) {
   var C = window.OD_SUPABASE || {};
   var ok = /^https:\/\/[^\s]+$/.test(C.url || '') && String(C.key || '').length > 30;
   window.OD_SB_READY = ok || !!window.OD_SUPABASE_TEST;
-  var be = 'firebase';
-  try { be = localStorage.getItem('od_backend2') || 'firebase'; } catch (e) {}
+  /* the game is on Supabase for good (the move is done) */
+  var be = 'supabase';
   if (typeof window.__OD_TEST_BACKEND === 'string') be = window.__OD_TEST_BACKEND;
-  if (!ok && typeof window.__OD_TEST_BACKEND !== 'string') be = 'firebase';
-  var FORCE_FIREBASE = false;
+  var FORCE_FIREBASE = true;   /* (name kept) no more switching back and forth */
+  try { localStorage.setItem('od_backend2', 'supabase'); } catch (e) {}
   window.OD_BACKEND = be;
   if (be === 'supabase') {
     var V = 'https://www.gstatic.com/firebasejs/10.8.0/';
@@ -28532,6 +28532,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     box.querySelector('.od-mv-back').disabled = busy;
   }
   function addSection() {
+    if (window.OD_BACKEND === 'supabase' && !window.OD_SUPABASE_TEST) return;   /* the move to Supabase is done: no more switch buttons */
     const m = document.getElementById('abuseModal'); if (!m || !isOwner() || document.getElementById('odMoveSec')) return;
     const wrap = m.querySelector('.op-agrid'); if (!wrap) return;
     const sec = el('div', 'op-asec'); sec.id = 'odMoveSec';
@@ -28564,7 +28565,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   async function repair() {
     const me = window.currentUser && window.currentUser.name, k = low(me);
     if (!k || ran === k || !window.firebaseGetDocs || !window.firebaseBalancesFor || !window.firebaseAddDoc) return;
-    const dm = window.__liveSnap && window.__liveSnap('directMessages'); if (!dm) return;   /* wait until everything is loaded */
+    const dm = window.__liveSnap && window.__liveSnap('directMessages'); if (!dm || !window.odDataReady) return;   /* wait until everything is loaded */
     ran = k;
     const PP = typeof PROFILE_PICS !== 'undefined' ? PROFILE_PICS : {}, PN = typeof PINS !== 'undefined' ? PINS : {};
     const byName = (tbl, name) => Object.keys(tbl).find((id) => tbl[id] && tbl[id].name === name);
