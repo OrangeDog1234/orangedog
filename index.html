@@ -28672,6 +28672,32 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   setTimeout(paint, 2000);
 })();
 
+/* ===== the browser should only offer to save or fill passwords on the log in box =====
+   (before: typing a name in Direct chat made the browser ask to save a password, or fill in a saved name) */
+(function () {
+  function mark(i) {
+    if (!i || i.__odAc || i.tagName !== 'INPUT') return;
+    const t = (i.type || 'text').toLowerCase();
+    if (['checkbox', 'radio', 'range', 'color', 'file', 'button', 'submit', 'hidden'].indexOf(t) >= 0) return;
+    i.__odAc = 1;
+    if (i.id === 'authNameInput') { i.setAttribute('autocomplete', 'username'); i.setAttribute('name', 'username'); return; }
+    if (i.id === 'authPasswordInput') { i.setAttribute('autocomplete', 'current-password'); i.setAttribute('name', 'password'); return; }
+    if (t === 'password') { i.setAttribute('autocomplete', 'new-password'); return; }
+    i.setAttribute('autocomplete', 'off');
+    i.setAttribute('autocorrect', 'off');
+    i.setAttribute('data-lpignore', 'true'); i.setAttribute('data-1p-ignore', 'true'); i.setAttribute('data-form-type', 'other');
+    if (!i.getAttribute('name')) i.setAttribute('name', 'od-' + (i.id || 'f') + '-' + Math.random().toString(36).slice(2, 7));
+  }
+  function all() { document.querySelectorAll('input').forEach(mark); }
+  /* after logging in, empty the password box so the browser does not think a password is still being typed */
+  setInterval(() => {
+    const p = document.getElementById('authPasswordInput'), m = document.getElementById('first-time-modal');
+    if (p && p.value && window.currentUser && window.currentUser.name && (!m || m.classList.contains('hidden'))) p.value = '';
+  }, 1000);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+  new MutationObserver((ms) => { ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType !== 1) return; if (n.tagName === 'INPUT') mark(n); else if (n.querySelectorAll) n.querySelectorAll('input').forEach(mark); })); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+
 </script>
 <script id="od-owners54">
 /* ===== Admin Abuse: who is an owner, and "everyone has to log in again" ===== */
