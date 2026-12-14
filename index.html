@@ -165,7 +165,7 @@ window.odOwnerName = function (n) {
   function makeCache() {
     const mem = new Map(), loaded = new Map(), dirty = new Map();
     let dbp = null, flushT = null;
-    const idb = () => dbp || (dbp = new Promise((res) => { try { const r = indexedDB.open('od-sb-cache2', 1); r.onupgradeneeded = () => r.result.createObjectStore('docs', { keyPath: 'k' }); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } }));
+    const idb = () => dbp || (dbp = (window.__odEpochP || Promise.resolve()).then(() => new Promise((res) => { try { const r = indexedDB.open('od-sb-cache2', 1); r.onupgradeneeded = () => r.result.createObjectStore('docs', { keyPath: 'k' }); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } })));
     const col = (c) => { let m = mem.get(c); if (!m) { m = new Map(); mem.set(c, m); } return m; };
     function load(c) {
       if (loaded.has(c)) return loaded.get(c);
@@ -229,6 +229,16 @@ window.odOwnerName = function (n) {
     };
     /* how far this device's clock is from the server's (for Timestamp.now) */
     core.rpc('od_now', {}).then((ms) => { if (typeof ms === 'number') window.__odSBSkew = ms - Date.now(); }).catch(() => {});
+    /* if the owner put back a saved copy of the data (Supabase SQL: od_restore_backup), every device forgets its own saved copy once */
+    window.__odEpochP = core.rpc('od_rt_get', { p: 'meta/epoch' }).then((rows) => {
+      const row = (rows || []).find((x) => x.path === 'meta/epoch'), ep = row && row.val != null ? String(row.val) : '';
+      let old = null; try { old = localStorage.getItem('od_sb_epoch'); } catch (e) {}
+      if (old === ep) return;
+      try { localStorage.setItem('od_sb_epoch', ep); } catch (e) {}
+      if (old === null) return;   /* first time: what this device has is fine */
+      try { localStorage.removeItem('od_dmsync_sb2'); } catch (e) {}
+      return new Promise((res) => { try { const d = indexedDB.deleteDatabase('od-sb-cache2'); d.onsuccess = d.onerror = d.onblocked = () => res(); } catch (e) { res(); } });
+    }).catch(() => {});
     core.cache = makeCache();
     /* ---------- live messages (Supabase "broadcast": straight from one player to the others, nothing saved,
        and the sender does not get its own message back, so it uses as few of the monthly messages as possible) ---------- */
@@ -319,7 +329,7 @@ window.odOwnerName = function (n) {
           parts[k] = got;
         }
       };
-      await Promise.all(Array.from({ length: Math.min(8, starts.length) }, worker));
+      await Promise.all(Array.from({ length: Math.min(12, starts.length) }, worker));
       const out = []; parts.forEach((p) => p.forEach((r) => out.push(r)));
       return out;
     }
