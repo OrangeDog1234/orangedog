@@ -329,14 +329,40 @@ window.odOwnerName = function (n) {
           parts[k] = got;
         }
       };
-      await Promise.all(Array.from({ length: Math.min(12, starts.length) }, worker));
+      await Promise.all(Array.from({ length: Math.min(4, starts.length) }, worker));
       const out = []; parts.forEach((p) => p.forEach((r) => out.push(r)));
       return out;
     }
+    /* "everything since a moment" (what the game asks for when it opens on a device that already has its saved copy):
+       the database finds those with its time index, instead of reading through every item (that overloaded it) */
+    const tsMs = (v) => (typeof v === 'number' ? v : v && typeof v.__ts === 'number' ? v.__ts : v && typeof v.toMillis === 'function' ? v.toMillis() : 0);
+    async function sinceRows(name, t) {
+      const out = new Map(); let since = t - 5 * 60000;   /* a little earlier, so nothing on the edge is missed */
+      for (let guard = 0; guard < 500; guard++) {
+        const rows = (await core.rpc('od_changes', { p_since: since, p_colls: [name] })) || [];
+        let mx = since;
+        rows.forEach((x) => { const m = Number(x.ms) || 0; if (m > mx) mx = m; if (x.data == null) out.delete(x.id); else out.set(x.id, x.data); });
+        if (rows.length < 2000) return Array.from(out, ([id, d]) => ({ id: id, d: d }));
+        if (mx <= since) return null;   /* too many at the very same moment: use the normal way */
+        since = mx - 1;
+      }
+      return null;
+    }
+    /* "name is one of these" becomes "name is this OR name is that", which the database can look up quickly */
+    const inToOr = (c) => {
+      if (c.k === 'or') return { k: 'or', a: c.a.map(inToOr) };
+      if (c.k === 'where' && c.op === 'in' && c.f !== '__name__' && Array.isArray(c.v) && c.v.length && c.v.length <= 30) return { k: 'or', a: c.v.map((v) => ({ k: 'where', f: c.f, op: '==', v: v })) };
+      return c;
+    };
     async function serverQuery(q) {
       if (!q.cons.length) { const all = await loadWhole(q.name); if (all) return all.map((r) => ({ id: r.id, d: r.data })); }
+      const wh = q.cons.filter((c) => c.k === 'where'), rest = q.cons.filter((c) => c.k !== 'where' && c.k !== 'order');
+      if (wh.length === 1 && !rest.length && wh[0].f === 'createdAt' && (wh[0].op === '>=' || wh[0].op === '>') && tsMs(wh[0].v) > 0) {
+        try { const got = await sinceRows(q.name, tsMs(wh[0].v)); if (got) return runLocal(q, got); } catch (e) {}
+      }
       const lim = q.cons.find((c) => c.k === 'limit');
-      const rows = await core.rpcAll('od_query', serverArgs(q), lim ? lim.n : null);
+      const args = serverArgs(q); args.p_where = args.p_where.map(inToOr);
+      const rows = await core.rpcAll('od_query', args, lim ? lim.n : null);
       return rows.map((r) => ({ id: r.id, d: r.data }));
     }
     async function getDocs(ref) {
