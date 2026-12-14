@@ -296,6 +296,7 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
       ch.c = c; chans.set(topic, ch); return ch;
     }
     core.bcSend = function (topic, payload) { const ch = chan(topic); if (ch.ready) { try { ch.c.send({ type: 'broadcast', event: 'm', payload: payload }); } catch (e) {} } else { ch.queue.push(payload); if (ch.queue.length > 50) ch.queue.shift(); } };
+    core.bcReady = function (topic) { const ch = chans.get(topic); return !!(ch && ch.ready); };
     core.bcListen = function (topic, onMsg, onReconnect) {
       const ch = chan(topic); ch.fns.add(onMsg); if (onReconnect) ch.recs.add(onReconnect); ch.users++;
       return () => { ch.fns.delete(onMsg); if (onReconnect) ch.recs.delete(onReconnect); ch.users--; };
@@ -405,16 +406,32 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
       const rows = await core.rpcAll('od_query', args, lim ? lim.n : null);
       return rows.map((r) => ({ id: r.id, d: r.data }));
     }
+    /* live listeners that are loaded and kept up to date (by the poll + my own writes) */
+    const liveQ = new Map(), liveDoc = new Map(), inflight = new Map();
+    const qKey = (q) => q.name + '|' + JSON.stringify(q.cons);
+    const bump = (m, k, d) => { const n = (m.get(k) || 0) + d; if (n > 0) m.set(k, n); else m.delete(k); };
+    core.liveQ = liveQ;
     async function getDocs(ref) {
-      const q = qOf(ref), rows = await serverQuery(q);
-      rows.forEach((r) => cache.put(q.name, r.id, r.d));
+      const q = qOf(ref), k = qKey(q);
+      /* the same question is already answered live on this device: no trip to the server */
+      if (liveQ.has(k) || liveQ.has(q.name + '|[]')) return mkSnap(q, runLocal(q, cache.rows(q.name)), null, false);
+      /* the same question is already on its way: share the answer */
+      const rows = await askOnce(q, k);
       return mkSnap(q, rows, null, false);
+    }
+    /* the same question asked by several parts of the game at once goes to the server only once */
+    function askOnce(q, k) {
+      if (inflight.has(k)) return inflight.get(k);
+      const pr = serverQuery(q).then((rows) => { rows.forEach((r) => cache.put(q.name, r.id, r.d)); return rows; });
+      inflight.set(k, pr); const done = () => { if (inflight.get(k) === pr) inflight.delete(k); }; pr.then(done, done);
+      return pr;
     }
     async function getDocsFromCache(ref) {
       const q = qOf(ref); await cache.load(q.name);
       return mkSnap(q, runLocal(q, cache.rows(q.name)), null, true);
     }
     async function getDoc(ref) {
+      if (liveDoc.has(ref.col + '/' + ref.id) || liveQ.has(ref.col + '|[]')) { const c = cache.get(ref.col, ref.id); return mkDoc(ref.col, ref.id, c == null ? undefined : c); }
       const d = await core.rpc('od_get', { p_coll: ref.col, p_id: ref.id });
       if (d == null) cache.del(ref.col, ref.id); else cache.put(ref.col, ref.id, d);
       return mkDoc(ref.col, ref.id, d == null ? undefined : d);
@@ -449,12 +466,24 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
       if (polling) return; polling = true; let n = 0;
       try { n = (await pollOnce()) || 0; pollFails = 0; try { if (window.odSyncOk) window.odSyncOk(); } catch (x) {} }
       catch (e) { if (++pollFails >= 3) { try { if (window.odSyncProblem) window.odSyncProblem(e); } catch (x) {} } }
-      polling = false;
+      polling = false; lastPoll = Date.now();
       if (!watched().length) return;
-      const idle = Date.now() - lastAny > 30000;
-      schedule(n >= 2000 ? 50 : document.hidden ? 15000 : idle ? 5000 : 2500);
+      const idle = Date.now() - lastAny > 30000, hinted = core.bcReady && core.bcReady('chg');
+      /* other players' changes are announced on the live channel, so the regular check can be rare */
+      let wait = n >= 2000 ? 50 : document.hidden ? 60000 : hinted ? (idle ? 20000 : 10000) : (idle ? 8000 : 4000);
+      if (pollFails) wait = Math.max(wait, Math.min(60000, 5000 * Math.pow(2, pollFails - 1)));   /* the server is struggling: give it room */
+      schedule(wait);
     }
     core.onWake(() => schedule(10));
+    let lastPoll = 0, hintT = null;
+    /* "something changed": check soon (but at most once every 3 seconds, spread out so not everyone asks at once) */
+    core.bcListen('chg', () => {
+      if (hintT || !watched().length || document.hidden) return;
+      const gap = Math.max(0, 3000 - (Date.now() - lastPoll)) + 150 + Math.random() * 900;
+      hintT = setTimeout(() => { hintT = null; if (!polling) schedule(0); }, gap);
+    });
+    let hintOut = null;
+    core.hintChange = () => { if (hintOut) return; hintOut = setTimeout(() => { hintOut = null; core.bcSend('chg', { t: 1 }); }, 250); };
     function watchCol(c, L) {
       let set = listeners.get(c); if (!set) { set = new Set(); listeners.set(c, set); }
       set.add(L);
@@ -471,10 +500,11 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
         const emit = () => { if (!stopped) next(mkDoc(ref.col, ref.id, cur === null ? undefined : cur)); };
         const L = { change(id, d) { if (id !== ref.id) return; const nd = d === undefined ? null : d; if (cur !== undefined && eq(cur, nd)) return; cur = nd; emit(); }, resync() { core.rpc('od_get', { p_coll: ref.col, p_id: ref.id }).then((d) => L.change(ref.id, d == null ? null : d)).catch(() => {}); } };
         stop = watchCol(ref.col, L);
-        core.rpc('od_get', { p_coll: ref.col, p_id: ref.id }).then((d) => { if (cur === undefined) { cur = d == null ? null : d; if (d != null) cache.put(ref.col, ref.id, d); emit(); } }).catch((e) => { if (error && !stopped) error(e); });
-        return () => { stopped = true; stop(); };
+        const dk = ref.col + '/' + ref.id; let reg = false;
+        core.rpc('od_get', { p_coll: ref.col, p_id: ref.id }).then((d) => { if (cur === undefined) { cur = d == null ? null : d; if (d != null) cache.put(ref.col, ref.id, d); if (!stopped && !reg) { reg = true; bump(liveDoc, dk, 1); } emit(); } }).catch((e) => { if (error && !stopped) error(e); });
+        return () => { stopped = true; if (reg) { reg = false; bump(liveDoc, dk, -1); } stop(); };
       }
-      const q = qOf(ref), lim = q.cons.find((x) => x.k === 'limit');
+      const q = qOf(ref), lim = q.cons.find((x) => x.k === 'limit'), lk = qKey(q); let lreg = false;
       const pool = new Map();   /* every document I know of that matches */
       let shown = [], ready = false, pend = null;
       const view = () => runLocal(q, Array.from(pool, ([id, d]) => ({ id: id, d: d })));
@@ -497,38 +527,57 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
         resync() { serverQuery(q).then((rows) => { if (stopped) return; pool.clear(); rows.forEach((r) => { pool.set(r.id, r.d); cache.put(q.name, r.id, r.d); }); publish(false); }).catch(() => {}); }
       };
       stop = watchCol(q.name, L);
-      serverQuery(q).then((rows) => {
+      (liveQ.has(lk) || liveQ.has(q.name + '|[]') ? Promise.resolve(runLocal(q, cache.rows(q.name))) : askOnce(q, lk)).then((rows) => {
         if (stopped) return;
         rows.forEach((r) => { pool.set(r.id, r.d); cache.put(q.name, r.id, r.d); });
-        ready = true; const p = pend; pend = null;
+        ready = true; const p = pend; pend = null; if (!stopped && !lreg) { lreg = true; bump(liveQ, lk, 1); }
         if (p) p.forEach(([id, d]) => { const ok = d !== null && d !== undefined && q.cons.every((c) => (c.k === 'where' || c.k === 'or' ? test(id, d, c) : true)); if (ok) pool.set(id, d); else pool.delete(id); });
         publish(true);
       }).catch((e) => { if (error && !stopped) error(e); else console.log('Supabase read failed', e); });
-      return () => { stopped = true; clearTimeout(L.t); stop(); };
+      return () => { stopped = true; if (lreg) { lreg = false; bump(liveQ, lk, -1); } clearTimeout(L.t); stop(); };
     }
 
     /* ---------- writes ---------- */
+    /* the value this device shows until the server answers ("server time" becomes this device's time) */
+    const localV = (v) => { if (Array.isArray(v)) return v.map(localV); if (isObj(v)) { if (v.__st === 1 && Object.keys(v).length === 1) return { __ts: Date.now() + (window.__odSBSkew || 0) }; const o = {}; for (const k in v) o[k] = localV(v[k]); return o; } return v; };
+    const deepMerge = (a, b) => { if (!isObj(a) || !isObj(b)) return b; const o = Object.assign({}, a); for (const k in b) o[k] = isObj(b[k]) && isObj(a[k]) && !(Object.keys(b[k]).length === 1 && '__ts' in b[k]) ? deepMerge(a[k], b[k]) : b[k]; return o; };
+    function guess(op, c, id, d) {   /* what the document will look like, or undefined if unsure */
+      const prev = cache.get(c, id);
+      if (op === 'del') return null;
+      if (op === 'set') return localV(d);
+      if (op === 'merge') return deepMerge(prev || {}, localV(d));
+      if (op === 'update') { if (prev == null || Object.keys(d || {}).some((k) => k.indexOf('.') >= 0)) return undefined; return Object.assign({}, prev, localV(d)); }
+    }
+    async function write(ops, send) {
+      const undo = [];
+      ops.forEach((o) => { const g = guess(o.op, o.c, o.id, o.d); if (g === undefined) return; undo.push([o.c, o.id, cache.get(o.c, o.id)]); try { deliver(o.c, o.id, g); } catch (e) {} });
+      try { const r = await send(); try { core.hintChange(); } catch (e) {} return r; }
+      catch (e) { undo.reverse().forEach(([c, id, d]) => { try { deliver(c, id, d == null ? null : d); } catch (x) {} }); throw e; }
+    }
     async function addDoc(ref, data) {
-      const id = autoId(), out = await core.rpc('od_put', { p_coll: ref.path, p_id: id, p_data: enc(data), p_merge: false });
+      const id = autoId(), d = enc(data);
+      const out = await write([{ op: 'set', c: ref.path, id: id, d: d }], () => core.rpc('od_put', { p_coll: ref.path, p_id: id, p_data: d, p_merge: false }));
       deliver(ref.path, id, out); return docRef(ref.path, id);
     }
     async function setDoc(ref, data, opt) {
-      const out = await core.rpc('od_put', { p_coll: ref.col, p_id: ref.id, p_data: enc(data), p_merge: !!(opt && (opt.merge || opt.mergeFields)) });
+      const m = !!(opt && (opt.merge || opt.mergeFields)), d = enc(data);
+      const out = await write([{ op: m ? 'merge' : 'set', c: ref.col, id: ref.id, d: d }], () => core.rpc('od_put', { p_coll: ref.col, p_id: ref.id, p_data: d, p_merge: m }));
       deliver(ref.col, ref.id, out);
     }
     async function updateDoc(ref, a, ...more) {
       let patch = a; if (typeof a === 'string') { patch = {}; const all = [a].concat(more); for (let i = 0; i < all.length; i += 2) patch[all[i]] = all[i + 1]; }
-      const out = await core.rpc('od_update', { p_coll: ref.col, p_id: ref.id, p_patch: enc(patch) });
+      const d = enc(patch);
+      const out = await write([{ op: 'update', c: ref.col, id: ref.id, d: d }], () => core.rpc('od_update', { p_coll: ref.col, p_id: ref.id, p_patch: d }));
       deliver(ref.col, ref.id, out);
     }
-    async function deleteDoc(ref) { await core.rpc('od_del', { p_coll: ref.col, p_id: ref.id }); deliver(ref.col, ref.id, null); }
+    async function deleteDoc(ref) { await write([{ op: 'del', c: ref.col, id: ref.id }], () => core.rpc('od_del', { p_coll: ref.col, p_id: ref.id })); deliver(ref.col, ref.id, null); }
     function writeBatch() {
       const ops = [];
       const b = {
         set(r, d, opt) { ops.push({ op: opt && (opt.merge || opt.mergeFields) ? 'merge' : 'set', c: r.col, id: r.id, d: enc(d) }); return b; },
         update(r, d) { ops.push({ op: 'update', c: r.col, id: r.id, d: enc(d) }); return b; },
         delete(r) { ops.push({ op: 'del', c: r.col, id: r.id }); return b; },
-        async commit() { if (!ops.length) return; const out = await core.rpc('od_batch', { p_ops: ops }); (out || []).forEach((x) => deliver(x.c, x.id, x.d)); }
+        async commit() { if (!ops.length) return; const out = await write(ops, () => core.rpc('od_batch', { p_ops: ops })); (out || []).forEach((x) => deliver(x.c, x.id, x.d)); }
       };
       return b;
     }
@@ -8851,8 +8900,11 @@ const getDoc = function (ref) {
             ts: (ms) => Timestamp.fromMillis(ms)
         };
         window.firebaseGetDocs = getDocs;
-        window.firebaseDoc = doc; window.firebaseGetDoc = getDoc; window.firebaseSetDoc = setDoc;
-        window.firebaseUpdateDoc = updateDoc;
+        window.firebaseDoc = doc; window.firebaseGetDoc = getDoc;
+        /* every save shows the "not saved yet" / "could not be saved" warning if the server doesn't take it */
+        const odTracked = (fn, what) => function (ref) { const pr = fn.apply(this, arguments); let label = what; try { label = (window.odDescribeWrite && window.odDescribeWrite(ref && ref.col, {})) || what; } catch (e) {} return window.odTrackWrite ? window.odTrackWrite(pr, label) : pr; };
+        window.firebaseSetDoc = odTracked(setDoc, 'a saved change');
+        window.firebaseUpdateDoc = odTracked(updateDoc, 'a saved change');
         window.firebaseDoc = doc;
         window.firebaseOnSnapshot = onSnapshot;
         /* ---- directMessages sync: old events come from this device's saved copy, only new ones are downloaded ----
@@ -24388,7 +24440,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     let t = '';
     if (problem) t = problem;
     else if (failed) t = failed;
-    else if (waiting > 0) { const ls = Array.from(pend.values()).filter(Boolean), uniq = Array.from(new Set(ls)); t = (navigator.onLine === false ? 'You are offline. ' : '') + waiting + (waiting === 1 ? ' change is' : ' changes are') + ' saved on this device but not on the server yet' + (uniq.length ? ' (' + uniq.slice(0, 3).join('; ') + (uniq.length > 3 ? '; +' + (uniq.length - 3) + ' more' : '') + ')' : '') + '. ' + (navigator.onLine === false ? 'They upload when you are back online.' : 'The server is not answering (most likely Firebase\'s free daily limit). They upload by themselves later.'); }
+    else if (waiting > 0) { const ls = Array.from(pend.values()).filter(Boolean), uniq = Array.from(new Set(ls)); t = (navigator.onLine === false ? 'You are offline. ' : '') + waiting + (waiting === 1 ? ' change is' : ' changes are') + ' saved on this device but not on the server yet' + (uniq.length ? ' (' + uniq.slice(0, 3).join('; ') + (uniq.length > 3 ? '; +' + (uniq.length - 3) + ' more' : '') + ')' : '') + '. ' + (navigator.onLine === false ? 'They upload when you are back online.' : 'The server is slow right now. They upload by themselves.'); }
     pill.textContent = t;
     pill.classList.toggle('hidden', !t || document.documentElement.classList.contains('od-locked'));
   }
@@ -24404,7 +24456,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   };
   window.odTrackWrite = function (pr, label) {
     let done = false, counted = false; const me = ++pid;
-    const t = setTimeout(() => { if (!done) { counted = true; waiting++; pend.set(me, label || ''); paint(); } }, 20000);
+    const t = setTimeout(() => { if (!done) { counted = true; waiting++; pend.set(me, label || ''); paint(); } }, 60000);
     pr.then(() => { if (problemAt || problem) window.odSyncOk(); done = true; clearTimeout(t); if (counted) { waiting--; pend.delete(me); paint(); } }, (e) => { done = true; clearTimeout(t); if (counted) { waiting--; pend.delete(me); } console.log('Save failed:', label, e); failed = why(e).replace(/ Trying again\.\.\.$/, '').replace('Your stuff is safe.', 'A change could not be saved.') + (label ? ' (' + label + ')' : ''); paint(); setTimeout(() => { failed = ''; paint(); }, 15000); });
     return pr;
   };
