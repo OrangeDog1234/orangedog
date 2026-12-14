@@ -164,17 +164,25 @@ window.odOwnerName = function (n) {
   /* ---------- copy of the saved data on this device (so old data is not downloaded again every visit) ---------- */
   function makeCache() {
     const mem = new Map(), loaded = new Map(), dirty = new Map();
-    let dbp = null, flushT = null;
-    const idb = () => dbp || (dbp = (window.__odEpochP || Promise.resolve()).then(() => new Promise((res) => { try { const r = indexedDB.open('od-sb-cache2', 1); r.onupgradeneeded = () => r.result.createObjectStore('docs', { keyPath: 'k' }); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } })));
+    let dbp = null, flushT = null, saving = Promise.resolve();
+    const idb = () => dbp || (dbp = Promise.race([window.__odEpochP || Promise.resolve(), new Promise((r) => setTimeout(r, 1500))]).then(() => new Promise((res) => { try { const r = indexedDB.open('od-sb-cache2', 1); r.onupgradeneeded = () => r.result.createObjectStore('docs', { keyPath: 'k' }); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } })));
     const col = (c) => { let m = mem.get(c); if (!m) { m = new Map(); mem.set(c, m); } return m; };
     function load(c) {
       if (loaded.has(c)) return loaded.get(c);
       const p = idb().then((db) => new Promise((res) => {
         if (!db) return res();
         try {
-          const m = col(c), tx = db.transaction('docs', 'readonly'), st = tx.objectStore('docs'), rq = st.openCursor(IDBKeyRange.bound(c + '\u0001', c + '\u0001￿'));
-          rq.onsuccess = () => { const cur = rq.result; if (!cur) return res(); const v = cur.value; if (!m.has(v.id) && !(dirty.get(c) && dirty.get(c).has(v.id))) m.set(v.id, v.d); cur.continue(); };
-          rq.onerror = () => res();
+          const m = col(c), tx = db.transaction('docs', 'readonly'), st = tx.objectStore('docs'), range = IDBKeyRange.bound(c + '\u0001', c + '\u0001\uffff');
+          const dc = dirty.get(c);
+          if (st.getAll) {
+            const rq = st.getAll(range);
+            rq.onsuccess = () => { (rq.result || []).forEach((v) => { if (!m.has(v.id) && !(dc && dc.has(v.id))) m.set(v.id, v.d); }); res(); };
+            rq.onerror = () => res();
+          } else {
+            const rq = st.openCursor(range);
+            rq.onsuccess = () => { const cur = rq.result; if (!cur) return res(); const v = cur.value; if (!m.has(v.id) && !(dc && dc.has(v.id))) m.set(v.id, v.d); cur.continue(); };
+            rq.onerror = () => res();
+          }
         } catch (e) { res(); }
       }));
       loaded.set(c, p); return p;
@@ -183,7 +191,19 @@ window.odOwnerName = function (n) {
       flushT = null;
       const work = []; dirty.forEach((ids, c) => ids.forEach((id) => work.push([c, id, col(c).get(id)]))); dirty.clear();
       if (!work.length) return;
-      idb().then((db) => { if (!db) return; try { const tx = db.transaction('docs', 'readwrite'), st = tx.objectStore('docs'); work.forEach(([c, id, d]) => { const k = c + '\u0001' + id; if (d === undefined) st.delete(k); else st.put({ k: k, c: c, id: id, d: d }); }); } catch (e) {} });
+      saving = saving.then(() => idb()).then(async (db) => {
+        if (!db) return;
+        for (let i = 0; i < work.length; i += 3000) {
+          const part = work.slice(i, i + 3000);
+          await new Promise((res) => {
+            try {
+              const tx = db.transaction('docs', 'readwrite'), st = tx.objectStore('docs');
+              part.forEach(([c, id, d]) => { const k = c + '\u0001' + id; if (d === undefined) st.delete(k); else st.put({ k: k, c: c, id: id, d: d }); });
+              tx.oncomplete = tx.onerror = tx.onabort = () => res();
+            } catch (e) { res(); }
+          });
+        }
+      }).catch(() => {});
     }
     const mark = (c, id) => { let s = dirty.get(c); if (!s) { s = new Set(); dirty.set(c, s); } s.add(id); if (!flushT) flushT = setTimeout(flush, 800); };
     return {
@@ -239,6 +259,8 @@ window.odOwnerName = function (n) {
       try { localStorage.removeItem('od_dmsync_sb2'); } catch (e) {}
       return new Promise((res) => { try { const d = indexedDB.deleteDatabase('od-sb-cache2'); d.onsuccess = d.onerror = d.onblocked = () => res(); } catch (e) { res(); } });
     }).catch(() => {});
+    /* ask the browser to keep this device's saved copy (so it is not thrown away when space is low) */
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
     core.cache = makeCache();
     /* ---------- live messages (Supabase "broadcast": straight from one player to the others, nothing saved,
        and the sender does not get its own message back, so it uses as few of the monthly messages as possible) ---------- */
