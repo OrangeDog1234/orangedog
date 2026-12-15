@@ -9363,45 +9363,24 @@ const getDoc = function (ref) {
 
         window.verifyUserExists = async function(nameToFind) {
             try {
-                const target = nameToFind.trim().toLowerCase();
-                const accountsSnap = await getDocs(collection(db, "userAccounts"));
+                const raw = String(nameToFind || '').trim(), target = raw.toLowerCase();
+                if (!target) return false;
+                /* players this device already knows: no server needed */
+                try { if (typeof window.odKnownPlayers === 'function' && window.odKnownPlayers().some((n) => String(n).trim().toLowerCase() === target)) return true; } catch (e) {}
+                /* ask the server directly for that name (quick lookups) instead of downloading every message */
+                const cap = raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
+                const names = Array.from(new Set([raw, target, cap, raw.toUpperCase()]));
+                const look = (c, f) => getDocs(query(collection(db, c), where(f, 'in', names), limit(1))).then((s) => !s.empty, () => false);
+                const quick = await Promise.all([look('userAccounts', 'name'), look('usernames', 'name'), look('chatMessages', 'sender'), look('directMessages', 'sender'), look('directMessages', 'recipient')]);
+                if (quick.some(Boolean)) return true;
+                /* other spellings (like "pEtTyBoY"): check the account lists, which are small */
                 let found = false;
-                accountsSnap.forEach((docSnap) => {
-                    const dataName = docSnap.data().name;
-                    if (dataName && dataName.trim().toLowerCase() === target) {
-                        found = true;
-                    }
-                });
-                if (found) return true;
-
-                const userSnapshot = await getDocs(collection(db, "usernames"));
-                userSnapshot.forEach((docSnap) => {
-                    const dataName = docSnap.data().name;
-                    if (dataName && dataName.trim().toLowerCase() === target) {
-                        found = true;
-                    }
-                });
-                if (found) return true;
-
-                const chatSnapshot = await getDocs(collection(db, "chatMessages"));
-                chatSnapshot.forEach((docSnap) => {
-                    const sender = docSnap.data().sender;
-                    if (sender && sender.trim().toLowerCase() === target) {
-                        found = true;
-                    }
-                });
-                if (found) return true;
-
-                const dmSnapshot = await getDocs(collection(db, "directMessages"));
-                dmSnapshot.forEach((docSnap) => {
-                    const data = docSnap.data();
-                    if ((data.sender && data.sender.trim().toLowerCase() === target) || 
-                        (data.recipient && data.recipient.trim().toLowerCase() === target)) {
-                        found = true;
-                    }
-                });
-
-                return found;
+                for (const c of ['userAccounts', 'usernames']) {
+                    const snap = await getDocs(collection(db, c));
+                    snap.forEach((docSnap) => { const n = docSnap.data().name; if (n && String(n).trim().toLowerCase() === target) found = true; });
+                    if (found) return true;
+                }
+                return false;
             } catch (err) {
                 console.log("Error verifying user:", err);
                 return false;
@@ -17419,6 +17398,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     try { const c = JSON.parse(localStorage.getItem('od_lbcache') || 'null'); if (c && c.rows) c.rows.forEach((r) => put(r.name)); } catch (e) {}
     return Object.values(set);
   }
+  window.odKnownPlayers = knownPlayers;
   let playersP = null;
   function loadPlayers() {
     if (playerCache && Date.now() - playerAt < 120000) return Promise.resolve(playerCache);
@@ -31277,7 +31257,7 @@ html:not(.dark) .od-cs-item:hover,html:not(.dark) .od-cs-item.on{background:#f1f
 </style>
 <script id="od-build">
 /* which version of the game this device is running (shown at the bottom of Settings) */
-window.OD_BUILD = '2026-12-15 fast-save 2';
+window.OD_BUILD = '2026-12-15 fast-save 3';
 (function () {
   function add() {
     const panel = document.querySelector('#settings-modal > div'); if (!panel || document.getElementById('odBuild')) return;
