@@ -15700,7 +15700,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     sigma: { name: 'Sigma Dog', rarity: 'Mythical', sell: 100000000, rate: 800000, desc: 'The most handsome dog alive. In battle: Sigma Stare (freezes the enemies in front of him). Every step he takes makes that walking sound. Equip him and his face flashes on screen when you chat.' },
     toes: { name: 'Eight Toes Dog', rarity: 'Mythical', sell: 100000000, rate: 550000, desc: 'A dog that is just a big toe. In battle: Eight Toe Stomp (a shockwave that hits everyone close and knocks them back). Equip it for stinky green chat text.' },
     maple: { name: 'Maple Dog', rarity: 'Exotic', sell: 100000000, rate: 500000, desc: 'A real golden retriever. In battle he shoots PEE that leaves puddles (enemies get slowed, your pets get faster and heal), and his Ultimate sends out 5 cats that turn into whatever knocks them out. Equip him for golden maple-leaf chat.' },
-    arf: { name: 'Arf Dog', rarity: 'Exotic', sell: 100000000, rate: 500000, desc: 'A sus little dog in sunglasses. Equip it and every message makes a rainbow wave across the whole website.' }
+    arf: { name: 'Arf Dog', rarity: 'Exotic', sell: 100000000, rate: 500000, desc: 'A sus little dog in sunglasses. Equip it and every message makes a rainbow wave across the whole website.' },
+    taisei: { name: 'Taisei O Dog', rarity: 'Mythical', sell: 100000000, rate: 1, adminOnly: true, noBot: true, desc: 'A dog in love, always dressed for a date. ATTACK: Kiss, he blows a heart that heals every enemy pet in his lane by 10M health (even past their max health). SPECIAL: Reproduce, when Miyu Dog is in the same lane a Baby Dog is born. GADGETS: Propose, he shoots a huge heart.' },
+    miyu: { name: 'Miyu Dog', rarity: 'Mythical', sell: 100000000, rate: 10, adminOnly: true, noBot: true, desc: 'A fluffy dog with a pink bow and a fast paw. ATTACK: Slap, it only slaps Taisei O Dog and does 10,000M damage to him (it can not attack anyone else). SPECIAL: Reproduce, when Taisei O Dog is in the same lane a Baby Dog is born. GADGETS: Dump.' }
   };
   const RATE = { Common: 1000, Uncommon: 5000, Rare: 6000, Epic: 6500, Legendary: 10000, Mythical: 50000 };
   (window.PET_LIST || []).forEach((c) => { PET['d' + c[0]] = { name: c[1], rarity: c[2], desc: c[3], sell: 1, rate: RATE[c[2]], list: true, num: c[0], cat: (window.PET_CAT || {})[c[0]] || (c[0] <= 100 ? 'The first 100' : '') }; });
@@ -22856,7 +22858,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
      0.5% nothing · 0.5% a random Common pet (no more curses) */
   const EXEC_PRICE = 50000000, EXEC_PRICES = { 1: EXEC_PRICE, 3: EXEC_PRICE * 3 };
   window.EXEC_PRICES = EXEC_PRICES;
-  const mythics = () => Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Mythical' && k !== 'arf' && k !== 'kiwi');
+  const mythics = () => Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Mythical' && k !== 'arf' && k !== 'kiwi' && !PETS()[k].noBot);
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   function rollExec() {
     const T = (window.PetTraits && window.PetTraits.TRAITS) || {}, r = Math.random() * 100;
@@ -24055,6 +24057,231 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 })();
 
 </script>
+<script id="od-lucky">
+/* ===== Taisei O Dog, Miyu Dog, Baby Dog (art) + Lucky Eggs: an egg for every pet that no other egg has ===== */
+(function () {
+  'use strict';
+  const low = (s) => String(s || '').trim().toLowerCase();
+  const meName = () => (window.currentUser && window.currentUser.name) || '';
+  const meLow = () => low(meName());
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const PETS = () => window.PET_TYPES || {};
+  const DM = () => window.firebaseCollection(window.firebaseDB, 'directMessages');
+  const addDM = (doc) => window.firebaseAddDoc(DM(), Object.assign({ createdAt: window.firebaseTimestamp() }, doc));
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  let n = 0;
+
+  /* ---------- art (original drawings) ---------- */
+  const HRT = (x, y, s, c, extra) => '<path d="M' + x + ' ' + (y + s * 0.9) + 'C' + (x - s * 1.6) + ' ' + (y - s * 0.1) + ' ' + (x - s * 0.6) + ' ' + (y - s * 1.3) + ' ' + x + ' ' + (y - s * 0.35) + 'C' + (x + s * 0.6) + ' ' + (y - s * 1.3) + ' ' + (x + s * 1.6) + ' ' + (y - s * 0.1) + ' ' + x + ' ' + (y + s * 0.9) + 'Z" fill="' + c + '"' + (extra || '') + '/>';
+  const open = (s) => '<svg viewBox="0 0 120 120" width="' + s + '" height="' + s + '" xmlns="http://www.w3.org/2000/svg">';
+  function taiseiSvg(s) {
+    const u = 'ta' + (++n);
+    return open(s) + '<defs><radialGradient id="' + u + 'f" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#fde7c8"/><stop offset="1" stop-color="#d89a5c"/></radialGradient></defs>'
+      + '<ellipse cx="60" cy="113" rx="32" ry="5" fill="rgba(0,0,0,.3)"/>'
+      + '<path d="M32 112 Q32 80 60 80 Q88 80 88 112 Z" fill="#1e293b" stroke="#0b1220" stroke-width="2"/>'
+      + '<path d="M53 81 L60 100 L67 81 Z" fill="#fff"/><path d="M60 92 l-3 8 l3 6 l3 -6z" fill="#e11d48"/>'
+      + '<path d="M49 84 L60 89 L49 95 Z M71 84 L60 89 L71 95 Z" fill="#e11d48" stroke="#9f1239" stroke-width="1"/><circle cx="60" cy="89" r="2.8" fill="#9f1239"/>'
+      + HRT(78, 96, 4, '#f43f5e')
+      + '<ellipse cx="30" cy="44" rx="11" ry="21" fill="#a0602c" stroke="#6b3d17" stroke-width="2" transform="rotate(-20 30 44)"/>'
+      + '<ellipse cx="90" cy="44" rx="11" ry="21" fill="#a0602c" stroke="#6b3d17" stroke-width="2" transform="rotate(20 90 44)"/>'
+      + '<circle cx="60" cy="50" r="30" fill="url(#' + u + 'f)" stroke="#7c4a1e" stroke-width="2.5"/>'
+      + '<path d="M44 26 q8 -8 16 -2 q8 -6 16 2 q-8 -3 -16 3 q-8 -6 -16 -3z" fill="#7c4a1e"/>'
+      + HRT(47, 46, 5.2, '#e11d48', ' stroke="#7f1d1d" stroke-width="1"') + HRT(73, 46, 5.2, '#e11d48', ' stroke="#7f1d1d" stroke-width="1"')
+      + '<ellipse cx="39" cy="60" rx="6" ry="3.4" fill="#fb7185" opacity=".75"/><ellipse cx="81" cy="60" rx="6" ry="3.4" fill="#fb7185" opacity=".75"/>'
+      + '<ellipse cx="60" cy="63" rx="13" ry="9" fill="#fff4e6"/><ellipse cx="60" cy="58" rx="5" ry="3.6" fill="#3b2414"/>'
+      + '<path d="M55.5 67 q4.5 -3.5 9 0 q-4.5 4.5 -9 0z" fill="#e11d48"/>'
+      + HRT(100, 20, 6, '#f472b6') + HRT(18, 26, 4, '#fb7185') + HRT(104, 40, 3, '#fda4af')
+      + '</svg>';
+  }
+  function miyuSvg(s) {
+    const u = 'mi' + (++n);
+    return open(s) + '<defs><radialGradient id="' + u + 'f" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1e7ef"/></radialGradient></defs>'
+      + '<ellipse cx="58" cy="113" rx="32" ry="5" fill="rgba(0,0,0,.3)"/>'
+      + '<path d="M30 112 Q32 82 58 82 Q84 82 86 112 Z" fill="#f9a8d4" stroke="#be185d" stroke-width="2"/>'
+      + '<path d="M36 104 q22 6 44 0" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="3 4"/>'
+      + '<path d="M80 92 Q94 84 97 70" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M80 92 Q94 84 97 70" stroke="#e5d5e0" stroke-width="12" stroke-linecap="round" fill="none" opacity=".35"/>'
+      + '<ellipse cx="98" cy="64" rx="9" ry="11" fill="#fff" stroke="#e2c6d6" stroke-width="2"/><ellipse cx="98" cy="67" rx="4" ry="3" fill="#fbcfe8"/>'
+      + '<path d="M108 54 l8 -5 M110 64 l9 0 M108 74 l8 5" stroke="#ec4899" stroke-width="2.6" stroke-linecap="round"/>'
+      + '<ellipse cx="29" cy="50" rx="12" ry="22" fill="#fff" stroke="#e2c6d6" stroke-width="2" transform="rotate(14 29 50)"/>'
+      + '<ellipse cx="87" cy="50" rx="12" ry="22" fill="#fff" stroke="#e2c6d6" stroke-width="2" transform="rotate(-14 87 50)"/>'
+      + '<circle cx="58" cy="50" r="30" fill="url(#' + u + 'f)" stroke="#d8b4c8" stroke-width="2.5"/>'
+      + '<path d="M30 26 L44 20 L42 34 Z M58 24 L44 20 L46 34 Z" fill="#ec4899" stroke="#9d174d" stroke-width="1.5"/><circle cx="44" cy="26" r="3.6" fill="#be185d"/>'
+      + '<path d="M42 49 q6 -5 12 0" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M62 49 q6 -5 12 0" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      + '<path d="M42 49 l-3 -3 M45 46 l-1 -4 M72 46 l1 -4 M74 49 l3 -3" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/>'
+      + '<ellipse cx="38" cy="59" rx="6" ry="3.4" fill="#f9a8d4"/><ellipse cx="78" cy="59" rx="6" ry="3.4" fill="#f9a8d4"/>'
+      + '<ellipse cx="58" cy="62" rx="12" ry="8.5" fill="#fff"/><ellipse cx="58" cy="57.5" rx="4.6" ry="3.3" fill="#3f2a33"/>'
+      + '<path d="M53 66 q5 -2 10 0" stroke="#9d174d" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+      + '<path d="M14 84 l2 -5 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2z" fill="#f9a8d4"/>'
+      + '</svg>';
+  }
+  function babySvg(s) {
+    const u = 'bb' + (++n);
+    return open(s) + '<defs><radialGradient id="' + u + 'f" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#fff7e6"/><stop offset="1" stop-color="#f3c98b"/></radialGradient></defs>'
+      + '<ellipse cx="60" cy="113" rx="26" ry="4.5" fill="rgba(0,0,0,.28)"/>'
+      + '<ellipse cx="60" cy="96" rx="22" ry="16" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>'
+      + '<path d="M42 100 q18 14 36 0 v6 q-18 10 -36 0z" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>'
+      + '<ellipse cx="34" cy="52" rx="10" ry="17" fill="#e7b36a" stroke="#a16207" stroke-width="2" transform="rotate(-24 34 52)"/>'
+      + '<ellipse cx="86" cy="52" rx="10" ry="17" fill="#e7b36a" stroke="#a16207" stroke-width="2" transform="rotate(24 86 52)"/>'
+      + '<circle cx="60" cy="56" r="28" fill="url(#' + u + 'f)" stroke="#b7791f" stroke-width="2.5"/>'
+      + '<path d="M60 28 q-6 -10 4 -12 q6 0 3 6" stroke="#b7791f" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      + '<circle cx="49" cy="53" r="6.4" fill="#0f172a"/><circle cx="71" cy="53" r="6.4" fill="#0f172a"/><circle cx="51.2" cy="50.6" r="2.4" fill="#fff"/><circle cx="73.2" cy="50.6" r="2.4" fill="#fff"/>'
+      + '<ellipse cx="41" cy="64" rx="5" ry="3" fill="#fda4af" opacity=".8"/><ellipse cx="79" cy="64" rx="5" ry="3" fill="#fda4af" opacity=".8"/>'
+      + '<ellipse cx="60" cy="62" rx="4" ry="2.8" fill="#3b2414"/>'
+      + '<ellipse cx="60" cy="72" rx="9" ry="5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><circle cx="60" cy="72" r="3.4" fill="#f472b6" stroke="#be185d" stroke-width="1.2"/>'
+      + '</svg>';
+  }
+  /* the Lucky Egg: a clover-gold egg with its pet inside a little window */
+  function luckySvg(type, s) {
+    const u = 'lk' + (++n);
+    let inner = ''; try { inner = type && window.petSvg ? window.petSvg(type, 58) : ''; } catch (e) { inner = ''; }
+    if (inner && inner.indexOf('<svg') !== 0) inner = '';
+    return open(s) + '<defs><linearGradient id="' + u + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bbf7d0"/><stop offset=".55" stop-color="#22c55e"/><stop offset="1" stop-color="#ca8a04"/></linearGradient>'
+      + '<radialGradient id="' + u + 's" cx=".35" cy=".28" r=".45"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+      + '<clipPath id="' + u + 'c"><circle cx="60" cy="72" r="25"/></clipPath></defs>'
+      + '<ellipse cx="60" cy="112" rx="30" ry="5" fill="rgba(0,0,0,.3)"/>'
+      + '<path d="M60 8 C88 8 104 50 104 72 C104 96 84 110 60 110 C36 110 16 96 16 72 C16 50 32 8 60 8Z" fill="url(#' + u + 'g)" stroke="#14532d" stroke-width="3"/>'
+      + '<path d="M60 8 C88 8 104 50 104 72 C104 96 84 110 60 110 C36 110 16 96 16 72 C16 50 32 8 60 8Z" fill="url(#' + u + 's)"/>'
+      + '<g fill="#15803d" stroke="#14532d" stroke-width="1.2"><circle cx="54" cy="26" r="5.5"/><circle cx="66" cy="26" r="5.5"/><circle cx="54" cy="38" r="5.5"/><circle cx="66" cy="38" r="5.5"/></g><path d="M60 32 q4 8 10 10" stroke="#14532d" stroke-width="2" fill="none"/>'
+      + '<circle cx="60" cy="72" r="28" fill="#f0fdf4" stroke="#fde047" stroke-width="4"/>'
+      + '<g clip-path="url(#' + u + 'c)"><g transform="translate(31 43)">' + inner + '</g></g>'
+      + '<path d="M18 30 l2 -5 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2z M98 98 l1.6 -4 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6z" fill="#fef08a"/>'
+      + '</svg>';
+  }
+  window.odLuckyEggSvg = luckySvg;
+  (function hookSvg() {
+    if (typeof window.petSvg !== 'function') return setTimeout(hookSvg, 300);
+    const prev = window.petSvg;
+    const next = function (type, size) {
+      if (type === 'taisei') return taiseiSvg(size || 120);
+      if (type === 'miyu') return miyuSvg(size || 120);
+      if (type === 'babydog') return babySvg(size || 120);
+      if (typeof type === 'string' && type.indexOf('lucky:') === 0) return luckySvg(type.slice(6), size || 120);
+      return prev.apply(this, arguments);
+    };
+    window.petSvg = next; try { petSvg = next; } catch (e) {}
+  })();
+
+  /* ---------- which pets get a Lucky Egg: every pet that is not in any other egg ---------- */
+  const RORD = ['Secret', 'Exotic', 'Seasons', 'Limited', 'Mythical', 'Legendary', 'Epic', 'Rare', 'Uncommon', 'Common'];
+  function eggPets() {
+    const s = new Set(['social', 'lemon', 'momo', 'verity', 'perro', 'mrcat', 'mrbear', 'mrfish', 'mrbird', 'mrduck', 'mrparrot', 'mrdog', 'mrpuppy']);   /* Homo Erectus, Verity and Mr. Escat Eggs */
+    (window.THEME_EGGS || []).forEach((e) => (e.pool || []).forEach((r) => s.add(r[0])));
+    return s;
+  }
+  let cache = null, cacheKey = '';
+  function luckyPets() {
+    const P = PETS(), key = Object.keys(P).length + '|' + (window.THEME_EGGS || []).length;
+    if (cache && cacheKey === key) return cache;
+    const has = eggPets();
+    const list = Object.keys(P).filter((k) => P[k] && P[k].name && !has.has(k));
+    list.sort((a, b) => { const ra = RORD.indexOf(P[a].rarity), rb = RORD.indexOf(P[b].rarity); return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb); });
+    cache = list; cacheKey = key; return list;
+  }
+  window.odLuckyPets = luckyPets;
+
+  /* ---------- the egg: 65% a random Common pet · 2% a random Mythical · 0.1% its pet · 32.9% empty ---------- */
+  const PRICES = { 1: 2000000, 5: 10000000, 10: 19000000 };
+  window.LUCKY_PRICES = PRICES;
+  const commons = () => Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Common' && !PETS()[k].adminOnly && !PETS()[k].noBot);
+  const mythics = () => Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Mythical' && !PETS()[k].adminOnly && !PETS()[k].noBot);
+  function roll(type) {
+    const r = Math.random() * 100;
+    if (r < 0.1) return type;
+    if (r < 2.1) return pick(mythics());
+    if (r < 67.1) return pick(commons());
+    return null;
+  }
+  window.odRollLucky = roll;
+  let busy = false, cur = '';
+  const eggName = (t) => ((PETS()[t] || {}).name || 'Pet') + ' Lucky Egg';
+  const msg = (t, ok) => { try { storeMsg('petResult', t, ok); } catch (e) {} };
+  async function buyLucky(count) {
+    count = PRICES[count] ? count : 1;
+    const type = cur, P = PETS();
+    if (!meLow()) return msg('Create an account or log in first.', false);
+    if (!type || !P[type] || luckyPets().indexOf(type) < 0) return msg('Pick a pet for your Lucky Egg first.', false);
+    while (busy) await new Promise((r) => setTimeout(r, 50));
+    busy = true;
+    try {
+      const price = PRICES[count], bal = await getFreshBalance();
+      if (bal < price) throw new Error('You need ' + price.toLocaleString() + ' Robucks (you have ' + bal.toLocaleString() + ').');
+      const res = [], trs = [], pets = [], now = Date.now();
+      for (let i = 0; i < count; i++) {
+        const t = roll(type) || null, tr = t && window.odRollEventTraits ? window.odRollEventTraits() : [];
+        res.push(t); trs.push(tr);
+        if (!t) continue;
+        const p = { id: newId() + Math.random().toString(36).slice(2, 4), type: t }; if (tr.length) p.traits = tr; pets.push(p);
+      }
+      await persistBalance(bal - price, { t: 'Purchase', d: count + ' ' + eggName(type) + (count > 1 ? 's' : '') + ': ' + (pets.length ? pets.map((p) => P[p.type].name).join(', ') : 'all empty'), spent: price });
+      if (pets.length) await addDM({ kind: 'petGet', chatId: '__pet__', sender: meName(), pets: pets, source: 'egg', egg: 'lucky', ms: now });
+      pets.forEach((p) => { window.petsById[p.id] = { id: p.id, type: p.type, owner: meLow(), got: now, born: now, traits: p.traits || [] }; });
+      if (window.odApplyHunger) { try { window.odApplyHunger(); } catch (e) {} }
+      window.lastHatch = res; window.lastHatchEgg = 'lucky:' + type; window.lastHatchTraits = trs;
+      const cnt = {}; pets.forEach((p) => { const nm = P[p.type].name; cnt[nm] = (cnt[nm] || 0) + 1; });
+      const empty = res.length - pets.length;
+      msg('You got: ' + (pets.length ? Object.keys(cnt).map((k) => cnt[k] + '× ' + k).join(', ') + (empty ? ' and ' + empty + ' empty egg' + (empty > 1 ? 's' : '') : '') : 'nothing, every egg was empty') + '.', pets.length > 0);
+    } catch (e) { window.lastHatch = []; msg(e.message, false); }
+    busy = false;
+  }
+  window.buyLuckyEggs = buyLucky;
+
+  /* ---------- the shop card ---------- */
+  const qm = (c) => '<svg viewBox="0 0 30 30" width="30" height="30" xmlns="http://www.w3.org/2000/svg"><circle cx="15" cy="15" r="13" fill="' + c + '" stroke="#0f172a" stroke-width="2"/><text x="15" y="21" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" font-family="system-ui,sans-serif">?</text></svg>';
+  function oddsFor(type) {
+    const ul = el('ul', 'op-odds'), P = PETS();
+    const row = (art, name, rar, pc) => {
+      const li = el('li'), m = el('span', 'op-odds-art'); m.innerHTML = art;
+      li.append(m, el('span', 'op-odds-n', name));
+      if (rar) li.appendChild(el('span', 'op-rar op-r-' + rar.toLowerCase(), rar));
+      li.appendChild(el('b', null, pc)); ul.appendChild(li);
+    };
+    row(qm('#94a3b8'), 'A random Common pet', 'Common', '65%');
+    row(qm('#c026d3'), 'A random Mythical pet', 'Mythical', '2%');
+    row(window.petSvg(type, 30), P[type].name, P[type].rarity, '0.1%');
+    const e = el('li', 'op-odds-empty'); e.append(el('span', 'op-odds-n', 'Empty egg'), el('b', null, '32.9%')); ul.appendChild(e);
+    return ul;
+  }
+  const prevExtra = window.odExtraStoreCards;
+  window.odExtraStoreCards = function (box, H) {
+    const r = prevExtra ? prevExtra.apply(this, arguments) : undefined;
+    try {
+      const list = luckyPets(), P = PETS(); if (!list.length) return r;
+      if (list.indexOf(cur) < 0) { let s = ''; try { s = localStorage.getItem('od_lucky_pick') || ''; } catch (e) {} cur = list.indexOf(s) >= 0 ? s : (list.indexOf('taisei') >= 0 ? 'taisei' : list[0]); }
+      const c = H.shopCard(); c.classList.add('od-luckycard');
+      const a = el('div', 'op-art op-egg-art'), h = el('h4', 'font-display text-lg font-extrabold dark:text-white text-slate-900');
+      const sub = el('p', 'od-lucky-sub', 'Every pet that no other egg has gets its own Lucky Egg (' + list.length + ' pets). Pick one:');
+      const sel = el('select', 'od-lucky-sel'); sel.setAttribute('aria-label', 'Pick the pet for your Lucky Egg'); sel.setAttribute('data-noi18n', '');
+      RORD.concat(['Other']).forEach((rar) => {
+        const ks = list.filter((k) => (RORD.indexOf(P[k].rarity) >= 0 ? P[k].rarity : 'Other') === rar); if (!ks.length) return;
+        const og = el('optgroup'); og.label = rar + ' (' + ks.length + ')';
+        ks.forEach((k) => { const o = el('option', null, P[k].name); o.value = k; og.appendChild(o); });
+        sel.appendChild(og);
+      });
+      sel.value = cur;
+      let odds = oddsFor(cur);
+      const paint = () => { a.innerHTML = luckySvg(cur, 120); h.textContent = eggName(cur); const o2 = oddsFor(cur); odds.replaceWith(o2); odds = o2; };
+      sel.onchange = () => { cur = sel.value; try { localStorage.setItem('od_lucky_pick', cur); } catch (e) {} paint(); };
+      a.innerHTML = luckySvg(cur, 120); h.textContent = eggName(cur);
+      c.append(el('span', 'op-abuse-tag od-exectag', 'NEW'), a, h, sub, sel, odds, H.eggButtons(PRICES, 'buyLuckyEggs', null, [1, 5, 10]));
+      box.appendChild(c);
+    } catch (e) { console.log('lucky egg', e); }
+    return r;
+  };
+  window.addEventListener('load', () => {
+    const W = window.odBuyWrap; if (!W || window.buyLuckyEggs.__rbx) return;
+    W('buyLuckyEggs', (count) => (meLow() && cur ? { item: (count || 1) + ' ' + eggName(cur) + ((count || 1) > 1 ? 's' : ''), price: PRICES[count] || PRICES[1], html: luckySvg(cur, 120), sub: '65% a random Common pet, 2% a random Mythical, 0.1% ' + ((PETS()[cur] || {}).name || 'its pet') + '!', resultId: 'petResult', after: () => { if (window.showHatch && (window.lastHatch || []).length) window.showHatch(window.lastHatch, window.lastHatchEgg, eggName(cur)); } } : null));
+    window.buyLuckyEggs.__rbx = true;
+  });
+})();
+</script>
+<style id="od-lucky-css">
+.od-botbtn.mirror{background:linear-gradient(180deg,#c084fc,#6d28d9 55%,#2e1065)!important;box-shadow:0 0 0 2px #e9d5ff inset,0 3px 0 #0b1220!important}
+.od-luckycard .od-lucky-sub{margin:.2rem 0 .35rem;font-size:.8rem;font-weight:700;opacity:.8}
+.od-luckycard .od-lucky-sel{display:block;width:100%;max-width:340px;margin:0 0 .5rem;padding:.45rem .6rem;border-radius:10px;border:2px solid #0b1220;background:#fff;color:#0f172a;font-weight:800;font-size:.9rem}
+html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-color:#475569}
+@media (min-width:900px){#storePetCards>.od-luckycard .od-lucky-sub,#storePetCards>.od-luckycard .od-lucky-sel{display:flow-root}}
+</style>
 <script id="od-merchant">
 /* ===== The Merchant (new offer every hour) + the daily Mega Event (25 trait events for 5 minutes) ===== */
 (function () {
@@ -26286,6 +26513,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     { id: 'medium', name: 'Medium Bot', sub: 'Win 3M Robucks + 10 trophies', ic: 'fa-robot', c: 'b' },
     { id: 'hard', name: 'Hard Bot', sub: 'Win 10M Robucks + 50 trophies', ic: 'fa-robot', c: 'r' },
     { id: 'ultra', name: 'Ultra Hard Bot', sub: 'Win 150 trophies', ic: 'fa-skull', c: 'p' },
+    { id: 'mirror', name: 'Mirror Match', sub: 'Win 40 trophies · Mythical or better only', ic: 'fa-clone', c: 'p' },
     { id: 'friend', name: 'Real Player', sub: 'PLAY sends your code to Live Chat', ic: 'fa-user-group', c: 'y' },
     { id: 'doubles', name: 'Doubles', sub: '2 vs 2 · 6 lanes · 4 players', ic: 'fa-people-group', c: 'b' },
     { id: 'endgame', name: 'Endgame', sub: 'Winner takes the loser\'s deck', ic: 'fa-skull-crossbones', c: 'k' },
@@ -26357,7 +26585,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     call('odPlaySfx', 'play');
     if (!meLow()) return call('openAuthModal', 'login', true);
     const m = getMode();
-    if (['easy', 'medium', 'hard', 'ultra'].indexOf(m.id) >= 0) { call('odOpenBattleScreen'); setTimeout(() => call('odPlayBot', m.id), 80); return; }
+    if (['easy', 'medium', 'hard', 'ultra', 'mirror'].indexOf(m.id) >= 0) { call('odOpenBattleScreen'); setTimeout(() => call('odPlayBot', m.id), 80); return; }
     /* real players: stay in the Lobby, send the code to Live Chat and wait. The battle opens by itself when someone joins. */
     const rm = window.odBattleRoom ? window.odBattleRoom() : null;
     if (rm && rm.role === 'host' && rm.status === 'wait') { note('Your code ' + rm.code + ' was sent again to Live Chat.', true); }
@@ -27470,6 +27698,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const P = (name, icon, desc, pw) => ({ name: name, icon: icon, desc: desc, pw: pw });
   /* the pets with their own fighting style: 2 gadgets + 2 Dog Powers made just for them */
   const OWN = {
+    taisei: [[G('Propose', 'fa-heart', 'Shoots a huge heart down the lane. It does no damage.', [['propose']]), G('Propose', 'fa-heart', 'Shoots a huge heart down the lane. It does no damage.', [['propose']])], []],
+    miyu: [[G('Dump', 'fa-heart-crack', 'Says it across the top of the screen. It does nothing else.', [['dump']]), G('Dump', 'fa-heart-crack', 'Says it across the top of the screen. It does nothing else.', [['dump']])], []],
     momo: [[G('Extended Mag', 'fa-gun', 'Reloads a bigger magazine: shoots twice as fast for 4 seconds.', [['haste', 4000]]), G('Grenade', 'fa-bomb', 'Throws a grenade ahead that blows up everyone close for 2.5x damage.', [['dmg', 130, 2.5]])],
       [P('Long Barrel', 'fa-crosshairs', 'Its gun reaches 25% farther.', { rng: 1.25 }), P('Armor Piercing', 'fa-shield-halved', 'Its bullets do 40% more damage to the enemy castle.', { baseDmg: 1.4 })]],
     arf: [[G('Overheat', 'fa-temperature-high', 'Pushes the sunglasses past the limit: double speed and double damage for 3 seconds.', [['haste', 3000], ['rage', 3000]]), G('Blinding Flash', 'fa-sun', 'The sunglasses flash so bright that close enemies are frozen for 1.5 seconds.', [['frz', 200, 1500]])],
@@ -27588,11 +27818,12 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* the full description of one gadget/power slot for a kind of pet (the name gets the pet's own attack word in front) */
   function gearDef(type, slot) {
     const k = gearKitOf(type), d = k.kit[slot[0] === 'g' ? 0 : 1][+slot[1]];
+    if (!d) return null;   /* a pet with no Dog Powers */
     return Object.assign({}, d, { name: (k.pre ? k.pre + ' ' : '') + d.name, key: slot });
   }
   window.odGearDef = gearDef;
   const GEAR_PRICE = { g: 100e6, p: 250e6 }, GEAR_LVL = { g: 7, p: 9 };
-  function slotsOf(type) { return { g: [gearDef(type, 'g0'), gearDef(type, 'g1')], p: [gearDef(type, 'p0'), gearDef(type, 'p1')] }; }
+  function slotsOf(type) { return { g: [gearDef(type, 'g0'), gearDef(type, 'g1')], p: [gearDef(type, 'p0'), gearDef(type, 'p1')].filter(Boolean) }; }
   window.odGearSlots = slotsOf;
 
   /* ================= the Doglidays ledger (worked out from saved events, same on every device) ================= */
@@ -28044,7 +28275,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       else if (rar === 'legendary') { const have = xMe().cuts, left = Object.keys(CUTS).filter((k) => !have.has(k)); item = { cut: rnd(left.length ? left : Object.keys(CUTS)) }; }
       else if (rar === 'prismatic') item = { title: 1 };
       else if (rar === 'uncommon') {
-        const opts = [], seen = new Set(); myPets().forEach((p) => { if (seen.has(p.type)) return; seen.add(p.type); const own = ownedSlots(meName(), p.type); ['g0', 'g1', 'p0', 'p1'].forEach((sl) => { if (!own.has(sl)) opts.push({ p: p, sl: sl }); }); });
+        const opts = [], seen = new Set(); myPets().forEach((p) => { if (seen.has(p.type)) return; seen.add(p.type); const own = ownedSlots(meName(), p.type); ['g0', 'g1', 'p0', 'p1'].forEach((sl) => { if (!own.has(sl) && gearDef(p.type, sl)) opts.push({ p: p, sl: sl }); }); });
         if (opts.length) { const o = rnd(opts), sl = slotsOf(o.p.type), k = o.sl[0] === 'g' ? sl.g[+o.sl[1]] : sl.p[+o.sl[1]]; item = { gear: 1, petId: o.p.id, petType: o.p.type, slot: o.sl, key: k.name }; }
         else item = { pp: 5000 };
       } else if (rar === 'epic') {
@@ -28437,8 +28668,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const sec = el('div', 'od-gear2'), sl = slotsOf(p.type), c = chosenSlots(p.owner, p.type);
     sec.innerHTML = '<div class="od-gear2-h"><b>GEAR</b><small></small></div><div class="od-gear2-row"><div class="od-gear2-grp g"><span class="lab">GADGETS</span><div class="sl"></div></div><div class="od-gear2-grp p"><span class="lab">DOG POWERS</span><div class="sl"></div></div></div>';
     sec.querySelector('small').textContent = 'Tap a slot to see, buy or pick. Works for all your ' + ((PETS()[p.type] || {}).name || 'pets of this kind') + '.';
+    if (!sl.p.length) sec.querySelector('.od-gear2-grp.p').remove();   /* no Dog Powers for this pet */
     [['g', sl.g], ['p', sl.p]].forEach(([k, keys]) => {
-      const box = sec.querySelector('.od-gear2-grp.' + k + ' .sl');
+      const box = sec.querySelector('.od-gear2-grp.' + k + ' .sl'); if (!box) return;
       keys.forEach((gk, i) => {
         const slot = k + i, has = c.own.has(slot), on = (k === 'g' ? c.g : c.p) === slot, D = gk;
         const b = el('button', 'od-gear2-slot' + (on ? ' on' : '')); b.type = 'button'; b.title = D.name + ': ' + D.desc;
@@ -29297,7 +29529,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     easy: { name: 'Easy Bot', reward: 2000000, rars: ['Common', 'Uncommon'], lv: [1, 2], inc: 0.75, think: 2600, sp: 0, trophies: 5 },
     medium: { name: 'Medium Bot', reward: 3000000, rars: ['Rare', 'Epic', 'Legendary'], lv: [3, 6], inc: 1, think: 1800, sp: 0.4, trophies: 10 },
     hard: { name: 'Hard Bot', reward: 10000000, rars: ['Mythical'], lv: [9, 11], inc: 2.5, think: 450, smart: 1, start: 0, cost: 225, sp: 1, traits: [1, 3], trophies: 50 },
-    ultra: { name: 'Ultra Hard Bot', reward: 0, rars: ['Secret', 'Seasons', 'Exotic', 'Mythical'], lv: [11, 11], inc: 3, think: 250, smart: 2, start: 0, sp: 1, traits: [3, 4], maxTraits: true, best: true, cost: 250, trophies: 150 }
+    ultra: { name: 'Ultra Hard Bot', reward: 0, rars: ['Secret', 'Seasons', 'Exotic', 'Mythical'], lv: [11, 11], inc: 3, think: 250, smart: 2, start: 0, sp: 1, traits: [3, 4], maxTraits: true, best: true, cost: 250, trophies: 150 },
+    mirror: { name: 'Mirror Bot', reward: 0, rars: ['Mythical'], lv: [11, 11], inc: 1.5, think: 220, smart: 2, mirror: 1, start: 150, sp: 1, trophies: 40 }
   };
   const MIN_WIN_MS = 45000;
   /* Mythical and Exotic pets fight in their own special way */
@@ -29348,6 +29581,10 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     sp: { k: 'jump', name: 'Moon Jump', desc: 'Every 20 seconds jumps all the way to the moon and crashes down for 3x damage, stunning and knocking back everyone around it.', every: 20000, range: 340, mult: 3, splash: 120, air: 1800, stun: 1000, push: 50, big: 1, baseReach: RANGE } };
   STY.huss = { k: 'bounce', pj: 'ball', aname: '3 Pointer', adesc: 'Throws a basketball that bounces from enemy to enemy (up to 3 pets).', range: 230, every: 1100, mult: 0.8, chain: 3,
     sp: { k: 'party', name: 'Party', desc: 'Every 60 seconds a disco ball comes down and every enemy pet starts dancing for 6 seconds: they can not move or attack.', every: 60000, need: 'any', dur: 6000, first: 12000 } };
+  STY.taisei = { k: 'kiss', pj: 'heart', aname: 'Kiss', adesc: 'Blows a heart that heals every enemy pet in his lane by 10M health, even past their max health.', range: 200, every: 1500, mult: 0,
+    sp: { k: 'reproduce', name: 'Reproduce', desc: 'When Miyu Dog is in the same lane, a Baby Dog is born. It just dances around.', every: 8000, need: 'any', first: 3000 } };
+  STY.miyu = { k: 'slap', aname: 'Slap', adesc: 'Only slaps Taisei O Dog: 10,000M damage to him. It can not attack anyone else.', range: RANGE, every: 1000, mult: 0, only: 'taisei',
+    sp: { k: 'reproduce', name: 'Reproduce', desc: 'When Taisei O Dog is in the same lane, a Baby Dog is born. It just dances around.', every: 8000, need: 'any', first: 3000 } };
   /* pets without their own style still get a special: a big super hit */
   const GEN_SP = { k: 'super', name: 'Super Hit', desc: 'Every 8 seconds a super hit that does 2.5x damage and knocks the enemy back.', every: 8000, mult: 2.5, push: 30 };
   Object.keys(STY).forEach((k) => { const v = STY[k]; v.name = v.sp.name + ' (' + v.sp.desc + ')'; });
@@ -29519,8 +29756,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const friends = (lane) => g.units.filter((a) => a.side === u.side && !a.wall && a.hp > 0 && (!lane || a.lane === u.lane));
     g._atk = u;
     D.fx.forEach(([op, a1, a2]) => {
-      if (op === 'heal') { const h = u.max * a1; u.hp = Math.min(u.max, u.hp + h); fxAdd(g, { k: 'heal', x: u.x, y: LANES[u.lane] - 54, txt: '+' + short(h), side: u.side, t: 800 }); }
-      else if (op === 'teamHeal') { friends(a2).forEach((f) => { if (f.hp < f.max) { const h = f.max * a1; f.hp = Math.min(f.max, f.hp + h); fxAdd(g, { k: 'heal', x: f.x, y: LANES[f.lane] - 54, txt: '+' + short(h), side: u.side, t: 800 }); } }); fxAdd(g, { k: 'halo', x: u.x, y: LANES[u.lane] + 6, x2: 160, side: u.side, t: 700 }); }
+      if (op === 'heal') { const h = u.max * a1; u.hp = Math.max(u.hp, Math.min(u.max, u.hp + h)); fxAdd(g, { k: 'heal', x: u.x, y: LANES[u.lane] - 54, txt: '+' + short(h), side: u.side, t: 800 }); }
+      else if (op === 'teamHeal') { friends(a2).forEach((f) => { if (f.hp < f.max) { const h = f.max * a1; f.hp = Math.max(f.hp, Math.min(f.max, f.hp + h)); fxAdd(g, { k: 'heal', x: f.x, y: LANES[f.lane] - 54, txt: '+' + short(h), side: u.side, t: 800 }); } }); fxAdd(g, { k: 'halo', x: u.x, y: LANES[u.lane] + 6, x2: 160, side: u.side, t: 700 }); }
       else if (op === 'shield') u.shield = g.t + a1;
       else if (op === 'teamShield') { friends(1).forEach((f) => { f.shield = Math.max(f.shield || 0, g.t + a1); }); fxAdd(g, { k: 'halo', x: u.x, y: LANES[u.lane] + 6, x2: 200, side: u.side, t: 600 }); }
       else if (op === 'haste') u.haste = g.t + a1;
@@ -29535,6 +29772,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       else if (op === 'decoy') g.units.push({ id: g.uid++, side: u.side, lane: u.lane, x: u.x + dir * 30, hp: Math.round(u.max * a1), max: Math.round(u.max * a1), dmg: Math.round(u.dmg * a1), type: u.type, lvl: u.lvl, atk: u.atk, cd: 400, card: '', decoy: 1, hits: 0, frz: 0, huge: 0, hurt: 0, hitAt: 0, blinkAt: 0, auraAt: 0, tr: (u.tr || []).slice() });
       else if (op === 'spnow') u.spAt = g.t;
       else if (op === 'fly') { if ((baseFront(1 - u.side) - u.x) * dir > 60) u.fly = 1; }
+      else if (op === 'propose') fxAdd(g, { k: 'bigheart', x: u.x + dir * 20, y: LANES[u.lane] - 40, x2: u.side === 0 ? BX[1] - 60 : BX[0] + 60, side: u.side, t: 1700, T: 1700 });
+      else if (op === 'dump') fxAdd(g, { k: 'banner', x: W / 2, y: 70, txt: 'MIYU DOG DUMPS HIS BOYFRIEND AND MARRIES ANOTHER PERSON!', side: u.side, t: 3200 });
       else if (op === 'leap') { const nx = Math.max(BX[0] + 40, Math.min(BX[1] - 40, u.x + dir * a1)); fxAdd(g, { k: 'blink', x: u.x, y: LANES[u.lane] - 26, x2: nx, side: u.side, t: 300 }); u.x = nx; }
     });
     fxAdd(g, { k: 'txt', x: u.x, y: y, txt: D.name.toUpperCase() + '!', side: u.side, t: 1100 });
@@ -29548,7 +29787,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const hasDiscount = (g, side) => g.units.some((u) => u.side === side && u.type === 'trophydog' && u.hp > 0);
   const costOf = (g, side, c) => (c.pet.type !== 'trophydog' && hasDiscount(g, side) ? Math.ceil(c.st.cost / 2) : c.st.cost);
   const baseFront = (side) => (side === 0 ? BX[0] + 42 : BX[1] - 42);
-  function hurt(g, e, d) { const a = g._atk; if (e.jEnd && a && a.side !== e.side) return; if (e.shield > g.t) d = 0; if (a && a.side !== e.side && e.dodge && d > 0 && Math.random() < e.dodge) { fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'MISS', side: e.side, t: 500 }); return; } if (a && a.side !== e.side) { if (a.rage > g.t) d *= 2; if (a.lowRage && a.hp < a.max / 2) d *= a.lowRage; if (!e.wall) { if (a.slowHit) e.slow = Math.max(e.slow || 0, g.t + a.slowHit); if (a.frzHit && Math.random() < a.frzHit) e.frz = Math.max(e.frz || 0, g.t + 600); if (a.knock && !e.n) e.x = Math.max(BX[0] + 20, Math.min(BX[1] - 20, e.x + (a.side === 0 ? 1 : -1) * a.knock)); } if (a.crit && Math.random() < a.crit) { d *= (a.critX || 2); fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'CRIT!', side: a.side, t: 600 }); } if (a.vamp && !a.wall) a.hp = Math.min(a.max, a.hp + d * a.vamp); if (e.thorns && !a.wall && a.hp > 0) a.hp -= d * e.thorns; } if (e.surv && e.hp - d <= 0) { e.surv = 0; d = Math.max(0, e.hp - 1); fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'SURVIVED!', side: e.side, t: 900 }); } e.hp -= d; e.hurt = g.t; if (a && !e.wall && e.side !== a.side) { e.lastBy = a; if (a.type === 'arf') g.arfDmg[a.side] += d; else if (a.type === 'maple') g.mapleDmg[a.side] += d; else if (a.type === 'doglidays') g.santaDmg[a.side] += d; } }
+  function hurt(g, e, d) { const a = g._atk; if (e.jEnd && a && a.side !== e.side) return; if (e.shield > g.t) d = 0; if (a && a.side !== e.side && e.dodge && d > 0 && Math.random() < e.dodge) { fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'MISS', side: e.side, t: 500 }); return; } if (a && a.side !== e.side) { if (a.rage > g.t) d *= 2; if (a.lowRage && a.hp < a.max / 2) d *= a.lowRage; if (!e.wall) { if (a.slowHit) e.slow = Math.max(e.slow || 0, g.t + a.slowHit); if (a.frzHit && Math.random() < a.frzHit) e.frz = Math.max(e.frz || 0, g.t + 600); if (a.knock && !e.n) e.x = Math.max(BX[0] + 20, Math.min(BX[1] - 20, e.x + (a.side === 0 ? 1 : -1) * a.knock)); } if (a.crit && Math.random() < a.crit) { d *= (a.critX || 2); fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'CRIT!', side: a.side, t: 600 }); } if (a.vamp && !a.wall) a.hp = Math.max(a.hp, Math.min(a.max, a.hp + d * a.vamp)); if (e.thorns && !a.wall && a.hp > 0) a.hp -= d * e.thorns; } if (e.surv && e.hp - d <= 0) { e.surv = 0; d = Math.max(0, e.hp - 1); fxAdd(g, { k: 'txt', x: e.x, y: LANES[e.lane] - 70, txt: 'SURVIVED!', side: e.side, t: 900 }); } e.hp -= d; e.hurt = g.t; if (a && !e.wall && e.side !== a.side) { e.lastBy = a; if (a.type === 'arf') g.arfDmg[a.side] += d; else if (a.type === 'maple') g.mapleDmg[a.side] += d; else if (a.type === 'doglidays') g.santaDmg[a.side] += d; } }
   function hitBase(g, side, d) { g.bases[side] = Math.max(0, g.bases[side] - d); g.baseHit[side] = g.t; }
   function attack(g, u, tgt, sty, isSp) {
     const dir = u.side === 0 ? 1 : -1, y = LANES[u.lane] - 26, d0 = u.dmg * (sty ? sty.mult : 1) * (u.boost > g.t && u.type !== 'leo' ? 1.25 : 1) * (isSp && u.spDmg ? u.spDmg : 1);
@@ -29585,7 +29824,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       case 'healall': {
         const hurtOnes = g.units.filter((a) => ally(a) && a.lane === u.lane && a.hp < a.max);
         if (!hurtOnes.length) return false;
-        hurtOnes.forEach((a) => { const h = a.max * sty.heal * (u.healMul || 1); a.hp = Math.min(a.max, a.hp + h); fxAdd(g, { k: 'pj', x: u.x, y: y - 6, x2: a.x, y2: LANES[a.lane] - 30, txt: 'heart', side: u.side, t: 380, arc: 1 }); fxAdd(g, { k: 'heal', x: a.x, y: LANES[a.lane] - 54, txt: '+' + short(h), side: u.side, t: 800 }); });
+        hurtOnes.forEach((a) => { const h = a.max * sty.heal * (u.healMul || 1); a.hp = Math.max(a.hp, Math.min(a.max, a.hp + h)); fxAdd(g, { k: 'pj', x: u.x, y: y - 6, x2: a.x, y2: LANES[a.lane] - 30, txt: 'heart', side: u.side, t: 380, arc: 1 }); fxAdd(g, { k: 'heal', x: a.x, y: LANES[a.lane] - 54, txt: '+' + short(h), side: u.side, t: 800 }); });
         break;
       }
       case 'blinkstun': {
@@ -29598,7 +29837,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       }
       case 'halo': {
         fxAdd(g, { k: 'halo', x: u.x, y: y + 6, x2: sty.rad, side: u.side, t: 700 });
-        g.units.forEach((a) => { if (ally(a) && Math.abs(a.x - u.x) <= sty.rad && Math.abs(a.lane - u.lane) <= 1 && a.hp < a.max) { const h = a.max * sty.heal * (u.healMul || 1); a.hp = Math.min(a.max, a.hp + h); fxAdd(g, { k: 'heal', x: a.x, y: LANES[a.lane] - 54, txt: '+' + short(h), side: u.side, t: 800 }); } });
+        g.units.forEach((a) => { if (ally(a) && Math.abs(a.x - u.x) <= sty.rad && Math.abs(a.lane - u.lane) <= 1 && a.hp < a.max) { const h = a.max * sty.heal * (u.healMul || 1); a.hp = Math.max(a.hp, Math.min(a.max, a.hp + h)); fxAdd(g, { k: 'heal', x: a.x, y: LANES[a.lane] - 54, txt: '+' + short(h), side: u.side, t: 800 }); } });
         g.units.forEach((e) => { if (en(e) && !(e.fly || e.jEnd) && e.lane === u.lane && Math.abs(e.x - u.x) <= sty.rad * 0.7) hitOne(e, d0); });
         break;
       }
@@ -29619,7 +29858,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         let n = 0;
         g.units.forEach((e) => { if (en(e) && !e.wall && !(e.fly || e.jEnd)) { e.frz = Math.max(e.frz || 0, g.t + sty.frz); hitOne(e, d0); n++; fxAdd(g, { k: 'meteor', x: e.x, y: LANES[e.lane] - 20, txt: 'snow', side: u.side, t: 420 }); } });
         if (!n) { hitBase(g, 1 - u.side, d0 * BASE_MULT * 0.5); fxAdd(g, { k: 'meteor', x: baseFront(1 - u.side), y: y, txt: 'snow', side: u.side, t: 420 }); }
-        g.units.forEach((a) => { if (ally(a) && a.hp < a.max) a.hp = Math.min(a.max, a.hp + a.max * sty.heal); });
+        g.units.forEach((a) => { if (ally(a) && a.hp < a.max) a.hp = Math.max(a.hp, Math.min(a.max, a.hp + a.max * sty.heal)); });
         fxAdd(g, { k: 'storm', x: W / 2, y: H / 2, side: u.side, t: 1200 });
         break;
       }
@@ -29656,7 +29895,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       case 'heart': {
         pj('heart', tx, 300); dealSingle(tgt, d0);
         let best = null; g.units.forEach((a) => { if (a.side === u.side && !a.wall && a.hp > 0 && a.hp < a.max && a.lane === u.lane && (!best || a.hp / a.max < best.hp / best.max)) best = a; });
-        if (best) { best.hp = Math.min(best.max, best.hp + best.max * sty.heal); fxAdd(g, { k: 'heal', x: best.x, y: LANES[best.lane] - 50, txt: '+' + short(best.max * sty.heal), side: u.side, t: 700 }); }
+        if (best) { best.hp = Math.max(best.hp, Math.min(best.max, best.hp + best.max * sty.heal)); fxAdd(g, { k: 'heal', x: best.x, y: LANES[best.lane] - 50, txt: '+' + short(best.max * sty.heal), side: u.side, t: 700 }); }
         break;
       }
       case 'holy': fxAdd(g, { k: 'beam', x: u.x + dir * 20, y: y - 8, x2: tx, y2: y, txt: 'holy', side: u.side, t: 260 }); dealSingle(tgt, d0); break;
@@ -29746,6 +29985,33 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         fxAdd(g, { k: 'banner', x: W / 2, y: 70, txt: 'PARTY TIME!', side: u.side, t: 1800 });
         break;
       }
+      case 'kiss': {
+        /* heals every enemy pet in his lane by 10M (it can go past their max health); never hurts anyone */
+        const foes = g.units.filter((e) => e.side !== u.side && e.hp > 0 && !e.wall && e.lane === u.lane);
+        if (!foes.length) { pj('heart', tx, 420); break; }
+        foes.forEach((e) => { e.hp += 1e7; fxAdd(g, { k: 'pj', x: u.x + dir * 16, y: y - 6, x2: e.x, y2: LANES[e.lane] - 30, txt: 'heart', side: u.side, t: 420, arc: 1 }); fxAdd(g, { k: 'heal', x: e.x, y: LANES[e.lane] - 54, txt: '+10M', side: e.side, t: 800 }); });
+        break;
+      }
+      case 'slap': {
+        if (!tgt || tgt.wall || tgt.type !== 'taisei') return false;   /* only Taisei O Dog */
+        fxAdd(g, { k: 'slash', x: tgt.x - dir * 8, y: y + 2, side: u.side, t: 300 });
+        fxAdd(g, { k: 'txt', x: tgt.x, y: y - 40, txt: 'SLAP!', side: u.side, t: 800 });
+        hitOne(tgt, 1e10);
+        break;
+      }
+      case 'reproduce': {
+        const mate = u.type === 'taisei' ? 'miyu' : 'taisei';
+        const m = g.units.find((e) => e.type === mate && e.hp > 0 && !e.wall && e.lane === u.lane);
+        g.rep = g.rep || {};
+        if (!m || g.t - (g.rep[u.lane] || -1e9) < 7000) { u.hits--; u.hitAt = -1e9; return false; }   /* no partner here (or a baby was just born): try again soon, without moving */
+        g.rep[u.lane] = g.t;
+        const B = g.babies || (g.babies = []); if (B.length >= 8) B.shift();
+        const bx = Math.max(BX[0] + 50, Math.min(BX[1] - 50, (u.x + m.x) / 2));
+        B.push({ id: g.uid++, side: u.side, lane: u.lane, x: bx });
+        fxAdd(g, { k: 'pj', x: u.x, y: y - 20, x2: m.x, y2: LANES[m.lane] - 46, txt: 'heart', side: u.side, t: 500, arc: 1 });
+        fxAdd(g, { k: 'name', x: bx, y: LANES[u.lane] - 64, txt: 'Baby Dog', side: u.side, t: 1400 });
+        break;
+      }
       case 'none': return false;
       case 'blink': dealSingle(tgt, d0); fxAdd(g, { k: 'slash', x: tx - dir * 8, y: y + 6, side: u.side, t: 260 }); if (tgt) tgt.frz = Math.max(tgt.frz, g.t + sty.stun); break;
       default: dealSingle(tgt, d0);
@@ -29757,7 +30023,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const us = g.units;
     for (const u of us) {
       if (u.hp <= 0 || u.wall) continue;
-      if (u.regen && u.hp < u.max) u.hp = Math.min(u.max, u.hp + u.max * u.regen * dt / 1000);
+      if (u.regen && u.hp < u.max) u.hp = Math.max(u.hp, Math.min(u.max, u.hp + u.max * u.regen * dt / 1000));
       if (u.jEnd) {
         /* it follows its target while in the air, so it lands right on it even if the target kept walking */
         if (u.jT) { const jt = us.find((e) => e.id === u.jT); if (jt && jt.hp > 0 && jt.lane === u.lane) u.jTo = Math.max(BX[0] + 30, Math.min(BX[1] - 30, jt.x - (u.side === 0 ? 1 : -1) * 10)); }
@@ -29802,6 +30068,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (u.lock) { const L = us.find((e) => e.id === u.lock); if (L && L.hp > 0 && L.lane === u.lane && !L.fly && !L.jEnd && Math.abs(L.x - u.x) <= range) { tgt = L; best = 0; } else u.lock = 0; }
       if (!tgt) for (const e of us) {
         if (e.side === u.side || e.lane !== u.lane || e.hp <= 0 || e.fly || e.jEnd) continue;
+        if (sty && sty.only && e.type !== sty.only) continue;
         const d = (e.x - u.x) * dir;
         if (d > -8 && d <= reach && d < best) { best = d; tgt = e; }
       }
@@ -29824,7 +30091,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const w = us.find((a) => a.lane === q.lane && !a.wall && a.hp > 0 && a.id !== q.skip && Math.abs(a.x - q.x) < 18);
       if (!w) continue;
       g.puddles.splice(i, 1);
-      if (w.side === q.side) { w.fast = g.t + 2000; w.hp = Math.min(w.max, w.hp + 500); fxAdd(g, { k: 'txt', x: w.x, y: LANES[w.lane] - 64, txt: '+500 FAST!', side: w.side, t: 800 }); }
+      if (w.side === q.side) { w.fast = g.t + 2000; w.hp = Math.max(w.hp, Math.min(w.max, w.hp + 500)); fxAdd(g, { k: 'txt', x: w.x, y: LANES[w.lane] - 64, txt: '+500 FAST!', side: w.side, t: 800 }); }
       else { w.slow = g.t + 2000; fxAdd(g, { k: 'txt', x: w.x, y: LANES[w.lane] - 64, txt: 'SLOWED', side: q.side, t: 800 }); }
     }
     for (let i = us.length - 1; i >= 0; i--) {
@@ -29963,6 +30230,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     b.ezNext -= dt; if (b.ezNext <= 0) { const z = EZ[b.ez]; b.ezNext += z.every; b.energy += z.n * inc; }
     b.think -= dt; if (b.think > 0) return;
     b.think = b.cfg.think * (0.7 + Math.random() * 0.6);
+    if (b.cfg.mirror && mirrorGear(g)) return;
     if (b.cfg.smart) return smartBot(g, b);
     if (b.ez < 2 && b.energy >= EZ_UP + 60 && g.t > 15000 * (b.ez + 1)) { b.energy -= EZ_UP; b.ez++; b.ezNext = EZ[b.ez].every; return; }
     const threat = g.units.filter((u) => u.side === 0 && !u.wall).length;
@@ -29981,6 +30249,18 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const smart = b.cfg === BOTS.hard || b.cfg === BOTS.ultra ? 0.85 : b.cfg === BOTS.medium ? 0.55 : 0.2;
     if (Math.random() < smart && Math.max(...press) > 0) lane = press.indexOf(Math.max(...press));
     b.energy -= costOf(g, 1, pick); spawn(g, 1, pick, lane);
+  }
+  /* Mirror Bot: uses its gadgets at the best moment (an enemy close by, its pet in trouble, or right at your castle) */
+  function mirrorGear(g) {
+    const mine = g.units.filter((u) => u.side === 1 && !u.wall && u.hp > 0 && u.pid && !u.fly && !u.jEnd);
+    for (const u of mine) {
+      const gr = gearOf(u.pid); if (!gr.gadgets.length) continue;
+      const near = g.units.some((e) => e.side === 0 && !e.wall && e.hp > 0 && e.lane === u.lane && Math.abs(e.x - u.x) <= 170);
+      const atBase = u.x - baseFront(0) <= 140;
+      if (!near && !atBase && u.hp > u.max * 0.45) continue;
+      for (const gk of gr.gadgets) if (useGadget(g, 1, u.id, gk)) return true;
+    }
+    return false;
   }
   /* Hard / Ultra Hard brain: watches every lane, defends first, uses attacks when its castle is in danger, then pushes */
   function smartBot(g, b) {
@@ -30032,10 +30312,10 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   function botDeck(key) {
     const cfg = BOTS[key], P = PETS();
-    const pool = (r) => Object.keys(P).filter((k) => P[k].rarity === r && !P[k].adminOnly && k !== 'trophydog' && k !== 'kiwi');
+    const pool = (r) => Object.keys(P).filter((k) => P[k].rarity === r && !P[k].adminOnly && !P[k].noBot && k !== 'trophydog' && k !== 'kiwi');
     const cards = [];
     for (let i = 0; i < DECK_MAX; i++) {
-      const list = cfg.best ? Object.keys(P).filter((k) => cfg.rars.indexOf(P[k].rarity) >= 0 && k !== 'orangedog' && (!P[k].adminOnly || k === 'kiwi')) : pool(rnd(cfg.rars)); const type = rnd(list.length ? list : Object.keys(P)), lvl = cfg.lv[0] + Math.floor(Math.random() * (cfg.lv[1] - cfg.lv[0] + 1));
+      const list = cfg.best ? Object.keys(P).filter((k) => cfg.rars.indexOf(P[k].rarity) >= 0 && k !== 'orangedog' && !P[k].noBot && (!P[k].adminOnly || k === 'kiwi')) : pool(rnd(cfg.rars)); const type = rnd(list.length ? list : Object.keys(P)), lvl = cfg.lv[0] + Math.floor(Math.random() * (cfg.lv[1] - cfg.lv[0] + 1));
       const TR = (window.PetTraits && window.PetTraits.TRAITS) || {}, tk = Object.keys(TR).filter((k) => TR[k].chance !== 0), tn = cfg.traits ? cfg.traits[0] + Math.floor(Math.random() * (cfg.traits[1] - cfg.traits[0] + 1)) : 0;
       let traits = [];
       if (cfg.allTraits) traits = tk.slice();   /* Ultra Hard: EVERY trait there is */
@@ -30170,8 +30450,19 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       case 'banner': {
         const s = 1 + Math.max(0, 0.25 - p) * 2;
         ctx.translate(W / 2, 64); ctx.scale(s, s); ctx.textAlign = 'center'; ctx.font = '900 46px "Lilita One",system-ui'; ctx.lineJoin = 'round';
+        { const fw = ctx.measureText(f.txt).width; if (fw > W - 60) { const k = (W - 60) / fw * (1 + (s - 1) * 0.12) / s; ctx.scale(k, k); } }   /* long banners shrink to fit (and pop in only a little) */
         ctx.lineWidth = 10; ctx.strokeStyle = '#0f172a'; ctx.strokeText(f.txt, 0, 0);
         const gr = ctx.createLinearGradient(0, -36, 0, 6); gr.addColorStop(0, mine ? '#fef08a' : '#fecaca'); gr.addColorStop(1, mine ? '#f59e0b' : '#ef4444'); ctx.fillStyle = gr; ctx.fillText(f.txt, 0, 0);
+        break;
+      }
+      case 'bigheart': {
+        const x = X(f.x + (f.x2 - f.x) * p), y = f.y - Math.sin(p * Math.PI) * 30, r = 3 + Math.sin(now / 90) * 0.3;
+        ctx.translate(x, y); ctx.scale(r, r);
+        ctx.globalAlpha = a * 0.35; ctx.fillStyle = '#f9a8d4'; ctx.beginPath(); ctx.arc(0, -3, 17, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = a;
+        ctx.beginPath(); ctx.moveTo(0, 8); ctx.bezierCurveTo(-16, -4, -9, -18, 0, -9); ctx.bezierCurveTo(9, -18, 16, -4, 0, 8); ctx.closePath();
+        const hg = ctx.createLinearGradient(0, -16, 0, 8); hg.addColorStop(0, '#fb7185'); hg.addColorStop(1, '#e11d48'); ctx.fillStyle = hg; ctx.fill();
+        ctx.lineWidth = 1.4; ctx.strokeStyle = '#fff'; ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.ellipse(-5, -8, 2.6, 1.6, -0.6, 0, Math.PI * 2); ctx.fill();
         break;
       }
       case 'pj': {
@@ -30443,7 +30734,15 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (frozen) { ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = '#7dd3fc'; ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - S * 0.42, gy - S * 0.95, S * 0.84, S * 0.92, 10) : ctx.rect(x - S * 0.42, gy - S * 0.95, S * 0.84, S * 0.92); ctx.fill(); ctx.globalAlpha = 0.9; ctx.stroke(); ctx.restore(); }
       if (huge) { ctx.save(); ctx.globalAlpha = 0.35 + 0.2 * Math.sin(now / 90); ctx.strokeStyle = '#a3e635'; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(x, gy - S * 0.45, S * 0.5, S * 0.55, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
       hpBar(ctx, x, gy - S * 0.98 - 10, huge ? 70 : 54, u.hp / u.max, mine, 'P' + u.lvl);
+      if (u.hp > u.max * 1.001) overBar(ctx, x, gy - S * 0.98 - 10, huge ? 70 : 54, (u.hp - u.max) / u.max);   /* extra health past the max shows pink */
       if (u.n > 1) { ctx.save(); ctx.font = '900 16px Lilita One, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 5; ctx.strokeStyle = '#0b1220'; ctx.fillStyle = '#a7f3d0'; const tt = 'x' + Math.max(1, Math.ceil(HORDE * Math.max(0, u.hp) / u.max)).toLocaleString(); ctx.strokeText(tt, x, gy - S * 0.98 - 18); ctx.fillText(tt, x, gy - S * 0.98 - 18); ctx.restore(); }
+    });
+    /* Baby Dogs: they only dance around */
+    (g.babies || []).forEach((b) => {
+      const bm = petBmp('babydog', ''); if (!bm) return;
+      const bx = X(b.x + Math.sin(now / 420 + b.id) * 16), gy = LANES[b.lane] + 26, S = 40, bob = Math.abs(Math.sin(now / 95 + b.id)) * 9, sq = 1 + Math.sin(now / 70 + b.id) * 0.08;
+      ctx.save(); ctx.globalAlpha = 0.32; ctx.fillStyle = 'hsl(' + ((now / 4 + b.id * 60) % 360) + ',90%,60%)'; ctx.beginPath(); ctx.ellipse(bx, gy, 20, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.translate(bx, gy); ctx.rotate(Math.sin(now / 160 + b.id) * 0.2); ctx.scale(1 / sq, sq); ctx.drawImage(bm, -S / 2, -S * 0.92 - bob, S, S); ctx.restore();
     });
     sigmaSound(sigmaWalk);
     let lastBan = null; g.fx.forEach((f) => { if (f.k === 'banner') lastBan = f; });
@@ -30463,6 +30762,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   window.odSigmaSoundOff = () => sigmaSound(false);
   window.odSigmaPlaying = () => !!(sigmaAu && !sigmaAu.paused);
+  function overBar(ctx, x, y, w, f) { ctx.save(); ctx.fillStyle = '#f472b6'; const ww = Math.max(3, w * Math.min(1, f)); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y, ww, 7, 3) : ctx.rect(x - w / 2, y, ww, 7); ctx.fill(); ctx.restore(); }
   function hpBar(ctx, x, y, w, f, mine, tag) {
     ctx.save();
     ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2 - 2, y - 2, w + 4, 11, 5) : ctx.rect(x - w / 2 - 2, y - 2, w + 4, 11); ctx.fill();
@@ -30657,7 +30957,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const u = g.units.map((x) => [x.id, x.side, x.lane, Math.round(x.x), Math.round(x.hp), Math.round(x.max), x.wall ? 'wall' : x.type, x.lvl, (x.frz > t ? 1 : 0) | (x.huge ? 2 : 0) | (x.wall ? 4 : 0) | (t - x.hitAt < 180 ? 8 : 0) | (t - x.hurt < 150 ? 16 : 0) | (x.fly ? 32 : 0) | (x.shield > t ? 64 : 0) | (x.jEnd ? 128 : 0) | (x.party > t ? 256 : 0), x.tr && x.tr.length ? x.tr.slice(0, 6) : 0, x.grow ? Math.round(x.grow * 100) / 100 : 0, x.n || 0, x.pid || 0]);
     const cd = {}, out = {}; (g.doubles ? g.cards[0].concat(g.cards[1]) : g.cards[1]).forEach((c) => { if (c.cd > t) cd[c.key] = Math.round(c.cd - t); if (c.out) out[c.key] = 1; });
     const fx = g.fx.filter((f) => !f.sent).slice(-40).map((f) => { f.sent = 1; return [f.id, f.k, Math.round(f.x), Math.round(f.y), Math.round(f.x2 || 0), Math.round(f.y2 || 0), f.txt || '', f.side, Math.round(f.t > 0 ? f.t : Math.min(f.T || 300, 220)), f.T || 0, f.arc ? 1 : 0]; });
-    const st = { sc: [Math.round(g.santaDmg[0]), Math.round(g.santaDmg[1])], dl: LANES.map((_, l) => (g.dead[l] ? 1 : 0)), bm: g.bombs.map((b) => [b.lane, Math.round(b.x), Math.max(0, Math.round(b.at - g.t))]), mc: [Math.round(g.mapleDmg[0]), Math.round(g.mapleDmg[1])], pd: g.puddles.map((q) => [q.id, q.side, q.lane, Math.round(q.x)]), eg0: g.gift0, ac: [Math.round(g.arfDmg[0]), Math.round(g.arfDmg[1])], eg: g.gift1, dc: g.dep, t: Math.round(t), b: [Math.round(g.bases[0]), Math.round(g.bases[1])], bh: [t - g.baseHit[0] < 200 ? 1 : 0, t - g.baseHit[1] < 200 ? 1 : 0], u: u, cd: cd, out: out, fx: fx, over: g.over ? 1 : 0, w: g.winner };
+    const st = { sc: [Math.round(g.santaDmg[0]), Math.round(g.santaDmg[1])], dl: LANES.map((_, l) => (g.dead[l] ? 1 : 0)), bm: g.bombs.map((b) => [b.lane, Math.round(b.x), Math.max(0, Math.round(b.at - g.t))]), mc: [Math.round(g.mapleDmg[0]), Math.round(g.mapleDmg[1])], pd: g.puddles.map((q) => [q.id, q.side, q.lane, Math.round(q.x)]), bb: (g.babies || []).map((q) => [q.id, q.side, q.lane, Math.round(q.x)]), eg0: g.gift0, ac: [Math.round(g.arfDmg[0]), Math.round(g.arfDmg[1])], eg: g.gift1, dc: g.dep, t: Math.round(t), b: [Math.round(g.bases[0]), Math.round(g.bases[1])], bh: [t - g.baseHit[0] < 200 ? 1 : 0, t - g.baseHit[1] < 200 ? 1 : 0], u: u, cd: cd, out: out, fx: fx, over: g.over ? 1 : 0, w: g.winner };
     const key = JSON.stringify(Object.assign({}, st, { t: 0 })), nowR = performance.now();
     if (key === g.lastStKey && !fx.length && !g.over && nowR - (g.lastStReal || 0) < 1000) return;   /* nothing new: skip (but still say hello every second) */
     g.lastStKey = key; g.lastStReal = nowR;
@@ -30668,6 +30968,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const now = performance.now(), prev = new Map(g.units.map((x) => [x.id, x]));
     g.remote = { t: s.t || 0, cd: s.cd || {}, out: s.out || {}, bh: s.bh || [0, 0], ac: s.ac || [0, 0], mc: s.mc || [0, 0], sc: s.sc || [0, 0] };
     g.puddles = (s.pd || []).map((q) => ({ id: q[0], side: q[1], lane: q[2], x: q[3], born: 0 }));
+    g.babies = (s.bb || []).map((q) => ({ id: q[0], side: q[1], lane: q[2], x: q[3] }));
     g.bases = s.b || g.bases;
     if (Array.isArray(s.dl)) g.dead = s.dl.map((v) => (v ? 1 : 0));
     g.bombView = (s.bm || []).map((b) => ({ lane: b[0], x: b[1], end: now + b[2] }));
@@ -30794,7 +31095,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (G) throw new Error('You are already in a battle.');
       if (room) throw new Error('You have a battle room open. Cancel it first.');
       if (!myPets().length) throw new Error('You have no pets yet. Hatch eggs in the Shop!');
-      room = { bot: key, code: '', base: '', role: 'solo', ranked: false, hostReady: true, meta: { host: BOTS[key].name, hp: hpOf(), infinite: infinite, status: 'pick' }, unsub: [] };
+      if (key === 'mirror' && !myPets().some(mirrorOk)) throw new Error('Mirror Match needs at least one Mythical (or better) pet.');
+      room = { bot: key, code: '', base: '', role: 'solo', ranked: false, hostReady: true, meta: { host: BOTS[key].name, hp: hpOf(), infinite: key === 'mirror' ? false : infinite, status: 'pick' }, unsub: [] };
       enterPick();
     } catch (e) { lobbyMsg(e.message, false); }
   }
@@ -30802,7 +31104,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     clearInterval(r.pickT); room = null; paintPill();
     const pets = finalPets(r);
     if (!pets.length) { musicOff(); paintLobby(); lobbyMsg('You had no pets picked, so the battle was cancelled.', false); return; }
-    startGame({ role: 'solo', bot: r.bot, hp: r.meta.hp || hpOf(), myCards: cardsFrom(pets), oppCards: botDeck(r.bot), oppName: BOTS[r.bot].name, infinite: r.useAll });
+    const mc = cardsFrom(pets);
+    const oc = BOTS[r.bot].mirror ? mc.map((c, i) => Object.assign({}, c, { key: 'b' + i, pet: Object.assign({}, c.pet, { traits: (c.pet.traits || []).slice() }), st: Object.assign({}, c.st), cd: 0, out: false })) : botDeck(r.bot);
+    startGame({ role: 'solo', bot: r.bot, hp: r.meta.hp || hpOf(), myCards: mc, oppCards: oc, oppName: BOTS[r.bot].name, infinite: r.useAll });
   }
   window.odPlayBot = playBot;
 
@@ -30939,7 +31243,10 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     }, 200);
     if (r.role === 'guest') sendDeck(false);
   }
-  const finalPets = (r) => (r.useAll ? myPets() : myPets().filter((p) => deck.has(p.id))).filter((p) => !(r.ranked && isFav(p.id))).slice(0, r.ranked ? DECK_MAX : 2000);
+  /* Mirror Match: only Mythical pets or better */
+  const MIRROR_RARS = ['Mythical', 'Limited', 'Seasons', 'Exotic', 'Secret'];
+  const mirrorOk = (p) => { const d = PETS()[p.type]; return !!d && MIRROR_RARS.indexOf(d.rarity) >= 0 && !d.noBot; };
+  const finalPets = (r) => (r.useAll ? myPets() : myPets().filter((p) => deck.has(p.id))).filter((p) => !(r.ranked && isFav(p.id)) && !(r.bot === 'mirror' && !mirrorOk(p))).slice(0, r.ranked || r.bot === 'mirror' ? DECK_MAX : 2000);
   let sendT = null;
   function sendDeck(final) {
     const r = room; if (!r || r.role !== 'guest') return;
@@ -31173,7 +31480,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     inf.querySelector('input').checked = infinite; inf.querySelector("input").onchange = (e) => { infinite = e.target.checked; saveOpts(); paintLobby(); }; play.appendChild(inf);
     play.appendChild(el('h3', null, 'Play vs a bot'));
     const brow = el('div', 'od-bt-bots');
-    Object.keys(BOTS).forEach((k) => { const c = BOTS[k], b = el('button', 'od-botbtn ' + k); b.type = 'button'; b.innerHTML = '<b></b><small></small><em></em>'; b.querySelector('b').textContent = c.name; b.querySelector('small').textContent = k === 'easy' ? 'Common and Uncommon pets' : k === 'medium' ? 'Rare, Epic and Legendary pets' : k === 'hard' ? 'Mythical pets, high power, many traits!' : 'Secrets, Seasons, Exotics, Power 11, EVERY trait, 250 energy each!'; b.querySelector('em').innerHTML = (c.reward ? 'WIN ' + short(c.reward) + ' + ' : '') + '<i class="fa-solid fa-trophy"></i> ' + c.trophies; b.onclick = () => playBot(k); brow.appendChild(b); });
+    Object.keys(BOTS).forEach((k) => { const c = BOTS[k], b = el('button', 'od-botbtn ' + k); b.type = 'button'; b.innerHTML = '<b></b><small></small><em></em>'; b.querySelector('b').textContent = c.name; b.querySelector('small').textContent = k === 'easy' ? 'Common and Uncommon pets' : k === 'medium' ? 'Rare, Epic and Legendary pets' : k === 'hard' ? 'Mythical pets, high power, many traits!' : k === 'mirror' ? 'Mythical or better pets only · the smartest bot there is' : 'Secrets, Seasons, Exotics, Power 11, EVERY trait, 250 energy each!'; b.querySelector('em').innerHTML = (c.reward ? 'WIN ' + short(c.reward) + ' + ' : '') + '<i class="fa-solid fa-trophy"></i> ' + c.trophies; b.onclick = () => playBot(k); brow.appendChild(b); });
     play.appendChild(brow);
     play.appendChild(el('h3', null, 'Play vs a real person'));
     if (room && room.role === 'host') {
@@ -31223,23 +31530,23 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const P = el('div', 'od-pick');
     const head = el('div', 'od-pick-head');
     head.innerHTML = '<div class="od-pick-timer"><b id="odPickTime">30</b></div><div class="od-pick-t"><h2>PICK YOUR PETS</h2><p></p><span id="odPickOpp" class="od-pick-opp"></span></div>';
-    head.querySelector('p').textContent = (r.ranked ? 'RANKED · up to 20 pets · the loser loses their deck!' : r.useAll ? 'Infinite Mode: all your pets fight' : 'Up to 20 pets') + '  ·  ' + fmt(r.meta.hp || hpOf()) + ' HP bases';
+    head.querySelector('p').textContent = (r.ranked ? 'RANKED · up to 20 pets · the loser loses their deck!' : r.bot === 'mirror' ? 'MIRROR MATCH · up to 20 pets · Mythical or better only' : r.useAll ? 'Infinite Mode: all your pets fight' : 'Up to 20 pets') + '  ·  ' + fmt(r.meta.hp || hpOf()) + ' HP bases';
     const ready = el('button', 'od-pick-ready'); ready.type = 'button'; ready.textContent = r.ready ? 'READY!' : 'READY';
     ready.disabled = !!r.ready; ready.onclick = () => { ready.textContent = 'READY!'; ready.disabled = true; lockPick(); };
     head.appendChild(ready); P.appendChild(head);
     const dh = el('div', 'od-bt-deckhead'); dh.innerHTML = '<h3>Your deck <em></em></h3>';
     const count = () => { const n = finalPets(r).length; dh.querySelector('em').textContent = r.useAll ? '(all ' + n + ' pets)' : n + ' / ' + DECK_MAX; };
     count();
-    if (!r.useAll && !r.locked) dh.appendChild(deckTools(pets, () => { paintPickGrid(); count(); sendDeck(false); }, r.ranked));
+    if (!r.useAll && !r.locked) dh.appendChild(deckTools(r.bot === 'mirror' ? pets.filter(mirrorOk) : pets, () => { paintPickGrid(); count(); sendDeck(false); }, r.ranked));
     P.appendChild(dh);
     const grid = el('div', 'od-bt-grid'); grid.id = 'odPickGrid'; P.appendChild(grid);
     const paintPickGrid = () => {
       grid.innerHTML = '';
       sortedPets(pets).slice(0, 400).forEach((p) => {
-        const locked = r.ranked && isFav(p.id);
-        grid.appendChild(petTile(p, r.useAll || deck.has(p.id), locked, () => {
+        const locked = (r.ranked && isFav(p.id)) || (r.bot === 'mirror' && !mirrorOk(p));
+        grid.appendChild(petTile(p, (r.useAll || deck.has(p.id)) && !(r.bot === 'mirror' && locked), locked, () => {
           if (r.useAll || r.locked) return;
-          if (locked) return btPickMsg('Favorite pets can\'t go into Endgame.');
+          if (locked) return btPickMsg(r.bot === 'mirror' ? 'Mirror Match is for Mythical (or better) pets only.' : 'Favorite pets can\'t go into Endgame.');
           if (deck.has(p.id)) deck.delete(p.id); else { if (deck.size >= DECK_MAX) return btPickMsg('Your deck is full (20).'); deck.add(p.id); }
           saveDeck(); paintPickGrid(); count(); sendDeck(false);
         }));
@@ -31301,7 +31608,19 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const cv = document.getElementById('odBtCanvas'); if (!cv) return;
     const box = cv.parentElement, a = document.getElementById('odBtArena');
     const on = !!(SHORT && SHORT.matches); if (a) { a.classList.toggle('short', on); if (a.parentElement) a.parentElement.classList.toggle('fit', on); }
-    if (!on) { cv.style.width = ''; cv.style.height = ''; return; }
+    if (!on) {
+      cv.style.width = ''; cv.style.height = '';
+      /* laptops and computers: make the field small enough that your pets at the bottom are on the screen too (phones are not changed) */
+      try {
+        if (a && window.matchMedia && matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches) {
+          a.style.maxWidth = '';
+          const body = a.parentElement, fw = box.offsetWidth, fh = box.offsetHeight;
+          const avail = body.clientHeight - (a.offsetHeight - fh) - 16;
+          if (fw && fh && avail > 220 && fh > avail) a.style.maxWidth = Math.floor(avail * fw / fh) + 'px';
+        }
+      } catch (e) {}
+      return;
+    }
     const bw = box.clientWidth, bh = box.clientHeight; if (!bw || !bh) return;
     const sc = Math.min(bw / W, bh / H); cv.style.width = Math.floor(W * sc) + 'px'; cv.style.height = Math.floor(H * sc) + 'px';
   }
@@ -31616,22 +31935,13 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 .od-pm-c.hr{background:linear-gradient(180deg,#4ade80,#16a34a);color:#052e16}
 </style>
 <style id="od-vibe-css">
+/* Lilita One (SIL Open Font License) is built in, so the chunky font shows even when Google Fonts is blocked */
+@font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* ===== Vibrant pass: brighter colors, chunkier cards, smoother motion (an original style for Orange Dog) ===== */
 :root{--vb-ink:#0b1220;--vb-pop:cubic-bezier(.2,1.3,.4,1)}
 
-/* ---------- lobby buttons: every button gets its own bright color ---------- */
+/* ---------- lobby buttons: the gray buttons stay gray; only the press feels smoother ---------- */
 .olb-btn{transition:transform .12s var(--vb-pop),filter .15s,box-shadow .12s}
-.olb-btn::before{content:'';position:absolute;inset:3px 3px 52% 3px;border-radius:8px 8px 40% 40%/8px 8px 18px 18px;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0));pointer-events:none}
-.olb-btn.shop{background:linear-gradient(180deg,#ff5fa2,#d6246e)!important}
-.olb-btn.pets{background:linear-gradient(180deg,#ffb938,#e07b00)!important}
-.olb-btn.chat{background:linear-gradient(180deg,#38c8ff,#0a7fd6)!important}
-.olb-btn.games{background:linear-gradient(180deg,#a77bff,#6a3ae0)!important}
-.olb-btn.news{background:linear-gradient(180deg,#2fe0c0,#0f9a86)!important}
-.olb-btn.players{background:linear-gradient(180deg,#6f8bff,#3b4fd8)!important}
-.olb-btn.trade{background:linear-gradient(180deg,#5fe36a,#1f9d35)!important}
-.olb-btn.lb{background:linear-gradient(180deg,#ffd94a,#e8a300)!important}
-.olb-btn.lb b,.olb-btn.pets b{color:#fff}
-.olb-btn.inv2{background:linear-gradient(180deg,#ff8a4c,#c4501a)!important}
 .olb-btn:hover{filter:brightness(1.1) saturate(1.1)}
 .olb-btn .olb-btn-ic{filter:drop-shadow(0 3px 0 rgba(11,18,32,.55))}
 .olb-play{transition:transform .12s var(--vb-pop),filter .15s}
@@ -31680,9 +31990,9 @@ html:not(.od-lobby) #odMegaPill:not(.live){display:none!important}
 #tabGlobalBtn,#tabDirectBtn{border-radius:12px!important;font-weight:900!important;transition:transform .12s var(--vb-pop)}
 #tabGlobalBtn.bg-brand-600,#tabDirectBtn.bg-brand-600,#tabGlobalBtn[class*="bg-brand"],#tabDirectBtn[class*="bg-brand"]{background:linear-gradient(180deg,#ffd84a,#f5a700)!important;color:#3b1d00!important;box-shadow:0 3px 0 #8a5a00}
 #chatMessages{border-color:rgba(255,255,255,.08)!important}
-#chatMessages .msg-bubble .fx-msg{border:2px solid var(--vb-ink);border-radius:16px!important;box-shadow:0 3px 0 var(--vb-ink);font-weight:700!important}
-#chatMessages .msg-bubble.items-start .fx-msg{background:#fff!important;color:#141c3a!important;border-bottom-left-radius:6px!important}
-#chatMessages .msg-bubble.items-end .fx-msg{background:linear-gradient(180deg,#36c3ff,#1677ff)!important;color:#fff!important;border-bottom-right-radius:6px!important;text-shadow:0 1px 0 rgba(11,18,32,.35)}
+#chatMessages .msg-bubble .fx-msg:not([class*=" pc-"]):not(.fx-gold):not(.fx-aura){border:2px solid var(--vb-ink);border-radius:16px!important;box-shadow:0 3px 0 var(--vb-ink);font-weight:700!important}
+#chatMessages .msg-bubble.items-start .fx-msg:not([class*=" pc-"]):not(.fx-gold):not(.fx-aura){background:#fff!important;color:#141c3a!important;border-bottom-left-radius:6px!important}
+#chatMessages .msg-bubble.items-end .fx-msg:not([class*=" pc-"]):not(.fx-gold):not(.fx-aura){background:linear-gradient(180deg,#36c3ff,#1677ff)!important;color:#fff!important;border-bottom-right-radius:6px!important;text-shadow:0 1px 0 rgba(11,18,32,.35)}
 #chatMessages .msg-bubble>span:first-child{font-weight:900!important;text-shadow:0 1px 0 rgba(0,0,0,.4)}
 #chatMessages .msg-bubble.items-center>div{background:linear-gradient(180deg,#ffd84a,#f5a700)!important;color:#3b1d00!important;border:2px solid var(--vb-ink)!important;font-weight:800!important}
 #chatMessages .fx-av{border:2px solid var(--vb-ink);box-shadow:0 2px 0 var(--vb-ink)}
@@ -31750,6 +32060,49 @@ html:not(.od-lobby) #odMegaPill:not(.live){display:none!important}
 .od-big-go,.op-hatch-btn{transition:transform .1s var(--vb-pop)}
 .od-big-go:active,.op-hatch-btn:active{transform:translateY(3px)}
 @media (prefers-reduced-motion:reduce){.od-deal-art,.olb-badge.on,.od-pod,#chatMessages .msg-bubble{animation:none!important}}
+/* ---------- Dog Pass: a brighter reward track ---------- */
+#passModal .od-s2panel{background:repeating-conic-gradient(from 0deg at 50% -10%,rgba(255,255,255,.05) 0 7deg,transparent 7deg 14deg),linear-gradient(180deg,#6d28d9 0%,#4c1d95 55%,#2e1065 100%)!important}
+.od-s2-card::before{content:'';position:absolute;left:5px;right:5px;top:5px;height:42%;border-radius:10px 10px 30px 30px/10px 10px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0));pointer-events:none}
+.od-s2-card.locked{filter:brightness(.82) saturate(.85)}
+.od-s2-card.got{filter:saturate(.55) brightness(.8)}
+.od-s2-card.ready{outline:4px solid #fde047;outline-offset:2px}
+.od-s2-col:has(>.od-s2-num.on)::before{content:'';position:absolute;left:-6px;right:-6px;bottom:-32px;height:8px;border-radius:4px;background:linear-gradient(180deg,#ffe14d,#ffb800);box-shadow:0 0 10px rgba(255,214,0,.6)}
+.od-s2-col:first-child:has(>.od-s2-num.on)::before{left:50%}
+.od-s2-col:has(>.od-s2-num.on)+.od-s2-col:not(:has(>.od-s2-num.on))>.od-s2-card{filter:none;outline:3px dashed rgba(255,255,255,.85);outline-offset:3px}
+.od-s2-line>.od-s2-col:first-child:not(:has(>.od-s2-num.on))>.od-s2-card{filter:none;outline:3px dashed rgba(255,255,255,.85);outline-offset:3px}
+.od-s2-num{transition:transform .2s var(--vb-pop)}
+.od-s2-num.on{transform:scale(1.08);box-shadow:0 0 0 3px rgba(255,225,77,.35)}
+.od-s2-hero{background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.35),transparent 60%),linear-gradient(180deg,#fcd34d,#f59e0b 45%,#b45309)!important}
+.od-s2-hero b{color:#fff}
+.od-s2-hero p{color:#fff7ed!important;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.od-s2-hero small{color:#3b1d00!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;filter:none!important}
+/* laptops and computers: tall shop cards fit the screen (no scrolling up and down inside a card) */
+@media (min-width:900px){
+#storeModal .od-tile::after{top:0!important;bottom:0!important}
+#storePetCards>:has(>.op-odds),#storePetCards>:has(>.od-themebody){width:620px!important;max-width:620px!important}
+#storePetCards .od-themebody{display:block!important}
+#storePetCards .od-themebody>.op-odds{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6px;clear:both}
+#storePetCards .od-themebody>.op-art{width:120px!important;height:76px!important;margin-bottom:6px!important}
+#storePetCards .od-themebody>.op-art svg{max-height:72px}
+#storePetCards .od-themebody>h4{text-align:left;padding-top:22px}
+#storePetCards .od-eggyo{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px!important;text-align:left}
+#storePetCards .od-eggyo>b{font-size:.85rem;line-height:1.2}
+#storePetCards .od-eggyo>button{flex:none;margin:0!important}
+#storePetCards>:has(>.op-odds)>.op-art,#storePetCards .od-themebody>.op-art{float:left;width:200px!important;height:126px!important;min-height:0!important;margin:0 16px 10px 0!important}
+#storePetCards>:has(>.op-odds)>h4,#storePetCards>:has(>.op-odds)>p,#storePetCards .od-themebody>h4,#storePetCards .od-themebody>p{display:flow-root}
+#storePetCards>:has(>.op-odds)>.op-odds,#storePetCards .od-themebody>.op-odds{gap:4px!important;margin-top:6px!important}
+#storePetCards .op-odds li{padding-top:3px!important;padding-bottom:3px!important}
+#storePetCards>:has(>.op-odds)>.op-eggbtns,#storePetCards .od-themebody>.op-eggbtns,#storePetCards>:has(>.op-odds)>.od-eggyo,#storePetCards .od-themebody>.od-eggyo{clear:both;margin-top:10px!important}
+#storeModal>div>#storeFoodCards{width:auto!important;max-width:none!important;grid-template-columns:250px repeat(3,290px)!important;align-items:start}
+#storeModal>div>#storeFoodCards>.od-foodinfo{grid-column:1!important;grid-row:1 / span 2}
+#storeModal>div>#storeFoodCards>#odFoodMsg{grid-column:2 / -1!important}
+}
+/* laptops and computers: the Shop, Pets, Chat, Games and Battle screens show at 90% (like browser zoom 90%), the lobby stays big.
+   Phones and tablets are not changed at all. Only on browsers that zoom correctly (html.od-zok). */
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+html.od-zok #storeModal,html.od-zok #invModal,html.od-zok #odPetDetail,html.od-zok .od-gpop,html.od-zok #odUpConfirm,
+html.od-zok #page-chat,html.od-zok #page-gaming,html.od-zok #page-game,html.od-zok #odBattle{zoom:.9}
+}
 </style>
 <script id="od-vibe">
 /* ===== Vibrant pass helpers: leaderboard podium + row colors, colored chat names, lobby overlay spots ===== */
@@ -31799,6 +32152,14 @@ html:not(.od-lobby) #odMegaPill:not(.live){display:none!important}
     const cm = document.getElementById('chatMessages');
     if (cm) new MutationObserver(() => colorNames(cm)).observe(cm, { childList: true });
   });
+  /* does this browser zoom correctly (sizes and taps line up)? Only then do some screens show at 90% */
+  try {
+    const za = document.createElement('div'), zb = document.createElement('div');
+    za.style.cssText = 'position:absolute;left:-9999px;top:0;zoom:.5;visibility:hidden'; zb.style.cssText = 'width:100px;height:10px';
+    za.appendChild(zb); document.documentElement.appendChild(za);
+    const zw = zb.getBoundingClientRect().width; za.remove();
+    if (Math.abs(zw - 50) < 1) document.documentElement.classList.add('od-zok');
+  } catch (e) {}
   /* lobby: the event box and the Mega Event pill go under the top bar, so they never cover a button */
   function placeOverlays() {
     const stage = document.querySelector('#odLobby .olb-stage'), lobbyOn = stage && stage.offsetParent !== null;
@@ -31923,7 +32284,7 @@ html:not(.dark) .od-cs-item:hover,html:not(.dark) .od-cs-item.on{background:#f1f
 </style>
 <script id="od-build">
 /* which version of the game this device is running (shown at the bottom of Settings) */
-window.OD_BUILD = '2026-12-15 vibe 1';
+window.OD_BUILD = '2026-12-15 mirror 1';
 (function () {
   function add() {
     const panel = document.querySelector('#settings-modal > div'); if (!panel || document.getElementById('odBuild')) return;
