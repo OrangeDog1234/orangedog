@@ -3587,7 +3587,7 @@ html.dark body main :is(p,h2).font-display.text-3xl{background:linear-gradient(1
 html body .fx-reveal{opacity:0;translate:0 44px;scale:.96}
 html body .fx-reveal.fx-in{opacity:1;translate:0 0;scale:1;transition:opacity .8s var(--fx-e) var(--d,0s),translate .9s var(--fx-e) var(--d,0s),scale .9s var(--fx-e) var(--d,0s)}
 .fx-page>*{animation:fx-pop .7s var(--fx-e) both;animation-delay:calc(var(--i,0)*90ms)}
-.fixed.inset-0.z-50>div{animation:fx-modal .5s var(--fx-s) both}
+.fixed.inset-0.z-50>div{animation:fx-modal .5s var(--fx-s) backwards}  /* backwards, not both: a kept scale/translate made fixed headers (Shop tabs) scroll away sideways */
 .msg-bubble{animation:fx-bub .45s var(--fx-s) both}
 #quizResultBox:not(.hidden){animation:fx-pop .6s var(--fx-e) both}
 .fx-flash{animation:fx-flash .7s var(--fx-e)}
@@ -3944,6 +3944,24 @@ html:not(.dark) .op-r-common{color:#475569}
 .op-cell.r-mythical .op-burst{background:conic-gradient(from 0deg,transparent,rgba(240,171,252,.55),transparent 15%,rgba(103,232,249,.5) 30%,transparent 45%,rgba(168,85,247,.55) 60%,transparent 75%,rgba(99,102,241,.5) 90%,transparent);animation:opRays 1.6s linear infinite;opacity:.9;border-radius:50%}
 @keyframes opBurst{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
 @keyframes opRays{to{transform:rotate(360deg)}}
+.op-hatch-grid.many{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));width:min(960px,96vw);max-height:62vh;overflow-y:auto;padding:6px;scroll-behavior:smooth}
+.op-hatch-grid.many .op-cell{min-height:118px;padding:6px}
+.op-hatch-grid.many .op-cell svg{max-width:70px;max-height:70px}
+.op-hatch-grid.many .op-cell-name{font-size:11px}
+.op-hatch.od-flash::after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,var(--gc,#fff) 0%,transparent 65%);animation:odGoodFlash .7s ease-out forwards}
+@keyframes odGoodFlash{from{opacity:.75}to{opacity:0}}
+.op-cell.od-good{animation:opReveal .5s cubic-bezier(.2,1.4,.4,1),odGoodPulse 1.6s ease-in-out .5s infinite}
+@keyframes odGoodPulse{0%,100%{filter:none}50%{filter:brightness(1.25) drop-shadow(0 0 14px var(--gc,#fde047))}}
+.op-cell.r-exotic{border-color:rgba(52,211,153,.8);box-shadow:0 0 34px rgba(52,211,153,.4),inset 0 0 30px rgba(52,211,153,.15)}
+.op-cell.r-secret{border-color:rgba(244,63,94,.8);box-shadow:0 0 34px rgba(244,63,94,.45),inset 0 0 30px rgba(244,63,94,.15)}
+.op-cell.r-seasons{border-color:rgba(56,189,248,.8);box-shadow:0 0 34px rgba(56,189,248,.4),inset 0 0 30px rgba(56,189,248,.15)}
+.op-cell.r-limited{border-color:rgba(251,146,60,.8);box-shadow:0 0 34px rgba(251,146,60,.4),inset 0 0 30px rgba(251,146,60,.15)}
+.op-cell.r-exotic .op-burst,.op-cell.r-secret .op-burst,.op-cell.r-seasons .op-burst,.op-cell.r-limited .op-burst{background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.45),transparent 15%,rgba(255,255,255,.4) 35%,transparent 50%,rgba(255,255,255,.45) 70%,transparent 85%);animation:opRays 2.4s linear infinite}
+.od-dva-rows{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.od-dva-row{display:grid;grid-template-columns:1.2fr .9fr 1.4fr auto;gap:6px;align-items:center}
+.od-dva-row .op-input{margin:0;min-width:0}
+.od-dva-row>button{grid-column:4}
+.od-big-skip{position:absolute;right:18px;top:18px;z-index:3;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:900;font-size:14px;border:1px solid rgba(255,255,255,.25)}
 .op-hatch-sum{color:#e2e8f0;font-weight:800;font-size:15px;text-align:center;min-height:22px}
 .op-hatch-btn{padding:13px 40px;border-radius:14px;background:#3ccf5c;color:#fff;font-weight:900;font-size:17px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
 
@@ -11825,7 +11843,7 @@ const getDoc = function (ref) {
         }
 
         /* ---------- ENVELOPES ---------- */
-        const ENV_MAX = 100000000;
+        const ENV_MAX = Number.MAX_SAFE_INTEGER;   /* no limit any more: send as much as you have */
         window.envelopes = {};
         window.envClaims = {};
         window.envReady = false;
@@ -11957,9 +11975,9 @@ const getDoc = function (ref) {
                 '<div class="w-full max-w-sm rounded-3xl p-6 dark:bg-slate-900 bg-white border dark:border-slate-800 border-slate-200 shadow-2xl space-y-4">' +
                 '<div class="flex items-center justify-between"><h3 class="font-display text-xl font-extrabold dark:text-white text-slate-900"><i class="fa-solid fa-envelope text-rose-500 mr-2"></i>Send an envelope</h3>' +
                 '<button type="button" id="envClose" class="w-9 h-9 rounded-full dark:bg-slate-800 bg-slate-100 dark:text-slate-300 text-slate-600 hover:text-rose-500 transition"><i class="fa-solid fa-xmark"></i></button></div>' +
-                '<p class="text-xs dark:text-slate-400 text-slate-500">The Robucks come out of your own balance. Everyone in the chat can see how much is inside, and the first person to press Receive gets it. Maximum 1,000,000 Robucks per envelope.</p>' +
+                '<p class="text-xs dark:text-slate-400 text-slate-500">The Robucks come out of your own balance. Everyone in the chat can see how much is inside, and the first person to press Receive gets it. You can put in as much as you have.</p>' +
                 '<p class="text-sm font-bold text-amber-500"><i class="fa-solid fa-coins mr-1"></i>Your balance: ' + fmtRobucks(window.currentUser.robucks || 0) + ' Robucks</p>' +
-                '<input id="envAmount" type="number" min="1" max="1000000" step="1" placeholder="Amount of Robucks" class="w-full px-4 py-3 rounded-xl dark:bg-slate-950 bg-slate-50 border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 text-sm outline-none">' +
+                '<input id="envAmount" type="number" min="1" step="1" placeholder="Amount of Robucks" class="w-full px-4 py-3 rounded-xl dark:bg-slate-950 bg-slate-50 border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 text-sm outline-none">' +
                 '<button type="button" id="envSendBtn" class="btn-hover-lift w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition disabled:opacity-60"><i class="fa-solid fa-paper-plane mr-1"></i>Send envelope</button>' +
                 '<p id="envResult" class="text-sm font-bold"></p></div>';
             (document.fullscreenElement || document.body).appendChild(m);
@@ -11977,7 +11995,7 @@ const getDoc = function (ref) {
             if (!inp) return;
             const amt = Math.floor(Number(inp.value));
             if (!(amt >= 1)) return storeMsg('envResult', 'Type an amount of at least 1 Robuck.', false);
-            if (amt > ENV_MAX) return storeMsg('envResult', 'The most you can put in one envelope is 100,000,000 Robucks.', false);
+            if (amt > ENV_MAX) return storeMsg('envResult', 'That number is too big.', false);
             if (window.currentChatMode === 'direct' && !window.activeDirectUser) return storeMsg('envResult', 'Open a direct chat first.', false);
             envBusy = true;
             if (btn) btn.disabled = true;
@@ -15688,6 +15706,11 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   (window.PET_LIST || []).forEach((c) => { PET['d' + c[0]] = { name: c[1], rarity: c[2], desc: c[3], sell: 1, rate: RATE[c[2]], list: true, num: c[0], cat: (window.PET_CAT || {})[c[0]] || (c[0] <= 100 ? 'The first 100' : '') }; });
   const SELL = { Common: 100, Uncommon: 350, Rare: 500, Epic: 750, Legendary: 850, Mythical: 1000 };
   Object.keys(PET).forEach((k) => { PET[k].sell = SELL[PET[k].rarity] || 900; });
+  /* every pet makes money: pets that never got their own rate (Social Studies Dog, Lemon Dog, Perro, Verity, Exotic list pets...) used to make 0 and were left out of "Robucks per hour" */
+  const RATE_ALL = Object.assign({ Exotic: 500000, Secret: 1000000, Seasons: 550000, Limited: 10000 }, RATE);
+  const fillRates = () => Object.keys(PET).forEach((k) => { if (!(PET[k].rate > 0)) { PET[k].rate = RATE_ALL[PET[k].rarity] || 1000; PET[k].autoRate = true; } });
+  fillRates(); setTimeout(fillRates, 3000); setTimeout(fillRates, 15000);
+  window.odRateOf = (type) => { const P = PET[type]; return P ? (P.rate > 0 ? P.rate : RATE_ALL[P.rarity] || 1000) : 0; };
   const TIERS = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythical'];
   const tierOf = (type) => { const r = PET[type].rarity; return r === 'Limited' ? 'Epic' : r; };
   const TIER_LISTS = {}; const listOfTier = (t) => TIER_LISTS[t] || (TIER_LISTS[t] = Object.keys(PET).filter((k) => PET[k].list && PET[k].rarity === t).sort((a, b) => PET[a].num - PET[b].num));
@@ -15877,7 +15900,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (!results || !results.length) return;
     eggType = eggType || window.lastHatchEgg || 'egg';
     const ov = el('div', 'op-hatch'); const title = el('h2', 'op-hatch-title', titleText || 'Hatching...');
-    const grid = el('div', 'op-hatch-grid' + (results.length === 1 ? ' one' : ''));
+    const grid = el('div', 'op-hatch-grid' + (results.length === 1 ? ' one' : results.length > 15 ? ' many' : ''));
     const sum = el('p', 'op-hatch-sum'); const done = el('button', 'op-hatch-btn', 'Skip'); 
     ov.append(title, grid, sum, done);
     (document.fullscreenElement || document.body).appendChild(ov);
@@ -15896,6 +15919,10 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       o.c.append(el('div', 'op-burst'), art, el('p', 'op-cell-name', p.name), rarityPill(o.r));
       if (o.t.length && window.odTraitPills) o.c.appendChild(window.odTraitPills(o.t));
       if (!skipping && eggType) o.c.appendChild(halves);
+      if (/^(legendary|mythical|exotic|secret|seasons|limited)$/.test(p.rarity.toLowerCase())) {
+        o.c.classList.add('od-good');
+        if (!skipping) { ov.style.setProperty('--gc', ({ legendary: '#facc15', mythical: '#c084fc', exotic: '#34d399', secret: '#f43f5e', seasons: '#38bdf8', limited: '#fb923c' })[p.rarity.toLowerCase()]); ov.classList.remove('od-flash'); void ov.offsetWidth; ov.classList.add('od-flash'); if (!/mythical/i.test(p.rarity) || o.r !== 'momo') { ov.classList.add('shake'); setTimeout(() => ov.classList.remove('shake'), 600); } }
+      }
       if (!skipping) {
         if (o.r === 'momo') { sfx([[523, .5, 'sine', .14], [659, .5, 'sine', .14, .1], [988, .7, 'sine', .14, .2], [1319, .9, 'triangle', .12, .32], [1760, 1, 'triangle', .1, .45]]); ov.classList.add('shake'); setTimeout(() => ov.classList.remove('shake'), 700); }
         else if (o.r === 'lemon') sfx([[784, .35, 'triangle', .14], [988, .35, 'triangle', .14, .1], [1319, .6, 'triangle', .14, .2]]);
@@ -15911,7 +15938,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const step = () => {
       if (i >= cells.length) return finish();
       const o = cells[i++]; o.egg.classList.add('crack'); if (!skipping) sfx([[300, .08, 'square', .05]]);
-      timer = setTimeout(() => { reveal(o); timer = setTimeout(step, results.length === 1 ? 300 : 260); }, skipping ? 0 : (results.length === 1 ? 1300 : 650));
+      const many = results.length > 15;
+      timer = setTimeout(() => { reveal(o); if (many) try { o.c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} timer = setTimeout(step, results.length === 1 ? 300 : many ? 70 : 260); }, skipping ? 0 : (results.length === 1 ? 1300 : many ? 160 : 650));
     };
     done.onclick = () => { if (done.textContent === 'Done') return; skipping = true; clearTimeout(timer); i = cells.length; cells.forEach((o) => { o.egg.classList.remove('crack'); reveal(o); }); finish(); };
     setTimeout(step, 450);
@@ -16064,9 +16092,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* ---------- PET EARNINGS ---------- */
   function earningsOf(name) {
     const me = low(name), last = (window.petCollectAt || {})[me] || 0, now = Date.now();
-    let total = 0, perHr = 0, n = 0;
-    petsOf(me).forEach((p) => { if (window.odHasCancer && window.odHasCancer(p)) return; const r = (PET[p.type].rate || 0) * (window.odTraitMult ? window.odTraitMult(p.traits) : 1); if (!r) return; n++; perHr += r; total += r * Math.max(0, now - Math.max(p.got, last)) / 36e5; });
-    return { total: Math.floor(total), perHr: perHr, n: n };
+    let total = 0, perHr = 0, n = 0, sick = 0, all = 0;
+    petsOf(me).forEach((p) => { if (!PET[p.type]) return; all++; if (window.odHasCancer && window.odHasCancer(p)) { sick++; return; } const r = window.odRateOf(p.type) * (window.odTraitMult ? window.odTraitMult(p.traits) : 1); if (!r) return; n++; perHr += r; total += r * Math.max(0, now - Math.max(p.got, last)) / 36e5; });
+    return { total: Math.floor(total), perHr: perHr, n: n, sick: sick, all: all };
   }
   let collectBusy = false;
   async function collectEarnings() {
@@ -16093,6 +16121,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const ic = el('div', 'op-earn-ic'); ic.innerHTML = '<i class="fa-solid fa-coins"></i>';
     const tx = el('div', 'op-earn-t'); const v = el('p', 'op-earn-v'); v.setAttribute('data-noi18n', ''); v.id = 'earnLive'; v.textContent = e.total.toLocaleString() + ' Robucks';
     tx.append(el('p', 'op-earn-l', 'Pet earnings ready'), v, el('p', 'op-sm', e.n ? fmtRobucks(e.perHr) + ' Robucks per hour from ' + e.n + ' pet' + (e.n > 1 ? 's' : '') : 'Get dogs from Merge or the Wheel to earn Robucks every hour.'));
+    if (e.sick) tx.appendChild(el('p', 'op-sm od-earn-sick', e.sick + ' of your ' + e.all + ' pets are sick and make nothing until they get better.'));
     const cb = btn('Collect', 'op-btn-s op-btn-lg', collectEarnings); cb.disabled = e.total < 1;
     earn.append(ic, tx, cb);
     const mg = btn(mergeMode ? 'Stop merging' : 'Merge pets', mergeMode ? 'op-btn-g op-btn-lg' : 'op-btn-merge op-btn-lg', () => { mergeMode = !mergeMode; mergeSel.clear(); renderInventory(); });
@@ -16454,12 +16483,14 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         s.forEach((d) => { const x = d.data(); if (x && x.name) set[low(x.name)] = String(x.name).trim(); });
         tplAll = Object.values(set); tplAt = Date.now();
       }
-      if (window.rt) { try { const v = (await window.rt.get(window.rt.ref(window.rt.db, 'presence'))).val() || {}; const o = {}; Object.keys(v).forEach((k) => { const x = v[k]; const at = typeof (x && x.at) === 'number' ? x.at : 0; if (x && x.name && x.online && Date.now() - at < 180000) o[low(x.name)] = 1; }); tplOnline = o; } catch (e) {} }
+      renderTradePlayers();
+      if (window.rt) { try { const v = (await Promise.race([window.rt.get(window.rt.ref(window.rt.db, 'presence')), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 5000))])).val() || {}; const o = {}; Object.keys(v).forEach((k) => { const x = v[k]; const at = typeof (x && x.at) === 'number' ? x.at : 0; if (x && x.name && x.online && Date.now() - at < 180000) o[low(x.name)] = 1; }); tplOnline = o; } catch (e) {} }
     } catch (e) { box.innerHTML = ''; box.appendChild(el('p', 'op-sm', 'Could not load players: ' + e.message)); return; }
     renderTradePlayers();
   }
   function renderTradePlayers() {
-    const box = document.getElementById('tradePlayers'); if (!box || !tplAll.length) return;
+    const box = document.getElementById('tradePlayers'); if (!box) return;
+    if (!tplAll.length) { if (tplAt) { box.innerHTML = ''; box.appendChild(el('p', 'op-sm', 'No players found.')); } return; }
     const me = myLowerName(), q = low((document.getElementById('tradeName') || {}).value || '');
     const list = tplAll.filter((n) => low(n) !== me && (!q || low(n).indexOf(q) >= 0))
       .sort((a, b) => (tplOnline[low(b)] ? 1 : 0) - (tplOnline[low(a)] ? 1 : 0) || a.localeCompare(b)).slice(0, 200);
@@ -21707,7 +21738,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const rarOf = (p) => ((PETS()[p.type] || {}).rarity || 'Common');
   function rateOf(p) { const P = PETS()[p.type]; return (P && P.rate || 0) * (window.odTraitMult ? window.odTraitMult(p.traits) : 1); }
   /* hunger speed uses the traits the pet came with: traits won later in the Backyard must not make it starve 'in the past' */
-  function hungerRate(p) { const P = PETS()[p.type]; return (P && P.rate || 0) * (window.odTraitMult ? window.odTraitMult(p.__base || p.traits) : 1); }
+  function hungerRate(p) { const P = PETS()[p.type]; return (P && !P.autoRate && P.rate || 0) * (window.odTraitMult ? window.odTraitMult(p.__base || p.traits) : 1); }
   /* NEW hunger times (from HCUT on). Hours from full to empty, by rarity, shorter the more the pet makes:
      Common 95 -> 60 · Uncommon 75 -> 60 · Rare 60 -> 50 · Epic 50 -> 40 · Legendary 40 -> 20 · Mythical/Limited 30 -> 8 (50K..10M)
      and for every pet: 10M+/hr 8 hours, 50M+/hr 4 hours, 100M+/hr 2 hours */
@@ -22822,7 +22853,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 
   /* ---------- Executive Egg: 50M ----------
      90% a random Mythical · 5% a random Mythical with a trait · 4% a Homo Momo with a trait over 5x
-     0.5% CURSE: all your pets drop to 1 hunger bar · 0.5% CURSE: all your pets lose their traits */
+     0.5% nothing · 0.5% a random Common pet (no more curses) */
   const EXEC_PRICE = 50000000, EXEC_PRICES = { 1: EXEC_PRICE, 3: EXEC_PRICE * 3 };
   window.EXEC_PRICES = EXEC_PRICES;
   const mythics = () => Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Mythical' && k !== 'arf' && k !== 'kiwi');
@@ -22833,8 +22864,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (r < 90) return { type: pick(mythics()) };
     if (r < 95) return { type: pick(mythics()), traits: [pick(Object.keys(T))] };
     if (r < 99) return { type: 'momo', traits: [pick(Object.keys(T).filter((k) => T[k].mult > 5))] };
-    if (r < 99.5) return { curse: true };
-    return { curse: true, tc: true };   // trait curse: all your pets lose their traits
+    if (r < 99.5) return { none: true };   // nothing (this used to be a curse)
+    const commons = Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Common' && !PETS()[k].adminOnly);
+    return commons.length ? { type: pick(commons) } : { none: true };   // a Common pet (this used to be a curse)
   }
   /* at most 3 Executive Eggs every 30 minutes */
   const EXEC_WIN = 30 * 60000, EXEC_MAX = 3, localExec = [];
@@ -22860,17 +22892,17 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (bal < price) throw new Error('You need ' + price.toLocaleString() + ' Robucks (you have ' + bal.toLocaleString() + ').');
       const res = []; for (let i = 0; i < count; i++) res.push(rollExec());
       const pets = [], curses = res.filter((x) => x.curse && !x.tc).length, tcurses = res.filter((x) => x.tc).length, now = Date.now();
-      res.forEach((x) => { if (x.curse) return; const ev = window.odRollEventTraits ? window.odRollEventTraits() : []; const tr = Array.from(new Set((x.traits || []).concat(ev))); const p = { id: newId() + Math.random().toString(36).slice(2, 4), type: x.type }; if (tr.length) p.traits = tr; pets.push(p); });
+      res.forEach((x) => { if (x.curse || x.none) return; const ev = window.odRollEventTraits ? window.odRollEventTraits() : []; const tr = Array.from(new Set((x.traits || []).concat(ev))); const p = { id: newId() + Math.random().toString(36).slice(2, 4), type: x.type }; if (tr.length) p.traits = tr; pets.push(p); });
       const writes = [addDM({ kind: 'execBuy', chatId: '__pet__', sender: meName(), n: count, ms: now })]; localExec.push({ ms: now, n: count });
       if (pets.length) writes.push(addDM({ kind: 'petGet', chatId: '__pet__', sender: meName(), pets: pets, source: 'egg', egg: 'exec', ms: now }));
       if (curses) { const cd = { kind: 'execEgg', chatId: '__pet__', sender: meName(), result: 'hunger1', ms: now + 1 }; if (window.odHungerPending) window.odHungerPending(cd); writes.push(addDM(cd)); }
       if (tcurses) { writes.push(addDM({ kind: 'traitCurse', chatId: '__pet__', sender: meName(), ms: now - 1 })); Object.values(window.petsById || {}).forEach((p) => { if (p.owner === meLow() && (p.got || 0) < now) p.traits = []; }); }
-      await persistBalance(bal - price, { t: 'Purchase', d: count + ' Executive Egg' + (count > 1 ? 's' : '') + ': ' + (pets.map((p) => PETS()[p.type].name).join(', ') || 'curse'), spent: price });
+      await persistBalance(bal - price, { t: 'Purchase', d: count + ' Executive Egg' + (count > 1 ? 's' : '') + ': ' + (pets.map((p) => PETS()[p.type].name).join(', ') || 'nothing'), spent: price });
       await Promise.all(writes);
       pets.forEach((p) => { window.petsById[p.id] = { id: p.id, type: p.type, owner: meLow(), got: now, born: now, traits: p.traits || [] }; });
       if (window.odApplyHunger) window.odApplyHunger();
-      window.lastHatch = res.map((x) => (x.curse ? null : x.type)); window.lastHatchEgg = 'execegg';
-      const byIdx = []; let k = 0; res.forEach((x) => { byIdx.push(x.curse ? [] : (pets[k++].traits || [])); }); window.lastHatchTraits = byIdx;
+      window.lastHatch = res.map((x) => (x.curse || x.none ? null : x.type)); window.lastHatchEgg = 'execegg';
+      const byIdx = []; let k = 0; res.forEach((x) => { byIdx.push(x.curse || x.none ? [] : (pets[k++].traits || [])); }); window.lastHatchTraits = byIdx;
       window.__odExecCurse = curses; window.__odExecTCurse = tcurses;
       execMsg('You got: ' + (pets.map((p) => PETS()[p.type].name + (p.traits ? ' (' + p.traits.length + ' trait' + (p.traits.length > 1 ? 's' : '') + ')' : '')).join(', ') || 'nothing') + (tcurses ? '. CURSED: all your pets lost their traits!' : '') + (curses ? '. CURSED: all your pets are down to 1 hunger bar!' : '.'), !curses);
     } catch (e) { window.lastHatch = []; execMsg(e.message, false); }
@@ -22886,6 +22918,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   function afterExec() {
     const res = window.lastHatch || [];
     if (res.some(Boolean) && window.showHatch) window.showHatch(res, 'execegg', 'Executive Egg');
+    else if (res.length) { const m = el('div', 'od-boxpop'); m.innerHTML = '<div class="od-boxpop-in"><div class="od-boxart">' + execEggSvg(120) + '</div><p class="od-boxpop-t">Empty egg!</p><p class="od-boxpop-s">Nothing inside this time. Better luck on the next one!</p><button type="button">OK</button></div>'; m.querySelector('button').onclick = () => m.remove(); document.body.appendChild(m); }
     if (window.__odExecCurse) setTimeout(showCurse, res.some(Boolean) ? 400 : 0);
     if (window.__odExecTCurse) setTimeout(() => { const m = el('div', 'od-boxpop'); m.innerHTML = '<div class="od-boxpop-in curse"><div class="od-boxart">' + execEggSvg(120) + '</div><p class="od-boxpop-t">TRAIT CURSE!</p><p class="od-boxpop-s">The Executive Egg was cursed. All your pets lost their traits.</p><button type="button">OK</button></div>'; m.querySelector('button').onclick = () => m.remove(); document.body.appendChild(m); }, res.some(Boolean) ? 900 : 300);
   }
@@ -22896,7 +22929,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const c = H.shopCard(); c.classList.add('od-execcard');
       const a = el('div', 'op-art op-egg-art'); a.innerHTML = execEggSvg(120);
       const odds = el('ul', 'op-odds od-execodds'); odds.setAttribute('data-noi18n', '');
-      [['A random Mythical (every Mythical, even Lulu)', '90%'], ['A random Mythical with a trait', '5%'], ['Homo Momo with a trait over 5x', '4%'], ['CURSE: all your pets lose their traits', '0.5%'], ['CURSE: all your pets drop to 1 hunger bar', '0.5%']].forEach(([t, pc], i) => { const li = el('li', i === 4 ? 'bad' : ''); li.append(el('span', 'op-odds-n', t), el('b', null, pc)); odds.appendChild(li); });
+      [['A random Mythical (every Mythical, even Lulu)', '90%'], ['A random Mythical with a trait', '5%'], ['Homo Momo with a trait over 5x', '4%'], ['A random Common pet', '0.5%'], ['Nothing', '0.5%']].forEach(([t, pc], i) => { const li = el('li', i === 4 ? 'bad' : ''); li.append(el('span', 'op-odds-n', t), el('b', null, pc)); odds.appendChild(li); });
       const cd = el('p', 'od-execcd'); cd.setAttribute('data-noi18n', '');
       const paintCd = () => { const w = window.odExecWait(1); cd.textContent = w > 0 ? 'Cooldown: next egg in ' + fmtWait(w) : 'Limit: 3 eggs every 30 minutes'; cd.classList.toggle('on', w > 0); };
       paintCd(); const iv = setInterval(() => { if (!cd.isConnected) return clearInterval(iv); paintCd(); }, 1000);
@@ -22933,7 +22966,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       window.odBuyGlobal.__rbx = true;
     }
     if (window.buyExecEgg && !window.buyExecEgg.__rbx) {
-      W('buyExecEgg', (count) => (meLow() && !(window.odExecWait(count || 1) > 0) ? { item: (count || 1) + ' Executive Egg' + ((count || 1) > 1 ? 's' : ''), price: EXEC_PRICES[count] || EXEC_PRICE, html: execEggSvg(120), sub: '90% a random Mythical. 1% curses!', resultId: 'petResult', after: afterExec } : null));
+      W('buyExecEgg', (count) => (meLow() && !(window.odExecWait(count || 1) > 0) ? { item: (count || 1) + ' Executive Egg' + ((count || 1) > 1 ? 's' : ''), price: EXEC_PRICES[count] || EXEC_PRICE, html: execEggSvg(120), sub: '90% a random Mythical. No curses!', resultId: 'petResult', after: afterExec } : null));
       window.buyExecEgg.__rbx = true;
     }
   }
@@ -24640,6 +24673,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         case 'credPick': if (!s.pick && CRED_COST[rarOf(x.type)] && PETS()[x.type] && !PETS()[x.type].adminOnly) s.pick = x.type; break;
         case 'credClaim': { const cost = CRED_COST[rarOf(x.type)]; if (s.pick && s.pick === x.type && cost && s.cred >= cost) { s.cred -= cost; s.pick = null; } break; }
         case 'featBuy': if (x.period != null && x.deal != null) s.feat.add(x.period + ':' + x.deal); break;
+        case 'shopPay': if (n > 0 && x.what === 'pp' && s.pp >= n) s.pp -= n; else if (n > 0 && x.what === 'cred' && s.cred >= n) s.cred -= n; break;   /* paying in the Admin shop */
         case 'battleDeck': if (Array.isArray(x.ids) && (x.ms || 0) >= s.deckMs) { s.deck = x.ids.slice(0, 2000); s.deckMs = x.ms || 0; } break;
         case 'battleWin': s.wins.push(x); break;
       }
@@ -24648,7 +24682,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     cache = { snap: snap, val: val, pn: pending.length };
     return val;
   }
-  const K = { petMax: 1, credGet: 1, trophy: 1, trophySet: 1, trophyClaim: 1, tourGift: 1, ppGet: 1, cosmoBuy: 1, cosmoOpen: 1, cosmoPick: 1, petPower: 1, credPick: 1, credClaim: 1, featBuy: 1, battleDeck: 1, battleWin: 1 };
+  const K = { shopPay: 1, petMax: 1, credGet: 1, trophy: 1, trophySet: 1, trophyClaim: 1, tourGift: 1, ppGet: 1, cosmoBuy: 1, cosmoOpen: 1, cosmoPick: 1, petPower: 1, credPick: 1, credClaim: 1, featBuy: 1, battleDeck: 1, battleWin: 1 };
   let RMS = null;
   function ROAD_MS() { if (RMS) return RMS; const l = [10, 20, 50, 100, 200, 250, 300, 400, 500]; for (let a = 600; a < 5000; a += 100) l.push(a); for (let a = 5000; a <= 100000; a += 500) l.push(a); return (RMS = l); }
   const EMPTY = { pp: 0, cred: 0, eggs: 0, opens: {}, pick: null, feat: new Set(), deck: null, wins: [], troph: 0, claimed: new Set(), tour: false };
@@ -24724,9 +24758,10 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     q('.v-en').textContent = fmt(st.cost);
     q('.od-upc-pwlv').textContent = lvl + 1;
     q('.v-pp').textContent = fmt(have) + ' / ' + fmt(cost);
-    q('.v-atk').textContent = st.atk;
     q('.v-dmg').innerHTML = fmt(st.dmg) + ' <em>+' + fmt(nx.dmg - st.dmg) + '</em>';
     const mv = window.odPetMoves ? window.odPetMoves(p.type, st.atk) : null;
+    /* the same attack name as the pet screen and the battle (it used to show an old name here) */
+    q('.v-atk').textContent = (mv && mv.atk && mv.atk.name) || st.atk;
     if (mv) { q('.v-sp').textContent = mv.sp.name; q('.v-spd').textContent = mv.sp.desc; }
     else { q('.v-sp').textContent = 'Super Hit'; q('.v-spd').textContent = 'A big hit every few seconds.'; }
     q('.v-cost').textContent = fmt(cost);
@@ -27583,7 +27618,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         const d = Math.floor(Number(x.day) || 0), j = jstDay(x.ms || 0);
         if (d < 8 || d > 25 || s.days.has(d) || j.y !== 2026 || j.m !== 12 || !(j.d === d || (d === 13 && j.d === 14))) return;   /* door 13 also counts on December 14 */
         if ((d === 13 || d === 25) && !s.days.size) return;   /* the free dog days need at least 1 door opened before */
-        s.days.add(d); if (d === 8) s.boxes++; if (d === 9) s.momoSkin = true;
+        s.days.add(d);
+        if (Array.isArray(x.custom)) { x.custom.forEach((it) => { if (it && it.k === 'box') s.boxes += Math.max(0, Math.min(50, Math.floor(Number(it.n) || 0))); }); return; }   /* rewards changed in Admin Abuse */
+        if (d === 8) s.boxes++; if (d === 9) s.momoSkin = true;
         if (d === 10) s.boxes += 3; if (d >= 14 && d <= 23) s.boxes++; if (d === 24) s.bing = true;
       } else if (x.kind === 'dbOpen') {
         if (!x.oid || s.opens[x.oid] || s.boxes <= 0 || BOX_RAR.indexOf(x.rar) < 0) return;
@@ -27880,12 +27917,32 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (typeof window.showHatch !== 'function') return setTimeout(hookHatch, 500);
     if (window.showHatch.__od45) return;
     const prev = window.showHatch;
+    const ORDER = ['Seasons', 'Limited', 'Mythical', 'Exotic', 'Secret'];
     const f = function (results) {
+      const traits = results === window.lastHatch ? (window.lastHatchTraits || []) : [];
       const r = prev.apply(this, arguments);
       try {
-        const best = (results || []).filter((t) => t && PETS()[t] && GOOD[PETS()[t].rarity]);
-        if (best.length) { const t = best.sort((a, b) => (PETS()[b].rate || 0) - (PETS()[a].rate || 0))[0]; setTimeout(() => bigReward({ name: PETS()[t].name, rarity: PETS()[t].rarity, node: petNode(t, [], 220), sub: 'A super rare pet!' }), results.length === 1 ? 2200 : 900); }
-      } catch (e) {}
+        const good = [];
+        (results || []).forEach((t, i) => { if (t && PETS()[t] && GOOD[PETS()[t].rarity]) good.push({ t: t, tr: traits[i] || [] }); });
+        if (good.length) {
+          /* lots of them: one big reveal per kind of pet (with how many you got) */
+          let list = good;
+          if (good.length > 8) { const by = {}; good.forEach((g) => { (by[g.t] = by[g.t] || { t: g.t, tr: g.tr, n: 0 }).n++; }); list = Object.values(by); }
+          list.sort((a, b) => (ORDER.indexOf(PETS()[a.t].rarity) - ORDER.indexOf(PETS()[b.t].rarity)) || ((PETS()[a.t].rate || 0) - (PETS()[b.t].rate || 0)));
+          const ov = Array.from(document.querySelectorAll('.op-hatch')).pop();
+          const waitDone = () => new Promise((res) => { const iv = setInterval(() => { const b = ov && ov.querySelector('.op-hatch-btn'); if (!ov || !ov.isConnected || (b && b.textContent === 'Done')) { clearInterval(iv); res(); } }, 150); });
+          (async () => {
+            await waitDone(); await new Promise((z) => setTimeout(z, 350));
+            let skip = false;
+            for (let i = 0; i < list.length && !skip; i++) {
+              const g = list[i], P = PETS()[g.t];
+              const pr = bigReward({ top: list.length > 1 ? 'Super rare! (' + (i + 1) + ' of ' + list.length + ')' : 'Super rare!', name: P.name + (g.n > 1 ? ' ×' + g.n : ''), rarity: P.rarity, node: petNode(g.t, g.tr, 220), sub: (g.tr && g.tr.length ? 'With a trait! ' : '') + (P.rate ? fmt(P.rate) + ' Robucks per hour' + (g.n > 1 ? ' each' : '') + '.' : 'A super rare pet!') });
+              if (list.length - i > 1) { const bo = Array.from(document.querySelectorAll('.od-big')).pop(); if (bo) { const sk = el('button', 'od-big-skip', 'Skip all'); sk.type = 'button'; sk.onclick = () => { skip = true; const go = bo.querySelector('.od-big-go'); if (go) go.click(); }; bo.appendChild(sk); const go = bo.querySelector('.od-big-go'); if (go) go.textContent = 'Next'; } }
+              await pr;
+            }
+          })();
+        }
+      } catch (e) { console.log('good reveal', e); }
       return r;
     };
     f.__od45 = 1; window.showHatch = f;
@@ -28042,6 +28099,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const dvOn = () => window.odXmasOn() && Date.now() <= DV_END;
   const todayDec = () => { const j = jstDay(Date.now()); return j.y === 2026 && j.m === 12 ? j.d : 0; };
   function dvReward(d) {
+    const cu = dvCustom(d); if (cu) return { icon: DVR_ICON[cu[0].k] || 'fa-gift', text: cu.map(dvItemText).join(' + ') };
     if (d === 8) return { icon: 'fa-gift', text: 'Doglidays Box' };
     if (d === 9) return { icon: 'fa-wand-magic-sparkles', text: 'Homo Momo Christmas skin' };
     if (d === 10) return { icon: 'fa-gifts', text: '3 Doglidays Boxes' };
@@ -28066,6 +28124,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (tro < DV_TROPHIES) throw new Error('You need at least ' + DV_TROPHIES + ' trophies to open the calendar (you have ' + tro + '). Win some battles!');
       if (xMe().days.has(d)) throw new Error('You already opened this door.');
       if (NEEDS_EARLIER[d] && !xMe().days.size) throw new Error('To open this door you need to have opened at least 1 door on an earlier day.');
+      const cu = dvCustom(d);
+      if (cu) { await xsave({ kind: 'dvClaim', day: d, custom: cu }); dvBusy = false; paintAll(); return giveCustom(d, cu); }
       await xsave({ kind: 'dvClaim', day: d });
       if (d === 8) { dvBusy = false; paintAll(); const nd = el('div', 'od-big-ico'); nd.innerHTML = BOX_SVG(180); await bigReward({ top: 'Dogvent Day 8', name: 'Doglidays Box', rarity: 'Christmas', color: '#ef4444', node: nd, sub: 'Open it now or later from Inventory.' }); return openBox(); }
       if (d === 9) {
@@ -28077,8 +28137,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       else if (d === 13) { await givePet('doglidays', [], 'dogvent'); await bigReward({ top: 'Dogvent Day 13', name: 'Doglidays Dog', rarity: 'Exotic', color: '#22c55e', node: petNode('doglidays', [], 240), sub: '2M Robucks per hour. Ornament Bombs and a Christmas Star Storm in battle. Snowflakes when you chat!' }); }
       else if (d >= 14 && d <= 23) {
         await window.odGrant({ cosmo: 1, pp: 1000 }, 'dogvent');
-        const kinds = window.odEggKinds ? window.odEggKinds() : [], pets = [], now = Date.now();
-        kinds.forEach((_, i) => { for (let k = 0; k < 50; k++) { const t = window.odRollEggOf(i); if (t) { const pt = { id: newId() + Math.random().toString(36).slice(2, 5), type: t }; const ev = window.odRollEventTraits ? window.odRollEventTraits() : []; if (ev.length) pt.traits = ev; pets.push(pt); } } });
+        const kinds = window.odEggKinds ? window.odEggKinds() : [], pets = [], now = Date.now(), groups = [];
+        kinds.forEach((_, i) => { const g = { name: kinds[i], res: [], tr: [] }; groups.push(g); for (let k = 0; k < 50; k++) { const t = window.odRollEggOf(i); if (t) { const pt = { id: newId() + Math.random().toString(36).slice(2, 5), type: t }; const ev = window.odRollEventTraits ? window.odRollEventTraits() : []; if (ev.length) pt.traits = ev; pets.push(pt); g.res.push(t); g.tr.push(ev); } } });
         if (pets.length) {
           await addDM({ kind: 'petGet', chatId: '__pet__', sender: meName(), pets: pets, source: 'dogvent', ms: now });
           pets.forEach((pt) => { window.petsById[pt.id] = { id: pt.id, type: pt.type, owner: meLow(), got: now, born: now, traits: pt.traits || [] }; });
@@ -28088,6 +28148,9 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         const nd = el('div', 'od-big-ico'); nd.innerHTML = BOX_SVG(170);
         dvBusy = false; paintAll();
         await bigReward({ top: 'Dogvent Day ' + d, name: 'Christmas Bundle', rarity: 'Christmas', color: '#ef4444', node: nd, sub: '1 Cosmetics Egg, 1,000 Power Points, ' + pets.length + ' pets from ' + kinds.length * 50 + ' eggs' + (best.length ? ' (best: ' + Array.from(new Set(best)).slice(0, 4).join(', ') + ')' : '') + ' and a Doglidays Box.' });
+        /* now really open the eggs, one kind at a time */
+        const ART = ['egg', 'verityegg', 'escategg'];
+        for (let i = 0; i < groups.length; i++) if (groups[i].res.length) await hatchWait(groups[i].res, groups[i].tr, ART[i] || 'egg', 'Dogvent: 50 ' + groups[i].name + 's');
         return openBox();
       }
       else if (d === 24) { if (typeof refreshBadges === 'function') try { refreshBadges(); } catch (e) {} const nd = el('div', 'od-big-ico'); nd.innerHTML = '<span class="od-ttl od-ttl-bing" data-noi18n>Bing Chilling</span>'; await bigReward({ top: 'Dogvent Day 24', name: 'Title: Bing Chilling', rarity: 'Title', color: '#7dd3fc', node: nd, sub: 'Pick it in Edit Profile to show it under your name.', big: false }); }
@@ -28097,6 +28160,136 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     dvBusy = false; paintAll();
   }
   window.odClaimDogvent = claimDay;
+  /* ================= DOGVENT REWARDS THE OWNER CAN CHANGE (Admin Abuse) ================= */
+  const DVR_TYPES = [['rb', 'Robucks'], ['cred', 'Credits'], ['pp', 'Power Points'], ['food', 'Dog Food'], ['med', 'Drugs'], ['pass', 'Merge Passes'], ['cosmo', 'Cosmetics Eggs'], ['box', 'Doglidays Boxes'], ['exec', 'Executive Eggs'], ['eggs', 'Eggs of each kind'], ['pet', 'Pet']];
+  const DVR_MAX = { rb: 1e13, cred: 1e5, pp: 1e5, food: 1e6, med: 1e4, pass: 1e4, cosmo: 100, box: 50, exec: 100, eggs: 100, pet: 50 };
+  const DVR_ICON = { rb: 'fa-sack-dollar', cred: 'fa-coins', pp: 'fa-bolt', food: 'fa-bone', med: 'fa-pills', pass: 'fa-ticket', cosmo: 'fa-wand-magic-sparkles', box: 'fa-gift', exec: 'fa-egg', eggs: 'fa-egg', pet: 'fa-paw' };
+  const DVR_NAME = {}; DVR_TYPES.forEach(([k, n]) => { DVR_NAME[k] = n; });
+  let dvCfg = {}, dvCfgSnap = null;
+  function cleanItems(items) {
+    if (!Array.isArray(items)) return null;
+    const out = [];
+    items.slice(0, 4).forEach((it) => {
+      if (!it || !DVR_MAX[it.k]) return;
+      const n = Math.max(1, Math.min(DVR_MAX[it.k], Math.floor(Number(it.n) || 0)));
+      if (it.k === 'pet') { if (!PETS()[it.pet]) return; out.push({ k: 'pet', n: n, pet: String(it.pet) }); }
+      else out.push({ k: it.k, n: n });
+    });
+    return out.length ? out : null;
+  }
+  function readDvCfg() {
+    const snap = window.__liveSnap && window.__liveSnap('directMessages'); if (!snap || snap === dvCfgSnap) return; dvCfgSnap = snap;
+    const best = {};
+    (snap.kinded || snap).forEach((d) => { const x = d.data(); if (!x || x.kind !== 'dvRewards' || !(window.odOwnerTrust && window.odOwnerTrust(low(x.sender)))) return; const day = Math.floor(Number(x.day)); if (!(day >= DV_FIRST && day <= DV_LAST)) return; if (!best[day] || (x.ms || 0) >= best[day].ms) best[day] = { ms: x.ms || 0, items: cleanItems(x.items) }; });
+    Object.keys(dvLocal).forEach((day) => { if (!best[day] || dvLocal[day].ms > best[day].ms) best[day] = dvLocal[day]; });
+    dvCfg = best;
+  }
+  const dvLocal = {};
+  function dvCustom(d) { try { readDvCfg(); } catch (e) {} const c = dvCfg[d]; return c && c.items ? c.items : null; }
+  window.odDogventCustom = dvCustom;
+  function dvItemText(it) {
+    if (it.k === 'pet') return (it.n > 1 ? it.n + '× ' : '') + ((PETS()[it.pet] || {}).name || it.pet);
+    if (it.k === 'eggs') return it.n + ' of each egg';
+    const ONE = { rb: 'Robuck', cred: 'Credit', pp: 'Power Point', food: 'Dog Food', med: 'Drug', pass: 'Merge Pass', cosmo: 'Cosmetics Egg', box: 'Doglidays Box', exec: 'Executive Egg' };
+    return fmtN(it.n) + ' ' + (it.n === 1 ? ONE[it.k] : DVR_NAME[it.k]);
+  }
+  const fmtN = (n) => Math.round(Number(n) || 0).toLocaleString();
+  async function giveCustom(d, items) {
+    const g = {}, pets = [], now = Date.now(); let exec = 0, eggs = 0, boxes = 0;
+    for (const it of items) {
+      if (it.k === 'rb') await giveRobucks(it.n, 'Dogvent Calendar day ' + d);
+      else if (it.k === 'box') boxes += it.n;
+      else if (it.k === 'exec') exec += it.n;
+      else if (it.k === 'eggs') eggs += it.n;
+      else if (it.k === 'pet') { for (let i = 0; i < it.n; i++) pets.push({ id: newId() + Math.random().toString(36).slice(2, 5), type: it.pet }); }
+      else g[it.k] = (g[it.k] || 0) + it.n;
+    }
+    if (Object.keys(g).length) await window.odGrant(g, 'dogvent');
+    if (pets.length) {
+      await addDM({ kind: 'petGet', chatId: '__pet__', sender: meName(), pets: pets, source: 'dogvent', ms: now });
+      pets.forEach((pt) => { window.petsById[pt.id] = { id: pt.id, type: pt.type, owner: meLow(), got: now, born: now, traits: [] }; });
+    }
+    /* eggs of each kind: rolled and saved now, opened on screen below */
+    const groups = [];
+    if (eggs) {
+      const kinds = window.odEggKinds ? window.odEggKinds() : [], got = [];
+      kinds.forEach((_, i) => { const gr = { name: kinds[i], res: [], tr: [] }; groups.push(gr); for (let k = 0; k < eggs; k++) { const t = window.odRollEggOf(i); if (t) { const pt = { id: newId() + Math.random().toString(36).slice(2, 5), type: t }; const ev = window.odRollEventTraits ? window.odRollEventTraits() : []; if (ev.length) pt.traits = ev; got.push(pt); gr.res.push(t); gr.tr.push(ev); } } });
+      if (got.length) { await addDM({ kind: 'petGet', chatId: '__pet__', sender: meName(), pets: got, source: 'dogvent', ms: now + 1 }); got.forEach((pt) => { window.petsById[pt.id] = { id: pt.id, type: pt.type, owner: meLow(), got: now, born: now, traits: pt.traits || [] }; }); }
+    }
+    try { if (window.odApplyHunger) window.odApplyHunger(); } catch (e) {}
+    paintAll();
+    const first = items[0], nd = first.k === 'pet' ? petNode(first.pet, [], 220) : (() => { const n = el('div', 'od-big-ico'); n.innerHTML = first.k === 'box' ? BOX_SVG(170) : '<i class="fa-solid ' + (DVR_ICON[first.k] || 'fa-gift') + '"></i>'; return n; })();
+    await bigReward({ top: 'Dogvent Day ' + d, name: items.length === 1 ? dvItemText(first) : 'Dogvent Bundle', rarity: first.k === 'pet' ? (PETS()[first.pet] || {}).rarity || 'Christmas' : 'Christmas', color: '#ef4444', node: nd, sub: items.map(dvItemText).join(' + ') });
+    const ART = ['egg', 'verityegg', 'escategg'];
+    for (let i = 0; i < groups.length; i++) if (groups[i].res.length) await hatchWait(groups[i].res, groups[i].tr, ART[i] || 'egg', 'Dogvent: ' + eggs + ' ' + groups[i].name + (eggs > 1 ? 's' : ''));
+    if (exec && window.odOpenPrizeEggs) await window.odOpenPrizeEggs('exec', exec);
+    if (boxes) return openBox();
+  }
+
+  /* ----- the Admin Abuse part ----- */
+  function addDvAdmin() {
+    const m = document.getElementById('abuseModal'); if (!m || !(window.odOwnerTrust && window.odOwnerTrust(meLow())) || document.getElementById('odDvAdmin')) return;
+    const wrap = m.querySelector('.op-agrid'); if (!wrap) return;
+    const sec = el('div', 'op-asec'); sec.id = 'odDvAdmin';
+    sec.innerHTML = '<h4 class="op-asec-h"><i class="fa-solid fa-calendar-check"></i> <span>Dogvent Calendar rewards</span></h4>';
+    sec.appendChild(el('p', 'op-hub-l', 'Pick a day and change what its door gives (up to 4 things). Everyone sees the new reward within a few seconds. Doors people already opened keep what they got.'));
+    const day = el('select', 'op-input'); for (let d = DV_FIRST; d <= DV_LAST; d++) { const o = el('option', null, 'December ' + d); o.value = String(d); day.appendChild(o); }
+    const t = todayDec(); if (t >= DV_FIRST && t <= DV_LAST) day.value = String(t);
+    const now = el('p', 'op-sm'); now.setAttribute('data-noi18n', '');
+    const rows = el('div', 'od-dva-rows');
+    const petOpts = Object.keys(PETS()).sort((a, b) => PETS()[a].name.localeCompare(PETS()[b].name));
+    const addRow = (it) => {
+      if (rows.children.length >= 4) return;
+      const r = el('div', 'od-dva-row');
+      const k = el('select', 'op-input'); DVR_TYPES.forEach(([v, n]) => { const o = el('option', null, n); o.value = v; k.appendChild(o); });
+      const n = el('input', 'op-input'); n.type = 'number'; n.min = '1'; n.placeholder = 'How many';
+      const pet = el('select', 'op-input'); petOpts.forEach((v) => { const o = el('option', null, PETS()[v].name + ' (' + PETS()[v].rarity + ')'); o.value = v; pet.appendChild(o); });
+      const x = el('button', 'op-btn op-btn-g', '✕'); x.type = 'button'; x.onclick = () => r.remove();
+      const sync = () => { pet.style.display = k.value === 'pet' ? '' : 'none'; };
+      k.onchange = sync; k.value = (it && it.k) || 'rb'; n.value = String((it && it.n) || (k.value === 'rb' ? 10000000 : 1)); if (it && it.pet) pet.value = it.pet; sync();
+      r.append(k, n, pet, x); rows.appendChild(r);
+    };
+    const res = el('p', 'text-sm font-bold');
+    const say = (txt, ok) => { res.textContent = txt; res.style.color = ok ? '#4ade80' : '#f87171'; };
+    const load = () => { rows.innerHTML = ''; const d = Number(day.value), cu = dvCustom(d); now.textContent = 'December ' + d + ' right now: ' + dvReward(d).text + (cu ? ' (changed)' : ' (normal)'); (cu || [null]).forEach(addRow); };
+    day.onchange = load;
+    const save = async (items) => {
+      const d = Number(day.value);
+      try {
+        const doc = { kind: 'dvRewards', chatId: '__admin__', sender: meName(), day: d, items: items, ms: Date.now() };
+        await addDM(doc); dvLocal[d] = { ms: doc.ms, items: cleanItems(items) }; dvCfgSnap = null;
+        load(); paintAll(); say(items ? 'Saved! December ' + d + ' now gives: ' + dvReward(d).text + '.' : 'December ' + d + ' is back to its normal reward.', true);
+      } catch (e) { say('Could not save: ' + (e.message || e), false); }
+    };
+    const add = el('button', 'op-btn op-btn-g', '+ Add a thing'); add.type = 'button'; add.onclick = () => addRow(null);
+    const go = el('button', 'op-btn op-btn-abuse', 'Save this day'); go.type = 'button';
+    go.onclick = () => { const items = cleanItems(Array.from(rows.children).map((r) => { const f = r.querySelectorAll('select,input'); return { k: f[0].value, n: f[1].value, pet: f[2].value }; })); if (!items) return say('Add at least one thing with an amount.', false); save(items); };
+    const back = el('button', 'op-btn op-btn-g', 'Back to normal'); back.type = 'button'; back.onclick = () => save(null);
+    const btns = el('div', 'op-btnrow'); btns.append(add, go, back);
+    sec.append(day, now, rows, btns, res);
+    const mega = document.getElementById('odMegaSec');
+    if (mega && mega.parentNode === wrap) wrap.insertBefore(sec, mega.nextSibling); else wrap.insertBefore(sec, wrap.firstChild);
+    load();
+  }
+  (function hookDvAdmin() {
+    if (typeof window.openAbusePanel !== 'function') return setTimeout(hookDvAdmin, 700);
+    if (window.openAbusePanel.__odDv) return;
+    const prev = window.openAbusePanel;
+    window.openAbusePanel = function () { const r = prev.apply(this, arguments); try { addDvAdmin(); } catch (e) { console.log('dogvent admin', e); } return r; };
+    window.openAbusePanel.__odDv = true;
+  })();
+
+  /* show the hatch screen and wait until it (and every special reveal after it) is closed */
+  function hatchWait(res, tr, art, title) {
+    return new Promise((done) => {
+      if (!window.showHatch) return done();
+      window.lastHatch = res; window.lastHatchTraits = tr; window.lastHatchEgg = art;
+      window.showHatch(res, art, title);
+      const ov = Array.from(document.querySelectorAll('.op-hatch')).pop();
+      const iv = setInterval(() => { if ((!ov || !ov.isConnected) && !document.querySelector('.od-big')) { clearInterval(iv); setTimeout(done, 200); } }, 200);
+    });
+  }
+  window.odHatchWait = hatchWait;
   function openDogvent() {
     let m = document.getElementById('odDogvent');
     if (!m) {
@@ -31151,6 +31344,479 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 })();
 
 </script>
+<script id="od-shoplist">
+/* ===== Admin Abuse: sell ANYTHING in the Store's pet area, for Robucks or as a trade, with a message ===== */
+(function () {
+  const low = (s) => String(s || '').trim().toLowerCase();
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const meName = () => (window.currentUser && window.currentUser.name) || '';
+  const meLow = () => low(meName());
+  const PETS = () => window.PET_TYPES || {};
+  const fmt = (n) => Math.round(Number(n) || 0).toLocaleString();
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const addDM = (doc) => window.firebaseAddDoc(window.firebaseCollection(window.firebaseDB, 'directMessages'), Object.assign({ createdAt: window.firebaseTimestamp() }, doc));
+  const owner = (n) => !!(window.odOwnerTrust && window.odOwnerTrust(low(n)));
+  const fmtLeft = (ms) => { ms = Math.max(0, ms); const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4), sc = Math.floor(ms % 6e4 / 1e3); return (h ? h + 'h ' : '') + (h || m ? m + 'm ' : '') + sc + 's'; };
+
+  /* what can be sold, and what players can be asked to give */
+  const SELL = [['pet', 'Pet'], ['rb', 'Robucks'], ['cred', 'Credits'], ['pp', 'Power Points'], ['food', 'Dog Food'], ['med', 'Drugs'], ['pass', 'Merge Passes'], ['cosmo', 'Cosmetics Eggs'], ['exec', 'Executive Eggs (opened right away)'], ['escat', 'Mr. Escat Eggs (opened right away)']];
+  const PAY = [['rb', 'Robucks'], ['pet', 'Pets (they hand them over)'], ['food', 'Dog Food'], ['pp', 'Power Points'], ['cred', 'Credits']];
+  const MAX = { pet: 50, rb: 1e13, cred: 1e5, pp: 1e5, food: 1e6, med: 1e4, pass: 1e4, cosmo: 1000, exec: 100, escat: 100 };
+  const NAME = { pet: 'Pet', rb: 'Robucks', cred: 'Credits', pp: 'Power Points', food: 'Dog Food', med: 'Drugs', pass: 'Merge Passes', cosmo: 'Cosmetics Eggs', exec: 'Executive Eggs', escat: 'Mr. Escat Eggs' };
+  const ONE = { rb: 'Robuck', cred: 'Credit', pp: 'Power Point', food: 'Dog Food', med: 'Drug', pass: 'Merge Pass', cosmo: 'Cosmetics Egg', exec: 'Executive Egg', escat: 'Mr. Escat Egg' };
+  const ICON = { rb: 'fa-sack-dollar', cred: 'fa-coins', pp: 'fa-bolt', food: 'fa-bone', med: 'fa-pills', pass: 'fa-ticket', cosmo: 'fa-wand-magic-sparkles', exec: 'fa-egg', escat: 'fa-egg' };
+  const COLOR = { rb: '#22c55e', cred: '#facc15', pp: '#38bdf8', food: '#f5f5f4', med: '#f472b6', pass: '#a78bfa', cosmo: '#e879f9', exec: '#a855f7', escat: '#fb923c' };
+  function cleanThing(t, list) {
+    if (!t || !list.some(([k]) => k === t.k)) return null;
+    const n = Math.max(1, Math.min(MAX[t.k], Math.floor(Number(t.n) || 0)));
+    if (t.k === 'pet') return PETS()[t.pet] ? { k: 'pet', n: n, pet: String(t.pet) } : null;
+    return { k: t.k, n: n };
+  }
+  const text = (t) => t.k === 'pet' ? (t.n > 1 ? t.n + '× ' : '') + ((PETS()[t.pet] || {}).name || t.pet) : fmt(t.n) + ' ' + (t.n === 1 ? ONE[t.k] : NAME[t.k]);
+
+  /* ---------- reading the listings (only the owners' count) ---------- */
+  let L = {}, lSnap = null; const localBuys = [];
+  const localLists = {};
+  function read() {
+    const snap = window.__liveSnap && window.__liveSnap('directMessages');
+    if (snap && snap !== lSnap) {
+      lSnap = snap; const out = {}, ended = new Set(), buys = {};
+      (snap.kinded || snap).forEach((d) => {
+        const x = d.data(); if (!x) return;
+        if (x.kind === 'shopList' && x.lid && owner(x.sender)) {
+          const item = cleanThing(x.item, SELL), pay = cleanThing(x.pay, PAY);
+          if (item && pay && typeof x.until === 'number') out[x.lid] = { lid: x.lid, item: item, pay: pay, note: String(x.note || '').slice(0, 200), until: x.until, limit: Math.max(0, Math.floor(Number(x.limit) || 0)), ms: x.ms || 0 };
+        } else if (x.kind === 'shopListEnd' && x.lid && owner(x.sender)) ended.add(x.lid);
+        else if (x.kind === 'shopBuy' && x.lid && x.sender) { const k = x.lid + '|' + low(x.sender); buys[k] = (buys[k] || 0) + 1; }
+      });
+      ended.forEach((id) => { if (out[id]) out[id].ended = true; });
+      L = { lists: out, buys: buys };
+    }
+    if (!L.lists) L = { lists: {}, buys: {} };
+    Object.keys(localLists).forEach((id) => { if (!L.lists[id] || localLists[id].ended) L.lists[id] = Object.assign({}, L.lists[id] || {}, localLists[id]); });
+    return L;
+  }
+  function active() { const now = Date.now(), r = read(); return Object.values(r.lists).filter((x) => !x.ended && x.until > now).sort((a, b) => b.ms - a.ms); }
+  function boughtCount(lid) { const r = read(); const k = lid + '|' + meLow(); return (r.buys[k] || 0) + localBuys.filter((b) => b.lid === lid && !b.seen).length; }
+  window.odShopListings = active;
+
+  /* ---------- paying ---------- */
+  function freePets(type) {
+    const me = meLow(), eq = typeof window.equippedPetOf === 'function' ? window.equippedPetOf(me) : null, yard = new Set(window.odYardOf ? window.odYardOf(me) : []);
+    return Object.values(window.petsById || {}).filter((p) => p.owner === me && p.type === type && !(eq && eq.id === p.id) && !yard.has(p.id) && !(window.inActiveTrade && window.inActiveTrade(p.id)) && !(window.odIsFav && window.odIsFav(p)));
+  }
+  let busy = false;
+  async function buy(lid, msgEl) {
+    const say = (t, ok) => { if (msgEl) { msgEl.textContent = t; msgEl.style.color = ok ? '#10b981' : '#f43f5e'; } };
+    if (!meLow()) return say('Create an account or log in first.', false);
+    if (busy) return; busy = true;
+    try {
+      const x = active().find((q) => q.lid === lid); if (!x) throw new Error('This is not in the Store anymore.');
+      if (x.limit && boughtCount(lid) >= x.limit) throw new Error('You already got this ' + (x.limit === 1 ? '' : x.limit + ' times') + '. Everyone can get it ' + (x.limit === 1 ? 'once' : x.limit + ' times') + '.');
+      const p = x.pay, t = Date.now(), docs = [];
+      /* 1. what you give */
+      if (p.k === 'rb') {
+        const bal = await getFreshBalance(); if (bal < p.n) throw new Error('You need ' + fmt(p.n) + ' Robucks (you have ' + fmt(bal) + ').');
+        await window.persistBalance(bal - p.n, { t: 'Purchase', d: 'Admin shop: ' + text(x.item), spent: p.n });
+      } else if (p.k === 'pet') {
+        const have = freePets(p.pet); if (have.length < p.n) throw new Error('You need ' + text(p) + ' to trade (you have ' + have.length + ' you can give). Your equipped pet, favorites, pets in a trade and Backyard pets are never given.');
+        const give = have.sort((a, b) => (a.traits || []).length - (b.traits || []).length).slice(0, p.n);
+        docs.push({ kind: 'petSellMany', chatId: '__pet__', sender: meName(), petIds: give.map((q) => q.id), shop: lid, ms: t });
+        give.forEach((q) => { delete window.petsById[q.id]; });
+      } else if (p.k === 'food') {
+        const have = window.odFoodOf ? window.odFoodOf(meName()).dog : 0; if (have < p.n) throw new Error('You need ' + fmt(p.n) + ' Dog Food (you have ' + fmt(have) + ').');
+        docs.push({ kind: 'foodGive', chatId: '__pet__', sender: meName(), qty: p.n, shop: lid, ms: t });
+      } else {
+        const led = window.odLedger ? window.odLedger() : {}, have = Math.floor((p.k === 'pp' ? led.pp : led.cred) || 0);
+        if (have < p.n) throw new Error('You need ' + text(p) + ' (you have ' + fmt(have) + ').');
+        docs.push({ kind: 'shopPay', chatId: '__pet__', sender: meName(), what: p.k, n: p.n, oid: lid + ':' + t, ms: t });
+      }
+      docs.push({ kind: 'shopBuy', chatId: '__pet__', sender: meName(), lid: lid, ms: t + 1 });
+      /* 2. what you get */
+      const it = x.item; let pets = [];
+      if (it.k === 'pet') { for (let i = 0; i < it.n; i++) { const pt = { id: newId() + Math.random().toString(36).slice(2, 4), type: it.pet }; const ev = window.odRollEventTraits ? window.odRollEventTraits() : []; if (ev.length) pt.traits = ev; pets.push(pt); } docs.push({ kind: 'petGet', chatId: '__pet__', sender: meName(), pets: pets, source: 'shop', shop: lid, ms: t + 2 }); }
+      docs.forEach((d) => { if (window.odHungerPending) window.odHungerPending(d); });
+      if (window.odBatchAdd) await window.odBatchAdd('directMessages', docs.map((d) => Object.assign({ createdAt: window.firebaseTimestamp() }, d))); else for (const d of docs) await addDM(d);
+      localBuys.push({ lid: lid, ms: t });
+      if (it.k === 'rb') { const bal = await getFreshBalance(); await window.persistBalance(bal + it.n, { t: 'Reward', d: 'Admin shop: ' + text(it) }); }
+      else if (/^(cred|pp|food|med|pass|cosmo)$/.test(it.k) && window.odGrant) { const g = {}; g[it.k] = it.n; await window.odGrant(g, 'shop'); }
+      pets.forEach((pt) => { window.petsById[pt.id] = { id: pt.id, type: pt.type, owner: meLow(), got: t, born: t, traits: pt.traits || [] }; });
+      try { if (window.odApplyHunger) window.odApplyHunger(); } catch (e) {}
+      say('Done! You got ' + text(it) + '.', true);
+      paint(true);
+      if (it.k === 'exec' || it.k === 'escat') { if (window.odOpenPrizeEggs) await window.odOpenPrizeEggs(it.k, it.n); }
+      else if (it.k === 'pet') { window.lastHatch = pets.map((q) => q.type); window.lastHatchTraits = pets.map((q) => q.traits || []); if (window.odBigReward) { const P = PETS()[it.pet]; await window.odBigReward({ top: 'From the Admin shop', name: P.name + (it.n > 1 ? ' ×' + it.n : ''), rarity: P.rarity, node: art(it, 220), sub: 'It is in your Inventory now.' }); } }
+      else if (window.odBigReward) await window.odBigReward({ top: 'From the Admin shop', name: text(it), rarity: 'Admin', color: COLOR[it.k], node: art(it, 160), big: false });
+      try { if (window.renderInventory) window.renderInventory(); } catch (e) {}
+    } catch (e) { say(e.message || String(e), false); }
+    busy = false;
+  }
+
+  /* ---------- the cards in the Store's pet area ---------- */
+  function art(t, size) {
+    if (t.k === 'pet') { try { if (window.odPetArt) return window.odPetArt({ type: t.pet, traits: [] }, size); } catch (e) {} const d = el('div'); d.innerHTML = window.petSvg ? window.petSvg(t.pet, size) : ''; return d; }
+    if ((t.k === 'exec' || t.k === 'escat') && window.petSvg) { const d = el('div'); d.innerHTML = window.petSvg(t.k === 'exec' ? 'execegg' : 'escategg', size); return d; }
+    const d = el('div', 'od-sl-ico'); d.style.setProperty('--c', COLOR[t.k] || '#fde047'); d.style.fontSize = Math.round(size * 0.5) + 'px'; d.innerHTML = '<i class="fa-solid ' + (ICON[t.k] || 'fa-gift') + '"></i>'; return d;
+  }
+  let sig = '';
+  function paint(force) {
+    const box = document.getElementById('storePetCards'); if (!box || !box.isConnected) return;
+    const list = active(), s2 = list.map((x) => x.lid + ':' + boughtCount(x.lid)).join(',');
+    const have = Array.from(box.querySelectorAll('.od-sl-card'));
+    if (!force && s2 === sig && have.length === list.length) return;
+    sig = s2; have.forEach((c) => c.remove());
+    const anchor = box.querySelector('.op-petbar'); let after = anchor;
+    list.forEach((x) => {
+      const c = el('div', 'rounded-2xl p-5 dark:bg-slate-950 bg-slate-50 border dark:border-slate-800 border-slate-200 space-y-3 op-shop op-spawn od-sl-card'); c.dataset.lid = x.lid;
+      const a = el('div', 'op-art op-shop-art od-sl-art'); a.appendChild(art(x.item, 120));
+      const row = el('div', 'op-row'); const tm = el('span', 'op-timer', 'Ends in ' + fmtLeft(x.until - Date.now())); tm.dataset.until = x.until; tm.setAttribute('data-noi18n', '');
+      if (x.item.k === 'pet') { const P = PETS()[x.item.pet] || {}; row.appendChild(el('span', 'op-rar op-r-' + String(P.rarity || 'common').toLowerCase(), P.rarity || '')); }
+      row.appendChild(tm);
+      const got = boughtCount(x.lid), done = x.limit && got >= x.limit;
+      const cost = el('div', 'od-sl-cost' + (x.pay.k === 'rb' ? '' : ' trade'));
+      cost.innerHTML = '<small>' + (x.pay.k === 'rb' ? 'Price' : 'Trade: you give') + '</small>';
+      const cb = el('b', null, text(x.pay)); cost.appendChild(cb);
+      const b = el('button', 'btn-hover-lift w-full py-3 rounded-xl text-white font-bold text-sm transition disabled:opacity-60 od-sl-buy' + (x.pay.k === 'rb' ? '' : ' trade'), done ? 'You already got this' : x.pay.k === 'rb' ? 'Buy (' + fmt(x.pay.n) + ' Robucks)' : 'Trade');
+      b.type = 'button'; b.disabled = !!done;
+      const msg = el('p', 'text-sm font-bold'); msg.setAttribute('data-noi18n', '');
+      b.onclick = () => buy(x.lid, msg);
+      const lim = el('p', 'text-xs dark:text-slate-400 text-slate-500', 'Only here for a limited time! ' + (x.limit ? 'Everyone can get it ' + (x.limit === 1 ? 'once' : x.limit + ' times') + (got ? ' (you got it ' + got + (got === 1 ? ' time' : ' times') + ').' : '.') : 'Get it as many times as you want.'));
+      const tag = el('span', 'op-abuse-tag', 'ADMIN SHOP');
+      const parts = [tag];
+      if (x.note) { const n = window.odNoteEl ? window.odNoteEl(x.note) : el('p', 'od-sl-note', x.note); if (n) parts.push(n); }
+      parts.push(a, el('h4', 'font-display text-lg font-extrabold dark:text-white text-slate-900', text(x.item)), row, cost, lim, b, msg);
+      c.append.apply(c, parts.filter(Boolean));
+      if (after && after.parentNode === box) { box.insertBefore(c, after.nextSibling); after = c; } else box.insertBefore(c, box.firstChild);
+    });
+  }
+  setInterval(() => { try { paint(false); } catch (e) {} }, 1000);
+  document.addEventListener('DOMContentLoaded', () => { const box = document.getElementById('storePetCards'); if (box) new MutationObserver(() => { if (!box.querySelector('.od-sl-card') && active().length) { sig = ''; paint(true); } }).observe(box, { childList: true }); });
+
+  /* ---------- Admin Abuse section ---------- */
+  function picker(list, val) {
+    const wrap = el('div', 'od-sl-pick');
+    const k = el('select', 'op-input'); list.forEach(([v, n]) => { const o = el('option', null, n); o.value = v; k.appendChild(o); });
+    const n = el('input', 'op-input'); n.type = 'number'; n.min = '1'; n.placeholder = 'How many';
+    const pet = el('select', 'op-input');
+    Object.keys(PETS()).sort((a, b) => String(PETS()[a].name).localeCompare(String(PETS()[b].name))).forEach((v) => { const o = el('option', null, PETS()[v].name + ' (' + PETS()[v].rarity + ')'); o.value = v; pet.appendChild(o); });
+    const sync = () => { pet.style.display = k.value === 'pet' ? '' : 'none'; };
+    k.onchange = sync; k.value = val.k; n.value = String(val.n); if (val.pet) pet.value = val.pet; sync();
+    wrap.append(k, n, pet);
+    wrap.get = () => ({ k: k.value, n: n.value, pet: pet.value });
+    return wrap;
+  }
+  function addSection() {
+    const m = document.getElementById('abuseModal'); if (!m || !owner(meName()) || document.getElementById('odShopSec')) return;
+    const wrap = m.querySelector('.op-agrid'); if (!wrap) return;
+    const sec = el('div', 'op-asec'); sec.id = 'odShopSec';
+    sec.innerHTML = '<h4 class="op-asec-h"><i class="fa-solid fa-store"></i> <span>Sell anything in the Store</span></h4>';
+    sec.appendChild(el('p', 'op-hub-l', 'Put anything from the game in the Store\'s pet area. Pick a price in Robucks, or make it a trade (they have to give something). Add a message if you want.'));
+    const l1 = el('p', 'op-sm', 'What they get'), item = picker(SELL, { k: 'pet', n: 1 });
+    const l2 = el('p', 'op-sm', 'What they pay or give'), pay = picker(PAY, { k: 'rb', n: 1000000 });
+    const note = el('input', 'op-input'); note.placeholder = 'Message on the card (optional)'; note.maxLength = 200;
+    const tr = el('div', 'od-sl-time'); const h = el('input', 'op-input'); h.type = 'number'; h.min = '0'; h.value = '24'; const mi = el('input', 'op-input'); mi.type = 'number'; mi.min = '0'; mi.value = '0';
+    tr.append(h, el('span', 'op-sm', 'hours'), mi, el('span', 'op-sm', 'minutes'));
+    const lim = el('select', 'op-input'); [['1', 'Each player can get it 1 time'], ['3', 'Each player can get it 3 times'], ['10', 'Each player can get it 10 times'], ['0', 'No limit']].forEach(([v, t]) => { const o = el('option', null, t); o.value = v; lim.appendChild(o); });
+    const ann = el('label', 'op-sm od-sl-ann'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = true; ann.append(cb, document.createTextNode(' Also pop the message up for everyone'));
+    const go = el('button', 'op-btn op-btn-abuse', 'Put it in the Store'); go.type = 'button';
+    const res = el('p', 'text-sm font-bold');
+    const say = (t, ok) => { res.textContent = t; res.style.color = ok ? '#4ade80' : '#f87171'; };
+    const live = el('div', 'od-sl-live');
+    const paintLive = () => {
+      live.innerHTML = ''; const l = active(); if (!l.length) { live.appendChild(el('p', 'op-sm', 'Nothing from here is in the Store right now.')); return; }
+      l.forEach((x) => { const r = el('div', 'op-arow'); const t = el('span', 'op-arow-t', text(x.item) + ' for ' + text(x.pay) + ' · ends in ' + fmtLeft(x.until - Date.now())); t.setAttribute('data-noi18n', ''); const e = el('button', 'op-btn op-btn-g', 'Remove'); e.type = 'button'; e.onclick = async () => { try { await addDM({ kind: 'shopListEnd', chatId: '__abuse__', sender: meName(), lid: x.lid, ms: Date.now() }); localLists[x.lid] = Object.assign({}, x, { ended: true }); lSnap = null; paintLive(); paint(true); } catch (er) { say(er.message, false); } }; r.append(t, e); live.appendChild(r); });
+    };
+    go.onclick = async () => {
+      const it = cleanThing(item.get(), SELL), py = cleanThing(pay.get(), PAY);
+      if (!it) return say('Pick what they get (and how many).', false);
+      if (!py) return say('Pick what they pay or give (and how many).', false);
+      const ms = ((Math.max(0, Math.floor(Number(h.value) || 0)) * 60) + Math.max(0, Math.floor(Number(mi.value) || 0))) * 60000;
+      if (!(ms > 0)) return say('Set how long it stays in the Store.', false);
+      const doc = { kind: 'shopList', chatId: '__abuse__', sender: meName(), lid: newId(), item: it, pay: py, note: note.value.trim().slice(0, 200), limit: Number(lim.value) || 0, until: Date.now() + ms, ms: Date.now() };
+      try {
+        await addDM(doc);
+        localLists[doc.lid] = { lid: doc.lid, item: it, pay: py, note: doc.note, until: doc.until, limit: doc.limit, ms: doc.ms };
+        if (cb.checked) await addDM({ kind: 'abuseMsg', chatId: '__abuse__', sender: meName(), text: doc.note ? doc.note + ' (' + text(it) + ' for ' + text(py) + ' in the Store!)' : text(it) + ' is in the Store for ' + text(py) + '! Go get it!', createdMs: Date.now() });
+        lSnap = null; say('Done! ' + text(it) + ' is in the Store now.', true); paintLive(); paint(true);
+      } catch (e) { say('Could not save: ' + (e.message || e), false); }
+    };
+    sec.append(l1, item, l2, pay, note, tr, lim, ann, go, res, el('p', 'op-sm', 'In the Store now:'), live);
+    const mega = document.getElementById('odDvAdmin') || document.getElementById('odMegaSec');
+    if (mega && mega.parentNode === wrap) wrap.insertBefore(sec, mega.nextSibling); else wrap.insertBefore(sec, wrap.firstChild);
+    paintLive(); const iv = setInterval(() => { if (!sec.isConnected) return clearInterval(iv); paintLive(); }, 5000);
+  }
+  (function hook() {
+    if (typeof window.openAbusePanel !== 'function') return setTimeout(hook, 700);
+    if (window.openAbusePanel.__odShop) return;
+    const prev = window.openAbusePanel;
+    window.openAbusePanel = function () { const r = prev.apply(this, arguments); try { addSection(); } catch (e) { console.log('admin shop', e); } return r; };
+    window.openAbusePanel.__odShop = true;
+  })();
+})();
+</script>
+<style id="od-shoplist-css">
+.od-sl-ico{display:flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:28%;color:var(--c);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 35%,transparent),transparent 70%);filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--c) 60%,transparent))}
+.od-big-art .od-sl-ico{margin:auto}
+.od-sl-cost{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35)}
+.od-sl-cost.trade{background:rgba(168,85,247,.12);border-color:rgba(168,85,247,.4)}
+.od-sl-cost small{font-size:11px;font-weight:800;opacity:.75;text-transform:uppercase;letter-spacing:.04em}
+.od-sl-cost b{font-weight:900}
+.od-sl-buy{background:linear-gradient(180deg,#22c55e,#15803d)}
+.od-sl-buy.trade{background:linear-gradient(180deg,#a855f7,#6d28d9)}
+.od-sl-pick{display:grid;grid-template-columns:1.2fr .8fr 1.4fr;gap:6px;margin-bottom:8px}
+.od-sl-pick .op-input{margin:0;min-width:0}
+.od-sl-time{display:flex;align-items:center;gap:6px;margin:6px 0}
+.od-sl-time .op-input{margin:0;width:80px}
+.od-sl-ann{display:flex;align-items:center;gap:6px;margin:6px 0}
+.od-sl-live{display:flex;flex-direction:column;gap:6px}
+</style>
+<script id="od-profmoney">
+/* the profile card also shows how many Robucks the player has and how much their pets make */
+(function () {
+  const low = (s) => String(s || '').trim().toLowerCase();
+  const tms = (v) => (typeof v === 'number' ? v : v && typeof v.__ts === 'number' ? v.__ts : v && typeof v.toMillis === 'function' ? v.toMillis() : v && typeof v.seconds === 'number' ? v.seconds * 1000 : 0);
+  const fmtR = (n) => (typeof window.fmtRobucks === 'function' ? window.fmtRobucks(n) : Math.round(n).toLocaleString());
+  const cache = {};
+  async function balanceOf(name) {
+    const k = low(name);
+    if (k === low(window.currentUser && window.currentUser.name)) return window.currentUser.robucks || 0;
+    const c = cache[k]; if (c && Date.now() - c.at < 30000) return c.v;
+    const snap = await window.firebaseGetDocs(window.firebaseBalancesFor(name));
+    let bestSeq = -1, bestT = -1, bal = null;
+    snap.forEach((d) => { const x = d.data(); if (x && x.name && low(x.name) === k && typeof x.robucks === 'number') { const sq = typeof x.seq === 'number' ? x.seq : 0, t = typeof x.grantedMs === 'number' ? x.grantedMs : tms(x.grantedAt); if (sq > bestSeq || (sq === bestSeq && t >= bestT)) { bestSeq = sq; bestT = t; bal = x.robucks; } } });
+    cache[k] = { v: bal || 0, at: Date.now() };
+    return bal || 0;
+  }
+  window.odBalanceOf = balanceOf;
+  function addMoney(name) {
+    const card = document.getElementById('profileCard'); if (!card || card.querySelector('.od-pm')) return;
+    const anchor = card.querySelector('#profPet'); if (!anchor) return;
+    const box = document.createElement('div'); box.className = 'od-pm'; box.setAttribute('data-noi18n', '');
+    box.innerHTML = '<div class="od-pm-c rb"><i class="fa-solid fa-coins"></i><small>Robucks</small><b class="od-pm-bal">...</b></div><div class="od-pm-c hr"><i class="fa-solid fa-paw"></i><small>Pets make</small><b class="od-pm-hr">...</b></div>';
+    anchor.parentNode.insertBefore(box, anchor);
+    try { const e = window.__pets && window.__pets.earningsOf ? window.__pets.earningsOf(name) : null; box.querySelector('.od-pm-hr').textContent = e ? fmtR(e.perHr) + ' / hr' : '?'; if (e && e.n) box.querySelector('.od-pm-c.hr small').textContent = 'Pets make (' + e.n + ' pets)'; } catch (er) {}
+    balanceOf(name).then((v) => { const b = box.querySelector('.od-pm-bal'); if (b) b.textContent = fmtR(v); }).catch(() => { const b = box.querySelector('.od-pm-bal'); if (b) b.textContent = '?'; });
+  }
+  (function hook() {
+    if (typeof window.openProfileCard !== 'function') return setTimeout(hook, 700);
+    if (window.openProfileCard.__odPm) return;
+    const prev = window.openProfileCard;
+    window.openProfileCard = function (name) { const r = prev.apply(this, arguments); try { addMoney(name); setTimeout(() => addMoney(name), 300); } catch (e) {} return r; };
+    window.openProfileCard.__odPm = true;
+  })();
+})();
+</script>
+<style id="od-profmoney-css">
+.od-pm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.od-pm-c{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border-radius:16px;border:2px solid rgba(0,0,0,.25);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.od-pm-c i{font-size:18px}
+.od-pm-c small{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;opacity:.85}
+.od-pm-c b{font-family:var(--font-display,inherit);font-size:18px;font-weight:900}
+.od-pm-c.rb{background:linear-gradient(180deg,#fde047,#f59e0b);color:#3b1d00}
+.od-pm-c.hr{background:linear-gradient(180deg,#4ade80,#16a34a);color:#052e16}
+</style>
+<style id="od-vibe-css">
+/* ===== Vibrant pass: brighter colors, chunkier cards, smoother motion (an original style for Orange Dog) ===== */
+:root{--vb-ink:#0b1220;--vb-pop:cubic-bezier(.2,1.3,.4,1)}
+
+/* ---------- lobby buttons: every button gets its own bright color ---------- */
+.olb-btn{transition:transform .12s var(--vb-pop),filter .15s,box-shadow .12s}
+.olb-btn::before{content:'';position:absolute;inset:3px 3px 52% 3px;border-radius:8px 8px 40% 40%/8px 8px 18px 18px;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0));pointer-events:none}
+.olb-btn.shop{background:linear-gradient(180deg,#ff5fa2,#d6246e)!important}
+.olb-btn.pets{background:linear-gradient(180deg,#ffb938,#e07b00)!important}
+.olb-btn.chat{background:linear-gradient(180deg,#38c8ff,#0a7fd6)!important}
+.olb-btn.games{background:linear-gradient(180deg,#a77bff,#6a3ae0)!important}
+.olb-btn.news{background:linear-gradient(180deg,#2fe0c0,#0f9a86)!important}
+.olb-btn.players{background:linear-gradient(180deg,#6f8bff,#3b4fd8)!important}
+.olb-btn.trade{background:linear-gradient(180deg,#5fe36a,#1f9d35)!important}
+.olb-btn.lb{background:linear-gradient(180deg,#ffd94a,#e8a300)!important}
+.olb-btn.lb b,.olb-btn.pets b{color:#fff}
+.olb-btn.inv2{background:linear-gradient(180deg,#ff8a4c,#c4501a)!important}
+.olb-btn:hover{filter:brightness(1.1) saturate(1.1)}
+.olb-btn .olb-btn-ic{filter:drop-shadow(0 3px 0 rgba(11,18,32,.55))}
+.olb-play{transition:transform .12s var(--vb-pop),filter .15s}
+.olb-play:hover{filter:brightness(1.07)}
+.olb-badge.on{animation:vbBounce 1.4s ease-in-out infinite}
+@keyframes vbBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* event box and Mega Event pill inside the lobby: under the top bar, never on top of buttons */
+.olb-stage{position:relative}
+.olb-stage>#odEventBar{position:absolute!important;left:50%!important;right:auto!important;bottom:auto!important;top:var(--vbEvTop,96px)!important;transform:translateX(-50%);max-width:min(420px,92%);padding:7px 12px!important}
+.olb-stage>#odMegaPill{position:absolute!important;top:var(--vbMpTop,86px)!important}
+/* trading: green and bright like the lobby Trade button */
+#tradeHub>div{background:radial-gradient(900px 420px at 50% -10%,rgba(255,255,255,.16),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 22px,transparent 22px 44px),linear-gradient(165deg,#0d9488,#15803d 55%,#14532d)!important}
+#tradeHub .op-hub{background:rgba(5,46,22,.45);border:3px solid #052e16;border-radius:20px;padding:16px;box-shadow:inset 0 2px 0 rgba(255,255,255,.14),0 8px 0 rgba(5,46,22,.55)}
+#tradeHub .op-hub-l{color:#dcfce7!important;font-weight:800}
+#tradeHub .op-input{background:#fff!important;color:#0f172a!important;border:3px solid #052e16!important;border-radius:14px!important;font-weight:800}
+#tradeHub .op-tpl-row{background:linear-gradient(180deg,#1e3a5f,#172554);border:3px solid #0b1220;box-shadow:0 4px 0 #0b1220;color:#fff;transition:transform .12s}
+#tradeHub .op-tpl-row.on{background:linear-gradient(180deg,#22c55e,#15803d)}
+#tradeHub .op-tpl-row:hover{transform:translateY(-2px)}
+#tradeHub .op-tpl-row:active{transform:translateY(2px);box-shadow:0 1px 0 #0b1220}
+#tradeHub .op-tpl-go{background:#facc15;color:#422006;border:2px solid #0b1220;border-radius:10px;padding:3px 9px;font-weight:900}
+.op-tw-box{background:radial-gradient(900px 400px at 50% -10%,rgba(255,255,255,.14),transparent 60%),linear-gradient(165deg,#0f766e,#166534 60%,#14532d)!important;border:4px solid #052e16!important}
+.op-tw-head h3{font-weight:900;letter-spacing:.02em;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.op-side{border-width:3px!important;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.op-side.mine{background:linear-gradient(180deg,#9a3412,#7c2d12)!important;border-color:#431407!important}
+.op-side.theirs{background:linear-gradient(180deg,#1d4ed8,#1e3a8a)!important;border-color:#172554!important}
+.op-side h4{font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+/* pet screen gear: gadgets green, dog powers gold, with chunky outlines */
+.od-gear2{background:linear-gradient(180deg,#1e40af,#1e3a8a)!important;border:3px solid #0b1220!important;box-shadow:0 6px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.14)}
+.od-gear2-grp.g{background:linear-gradient(180deg,rgba(34,197,94,.38),rgba(21,128,61,.28))!important;border:2px solid rgba(74,222,128,.55)}
+.od-gear2-grp.p{background:linear-gradient(180deg,rgba(234,179,8,.34),rgba(161,98,7,.26))!important;border:2px solid rgba(253,224,71,.55)}
+/* away from the lobby the event box gets small and the Mega Event notice hides (it showed over the Back buttons) */
+html:not(.od-lobby) .od-evbar{padding:6px 10px!important;gap:3px!important;max-width:min(250px,70vw)!important}
+html:not(.od-lobby) .od-evbar .od-evhint{display:none}
+html:not(.od-lobby) #odMegaPill:not(.live){display:none!important}
+@media (max-width:820px){html:has(#page-chat:not(.hidden)) .od-evbar{display:none!important}}
+.olb-stage>#odEventBar .od-evrow+.od-evrow{margin-top:0}
+
+/* ---------- chat ---------- */
+#page-chat{position:relative}
+#page-chat::before{content:'';position:fixed;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 22px,transparent 22px 44px),radial-gradient(circle at 20% 10%,#5b3df5 0%,transparent 45%),radial-gradient(circle at 85% 90%,#0ea5e9 0%,transparent 45%),linear-gradient(160deg,#2a1a7a,#14205e 55%,#0b2a5a)}
+#page-chat>div{border-width:3px!important;border-color:var(--vb-ink)!important;border-radius:22px!important;box-shadow:0 6px 0 var(--vb-ink),0 18px 40px -20px rgba(0,0,0,.8)!important}
+#page-chat>div:first-child{background:linear-gradient(180deg,#3b82f6,#1d4ed8)!important}
+#page-chat>div:first-child h2,#page-chat>div:first-child h3,#page-chat>div:first-child h1{color:#fff!important;text-shadow:0 3px 0 rgba(11,18,32,.6)}
+#chatGrid>div{background:linear-gradient(180deg,#1e2a6b,#141c4a)!important;border:3px solid var(--vb-ink)!important;border-radius:22px!important;box-shadow:0 6px 0 var(--vb-ink),0 18px 40px -20px rgba(0,0,0,.8)!important}
+#tabGlobalBtn,#tabDirectBtn{border-radius:12px!important;font-weight:900!important;transition:transform .12s var(--vb-pop)}
+#tabGlobalBtn.bg-brand-600,#tabDirectBtn.bg-brand-600,#tabGlobalBtn[class*="bg-brand"],#tabDirectBtn[class*="bg-brand"]{background:linear-gradient(180deg,#ffd84a,#f5a700)!important;color:#3b1d00!important;box-shadow:0 3px 0 #8a5a00}
+#chatMessages{border-color:rgba(255,255,255,.08)!important}
+#chatMessages .msg-bubble .fx-msg{border:2px solid var(--vb-ink);border-radius:16px!important;box-shadow:0 3px 0 var(--vb-ink);font-weight:700!important}
+#chatMessages .msg-bubble.items-start .fx-msg{background:#fff!important;color:#141c3a!important;border-bottom-left-radius:6px!important}
+#chatMessages .msg-bubble.items-end .fx-msg{background:linear-gradient(180deg,#36c3ff,#1677ff)!important;color:#fff!important;border-bottom-right-radius:6px!important;text-shadow:0 1px 0 rgba(11,18,32,.35)}
+#chatMessages .msg-bubble>span:first-child{font-weight:900!important;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+#chatMessages .msg-bubble.items-center>div{background:linear-gradient(180deg,#ffd84a,#f5a700)!important;color:#3b1d00!important;border:2px solid var(--vb-ink)!important;font-weight:800!important}
+#chatMessages .fx-av{border:2px solid var(--vb-ink);box-shadow:0 2px 0 var(--vb-ink)}
+#chatMessages .msg-bubble{animation:vbBub .32s var(--vb-pop) backwards!important}
+@keyframes vbBub{from{opacity:0;transform:translateY(8px) scale(.92)}}
+#chatInput{background:#fff!important;color:#141c3a!important;border:3px solid var(--vb-ink)!important;border-radius:14px!important;box-shadow:inset 0 3px 0 rgba(0,0,0,.08)}
+#chatInput::placeholder{color:#64748b}
+#sendBtn{background:linear-gradient(180deg,#5fe36a,#1f9d35)!important;border:3px solid var(--vb-ink)!important;border-radius:14px!important;box-shadow:0 4px 0 var(--vb-ink)!important;color:#fff!important;transition:transform .12s var(--vb-pop)}
+#sendBtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--vb-ink)!important}
+#searchUserInput{border:3px solid var(--vb-ink)!important;border-radius:12px!important}
+#activeIndicator{box-shadow:0 0 0 3px rgba(74,222,128,.35),0 0 12px #4ade80}
+
+/* ---------- leaderboard ---------- */
+#leaderModal>div{background:radial-gradient(circle at 50% -10%,rgba(255,214,74,.35),transparent 45%),repeating-conic-gradient(from 0deg at 50% -10%,rgba(255,255,255,.04) 0 8deg,transparent 8deg 16deg),linear-gradient(180deg,#3a1d8f,#1b1659 60%,#10123d)!important}
+#leaderModal h3{font-size:2rem!important;color:#fff!important;text-shadow:0 3px 0 rgba(11,18,32,.7)}
+#leaderModal [id^="lbTab_"]{border:3px solid var(--vb-ink)!important;border-radius:12px!important;box-shadow:0 4px 0 var(--vb-ink);background:linear-gradient(180deg,#4b5ad6,#2e3aa6)!important;color:#fff!important;font-weight:900!important;transition:transform .12s var(--vb-pop)}
+#leaderModal [id^="lbTab_"].bg-brand-600{background:linear-gradient(180deg,#ffd84a,#f5a700)!important;color:#3b1d00!important}
+#leaderModal [id^="lbTab_"]:active{transform:translateY(3px);box-shadow:0 1px 0 var(--vb-ink)}
+#lbMe{padding:.35rem .8rem;border-radius:999px;background:rgba(11,18,32,.55);border:2px solid rgba(255,216,74,.6);color:#ffd84a!important}
+#lbList{max-width:960px!important;margin-left:auto;margin-right:auto}
+#leaderModal div:has(>#lbHeadVal){max-width:960px;width:100%;margin-left:auto;margin-right:auto;padding-left:1.4rem;padding-right:1.4rem}
+#leaderModal #lbList>div.od-lbrow{position:relative;border:3px solid var(--vb-ink)!important;border-radius:16px!important;background:linear-gradient(180deg,#2c3a8f,#1f2a6e)!important;box-shadow:0 4px 0 var(--vb-ink);transition:transform .15s var(--vb-pop)}
+#leaderModal #lbList>div.od-lbrow:hover{transform:translateY(-2px) scale(1.005)}
+#leaderModal #lbList>div.od-lbrow .od-lbrk{display:flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:50%;background:#0b1440;border:3px solid var(--vb-ink);color:#fff!important;font-size:1rem!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+#leaderModal #lbList>div.od-lb1{background:linear-gradient(180deg,#ffd84a,#e8a300)!important}
+#leaderModal #lbList>div.od-lb2{background:linear-gradient(180deg,#e7edf7,#a9b6cc)!important}
+#leaderModal #lbList>div.od-lb3{background:linear-gradient(180deg,#ffb27a,#c4672c)!important}
+#leaderModal #lbList>div.od-lb1 *,#leaderModal #lbList>div.od-lb2 *,#leaderModal #lbList>div.od-lb3 *{color:#1b1030!important}
+#leaderModal #lbList>div.od-lb1 .od-lbrk,#leaderModal #lbList>div.od-lb2 .od-lbrk,#leaderModal #lbList>div.od-lb3 .od-lbrk{background:#fff;color:#1b1030!important}
+#leaderModal #lbList>div.od-lbme{outline:3px solid #36c3ff;outline-offset:2px;box-shadow:0 4px 0 var(--vb-ink),0 0 26px rgba(54,195,255,.55)}
+#leaderModal #lbList>div.od-lbrow .fx-av{border:3px solid var(--vb-ink);width:2.6rem!important;height:2.6rem!important}
+#leaderModal #lbList>div.od-lbrow>div:last-child>div:first-child{font-size:1.15rem!important;text-shadow:0 2px 0 rgba(11,18,32,.45)}
+.od-podium{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,3vw,34px);max-width:960px;margin:6px auto 18px;padding-top:6px}
+.od-pod{display:flex;flex-direction:column;align-items:center;width:clamp(92px,22vw,190px);animation:vbPod .6s var(--vb-pop) backwards}
+.od-pod.p1{animation-delay:.12s}.od-pod.p3{animation-delay:.24s}
+@keyframes vbPod{from{opacity:0;transform:translateY(30px) scale(.85)}}
+.od-pod img{width:clamp(54px,9vw,84px);height:clamp(54px,9vw,84px);border-radius:50%;object-fit:cover;border:4px solid var(--vb-ink);box-shadow:0 4px 0 var(--vb-ink);background:#fff;cursor:pointer}
+.od-pod.p1 img{width:clamp(66px,11vw,104px);height:clamp(66px,11vw,104px)}
+.od-pod b{margin-top:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-weight:900;font-size:clamp(12px,1.6vw,16px);text-shadow:0 2px 0 rgba(11,18,32,.8)}
+.od-pod small{color:#ffd84a;font-weight:900;font-size:clamp(11px,1.4vw,14px);text-shadow:0 2px 0 rgba(11,18,32,.8)}
+.od-pod .od-pod-base{margin-top:6px;width:100%;border:3px solid var(--vb-ink);border-bottom:none;border-radius:14px 14px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-family:var(--font-display,inherit);font-size:clamp(22px,4vw,40px);font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(11,18,32,.7);box-shadow:inset 0 6px 0 rgba(255,255,255,.3)}
+.od-pod.p1 .od-pod-base{height:clamp(70px,11vw,120px);background:linear-gradient(180deg,#ffd84a,#e8a300)}
+.od-pod.p2 .od-pod-base{height:clamp(52px,8vw,90px);background:linear-gradient(180deg,#e7edf7,#94a3b8)}
+.od-pod.p3 .od-pod-base{height:clamp(40px,6vw,70px);background:linear-gradient(180deg,#ffb27a,#c4672c)}
+
+/* ---------- shop: brighter, more colorful cards ---------- */
+#storeModal .od-deal,#storeModal .op-shop{border:3px solid var(--vb-ink)!important;border-radius:18px!important;box-shadow:0 5px 0 var(--vb-ink),0 18px 30px -18px rgba(0,0,0,.7)!important;transition:transform .15s var(--vb-pop)}
+#storeModal .od-deal:hover,#storeModal .op-shop:hover{transform:translateY(-3px)}
+#storeModal .od-deal{background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.28),transparent 42%),linear-gradient(180deg,#4f6bff,#2a37b8)!important}
+#storeModal .od-feat-grid>.od-deal:nth-child(4n+2){background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.28),transparent 42%),linear-gradient(180deg,#b36bff,#6a2ccf)!important}
+#storeModal .od-feat-grid>.od-deal:nth-child(4n+3){background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.28),transparent 42%),linear-gradient(180deg,#ff7a59,#d13a2a)!important}
+#storeModal .od-feat-grid>.od-deal:nth-child(4n+4){background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.28),transparent 42%),linear-gradient(180deg,#2fd08a,#118a5a)!important}
+#storeModal .od-deal.best{background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.35),transparent 42%),linear-gradient(180deg,#ffd84a,#e89400)!important}
+#storeModal .od-deal.best *{color:#2a1600}
+#storeModal .od-deal h4,#storeModal .od-deal .od-deal-sub,#storeModal .od-deal .od-deal-price{text-shadow:0 2px 0 rgba(11,18,32,.45)}
+#storeModal .od-deal-art{filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));animation:vbFloat 3s ease-in-out infinite}
+@keyframes vbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#storeModal .op-shop{background:radial-gradient(circle at 50% 22%,rgba(255,255,255,.12),transparent 40%),linear-gradient(180deg,#26307a,#161d52)!important}
+#storeModal .op-shop.op-spawn,#storeModal .od-sl-card{background:radial-gradient(circle at 50% 22%,rgba(255,255,255,.2),transparent 42%),linear-gradient(180deg,#e0338a,#7a1a8f)!important}
+#storeModal .op-shop .op-art,#storeModal .op-shop .op-shop-art{filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
+#storeModal .od-deal-btn,#storeModal .op-shop button.w-full{border:3px solid var(--vb-ink)!important;border-radius:14px!important;box-shadow:0 4px 0 var(--vb-ink)!important;font-weight:900!important;text-shadow:0 2px 0 rgba(11,18,32,.45);transition:transform .1s var(--vb-pop)}
+#storeModal .od-deal-btn:active,#storeModal .op-shop button.w-full:active{transform:translateY(3px);box-shadow:0 1px 0 var(--vb-ink)!important}
+
+/* ---------- everywhere: smoother pop-ups and buttons ---------- */
+.od-big-go,.op-hatch-btn{transition:transform .1s var(--vb-pop)}
+.od-big-go:active,.op-hatch-btn:active{transform:translateY(3px)}
+@media (prefers-reduced-motion:reduce){.od-deal-art,.olb-badge.on,.od-pod,#chatMessages .msg-bubble{animation:none!important}}
+</style>
+<script id="od-vibe">
+/* ===== Vibrant pass helpers: leaderboard podium + row colors, colored chat names, lobby overlay spots ===== */
+(function () {
+  const low = (s) => String(s || '').trim().toLowerCase();
+  /* leaderboard: color the rows and show the top 3 on a podium */
+  function decorateLb() {
+    const list = document.getElementById('lbList'); if (!list) return;
+    const me = low(window.currentUser && window.currentUser.name);
+    const rows = Array.from(list.children).filter((r) => r.tagName === 'DIV' && r.querySelector('.fx-av'));
+    rows.forEach((r, i) => {
+      r.classList.add('od-lbrow'); r.classList.remove('od-lb1', 'od-lb2', 'od-lb3', 'od-lbme');
+      if (i < 3) r.classList.add('od-lb' + (i + 1));
+      const nm = (r.querySelector('.fx-av') || {}).getAttribute ? r.querySelector('.fx-av').getAttribute('data-an') : '';
+      if (low(nm) === me) r.classList.add('od-lbme');
+      const rk = r.firstElementChild; if (rk) { rk.classList.add('od-lbrk'); rk.style.color = ''; rk.textContent = String(i + 1); }
+    });
+    let pod = document.getElementById('odPodium');
+    if (rows.length < 3) { if (pod) pod.remove(); return; }
+    if (!pod) { pod = document.createElement('div'); pod.id = 'odPodium'; pod.className = 'od-podium'; const head = list.previousElementSibling; list.parentNode.insertBefore(pod, head && head.querySelector && head.querySelector('#lbHeadVal') ? head : list); }
+    pod.innerHTML = '';
+    [1, 0, 2].forEach((i) => {
+      const r = rows[i], name = r.querySelector('.fx-av').getAttribute('data-an') || '', val = (r.lastElementChild && r.lastElementChild.firstElementChild ? r.lastElementChild.firstElementChild.textContent : '').trim();
+      const c = document.createElement('div'); c.className = 'od-pod p' + (i + 1);
+      const img = document.createElement('img'); img.alt = ''; try { img.src = typeof window.profilePicSrc === 'function' ? window.profilePicSrc(name) : ''; } catch (e) {}
+      img.onclick = () => { try { window.openProfileCard(name); } catch (e) {} };
+      const b = document.createElement('b'); b.textContent = name; b.setAttribute('data-noi18n', '');
+      const sm = document.createElement('small'); sm.textContent = val; sm.setAttribute('data-noi18n', '');
+      const base = document.createElement('div'); base.className = 'od-pod-base'; base.textContent = String(i + 1);
+      c.append(img, b, sm, base); pod.appendChild(c);
+    });
+  }
+  (function hookLb() {
+    if (typeof window.renderLeaderboard !== 'function') return setTimeout(hookLb, 700);
+    if (window.renderLeaderboard.__vb) return;
+    const prev = window.renderLeaderboard;
+    window.renderLeaderboard = function () { const r = prev.apply(this, arguments); try { decorateLb(); } catch (e) { console.log('lb look', e); } return r; };
+    window.renderLeaderboard.__vb = true;
+    try { renderLeaderboard = window.renderLeaderboard; } catch (e) {}
+  })();
+  /* chat: every player's name gets its own bright color */
+  const hue = (n) => { let h = 0; for (const ch of low(n)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 360; };
+  function colorNames(root) {
+    (root || document).querySelectorAll('#chatMessages .msg-bubble.items-start>span:first-child .fx-prof:not([data-vb])').forEach((e) => { e.setAttribute('data-vb', '1'); e.style.color = 'hsl(' + hue(e.getAttribute('data-pn') || e.textContent) + ',95%,70%)'; });
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const cm = document.getElementById('chatMessages');
+    if (cm) new MutationObserver(() => colorNames(cm)).observe(cm, { childList: true });
+  });
+  /* lobby: the event box and the Mega Event pill go under the top bar, so they never cover a button */
+  function placeOverlays() {
+    const stage = document.querySelector('#odLobby .olb-stage'), lobbyOn = stage && stage.offsetParent !== null;
+    const bar = document.getElementById('odEventBar'), pill = document.getElementById('odMegaPill');
+    if (lobbyOn) {
+      const top = stage.querySelector('.olb-top'); const y = top ? top.offsetTop + top.offsetHeight + 6 : 86;
+      stage.style.setProperty('--vbMpTop', y + 'px');
+      stage.style.setProperty('--vbEvTop', (y + (pill ? 30 : 0)) + 'px');
+      if (bar && bar.parentNode !== stage) stage.appendChild(bar);
+      if (pill && pill.parentNode !== stage) stage.appendChild(pill);
+    } else {
+      if (bar && bar.parentNode !== document.body) document.body.appendChild(bar);
+      if (pill && pill.parentNode !== document.body) document.body.appendChild(pill);
+    }
+  }
+  setInterval(() => { try { placeOverlays(); } catch (e) {} }, 500);
+})();
+</script>
 <script id="od-chatsearch">
 /* ===== Live Chat "Search user by display name": Enter works, names show while you type, one tap opens the chat ===== */
 (function () {
@@ -31257,7 +31923,7 @@ html:not(.dark) .od-cs-item:hover,html:not(.dark) .od-cs-item.on{background:#f1f
 </style>
 <script id="od-build">
 /* which version of the game this device is running (shown at the bottom of Settings) */
-window.OD_BUILD = '2026-12-15 fast-save 3';
+window.OD_BUILD = '2026-12-15 vibe 1';
 (function () {
   function add() {
     const panel = document.querySelector('#settings-modal > div'); if (!panel || document.getElementById('odBuild')) return;
