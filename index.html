@@ -240,11 +240,37 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
     if (!create) create = (await import(CDN)).createClient;
     const sb = create(cfg.url, cfg.key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, realtime: { params: { eventsPerSecond: 40 } } });
     const core = { sb: sb, Timestamp: Timestamp, SENT: SENT, enc: enc, dec: dec, autoId: autoId };
+    /* ---- traffic control: each device sends at most 4 requests at once (big downloads at most 2),
+       and saves / chat / small checks always go before big downloads, so clicks never wait behind loading ---- */
+    const PRIO = { od_put: 0, od_update: 0, od_del: 0, od_batch: 0, od_rt_set: 0, od_get: 1, od_now: 1, od_changes: 1, od_rt_get: 1, od_count: 1, od_query: 1, od_page: 2, od_marks: 2 };
+    const waiting = [[], [], []]; let running = 0, runningBig = 0;
+    const MAX = 4, MAX_BIG = 2;
+    function pump() {
+      for (;;) {
+        if (running >= MAX) return;
+        let pick = -1;
+        for (let pr = 0; pr < 3; pr++) { if (!waiting[pr].length) continue; if (pr === 2 && runningBig >= MAX_BIG) continue; pick = pr; break; }
+        if (pick < 0) return;
+        const go = waiting[pick].shift(); running++; if (pick === 2) runningBig++; go();
+      }
+    }
+    const slot = (pr) => new Promise((res) => { waiting[pr].push(() => res(() => { running--; if (pr === 2) runningBig--; pump(); })); pump(); });
+    core.trafficState = () => ({ running: running, waiting: waiting.map((w) => w.length) });
     core.rpc = async function (fn, args, range) {
       let last = null;
+      const pr = PRIO[fn] != null ? PRIO[fn] : 1;
       for (let i = 0; i < 4; i++) {
-        let q = sb.rpc(fn, args); if (range) q = q.range(range[0], range[1]);
-        let res; try { res = await q; } catch (e) { res = { error: e }; }
+        const done = await slot(pr);
+        let res;
+        /* a request the server sits on for 30 s is given up and tried again (it never blocks the line forever) */
+        const ac = typeof AbortController === 'function' ? new AbortController() : null;
+        const tmo = ac ? setTimeout(() => ac.abort(), pr === 0 ? 45000 : 30000) : null;
+        try {
+          let q = sb.rpc(fn, args); if (range) q = q.range(range[0], range[1]); if (ac && q.abortSignal) q = q.abortSignal(ac.signal);
+          res = await q;
+        } catch (e) { res = { error: e }; }
+        finally { if (tmo) clearTimeout(tmo); done(); }
+        if (res && res.error && ac && ac.signal.aborted) res.error = { code: 'deadline-exceeded', message: 'The server took too long (timeout).' };
         if (!res.error) return res.data;
         last = res.error;
         const msg = String((last && (last.message || last.details)) || '');
@@ -31249,6 +31275,25 @@ html:not(.dark) .od-cs-box{background:#fff;border-color:#e2e8f0}
 html:not(.dark) .od-cs-item{color:#334155}
 html:not(.dark) .od-cs-item:hover,html:not(.dark) .od-cs-item.on{background:#f1f5f9;color:#0f172a}
 </style>
+<script id="od-build">
+/* which version of the game this device is running (shown at the bottom of Settings) */
+window.OD_BUILD = '2026-12-15 fast-save 2';
+(function () {
+  function add() {
+    const panel = document.querySelector('#settings-modal > div'); if (!panel || document.getElementById('odBuild')) return;
+    const p = document.createElement('p'); p.id = 'odBuild'; p.style.cssText = 'margin:14px 0 2px;text-align:center;font-size:12px;font-weight:800;color:#94a3b8';
+    p.textContent = 'Game version: ' + window.OD_BUILD; panel.appendChild(p);
+  }
+  function hook() {
+    if (typeof window.openSettingsModal !== 'function' || window.openSettingsModal.__odBuild) return false;
+    const prev = window.openSettingsModal;
+    window.openSettingsModal = function () { const r = prev.apply(this, arguments); try { add(); } catch (e) {} return r; };
+    window.openSettingsModal.__odBuild = true; return true;
+  }
+  setInterval(hook, 1500); hook();
+  try { console.log('Orange Dog version', window.OD_BUILD); } catch (e) {}
+})();
+</script>
 <script id="od-lazy">(function(){var L={"OD_NOM": "od-f080656ece.txt", "OD_RING": "od-2c85591c89.txt", "OD_RUSH_SND": "od-1531c3dcb2.txt", "OD_SQUID": "od-6394bf79c2.txt", "OD_HUSS": "od-ec3474eed2.txt"};function go(){Object.keys(L).forEach(function(k){fetch(L[k]).then(function(r){return r.ok?r.text():""}).then(function(t){if(t)window[k]=t.trim();}).catch(function(){});});}if(document.readyState!=="loading")setTimeout(go,1500);else addEventListener("DOMContentLoaded",function(){setTimeout(go,1500);});})();</script>
 </body>
 </html>
