@@ -249,8 +249,10 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
         last = res.error;
         const msg = String((last && (last.message || last.details)) || '');
         if (last && (last.code === 'P0002' || /No document to update/.test(msg))) throw Object.assign(new Error('No document to update.'), { code: 'not-found' });
-        if (last && /^(4|2|P)/.test(String(last.code || '')) && !/fetch|network|timeout/i.test(msg)) break;   /* a real error, not the internet */
-        await sleep(400 * (i + 1));
+        const code = String((last && last.code) || '');
+        const busy = code === 'PGRSTX00' || /^(08|53|57)/.test(code) || /^5\d\d$/.test(code) || /fetch|network|time ?out|broken pipe|vanished|connection|ECONN|502|503|504/i.test(msg);   /* the server is busy, not a real error */
+        if (!busy && /^(4|2|P)/.test(code)) break;   /* a real error, not the internet */
+        await sleep((busy ? 1000 * Math.pow(2, i) : 400 * (i + 1)) + Math.random() * 400);
       }
       throw Object.assign(new Error((last && last.message) || 'The database did not answer.'), { code: (last && last.code) || 'unavailable' });
     };
@@ -350,19 +352,30 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
     /* a whole collection (everyone's pets, items, messages): load it in 1000-row pieces, 6 at the same time,
        each piece found by its id (fast, never times out). Falls back to the old way if the database is not updated yet. */
     let pagesOk = true;
+    const wholeMemo = new Map();   /* pieces of a whole list already downloaded (kept if a later piece fails) */
     async function loadWhole(name) {
       if (!pagesOk) return null;
       let marks;
       try { marks = (await core.rpc('od_marks', { p_coll: name })) || []; }
       catch (e) { if (/PGRST202|Could not find the function|does not exist/i.test(String(e.code) + ' ' + String(e.message))) { pagesOk = false; return null; } throw e; }
-      const starts = [''].concat(marks), parts = new Array(starts.length);
+      const starts = [''].concat(marks), key = starts.join(',');
+      let memo = wholeMemo.get(name);
+      if (!memo || memo.key !== key || Date.now() - memo.at > 15 * 60000) { memo = { key: key, parts: new Array(starts.length), at: Date.now() }; wholeMemo.set(name, memo); }
+      const parts = memo.parts;
       let next = 0;
+      const page = async (args) => {
+        for (let tries = 0; ; tries++) {
+          try { return (await core.rpc('od_page', args)) || []; }
+          catch (e) { if (tries >= 7) throw e; await sleep(2000 + tries * 1500 + Math.random() * 1000); }
+        }
+      };
       const worker = async () => {
         while (next < starts.length) {
-          const k = next++, upto = k + 1 < starts.length ? starts[k + 1] : null, got = [];
+          const k = next++; if (parts[k]) continue;   /* already downloaded on an earlier try */
+          const upto = k + 1 < starts.length ? starts[k + 1] : null, got = [];
           let after = starts[k];
           for (;;) {
-            const rows = (await core.rpc('od_page', { p_coll: name, p_after: after, p_upto: upto, p_n: 1000 })) || [];
+            const rows = await page({ p_coll: name, p_after: after, p_upto: upto, p_n: 1000 });
             rows.forEach((r) => got.push(r));
             if (rows.length < 1000) break;
             after = rows[rows.length - 1].id;   /* more were added since: keep going */
@@ -371,6 +384,7 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
         }
       };
       await Promise.all(Array.from({ length: Math.min(4, starts.length) }, worker));
+      wholeMemo.delete(name);
       const out = []; parts.forEach((p) => p.forEach((r) => out.push(r)));
       return out;
     }
@@ -8926,8 +8940,16 @@ const getDoc = function (ref) {
                 if (!base || base.size < (st.n || 0) * 0.9) return null;   /* saved copy missing or cleared: download everything once */
                 return { st: st, docs: base.docs };
             }
+            /* only the events that are about me (what I own, sent, got, traded) */
+            async function quickMine(ref) {
+                const me = window.currentUser && String(window.currentUser.name || '').trim(); if (!me) return null;
+                const v = Array.from(new Set([me, me.toLowerCase()]));
+                const F = ['sender', 'target', 'recipient', 'to', 'from', 'name', 'user', 'owner', 'who', 'buyer', 'seller'];
+                const s = await getDocs(query(ref, or(...F.map((f) => where(f, 'in', v)))));
+                return s && s.docs;
+            }
             window.__odIncListen = function (ref, next, err) {
-                let un = null, stopped = false, retry = 0, mode = '', seeded = false, st = load(), fullStart = 0;
+                let un = null, stopped = false, retry = 0, mode = '', seeded = false, st = load(), fullStart = 0, quickTried = false;
                 const seen = new Set();
                 const mine = new Set();   /* shown before the server had them */
                 const filt = (changes) => changes.filter((c) => { const id = c.doc.id; if (c.type === 'removed') { seen.delete(id); return true; } if (c.type === 'modified') return true; if (seen.has(id)) { if (mine.has(id) && !(c.doc.metadata && c.doc.metadata.hasPendingWrites)) { mine.delete(id); c.__mod = true; return true; } return false; } seen.add(id); return true; })
@@ -8979,6 +9001,7 @@ const getDoc = function (ref) {
                         window.__odIncPush = null;
                         fullStart = Date.now();
                         un = onSnapshot(ref, (s) => handle(s, true), onErr);
+                        if (!seeded && !quickTried) { quickTried = true; quickMine(ref).then((docs) => { if (stopped || seeded || !docs || !docs.length) return; const ch = filt(docs.map((d) => ({ type: 'added', doc: d }))); if (!ch.length) return; next(mkSnap({ fromCache: true, hasPendingWrites: false }, ref, ch)); }).catch(() => {}); }
                     }
                 }
                 odWhenOpen().then(start);
@@ -9367,7 +9390,7 @@ const getDoc = function (ref) {
             try {
                 const t = nameToFind.trim().toLowerCase();
                 const now = Date.now(), nc = window.__nameCache = window.__nameCache || { at: 0, map: {} };
-                if (nc.map[t] && now - nc.at < 60000) return nc.map[t];
+                if (nc.map[t] && now - nc.at < 600000) return nc.map[t];
                 const refill = async () => {
                     const map = {};
                     const [a, u] = await Promise.all([window.firebaseGetDocs(collection(db, 'userAccounts')), window.firebaseGetDocs(collection(db, 'usernames')).catch(() => null)]);
@@ -17361,10 +17384,24 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
      SEARCH BAR
      ===================================================================== */
   let playerCache = null, playerAt = 0;
-  async function loadPlayers() {
-    if (playerCache && Date.now() - playerAt < 120000) return playerCache;
-    try { const s = await window.firebaseGetDocs(window.firebaseCollection(window.firebaseDB, 'userAccounts')); const set = {}; s.forEach((d) => { const x = d.data(); if (x && x.name) set[low(x.name)] = String(x.name).trim(); }); playerCache = Object.values(set); playerAt = Date.now(); } catch (e) { playerCache = playerCache || []; }
-    return playerCache;
+  /* player names this device already knows (from the last search, the leaderboard and who is online): no waiting */
+  function knownPlayers() {
+    const set = {};
+    const put = (n) => { n = String(n || '').trim(); if (n && !set[low(n)]) set[low(n)] = n; };
+    (playerCache || []).forEach(put);
+    try { (JSON.parse(localStorage.getItem('od_players') || '[]') || []).forEach(put); } catch (e) {}
+    try { const c = JSON.parse(localStorage.getItem('od_lbcache') || 'null'); if (c && c.rows) c.rows.forEach((r) => put(r.name)); } catch (e) {}
+    return Object.values(set);
+  }
+  let playersP = null;
+  function loadPlayers() {
+    if (playerCache && Date.now() - playerAt < 120000) return Promise.resolve(playerCache);
+    if (playersP) return playersP;
+    playersP = (async () => {
+      try { if (window.odWhenDb) await window.odWhenDb(); const s = await window.firebaseGetDocs(window.firebaseCollection(window.firebaseDB, 'userAccounts')); const set = {}; s.forEach((d) => { const x = d.data(); if (x && x.name) set[low(x.name)] = String(x.name).trim(); }); playerCache = Object.values(set); playerAt = Date.now(); try { localStorage.setItem('od_players', JSON.stringify(playerCache)); } catch (e) {} } catch (e) { playerCache = playerCache || []; }
+      playersP = null; return playerCache;
+    })();
+    return playersP;
   }
   function searchItems() {
     const L = [];
@@ -17412,9 +17449,14 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const items = searchItems();
       let res = items.filter((it) => { if (!q) return true; const hay = (it.label + ' ' + tr(it.label) + ' ' + it.kw + ' ' + it.group).toLowerCase(); return q.split(/\s+/).every((w) => hay.indexOf(w) >= 0); });
       if (!q) res = res.slice(0, 9);
-      if (q) { const pl = (await loadPlayers()).filter((n) => n.toLowerCase().indexOf(q) >= 0).slice(0, 5); pl.forEach((n) => res.push({ label: n, icon: 'fa-user', color: '148,163,184', act: () => openProfileCard(n), group: 'Players', player: true })); }
-      if (inp.value.trim().toLowerCase() !== q) return;
-      sRes = res; sIdx = 0; paint();
+      const addPlayers = (names) => { const have = new Set(res.filter((x) => x.player).map((x) => x.label.toLowerCase())); names.filter((n) => n && n.toLowerCase().indexOf(q) >= 0 && !have.has(n.toLowerCase())).slice(0, 5 - have.size).forEach((n) => res.push({ label: n, icon: 'fa-user', color: '148,163,184', act: () => openProfileCard(n), group: 'Players', player: true })); };
+      if (q) addPlayers(knownPlayers());
+      sRes = res; sIdx = Math.min(sIdx, Math.max(0, res.length - 1)); if (!q) sIdx = 0; paint();
+      if (q && !(playerCache && Date.now() - playerAt < 120000)) {
+        const before = res.length; addPlayers(await loadPlayers());
+        if (inp.value.trim().toLowerCase() !== q || document.activeElement !== inp) return;
+        if (res.length !== before) { sRes = res; paint(); }
+      }
     };
     const paint = () => {
       box.innerHTML = '';
@@ -23268,12 +23310,13 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (!window.firebaseDB || !window.firebaseUpdateDoc || !window.authenticateAccountInDb) return setTimeout(install, 300);
     const authFn = async function (nameInput, secret) {
       const target = low(nameInput);
+      const early = robucksOf(String(nameInput || '').trim()); early.catch(() => {});
       const list = await accountsNamed(target);
       if (!list.length) return { success: false, error: 'No account found with that display name.' };
       let unavailable = false;
       for (const acct of list) {
         const r = await verify(acct, secret);
-        if (r === 'ok') return { success: true, name: acct.name, robucks: await robucksOf(acct.name) };
+        if (r === 'ok') return { success: true, name: acct.name, robucks: low(acct.name) === target ? await early : await robucksOf(acct.name) };
         if (r === 'unavailable') unavailable = true;
       }
       return { success: false, error: unavailable ? 'Can\'t check your password right now. Check your internet and try again.' : 'Incorrect password. Please try again.' };
@@ -31102,6 +31145,110 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 })();
 
 </script>
+<script id="od-chatsearch">
+/* ===== Live Chat "Search user by display name": Enter works, names show while you type, one tap opens the chat ===== */
+(function () {
+  'use strict';
+  const low = (s) => String(s || '').trim().toLowerCase();
+  let list = null, listAt = 0, loading = null;
+  function known() {
+    const set = {};
+    const put = (n) => { n = String(n || '').trim(); if (n && !set[low(n)]) set[low(n)] = n; };
+    (list || []).forEach(put);
+    try { const nc = window.__nameCache; if (nc && nc.map) Object.values(nc.map).forEach(put); } catch (e) {}
+    try { (JSON.parse(localStorage.getItem('od_players') || '[]') || []).forEach(put); } catch (e) {}
+    try { const c = JSON.parse(localStorage.getItem('od_lbcache') || 'null'); if (c && c.rows) c.rows.forEach((r) => put(r.name)); } catch (e) {}
+    try { (window.recentDMs || []).forEach((x) => put(typeof x === 'string' ? x : x && (x.name || x.user))); } catch (e) {}
+    return Object.values(set);
+  }
+  function loadNames() {
+    if (list && Date.now() - listAt < 120000) return Promise.resolve(list);
+    if (loading) return loading;
+    loading = (async () => {
+      try {
+        if (window.odWhenDb) await window.odWhenDb();
+        const s = await window.firebaseGetDocs(window.firebaseCollection(window.firebaseDB, 'userAccounts'));
+        const set = {}; s.forEach((d) => { const x = d.data(); if (x && x.name && !(window.odAcctDeleted && window.odAcctDeleted(x))) set[low(x.name)] = String(x.name).trim(); });
+        list = Object.values(set); listAt = Date.now();
+        try { localStorage.setItem('od_players', JSON.stringify(list)); } catch (e) {}
+        try { const nc = window.__nameCache = window.__nameCache || { at: 0, map: {} }; list.forEach((n) => { nc.map[low(n)] = n; }); if (!nc.at) nc.at = Date.now(); } catch (e) {}
+      } catch (e) {}
+      loading = null; return list || [];
+    })();
+    return loading;
+  }
+  function setup() {
+    const inp = document.getElementById('searchUserInput'); if (!inp || inp.__odcs) return !!inp;
+    inp.__odcs = true;
+    const wrap = inp.parentNode; wrap.style.position = 'relative';
+    const box = document.createElement('div'); box.className = 'od-cs-box hidden'; wrap.appendChild(box);
+    const status = document.createElement('p'); status.className = 'od-cs-status hidden'; wrap.parentNode.insertBefore(status, wrap.nextSibling);
+    let idx = 0, shown = [];
+    const me = () => low(window.currentUser && window.currentUser.name);
+    const open = (name) => { box.classList.add('hidden'); inp.value = ''; status.classList.add('hidden'); const er = document.getElementById('searchUserError'); if (er) er.classList.add('hidden'); try { openDirectChat(name); } catch (e) { console.log(e); } };
+    function paint() {
+      const q = low(inp.value);
+      if (!q) { box.classList.add('hidden'); return; }
+      const all = known().filter((n) => low(n) !== me());
+      const starts = all.filter((n) => low(n).indexOf(q) === 0), has = all.filter((n) => low(n).indexOf(q) > 0);
+      shown = starts.sort((a, b) => a.length - b.length).concat(has.sort((a, b) => a.length - b.length)).slice(0, 6);
+      box.innerHTML = '';
+      if (!shown.length) { box.classList.add('hidden'); return; }
+      idx = Math.min(idx, shown.length - 1);
+      shown.forEach((n, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'od-cs-item' + (i === idx ? ' on' : ''); b.setAttribute('data-noi18n', '');
+        b.innerHTML = '<i class="fa-solid fa-user"></i><span></span>'; b.lastChild.textContent = n;
+        b.onmousedown = (e) => { e.preventDefault(); open(n); };
+        box.appendChild(b);
+      });
+      box.classList.remove('hidden');
+    }
+    inp.setAttribute('autocomplete', 'off');
+    inp.addEventListener('focus', () => { loadNames().then(() => { if (document.activeElement === inp) paint(); }); paint(); });
+    inp.addEventListener('input', () => { idx = 0; paint(); if (!(list && Date.now() - listAt < 120000)) loadNames().then(() => { if (document.activeElement === inp) paint(); }); });
+    inp.addEventListener('blur', () => setTimeout(() => box.classList.add('hidden'), 150));
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' && shown.length) { e.preventDefault(); idx = Math.min(shown.length - 1, idx + 1); paint(); }
+      else if (e.key === 'ArrowUp' && shown.length) { e.preventDefault(); idx = Math.max(0, idx - 1); paint(); }
+      else if (e.key === 'Escape') { box.classList.add('hidden'); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = low(inp.value);
+        const exact = known().find((n) => low(n) === q);
+        if (exact && q !== me()) return open(exact);
+        if (!box.classList.contains('hidden') && shown[idx] && low(shown[idx]).indexOf(q) === 0) return open(shown[idx]);
+        box.classList.add('hidden'); window.searchAndOpenUser();
+      }
+    });
+    /* the search button: an exact name this device already knows opens at once; otherwise say it is searching */
+    if (typeof window.searchAndOpenUser === 'function' && !window.searchAndOpenUser.__odcs) {
+      const prev = window.searchAndOpenUser;
+      const wrapped = async function () {
+        const q = low(inp.value);
+        const exact = q && q !== me() && known().find((n) => low(n) === q);
+        if (exact) return open(exact);
+        const t = setTimeout(() => { status.textContent = 'Searching...'; status.classList.remove('hidden'); }, 250);
+        try { return await prev.apply(this, arguments); } finally { clearTimeout(t); status.classList.add('hidden'); }
+      };
+      wrapped.__odcs = true; window.searchAndOpenUser = wrapped;
+    }
+    return true;
+  }
+  if (!setup()) { const iv = setInterval(() => { if (setup()) clearInterval(iv); }, 1000); }
+})();
+</script>
+<style id="od-chatsearch-css">
+.od-cs-box{position:absolute;left:0;right:52px;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:14px;background:#0f172a;border:1px solid #334155;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.od-cs-box.hidden{display:none}
+.od-cs-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:10px;color:#e2e8f0;font-weight:800;font-size:13px;text-align:left;background:transparent}
+.od-cs-item i{color:#f97316;font-size:12px}
+.od-cs-item:hover,.od-cs-item.on{background:#1e293b;color:#fff}
+.od-cs-status{margin-top:6px;font-size:12px;font-weight:700;color:#94a3b8}
+.od-cs-status.hidden{display:none}
+html:not(.dark) .od-cs-box{background:#fff;border-color:#e2e8f0}
+html:not(.dark) .od-cs-item{color:#334155}
+html:not(.dark) .od-cs-item:hover,html:not(.dark) .od-cs-item.on{background:#f1f5f9;color:#0f172a}
+</style>
 <script id="od-lazy">(function(){var L={"OD_NOM": "od-f080656ece.txt", "OD_RING": "od-2c85591c89.txt", "OD_RUSH_SND": "od-1531c3dcb2.txt", "OD_SQUID": "od-6394bf79c2.txt", "OD_HUSS": "od-ec3474eed2.txt"};function go(){Object.keys(L).forEach(function(k){fetch(L[k]).then(function(r){return r.ok?r.text():""}).then(function(t){if(t)window[k]=t.trim();}).catch(function(){});});}if(document.readyState!=="loading")setTimeout(go,1500);else addEventListener("DOMContentLoaded",function(){setTimeout(go,1500);});})();</script>
 </body>
 </html>
