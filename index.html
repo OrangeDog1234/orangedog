@@ -190,11 +190,23 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
       const p = idb().then((db) => new Promise((res) => {
         if (!db) return res();
         try {
-          const m = col(c), tx = db.transaction('docs', 'readonly'), st = tx.objectStore('docs'), range = IDBKeyRange.bound(c + '\u0001', c + '\u0001\uffff');
+          const m = col(c), tx = db.transaction('docs', 'readonly'), st = tx.objectStore('docs'), range = IDBKeyRange.bound(c + '\u0001', c + '\u0003\uffff');
           const dc = dirty.get(c);
           if (st.getAll) {
             const rq = st.getAll(range);
-            rq.onsuccess = () => { (rq.result || []).forEach((v) => { if (!m.has(v.id) && !(dc && dc.has(v.id))) m.set(v.id, v.d); }); res(); };
+            rq.onsuccess = () => {
+              const all = rq.result || [], chunks = [], deltas = []; let meta = null;
+              all.forEach((v) => { if (v.k === c + '\u0003') meta = v; else if (v.base) chunks.push(v); else deltas.push(v); });
+              const fresh = (id) => !m.has(id) && !(dc && dc.has(id));
+              /* the whole copy (saved in big pieces, all or nothing) */
+              if (meta && meta.done && chunks.length === meta.chunks) {
+                chunks.sort((a, b) => (a.k < b.k ? -1 : 1)).forEach((ch) => { try { JSON.parse(ch.json).forEach((x) => { if (fresh(x[0])) m.set(x[0], x[1]); }); } catch (e) {} });
+              }
+              /* single changes saved after it (they win; a removed one is gone) */
+              const touched = new Set();
+              deltas.forEach((v) => { if (dc && dc.has(v.id)) return; if (v.del) { if (!touched.has(v.id) || !m.has(v.id)) m.delete(v.id); } else { m.set(v.id, v.d); touched.add(v.id); } });
+              res();
+            };
             rq.onerror = () => res();
           } else {
             const rq = st.openCursor(range);
@@ -216,7 +228,7 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
           await new Promise((res) => {
             try {
               const tx = db.transaction('docs', 'readwrite'), st = tx.objectStore('docs');
-              part.forEach(([c, id, d]) => { const k = c + '\u0001' + id; if (d === undefined) st.delete(k); else st.put({ k: k, c: c, id: id, d: d }); });
+              part.forEach(([c, id, d]) => { const k = c + '\u0001' + id; if (d === undefined) st.put({ k: k, c: c, id: id, del: 1 }); else st.put({ k: k, c: c, id: id, d: d }); });
               tx.oncomplete = tx.onerror = tx.onabort = () => res();
             } catch (e) { res(); }
           });
@@ -224,8 +236,28 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
       }).catch(() => {});
     }
     const mark = (c, id) => { let s = dirty.get(c); if (!s) { s = new Set(); dirty.set(c, s); } s.add(id); if (!flushT) flushT = setTimeout(flush, 800); };
+    /* everything of one kind just came from the database: keep it in memory and save it in big pieces,
+       in one step (closing the tab half way keeps the old copy instead of half a copy) */
+    function putBase(c, rows) {
+      const m = col(c); m.clear(); rows.forEach((r) => m.set(r.id, r.d));
+      const dc = dirty.get(c); if (dc) dc.clear();
+      loaded.set(c, Promise.resolve());
+      saving = saving.then(() => idb()).then((db) => new Promise((res) => {
+        if (!db) return res();
+        try {
+          const SZ = 5000, parts = [];
+          for (let i = 0; i < rows.length; i += SZ) parts.push(JSON.stringify(rows.slice(i, i + SZ).map((r) => [r.id, r.d])));
+          const tx = db.transaction('docs', 'readwrite'), st = tx.objectStore('docs');
+          st.delete(IDBKeyRange.bound(c + '\u0001', c + '\u0003\uffff'));
+          parts.forEach((json, i) => st.put({ k: c + '\u0002' + String(i).padStart(6, '0'), c: c, base: 1, json: json }));
+          st.put({ k: c + '\u0003', c: c, done: true, chunks: parts.length, n: rows.length, at: Date.now() });
+          tx.oncomplete = tx.onerror = tx.onabort = () => res();
+        } catch (e) { res(); }
+      })).catch(() => {});
+    }
     return {
       load: load,
+      putBase: putBase,
       put(c, id, d) { col(c).set(id, d); mark(c, id); },
       del(c, id) { col(c).delete(id); mark(c, id); },
       rows(c) { const out = []; col(c).forEach((d, id) => out.push({ id: id, d: d })); return out; },
@@ -418,12 +450,12 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
        the database finds those with its time index, instead of reading through every item (that overloaded it) */
     const tsMs = (v) => (typeof v === 'number' ? v : v && typeof v.__ts === 'number' ? v.__ts : v && typeof v.toMillis === 'function' ? v.toMillis() : 0);
     async function sinceRows(name, t) {
-      const out = new Map(); let since = t - 5 * 60000;   /* a little earlier, so nothing on the edge is missed */
+      const out = new Map(), gone = new Set(); let since = t - 5 * 60000;   /* a little earlier, so nothing on the edge is missed */
       for (let guard = 0; guard < 500; guard++) {
         const rows = (await core.rpc('od_changes', { p_since: since, p_colls: [name] })) || [];
         let mx = since;
-        rows.forEach((x) => { const m = Number(x.ms) || 0; if (m > mx) mx = m; if (x.data == null) out.delete(x.id); else out.set(x.id, x.data); });
-        if (rows.length < 2000) return Array.from(out, ([id, d]) => ({ id: id, d: d }));
+        rows.forEach((x) => { const m = Number(x.ms) || 0; if (m > mx) mx = m; if (x.data == null) { out.delete(x.id); gone.add(x.id); } else { out.set(x.id, x.data); gone.delete(x.id); } });
+        if (rows.length < 2000) { gone.forEach((id) => cache.del(name, id)); return Array.from(out, ([id, d]) => ({ id: id, d: d })); }   /* removed while this device was away: forget them too */
         if (mx <= since) return null;   /* too many at the very same moment: use the normal way */
         since = mx - 1;
       }
@@ -436,7 +468,7 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
       return c;
     };
     async function serverQuery(q) {
-      if (!q.cons.length) { const all = await loadWhole(q.name); if (all) return all.map((r) => ({ id: r.id, d: r.data })); }
+      if (!q.cons.length) { const all = await loadWhole(q.name); if (all) { const rows = all.map((r) => ({ id: r.id, d: r.data })); cache.putBase(q.name, rows); rows.__base = true; return rows; } }
       const wh = q.cons.filter((c) => c.k === 'where'), rest = q.cons.filter((c) => c.k !== 'where' && c.k !== 'order');
       if (wh.length === 1 && !rest.length && wh[0].f === 'createdAt' && (wh[0].op === '>=' || wh[0].op === '>') && tsMs(wh[0].v) > 0) {
         try { const got = await sinceRows(q.name, tsMs(wh[0].v)); if (got) return runLocal(q, got); } catch (e) {}
@@ -462,7 +494,7 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
     /* the same question asked by several parts of the game at once goes to the server only once */
     function askOnce(q, k) {
       if (inflight.has(k)) return inflight.get(k);
-      const pr = serverQuery(q).then((rows) => { rows.forEach((r) => cache.put(q.name, r.id, r.d)); return rows; });
+      const pr = serverQuery(q).then((rows) => { if (!rows.__base) rows.forEach((r) => cache.put(q.name, r.id, r.d)); return rows; });
       inflight.set(k, pr); const done = () => { if (inflight.get(k) === pr) inflight.delete(k); }; pr.then(done, done);
       return pr;
     }
@@ -564,12 +596,12 @@ window.odWhenDb = function () { if (window.odDbOk()) return Promise.resolve(); r
           if (ok) pool.set(id, d); else if (pool.has(id)) { pool.delete(id); if (lim && pool.size < lim.n) { L.resync(); return; } } else return;
           clearTimeout(L.t); L.t = setTimeout(() => publish(false), 16);
         },
-        resync() { serverQuery(q).then((rows) => { if (stopped) return; pool.clear(); rows.forEach((r) => { pool.set(r.id, r.d); cache.put(q.name, r.id, r.d); }); publish(false); }).catch(() => {}); }
+        resync() { serverQuery(q).then((rows) => { if (stopped) return; pool.clear(); rows.forEach((r) => { pool.set(r.id, r.d); if (!rows.__base) cache.put(q.name, r.id, r.d); }); publish(false); }).catch(() => {}); }
       };
       stop = watchCol(q.name, L);
       (liveQ.has(lk) || liveQ.has(q.name + '|[]') ? Promise.resolve(runLocal(q, cache.rows(q.name))) : askOnce(q, lk)).then((rows) => {
         if (stopped) return;
-        rows.forEach((r) => { pool.set(r.id, r.d); cache.put(q.name, r.id, r.d); });
+        rows.forEach((r) => { pool.set(r.id, r.d); if (!rows.__base) cache.put(q.name, r.id, r.d); });
         ready = true; const p = pend; pend = null; if (!stopped && !lreg) { lreg = true; bump(liveQ, lk, 1); }
         if (p) p.forEach(([id, d]) => { const ok = d !== null && d !== undefined && q.cons.every((c) => (c.k === 'where' || c.k === 'or' ? test(id, d, c) : true)); if (ok) pool.set(id, d); else pool.delete(id); });
         publish(true);
