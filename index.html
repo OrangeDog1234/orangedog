@@ -24058,7 +24058,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 
 </script>
 <script id="od-lucky">
-/* ===== Taisei O Dog, Miyu Dog, Baby Dog (art) + Lucky Eggs: an egg for every pet that no other egg has ===== */
+/* ===== Taisei O Dog, Miyu Dog, Baby Dog (art) + Lucky Eggs: an egg for every pet that no other egg has (not Trophy Master Dog) ===== */
 (function () {
   'use strict';
   const low = (s) => String(s || '').trim().toLowerCase();
@@ -24165,7 +24165,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* ---------- which pets get a Lucky Egg: every pet that is not in any other egg ---------- */
   const RORD = ['Secret', 'Exotic', 'Seasons', 'Limited', 'Mythical', 'Legendary', 'Epic', 'Rare', 'Uncommon', 'Common'];
   function eggPets() {
-    const s = new Set(['social', 'lemon', 'momo', 'verity', 'perro', 'mrcat', 'mrbear', 'mrfish', 'mrbird', 'mrduck', 'mrparrot', 'mrdog', 'mrpuppy']);   /* Homo Erectus, Verity and Mr. Escat Eggs */
+    const s = new Set(['social', 'lemon', 'momo', 'verity', 'perro', 'mrcat', 'mrbear', 'mrfish', 'mrbird', 'mrduck', 'mrparrot', 'mrdog', 'mrpuppy', 'trophydog']);   /* Trophy Master Dog stays a Trophy Road pet: no Lucky Egg */   /* Homo Erectus, Verity and Mr. Escat Eggs */
     (window.THEME_EGGS || []).forEach((e) => (e.pool || []).forEach((r) => s.add(r[0])));
     return s;
   }
@@ -24185,11 +24185,15 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   window.LUCKY_PRICES = PRICES;
   const commons = () => Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Common' && !PETS()[k].adminOnly && !PETS()[k].noBot);
   const mythics = () => Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Mythical' && !PETS()[k].adminOnly && !PETS()[k].noBot);
+  /* the egg's own pet: Secret 0.001%, Seasons / Exotic / Limited 0.01%, everything else 0.1% */
+  const featPct = (t) => { const r = (PETS()[t] || {}).rarity; return r === 'Secret' ? 0.001 : (r === 'Seasons' || r === 'Exotic' || r === 'Limited') ? 0.01 : 0.1; };
+  const emptyPct = (t) => Math.round((33 - featPct(t)) * 1000) / 1000;
+  window.odLuckyOdds = (t) => ({ pet: featPct(t), empty: emptyPct(t) });
   function roll(type) {
-    const r = Math.random() * 100;
-    if (r < 0.1) return type;
-    if (r < 2.1) return pick(mythics());
-    if (r < 67.1) return pick(commons());
+    const r = Math.random() * 100, f = featPct(type);
+    if (r < f) return type;
+    if (r < f + 2) return pick(mythics());
+    if (r < f + 67) return pick(commons());
     return null;
   }
   window.odRollLucky = roll;
@@ -24238,8 +24242,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     };
     row(qm('#94a3b8'), 'A random Common pet', 'Common', '65%');
     row(qm('#c026d3'), 'A random Mythical pet', 'Mythical', '2%');
-    row(window.petSvg(type, 30), P[type].name, P[type].rarity, '0.1%');
-    const e = el('li', 'op-odds-empty'); e.append(el('span', 'op-odds-n', 'Empty egg'), el('b', null, '32.9%')); ul.appendChild(e);
+    row(window.petSvg(type, 30), P[type].name, P[type].rarity, featPct(type) + '%');
+    const e = el('li', 'op-odds-empty'); e.append(el('span', 'op-odds-n', 'Empty egg'), el('b', null, emptyPct(type) + '%')); ul.appendChild(e);
     return ul;
   }
   const prevExtra = window.odExtraStoreCards;
@@ -24270,7 +24274,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   };
   window.addEventListener('load', () => {
     const W = window.odBuyWrap; if (!W || window.buyLuckyEggs.__rbx) return;
-    W('buyLuckyEggs', (count) => (meLow() && cur ? { item: (count || 1) + ' ' + eggName(cur) + ((count || 1) > 1 ? 's' : ''), price: PRICES[count] || PRICES[1], html: luckySvg(cur, 120), sub: '65% a random Common pet, 2% a random Mythical, 0.1% ' + ((PETS()[cur] || {}).name || 'its pet') + '!', resultId: 'petResult', after: () => { if (window.showHatch && (window.lastHatch || []).length) window.showHatch(window.lastHatch, window.lastHatchEgg, eggName(cur)); } } : null));
+    W('buyLuckyEggs', (count) => (meLow() && cur ? { item: (count || 1) + ' ' + eggName(cur) + ((count || 1) > 1 ? 's' : ''), price: PRICES[count] || PRICES[1], html: luckySvg(cur, 120), sub: '65% a random Common pet, 2% a random Mythical, ' + featPct(cur) + '% ' + ((PETS()[cur] || {}).name || 'its pet') + '!', resultId: 'petResult', after: () => { if (window.showHatch && (window.lastHatch || []).length) window.showHatch(window.lastHatch, window.lastHatchEgg, eggName(cur)); } } : null));
     window.buyLuckyEggs.__rbx = true;
   });
 })();
@@ -32284,7 +32288,7 @@ html:not(.dark) .od-cs-item:hover,html:not(.dark) .od-cs-item.on{background:#f1f
 </style>
 <script id="od-build">
 /* which version of the game this device is running (shown at the bottom of Settings) */
-window.OD_BUILD = '2026-12-15 mirror 1';
+window.OD_BUILD = '2026-12-15 mirror 2';
 (function () {
   function add() {
     const panel = document.querySelector('#settings-modal > div'); if (!panel || document.getElementById('odBuild')) return;
