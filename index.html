@@ -15878,6 +15878,531 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   } catch (e) {}
 })();
 
+/* ===== 100 new mythical dogs: 90 round Momo shaped dogs in 18 families, plus 10 one of a kind creatures. Each has its own chat text effect, attack, special, 2 gadgets and 2 powers ===== */
+(function () {
+  'use strict';
+  try {
+  const GAD = {
+    frz: [[['frz', 160, 1500]], 'Freezes close enemies for 1.5 seconds.'],
+    blast: [[['dmg', 150, 2.5]], 'Blows up close enemies for 2.5x damage.'],
+    lane: [[['dmg', 999, 1.5]], 'Hits every enemy in its lane for 1.5x damage.'],
+    heal: [[['heal', 0.35]], 'Heals itself 35%.'],
+    teamheal: [[['teamHeal', 0.2, 1]], 'Heals every hurt friend in its lane 20%.'],
+    shield: [[['shield', 3000]], 'A shield: it takes no damage for 3 seconds.'],
+    teamshield: [[['teamShield', 2000]], 'Shields every friend in its lane for 2 seconds.'],
+    rage: [[['haste', 3000], ['rage', 3000]], 'Double attack speed and double damage for 3 seconds.'],
+    dash: [[['dash', 2500]], 'Runs twice as fast for 2.5 seconds.'],
+    pull: [[['pull', 220, 60], ['slow', 220, 2000]], 'Pulls close enemies in and slows them for 2 seconds.'],
+    push: [[['push', 200, 60]], 'Blows close enemies back.'],
+    decoy: [[['decoy', 0.4]], 'Leaves a copy of itself with 40% of its health.'],
+    spnow: [[['spnow']], 'Uses its special right now.'],
+    leap: [[['leap', 120]], 'Leaps forward.'],
+    fly: [[['fly']], 'Flies over everything to the enemy castle.'],
+    boost: [[['teamBoost', 3000]], 'Every friend gets faster and hits harder for 3 seconds.'],
+    slow: [[['slow', 200, 3000]], 'Slows close enemies for 3 seconds.']
+  };
+  const POW = {
+    tank: [{ hp: 1.25 }, '+25% health.'], power: [{ dmg: 1.2 }, '+20% damage.'], swift: [{ spd: 1.2 }, '+20% walking speed.'],
+    regen: [{ regen: 0.02 }, 'Heals 2% of its health every second.'], vamp: [{ vamp: 0.15 }, 'Heals 15% of the damage it does.'],
+    crit: [{ crit: 0.15, critX: 2 }, '15% of its hits are critical (2x damage).'], thorns: [{ thorns: 0.15 }, 'Enemies that hit it take 15% of that damage back.'],
+    surv: [{ surv: 1 }, 'Survives one hit that would knock it out.'], rng: [{ rng: 1.2 }, 'Its attacks reach 20% farther.'],
+    spMul: [{ spMul: 0.8 }, 'Its special comes 20% sooner.'], aspd: [{ aspd: 1.2 }, 'Attacks 20% faster.'], spDmg: [{ spDmg: 1.3 }, 'Its special does 30% more damage.'],
+    slowHit: [{ slowHit: 1000 }, 'Every hit slows the enemy for 1 second.'], frzHit: [{ frzHit: 0.08 }, 'Every hit has an 8% chance to freeze the enemy.'],
+    baseDmg: [{ baseDmg: 1.4 }, 'Does 40% more damage to the enemy castle.'], dodge: [{ dodge: 0.12 }, '12% of attacks miss it.'],
+    startShield: [{ startShield: 2500 }, 'Starts every fight with a 2.5 second shield.'], knock: [{ knock: 12 }, 'Every hit knocks the enemy back a little.']
+  };
+  const RANGE = 44;
+  /* attacks: [kind, extra fields, name, description] */
+  const AT = {
+    shot: (pj, n, d, ex) => Object.assign({ k: 'shot', pj: pj, aname: n, adesc: d, range: 210, every: 900, mult: 0.7 }, ex || {}),
+    ray: (bm, n, d, ex) => Object.assign({ k: 'ray', bm: bm, aname: n, adesc: d, range: 200, every: 900, mult: 0.7 }, ex || {}),
+    bite: (n, d, ex) => Object.assign({ k: 'bite', aname: n, adesc: d, range: RANGE, every: 800, mult: 1 }, ex || {}),
+    lob: (pj, n, d, ex) => Object.assign({ k: 'lob', pj: pj, aname: n, adesc: d, range: 240, every: 1400, mult: 1.1, splash: 60 }, ex || {}),
+    bounce: (pj, n, d, ex) => Object.assign({ k: 'bounce', pj: pj, aname: n, adesc: d, range: 220, every: 1100, mult: 0.8, chain: 3 }, ex || {})
+  };
+  const SP = {
+    fire: (n) => ({ k: 'fire', name: n, desc: 'Every 5 seconds breathes on everyone in front of it.', every: 5000, range: 120, mult: 1.3 }),
+    laser: (n) => ({ k: 'laser', name: n, desc: 'Every 5 seconds a giant beam hits every enemy in the lane.', every: 5000, range: 260, mult: 0.9 }),
+    meteor: (n) => ({ k: 'meteor', name: n, desc: 'Every 6 seconds 3 big crashes splash everyone around them.', every: 6000, range: 280, mult: 1.1, splash: 70, n: 3 }),
+    chain: (n) => ({ k: 'chain', name: n, desc: 'Every 5 seconds a bolt jumps between 4 enemies.', every: 5000, range: 220, mult: 1.2, chain: 4 }),
+    stare: (n) => ({ k: 'stare', name: n, desc: 'Every 5 seconds freezes every enemy in front of it for 1.5 seconds.', every: 5000, range: 190, mult: 1, frz: 1500 }),
+    stomp: (n) => ({ k: 'stomp', name: n, desc: 'Every 5 seconds a shockwave hits everyone close and knocks them back.', every: 5000, range: 120, mult: 1.2, push: 40 }),
+    snipe: (n) => ({ k: 'snipe', name: n, desc: 'Every 5 seconds a shot from super far away that does 2.4x damage.', every: 5000, range: 420, mult: 2.4 }),
+    burst: (n) => ({ k: 'burst', name: n, desc: 'Every 6 seconds fires 6 quick shots that reach almost twice as far.', every: 6000, range: 340, n: 6, mult: 0.5 }),
+    halo: (n) => ({ k: 'halo', name: n, desc: 'Every 5 seconds heals every friend nearby 12% and hurts close enemies.', every: 5000, need: 'any', heal: 0.12, rad: 170, mult: 0.8 }),
+    heal: (n) => ({ k: 'healall', name: n, desc: 'Every 5 seconds heals every hurt friend in its lane 15%.', every: 5000, need: 'hurt', heal: 0.15 }),
+    blink: (n) => ({ k: 'blinkstun', name: n, desc: 'Every 6 seconds teleports up to an enemy and stuns everyone close for 1.2 seconds.', every: 6000, range: 260, stun: 1200, mult: 1.5 }),
+    ring: (n) => ({ k: 'ring', name: n, desc: 'Every 5 seconds a boomerang hits every enemy in the lane twice.', every: 5000, range: 260, mult: 0.8 }),
+    rally: (n) => ({ k: 'rally', name: n, desc: 'Every 10 seconds your other pets get faster and hit harder for 4 seconds.', every: 10000, need: 'any' }),
+    super: (n) => ({ k: 'super', name: n, desc: 'Every 8 seconds a super hit that does 2.5x damage and knocks the enemy back.', every: 8000, mult: 2.5, push: 30 }),
+    lobs: (n, pj) => ({ k: 'lob', name: n, desc: 'Every 6 seconds a big bomb that splashes everyone around where it lands and slows them.', every: 6000, range: 240, mult: 1.4, splash: 100, pj: pj, slow: 2000 })
+  };
+  const SPCOL = { fireball: '#f97316', ice: '#7dd3fc', spark: '#fde047', comet: '#c4b5fd', shade: '#a855f7', shard: '#67e8f9', acid: '#a3e635', bubble: '#38bdf8', seed: '#4ade80', bolt: '#cbd5e1', candy: '#f472b6', sun: '#fbbf24', moonbeam: '#e0e7ff', coin: '#facc15', pixel: '#22d3ee', blossom: '#f9a8d4', gust: '#e2e8f0', magma: '#ef4444', spirit: '#ddd6fe', note: '#c084fc' };
+
+  /* ---------- drawing helpers ---------- */
+  let N = 0;
+  const open = (s) => '<svg viewBox="0 0 120 120" width="' + s + '" height="' + s + '" xmlns="http://www.w3.org/2000/svg">';
+  const mix = (c, t, k) => { const a = parseInt(c.slice(1), 16), b = parseInt(t.slice(1), 16); const ch = (s) => Math.round(((a >> s) & 255) * (1 - k) + ((b >> s) & 255) * k); return '#' + [16, 8, 0].map((s) => ch(s).toString(16).padStart(2, '0')).join(''); };
+  const STAR = (x, y, r, c, ex) => { let d = ''; for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; d += (i ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(1) + ' ' + (y + Math.sin(a) * rr).toFixed(1); } return '<path d="' + d + 'Z" fill="' + c + '"' + (ex || '') + '/>'; };
+  const SPARK = (x, y, r, c, dur, beg) => '<path d="M' + x + ' ' + (y - r) + ' l' + (r * 0.3) + ' ' + (r * 0.7) + ' ' + (r * 0.7) + ' ' + (r * 0.3) + ' -' + (r * 0.7) + ' ' + (r * 0.3) + ' -' + (r * 0.3) + ' ' + (r * 0.7) + ' -' + (r * 0.3) + ' -' + (r * 0.7) + ' -' + (r * 0.7) + ' -' + (r * 0.3) + ' ' + (r * 0.7) + ' -' + (r * 0.3) + 'z" fill="' + c + '"><animate attributeName="opacity" values="1;.15;1" dur="' + dur + 's" begin="' + beg + 's" repeatCount="indefinite"/></path>';
+  const TW = (dur, beg) => '<animate attributeName="opacity" values="1;.2;1" dur="' + dur + 's" begin="' + (beg || 0) + 's" repeatCount="indefinite"/>';
+
+  /* ---------- things around the pet (each theme has its own) ---------- */
+  const AROUND = {
+    stars: (c) => [[16, 24, 3], [104, 30, 2.5], [100, 92, 2], [14, 86, 2.2], [92, 12, 1.6]].map(([x, y, r], i) => SPARK(x, y, r * 1.6, i % 2 ? '#ffffff' : c, 1.2 + i * 0.3, i * 0.2)).join(''),
+    embers: (c) => [[14, 92, 2.6], [104, 86, 2.2], [20, 40, 1.8], [100, 36, 2.4], [60, 6, 1.6]].map(([x, y, r], i) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (i % 2 ? '#fde047' : c) + '"><animate attributeName="cy" values="' + y + ';' + (y - 14) + ';' + y + '" dur="' + (2 + i * 0.4) + 's" repeatCount="indefinite"/>' + TW(2 + i * 0.4) + '</circle>').join(''),
+    snow: (c) => '<g stroke="' + c + '" stroke-width="1.4" stroke-linecap="round">' + [[14, 24], [104, 28], [102, 88], [16, 90]].map(([x, y], i) => '<g>' + TW(1.8 + i * 0.3, i * 0.3) + '<path d="M' + x + ' ' + (y - 5) + ' v10 M' + (x - 5) + ' ' + y + ' h10 M' + (x - 3.5) + ' ' + (y - 3.5) + ' l7 7 M' + (x + 3.5) + ' ' + (y - 3.5) + ' l-7 7"/></g>').join('') + '</g>',
+    sparks: (c) => '<g fill="none" stroke="' + c + '" stroke-width="2" stroke-linejoin="round">' + [[12, 30], [102, 22], [104, 84]].map(([x, y], i) => '<path d="M' + x + ' ' + y + ' l6 6 l-4 2 l6 8">' + TW(0.7 + i * 0.25, i * 0.2) + '</path>').join('') + '</g>',
+    bubbles: (c) => [[16, 30, 5], [24, 14, 3], [104, 40, 4.5], [98, 20, 3], [100, 94, 3.5]].map(([x, y, r], i) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '33" stroke="' + c + '" stroke-width="1.2"><animate attributeName="cy" values="' + y + ';' + (y - 8) + ';' + y + '" dur="' + (2.4 + i * 0.3) + 's" repeatCount="indefinite"/></circle>').join(''),
+    leaves: (c) => [[14, 30], [104, 24], [104, 88], [12, 84]].map(([x, y], i) => '<path d="M' + x + ' ' + y + ' q6 -8 12 -2 q-6 8 -12 2z" fill="' + c + '" stroke="#14532d" stroke-width=".8">' + '<animateTransform attributeName="transform" type="rotate" values="0 ' + x + ' ' + y + ';14 ' + x + ' ' + y + ';0 ' + x + ' ' + y + '" dur="' + (2 + i * 0.4) + 's" repeatCount="indefinite"/></path>').join(''),
+    drips: (c) => [[16, 24], [102, 30], [20, 88], [100, 90]].map(([x, y], i) => '<path d="M' + x + ' ' + y + ' q4 7 0 10 q-4 -3 0 -10z" fill="' + c + '"><animate attributeName="opacity" values="1;.3;1" dur="' + (1.6 + i * 0.3) + 's" repeatCount="indefinite"/></path>').join(''),
+    hearts: (c) => [[16, 28], [104, 24], [102, 90]].map(([x, y], i) => '<path d="M' + x + ' ' + (y + 4) + ' c-6 -4 -6 -10 0 -7 c6 -3 6 3 0 7z" fill="' + c + '">' + TW(1.5 + i * 0.3, i * 0.2) + '</path>').join(''),
+    wisps: (c) => '<g fill="none" stroke="' + c + '" stroke-width="2" stroke-linecap="round" opacity=".85"><path d="M6 40 q8 -12 16 0 t16 0">' + TW(2.4) + '</path><path d="M84 22 q6 -10 12 0 t12 0">' + TW(2.8, 0.6) + '</path><path d="M86 96 q6 -8 12 0 t12 0">' + TW(2.2, 1) + '</path></g>',
+    rays: (c) => { let s = '<g opacity=".5"><animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="24s" repeatCount="indefinite"/>'; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; s += '<path d="M60 60 L' + (60 + Math.cos(a - 0.1) * 64).toFixed(1) + ' ' + (60 + Math.sin(a - 0.1) * 64).toFixed(1) + ' L' + (60 + Math.cos(a + 0.1) * 64).toFixed(1) + ' ' + (60 + Math.sin(a + 0.1) * 64).toFixed(1) + 'Z" fill="' + c + '"/>'; } return s + '</g>'; },
+    moons: (c) => '<path d="M18 16 a8 8 0 1 0 8 12 a6 6 0 1 1 -8 -12z" fill="' + c + '">' + TW(2.6) + '</path>' + SPARK(102, 26, 4, '#ffffff', 1.4, 0) + SPARK(100, 92, 3, c, 1.8, 0.4),
+    gems: (c) => [[14, 28, 5], [104, 30, 4], [102, 92, 4], [16, 90, 3.5]].map(([x, y, r], i) => '<path d="M' + x + ' ' + (y - r) + ' l' + r + ' ' + r + ' l-' + r + ' ' + (r * 1.4) + ' l-' + r + ' -' + (r * 1.4) + 'z" fill="' + c + '" stroke="#ffffff" stroke-width=".8">' + TW(1.4 + i * 0.3, i * 0.25) + '</path>').join(''),
+    coins: (c) => [[16, 30, 5], [104, 34, 4.5], [102, 90, 4]].map(([x, y, r], i) => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + r + '" fill="' + c + '" stroke="#a16207" stroke-width="1.3"><animate attributeName="rx" values="' + r + ';1;' + r + '" dur="' + (1.4 + i * 0.3) + 's" repeatCount="indefinite"/></ellipse>').join(''),
+    circuit: (c) => '<g stroke="' + c + '" stroke-width="1.4" fill="none" opacity=".75"><path d="M4 30 h14 v12 h8 M116 26 h-12 v16 h-6 M6 96 h12 v-10 h8 M114 92 h-12 v-8 h-8"/></g><g fill="' + c + '">' + [[26, 42], [98, 42], [26, 86], [94, 84]].map(([x, y], i) => '<circle cx="' + x + '" cy="' + y + '" r="2.2">' + TW(1 + i * 0.25, i * 0.2) + '</circle>').join('') + '</g>',
+    ghosts: (c) => [[14, 30], [104, 26]].map(([x, y], i) => '<path d="M' + (x - 6) + ' ' + (y + 8) + ' v-6 a6 6 0 0 1 12 0 v6 l-2 -2 l-2 2 l-2 -2 l-2 2 l-2 -2z" fill="' + c + '" opacity=".75"><animate attributeName="opacity" values=".8;.2;.8" dur="' + (2.2 + i * 0.5) + 's" repeatCount="indefinite"/></path>').join(''),
+    notes: (c) => [[14, 30], [104, 24], [100, 90]].map(([x, y], i) => '<g fill="' + c + '">' + TW(1.2 + i * 0.3, i * 0.2) + '<ellipse cx="' + x + '" cy="' + (y + 10) + '" rx="3.4" ry="2.6"/><path d="M' + (x + 3) + ' ' + (y + 10) + ' v-12 l6 2" stroke="' + c + '" stroke-width="1.8" fill="none"/></g>').join(''),
+    clouds: (c) => '<g fill="' + c + '" stroke="#94a3b8" stroke-width="1"><path d="M8 34 q0 -7 7 -7 q2 -7 9 -5 q6 -3 9 4 q5 0 5 5 q0 5 -5 5 h-20 q-5 0 -5 -2z"><animateTransform attributeName="transform" type="translate" values="0 0;4 0;0 0" dur="4s" repeatCount="indefinite"/></path><path d="M84 22 q0 -5 5 -5 q2 -5 7 -3 q5 -2 7 3 q4 0 4 4 q0 4 -4 4 h-15 q-4 0 -4 -3z"><animateTransform attributeName="transform" type="translate" values="0 0;-4 0;0 0" dur="5s" repeatCount="indefinite"/></path></g>',
+    petals: (c) => [[14, 30], [104, 24], [104, 86], [12, 84]].map(([x, y], i) => '<path d="M' + x + ' ' + y + ' q5 -6 10 0 q-5 6 -10 0z" fill="' + c + '"><animateTransform attributeName="transform" type="translate" values="0 0;3 6;0 0" dur="' + (2.6 + i * 0.4) + 's" repeatCount="indefinite"/></path>').join('')
+  };
+
+  /* ---------- hats, horns and other things on the head ---------- */
+  const HEAD = {
+    none: () => '',
+    crown: (c) => '<path d="M45 26 l3 -14 l6 8 l6 -12 l6 12 l6 -8 l3 14z" fill="' + c + '" stroke="#78350f" stroke-width="1.4" stroke-linejoin="round"/><circle cx="60" cy="18" r="2.2" fill="#ef4444"/>',
+    tiara: (c) => '<path d="M44 27 q16 -10 32 0" stroke="' + c + '" stroke-width="3" fill="none"/>' + STAR(60, 15, 6, c, ' stroke="#ffffff" stroke-width=".8"'),
+    horns: (c) => '<path d="M40 28 Q30 12 36 2 Q42 14 48 24Z M80 28 Q90 12 84 2 Q78 14 72 24Z" fill="' + c + '" stroke="#1f2937" stroke-width="1.3"/>',
+    unihorn: (c) => '<path d="M60 26 L55 2 L65 24Z" fill="' + c + '" stroke="#ffffff" stroke-width="1"/><path d="M57 16 l6 -2 M56 10 l6 -2" stroke="#ffffff" stroke-width="1"/>',
+    halo: (c) => '<ellipse cx="60" cy="14" rx="17" ry="5" fill="none" stroke="' + c + '" stroke-width="3.4"><animate attributeName="cy" values="14;11;14" dur="2.2s" repeatCount="indefinite"/></ellipse>',
+    flame: (c) => '<path d="M48 26 C46 16 52 12 52 4 C58 10 56 16 60 18 C60 10 64 6 66 0 C70 10 74 14 72 24 Z" fill="' + c + '" stroke="#7c2d12" stroke-width="1.2"><animateTransform attributeName="transform" type="scale" values="1 1;1 1.08;1 1" dur=".8s" repeatCount="indefinite" additive="sum"/></path><path d="M55 24 C55 18 59 16 59 12 C63 16 63 20 62 24Z" fill="#fde047"/>',
+    icecrown: (c) => '<path d="M42 28 L46 12 L51 24 L56 4 L60 22 L64 4 L69 24 L74 12 L78 28Z" fill="' + c + '" stroke="#0369a1" stroke-width="1.3" stroke-linejoin="round" opacity=".95"/>',
+    antenna: (c) => '<path d="M48 26 L42 8 M72 26 L78 8" stroke="#475569" stroke-width="2.2"/><circle cx="42" cy="7" r="3.4" fill="' + c + '">' + TW(0.9) + '</circle><circle cx="78" cy="7" r="3.4" fill="' + c + '">' + TW(0.9, 0.45) + '</circle>',
+    sprout: (c) => '<path d="M60 24 v-10" stroke="#15803d" stroke-width="2.4"/><path d="M60 16 q-12 -6 -12 -14 q10 0 12 12z M60 14 q12 -6 14 -12 q-12 -2 -14 10z" fill="' + c + '" stroke="#14532d" stroke-width="1"/>',
+    bow: (c) => '<path d="M60 22 L44 14 L46 30 Z M60 22 L76 14 L74 30 Z" fill="' + c + '" stroke="#831843" stroke-width="1.3"/><circle cx="60" cy="22" r="4" fill="' + mix(c, '#000000', 0.25) + '"/>',
+    wizard: (c) => '<path d="M38 28 L62 -2 L82 28 Z" fill="' + c + '" stroke="#1e1b4b" stroke-width="1.4"/><path d="M38 28 q22 6 44 0" stroke="#fde047" stroke-width="3" fill="none"/>' + STAR(62, 14, 4, '#fde047'),
+    headset: (c) => '<path d="M34 46 Q34 18 60 18 Q86 18 86 46" stroke="#1f2937" stroke-width="4" fill="none"/><rect x="27" y="40" width="10" height="16" rx="4" fill="' + c + '" stroke="#1f2937" stroke-width="1.4"/><rect x="83" y="40" width="10" height="16" rx="4" fill="' + c + '" stroke="#1f2937" stroke-width="1.4"/>',
+    cloud: (c) => '<path d="M42 22 q0 -8 8 -8 q3 -8 12 -6 q8 -4 11 6 q7 0 7 6 q0 6 -6 6 h-26 q-6 0 -6 -4z" fill="' + c + '" stroke="#64748b" stroke-width="1.2"/><path d="M52 28 l-3 8 h5 l-3 8" stroke="#facc15" stroke-width="2" fill="none">' + TW(0.8) + '</path>',
+    gem: (c) => '<path d="M60 8 l9 8 -9 12 -9 -12z" fill="' + c + '" stroke="#ffffff" stroke-width="1.2">' + TW(1.6) + '</path>',
+    star: (c) => '<path d="M60 14 l2.5 -7 2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5z" fill="' + c + '" transform="translate(-2 0)">' + TW(1.1) + '</path>',
+    lotus: (c) => '<path d="M60 24 q-4 -12 0 -18 q4 6 0 18z M60 24 q-12 -6 -14 -14 q10 2 14 14z M60 24 q12 -6 14 -14 q-10 2 -14 14z" fill="' + c + '" stroke="#9d174d" stroke-width=".9"/>',
+    ghosthood: (c) => '<path d="M34 46 Q32 14 60 12 Q88 14 86 46" fill="' + c + '" opacity=".55"/>',
+    bolt: (c) => '<path d="M62 2 L52 18 H60 L54 30 L70 12 H62 L66 2Z" fill="' + c + '" stroke="#713f12" stroke-width="1.2"/>',
+    wave: (c) => '<path d="M38 24 q6 -10 12 -2 q6 -12 14 -2 q6 -10 14 2" stroke="' + c + '" stroke-width="4" fill="none" stroke-linecap="round"/>',
+    shell: (c) => '<path d="M48 24 q12 -20 24 0z" fill="' + c + '" stroke="#9d174d" stroke-width="1.2"/><path d="M60 24 v-14 M54 23 l3 -10 M66 23 l-3 -10" stroke="#9d174d" stroke-width="1"/>',
+    mushroom: (c) => '<path d="M42 24 q18 -24 36 0z" fill="' + c + '" stroke="#7f1d1d" stroke-width="1.3"/><circle cx="52" cy="16" r="2.4" fill="#fff"/><circle cx="66" cy="14" r="3" fill="#fff"/>',
+    gear: (c) => { let d = ''; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, rr = i % 2 ? 9 : 12; d += (i ? 'L' : 'M') + (60 + Math.cos(a) * rr).toFixed(1) + ' ' + (14 + Math.sin(a) * rr).toFixed(1); } return '<path d="' + d + 'Z" fill="' + c + '" stroke="#334155" stroke-width="1.2"><animateTransform attributeName="transform" type="rotate" from="0 60 14" to="360 60 14" dur="6s" repeatCount="indefinite"/></path><circle cx="60" cy="14" r="3.6" fill="#334155"/>'; }
+  };
+
+  /* ---------- the Homo Momo shape: round head, floppy ears, round body, curled tail ---------- */
+  function momoLike(o, size) {
+    const u = 'mx' + (++N) + Math.random().toString(36).slice(2, 5), s = size || 120;
+    const F1 = o.c[0], F2 = o.c[1], F3 = o.c[2], light = o.light || mix(F1, '#ffffff', 0.55), ear = o.ear || F3, line = o.eyeLine || '#1e1b4b';
+    let svg = open(s) + '<defs><radialGradient id="' + u + 'f" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="' + F1 + '"/><stop offset=".45" stop-color="' + F2 + '"/><stop offset="1" stop-color="' + F3 + '"/></radialGradient>'
+      + '<radialGradient id="' + u + 'a" cx="50%" cy="50%" r="50%"><stop offset=".35" stop-color="' + o.glow + '" stop-opacity=".6"/><stop offset="1" stop-color="' + o.glow + '" stop-opacity="0"/></radialGradient></defs>';
+    svg += '<circle cx="60" cy="62" r="56" fill="url(#' + u + 'a)"><animate attributeName="r" values="49;57;49" dur="' + (2 + (o.seed % 5) * 0.3) + 's" repeatCount="indefinite"/></circle>';
+    svg += (AROUND[o.around] || AROUND.stars)(o.part || o.glow);
+    /* body */
+    svg += '<ellipse cx="60" cy="110" rx="32" ry="5.5" fill="rgba(0,0,0,.28)"/>'
+      + '<path d="M86 88 q20 -6 16 -28" stroke="' + F3 + '" stroke-width="9" fill="none" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 86 88;-8 86 88;0 86 88" dur="1.4s" repeatCount="indefinite"/></path>'
+      + '<ellipse cx="60" cy="88" rx="29" ry="21" fill="url(#' + u + 'f)"/>'
+      + '<ellipse cx="60" cy="92" rx="15" ry="13" fill="' + light + '"/>'
+      + '<ellipse cx="46" cy="105" rx="9" ry="5.5" fill="' + light + '"/><ellipse cx="74" cy="105" rx="9" ry="5.5" fill="' + light + '"/>';
+    if (o.pattern === 'dots') [[44, 82], [76, 84], [50, 100], [72, 98]].forEach(([x, y]) => { svg += '<circle cx="' + x + '" cy="' + y + '" r="2.4" fill="' + o.glow + '" opacity=".8"/>'; });
+    else if (o.pattern === 'stripes') svg += '<path d="M38 82 q6 -4 8 4 M80 80 q-6 -2 -6 6 M42 96 q6 -2 6 4 M78 96 q-6 -2 -6 4" stroke="' + F3 + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+    else if (o.pattern === 'glyph') svg += '<path d="M60 84 l4 6 -4 6 -4 -6z" fill="' + o.glow + '">' + TW(1.4) + '</path>';
+    /* ears + head */
+    svg += '<path d="M33 27 C22 34 21 58 30 64 C38 58 44 44 43 33 Z" fill="' + ear + '"/><path d="M87 27 C98 34 99 58 90 64 C82 58 76 44 77 33 Z" fill="' + ear + '"/>'
+      + '<path d="M33 27 C22 34 21 58 30 64 C38 58 44 44 43 33 Z" fill="none" stroke="' + o.glow + '" stroke-width="1" opacity=".7"/><path d="M87 27 C98 34 99 58 90 64 C82 58 76 44 77 33 Z" fill="none" stroke="' + o.glow + '" stroke-width="1" opacity=".7"/>'
+      + '<circle cx="60" cy="50" r="27" fill="url(#' + u + 'f)"/>'
+      + '<ellipse cx="60" cy="61" rx="15" ry="11" fill="' + light + '"/>';
+    /* eyes */
+    const ec = o.eyeC || o.glow;
+    if (o.eyes === 'glow') svg += '<circle cx="49" cy="47" r="5" fill="' + ec + '"><animate attributeName="opacity" values="1;.6;1" dur="1.2s" repeatCount="indefinite"/></circle><circle cx="71" cy="47" r="5" fill="' + ec + '"><animate attributeName="opacity" values="1;.6;1" dur="1.2s" repeatCount="indefinite"/></circle><circle cx="49" cy="47" r="2.2" fill="#fff"/><circle cx="71" cy="47" r="2.2" fill="#fff"/>';
+    else if (o.eyes === 'star') svg += STAR(49, 47, 5.6, ec, ' stroke="' + line + '" stroke-width=".8"') + STAR(71, 47, 5.6, ec, ' stroke="' + line + '" stroke-width=".8"');
+    else if (o.eyes === 'happy') svg += '<path d="M44 48 q5 -6 10 0 M66 48 q5 -6 10 0" stroke="' + line + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    else if (o.eyes === 'sleepy') svg += '<path d="M44 47 q5 4 10 0 M66 47 q5 4 10 0" stroke="' + line + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    else if (o.eyes === 'visor') svg += '<rect x="37" y="41" width="46" height="12" rx="6" fill="#0f172a"/><rect x="40" y="44" width="40" height="6" rx="3" fill="' + ec + '">' + TW(1.4) + '</rect>';
+    else if (o.eyes === 'heart') svg += '<path d="M49 51 c-7 -5 -7 -11 0 -8 c7 -3 7 3 0 8z M71 51 c-7 -5 -7 -11 0 -8 c7 -3 7 3 0 8z" fill="' + ec + '" stroke="' + line + '" stroke-width=".8"/>';
+    else if (o.eyes === 'swirl') svg += '<g fill="none" stroke="' + ec + '" stroke-width="1.8"><path d="M49 47 m-4 0 a4 4 0 1 1 4 4 a2.4 2.4 0 1 1 -2 -3"/><path d="M71 47 m-4 0 a4 4 0 1 1 4 4 a2.4 2.4 0 1 1 -2 -3"/></g>';
+    else if (o.eyes === 'cyclops') svg += '<circle cx="60" cy="45" r="8" fill="#fff" stroke="' + line + '" stroke-width="1.4"/><circle cx="60" cy="45" r="4.6" fill="' + ec + '"><animate attributeName="cx" values="58;62;58" dur="2.4s" repeatCount="indefinite"/></circle>';
+    else svg += '<circle cx="49" cy="47" r="4.6" fill="' + line + '"/><circle cx="71" cy="47" r="4.6" fill="' + line + '"/><circle cx="50.8" cy="45.2" r="1.7" fill="#fff"/><circle cx="72.8" cy="45.2" r="1.7" fill="#fff"/>';
+    if (o.blush) svg += '<ellipse cx="41" cy="58" rx="4.4" ry="2.6" fill="#fb7185" opacity=".55"/><ellipse cx="79" cy="58" rx="4.4" ry="2.6" fill="#fb7185" opacity=".55"/>';
+    /* nose + mouth */
+    svg += '<ellipse cx="60" cy="55.5" rx="5.2" ry="3.7" fill="#2b170c"/>';
+    if (o.mouth === 'open') svg += '<path d="M53 62 q7 8 14 0 z" fill="#7f1d1d"/><path d="M56 64 q4 3 8 0" fill="#fb7185"/>';
+    else if (o.mouth === 'fang') svg += '<path d="M54 63 q6 5 12 0" stroke="' + line + '" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M55.5 64 l1.6 4 1.4 -3.4 M64.5 64 l-1.6 4 -1.4 -3.4" fill="#fff" stroke="#fff" stroke-width="1"/>';
+    else if (o.mouth === 'tongue') svg += '<path d="M54 63 q6 5 12 0" stroke="' + line + '" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M57 65 q0 6 3 6 q3 0 3 -6z" fill="#fb7185" stroke="#be123c" stroke-width=".8"/>';
+    else if (o.mouth === 'smirk') svg += '<path d="M54 64 q8 3 13 -3" stroke="' + line + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+    else if (o.mouth === 'o') svg += '<ellipse cx="60" cy="65" rx="2.6" ry="3.2" fill="' + line + '"/>';
+    else svg += '<path d="M54 63 q6 5 12 0" stroke="' + line + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+    /* collar charm */
+    if (o.charm) svg += '<path d="M40 74 q20 9 40 0" stroke="' + o.charm + '" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="60" cy="80.5" r="4.2" fill="' + o.glow + '" stroke="#ffffff" stroke-width="1">' + TW(1.6) + '</circle>';
+    svg += (HEAD[o.head] || HEAD.none)(o.headC || o.glow);
+    return svg + '</svg>';
+  }
+
+  /* ---------- the 10 one of a kind creatures, each drawn on its own ---------- */
+  const uid = () => 'sx' + (++N) + Math.random().toString(36).slice(2, 5);
+  const SPECIAL_ART = {
+    /* a dog made of a black hole: a spinning ring of light and a mouth that swallows everything */
+    horizon: (s) => { const u = uid(); let st = ''; for (let i = 0; i < 14; i++) { const a = i * 0.45, r = 18 + (i % 5) * 8; st += '<circle cx="' + (60 + Math.cos(a) * r).toFixed(1) + '" cy="' + (58 + Math.sin(a) * r * 0.5).toFixed(1) + '" r="' + (0.8 + (i % 3) * 0.5) + '" fill="#fff">' + TW(1 + (i % 4) * 0.3, i * 0.1) + '</circle>'; }
+      return open(s) + '<defs><radialGradient id="' + u + 'd" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#000"/><stop offset=".72" stop-color="#f97316"/><stop offset=".85" stop-color="#facc15" stop-opacity=".7"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient><radialGradient id="' + u + 'b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#3b0764"/><stop offset="1" stop-color="#020617"/></radialGradient></defs>'
+        + '<g><animateTransform attributeName="transform" type="rotate" from="0 60 58" to="360 60 58" dur="10s" repeatCount="indefinite"/><ellipse cx="60" cy="58" rx="56" ry="20" fill="none" stroke="#f97316" stroke-width="3" opacity=".85"/><ellipse cx="60" cy="58" rx="50" ry="15" fill="none" stroke="#facc15" stroke-width="1.5" stroke-dasharray="4 6"/>' + st + '</g>'
+        + '<ellipse cx="60" cy="110" rx="30" ry="5" fill="rgba(0,0,0,.4)"/><ellipse cx="60" cy="90" rx="28" ry="20" fill="url(#' + u + 'b)" stroke="#a855f7" stroke-width="1.4"/>'
+        + '<path d="M34 30 L26 6 L48 22Z M86 30 L94 6 L72 22Z" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.3"/>'
+        + '<circle cx="60" cy="50" r="28" fill="url(#' + u + 'b)" stroke="#a855f7" stroke-width="1.5"/>'
+        + '<circle cx="60" cy="58" r="13" fill="url(#' + u + 'd)"><animate attributeName="r" values="11;14;11" dur="1.6s" repeatCount="indefinite"/></circle>'
+        + '<path d="M44 40 l10 4 M76 40 l-10 4" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/><circle cx="48" cy="46" r="3.2" fill="#facc15">' + TW(1) + '</circle><circle cx="72" cy="46" r="3.2" fill="#facc15">' + TW(1, 0.5) + '</circle>'
+        + '<path d="M86 88 q22 -2 22 -26" stroke="#020617" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="108" cy="60" r="5" fill="#000" stroke="#f97316" stroke-width="2"/></svg>'; },
+    /* three crystal heads made of shapes inside shapes */
+    fractal: (s) => { const u = uid(); const head = (x, y, r, c) => '<g><polygon points="' + [0, 1, 2, 3, 4, 5].map((i) => { const a = i * Math.PI / 3 - Math.PI / 2; return (x + Math.cos(a) * r).toFixed(1) + ',' + (y + Math.sin(a) * r).toFixed(1); }).join(' ') + '" fill="' + c + '" stroke="#ecfeff" stroke-width="1.4"/><polygon points="' + [0, 1, 2].map((i) => { const a = i * 2 * Math.PI / 3 - Math.PI / 2; return (x + Math.cos(a) * r * 0.55).toFixed(1) + ',' + (y + Math.sin(a) * r * 0.55).toFixed(1); }).join(' ') + '" fill="none" stroke="#ffffff" stroke-width="1"><animateTransform attributeName="transform" type="rotate" from="0 ' + x + ' ' + y + '" to="360 ' + x + ' ' + y + '" dur="5s" repeatCount="indefinite"/></polygon><circle cx="' + (x - r * 0.3) + '" cy="' + (y - r * 0.1) + '" r="' + (r * 0.12) + '" fill="#f0abfc">' + TW(1.2) + '</circle><circle cx="' + (x + r * 0.3) + '" cy="' + (y - r * 0.1) + '" r="' + (r * 0.12) + '" fill="#f0abfc">' + TW(1.2, 0.3) + '</circle></g>';
+      return open(s) + '<defs><linearGradient id="' + u + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#6366f1"/><stop offset="1" stop-color="#d946ef"/></linearGradient></defs>'
+        + '<circle cx="60" cy="60" r="54" fill="none" stroke="#67e8f9" stroke-width="1" stroke-dasharray="2 5" opacity=".7"><animateTransform attributeName="transform" type="rotate" from="360 60 60" to="0 60 60" dur="20s" repeatCount="indefinite"/></circle>'
+        + '<ellipse cx="60" cy="112" rx="30" ry="5" fill="rgba(0,0,0,.3)"/>'
+        + '<path d="M44 80 Q30 60 26 40 M76 80 Q90 60 94 40 M60 80 V44" stroke="url(#' + u + 'g)" stroke-width="9" fill="none" stroke-linecap="round"/>'
+        + '<polygon points="34,78 86,78 96,104 24,104" fill="url(#' + u + 'g)" stroke="#ecfeff" stroke-width="1.5"/><path d="M42 104 v8 M54 104 v8 M66 104 v8 M78 104 v8" stroke="#6366f1" stroke-width="6" stroke-linecap="round"/>'
+        + head(26, 36, 14, '#0891b2') + head(94, 36, 14, '#a21caf') + head(60, 32, 18, '#4f46e5') + '</svg>'; },
+    /* a long dog-dragon built from clock parts, its tail is a spinning gear chain */
+    chrono: (s) => { const u = uid(); const gear = (x, y, r, dur, c) => { let d = ''; for (let i = 0; i < 20; i++) { const a = i * Math.PI / 10, rr = i % 2 ? r * 0.82 : r; d += (i ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(1) + ' ' + (y + Math.sin(a) * rr).toFixed(1); } return '<g><animateTransform attributeName="transform" type="rotate" from="0 ' + x + ' ' + y + '" to="' + (dur > 0 ? 360 : -360) + ' ' + x + ' ' + y + '" dur="' + Math.abs(dur) + 's" repeatCount="indefinite"/><path d="' + d + 'Z" fill="' + c + '" stroke="#78350f" stroke-width="1.2"/><circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.35) + '" fill="#451a03"/></g>'; };
+      return open(s) + '<defs><radialGradient id="' + u + 'b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#d97706"/><stop offset="1" stop-color="#78350f"/></radialGradient></defs>'
+        + gear(100, 92, 13, 4, '#b45309') + gear(108, 70, 9, -3, '#f59e0b') + gear(98, 52, 7, 2.5, '#fbbf24')
+        + '<ellipse cx="54" cy="110" rx="30" ry="5" fill="rgba(0,0,0,.3)"/><ellipse cx="54" cy="88" rx="30" ry="20" fill="url(#' + u + 'b)" stroke="#78350f" stroke-width="1.5"/>'
+        + '<circle cx="54" cy="88" r="11" fill="#fef3c7" stroke="#78350f" stroke-width="1.5"/><path d="M54 88 V80"stroke="#1f2937" stroke-width="1.8"><animateTransform attributeName="transform" type="rotate" from="0 54 88" to="360 54 88" dur="4s" repeatCount="indefinite"/></path><path d="M54 88 h6" stroke="#1f2937" stroke-width="2.2"><animateTransform attributeName="transform" type="rotate" from="0 54 88" to="360 54 88" dur="40s" repeatCount="indefinite"/></path>'
+        + '<path d="M30 32 L20 10 L42 24Z M78 32 L88 10 L66 24Z" fill="#b45309" stroke="#451a03" stroke-width="1.3"/>'
+        + '<circle cx="54" cy="48" r="26" fill="url(#' + u + 'b)" stroke="#78350f" stroke-width="1.5"/><ellipse cx="54" cy="59" rx="14" ry="10" fill="#fde68a"/>'
+        + '<circle cx="44" cy="44" r="6" fill="#0f172a" stroke="#facc15" stroke-width="2"/><circle cx="44" cy="44" r="2.4" fill="#22d3ee">' + TW(1) + '</circle><circle cx="64" cy="44" r="4.6" fill="#1f2937"/><circle cx="65.5" cy="42.5" r="1.5" fill="#fff"/>'
+        + '<ellipse cx="54" cy="54" rx="5" ry="3.5" fill="#2b170c"/><path d="M48 62 q6 4 12 0" stroke="#451a03" stroke-width="2" fill="none"/>' + gear(54, 18, 8, 3, '#fbbf24') + '</svg>'; },
+    /* a dog drawn in big pixels that keeps breaking apart */
+    pixel: (s) => { const u = uid(); const P = [];
+      const map = ['.##..........##...', '.###........###...', '.####......####...', '.##############...', '.##############...', '.###oo####oo###...', '.###oo####oo###...', '.##############...', '..#####nn#####....', '...###mmmm###.....', '....########...##.', '...##########.##..', '..############....', '..############....', '..###..####..###..', '..###..####..###..'];
+      map.forEach((row, y) => row.split('').forEach((c, x) => { if (c === '.') return; const col = c === 'o' ? '#22d3ee' : c === 'n' ? '#0f172a' : c === 'm' ? '#f472b6' : ((x + y) % 3 === 0 ? '#7c3aed' : (x + y) % 3 === 1 ? '#6d28d9' : '#8b5cf6'); P.push('<rect x="' + (8 + x * 6) + '" y="' + (12 + y * 6) + '" width="6" height="6" fill="' + col + '"/>'); }));
+      return open(s) + '<defs><filter id="' + u + 'f"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.4" numOctaves="1" seed="2"><animate attributeName="seed" values="1;9;3;7;1" dur="1.2s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="0"><animate attributeName="scale" values="0;0;7;0;0;5;0" keyTimes="0;.6;.65;.7;.85;.88;1" dur="2.4s" repeatCount="indefinite"/></feDisplacementMap></filter></defs>'
+        + '<ellipse cx="60" cy="112" rx="34" ry="5" fill="rgba(0,0,0,.3)"/>'
+        + '<g filter="url(#' + u + 'f)">' + P.join('') + '</g>'
+        + '<g fill="#22d3ee"><rect x="4" y="30" width="5" height="5">' + TW(0.6) + '</rect><rect x="110" y="20" width="4" height="4">' + TW(0.8, 0.3) + '</rect><rect x="108" y="90" width="6" height="3">' + TW(0.5, 0.2) + '</rect></g>'
+        + '<g fill="#f472b6"><rect x="12" y="96" width="4" height="4">' + TW(0.7, 0.4) + '</rect><rect x="100" y="8" width="5" height="5">' + TW(0.9) + '</rect></g></svg>'; },
+    /* a fox-like dog with nine glowing tails made of space */
+    kitsune: (s) => { const u = uid(); let tails = ''; for (let i = 0; i < 9; i++) { const a = -150 + i * 15; tails += '<path d="M60 92 Q' + (60 + Math.cos(a * Math.PI / 180) * 30).toFixed(1) + ' ' + (92 + Math.sin(a * Math.PI / 180) * 30).toFixed(1) + ' ' + (60 + Math.cos(a * Math.PI / 180) * 54).toFixed(1) + ' ' + (92 + Math.sin(a * Math.PI / 180) * 54).toFixed(1) + '" stroke="url(#' + u + 't)" stroke-width="9" fill="none" stroke-linecap="round" opacity=".95"><animateTransform attributeName="transform" type="rotate" values="0 60 92;' + (i % 2 ? 5 : -5) + ' 60 92;0 60 92" dur="' + (2 + i * 0.15) + 's" repeatCount="indefinite"/></path>'; }
+      return open(s) + '<defs><linearGradient id="' + u + 't" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#312e81"/><stop offset=".6" stop-color="#a855f7"/><stop offset="1" stop-color="#f0abfc"/></linearGradient><radialGradient id="' + u + 'b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f97316"/></radialGradient></defs>'
+        + tails + '<ellipse cx="60" cy="112" rx="28" ry="5" fill="rgba(0,0,0,.3)"/><ellipse cx="60" cy="92" rx="24" ry="18" fill="url(#' + u + 'b)"/><ellipse cx="60" cy="96" rx="12" ry="11" fill="#fff7ed"/>'
+        + '<path d="M38 34 L32 6 L54 24Z M82 34 L88 6 L66 24Z" fill="#f97316" stroke="#7c2d12" stroke-width="1.2"/><path d="M40 28 L36 12 L50 24Z M80 28 L84 12 L70 24Z" fill="#fde68a"/>'
+        + '<circle cx="60" cy="52" r="24" fill="url(#' + u + 'b)"/><path d="M42 58 Q60 78 78 58 Q70 66 60 66 Q50 66 42 58Z" fill="#fff7ed"/>'
+        + '<path d="M44 48 q6 -5 12 0 M64 48 q6 -5 12 0" stroke="#7c2d12" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M46 38 l6 3 M74 38 l-6 3" stroke="#a855f7" stroke-width="2" stroke-linecap="round"/>'
+        + '<ellipse cx="60" cy="57" rx="4" ry="3" fill="#2b170c"/>' + STAR(60, 30, 5, '#f0abfc', '') + SPARK(20, 20, 4, '#f0abfc', 1.4, 0) + SPARK(102, 14, 3, '#ffffff', 1.1, 0.4) + '</svg>'; },
+    /* a shadow hound covered in blinking eyes, with tentacles for legs */
+    eyes: (s) => { const u = uid(); let ey = ''; [[38, 84, 4], [52, 96, 3], [70, 98, 3.5], [82, 84, 4.5], [60, 80, 3], [30, 46, 3], [90, 44, 3.5]].forEach(([x, y, r], i) => { ey += '<g><ellipse cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + r + '" fill="#fef9c3"><animate attributeName="ry" values="' + r + ';' + r + ';0.4;' + r + '" keyTimes="0;.8;.88;1" dur="' + (2.4 + i * 0.37) + 's" repeatCount="indefinite"/></ellipse><circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.45) + '" fill="#dc2626"/></g>'; });
+      let ten = ''; [[34, 104, -1], [48, 108, -0.5], [72, 108, 0.5], [86, 104, 1]].forEach(([x, y, d], i) => { ten += '<path d="M' + x + ' 96 q' + (d * 10) + ' 10 ' + (d * 4) + ' 18" stroke="#1e1b4b" stroke-width="7" fill="none" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 ' + x + ' 96;' + (d * 12) + ' ' + x + ' 96;0 ' + x + ' 96" dur="' + (1.4 + i * 0.2) + 's" repeatCount="indefinite"/></path>'; });
+      return open(s) + '<defs><radialGradient id="' + u + 'b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#4c1d95"/><stop offset="1" stop-color="#0b0420"/></radialGradient><radialGradient id="' + u + 'a"><stop offset=".3" stop-color="#7f1d1d" stop-opacity=".6"/><stop offset="1" stop-color="#7f1d1d" stop-opacity="0"/></radialGradient></defs>'
+        + '<circle cx="60" cy="62" r="58" fill="url(#' + u + 'a)"/>' + ten + '<ellipse cx="60" cy="88" rx="30" ry="20" fill="url(#' + u + 'b)"/>'
+        + '<path d="M32 30 C20 36 22 60 30 64 C38 58 44 44 42 34Z M88 30 C100 36 98 60 90 64 C82 58 76 44 78 34Z" fill="#0b0420"/>'
+        + '<circle cx="60" cy="48" r="27" fill="url(#' + u + 'b)"/>' + ey
+        + '<ellipse cx="60" cy="44" rx="11" ry="9" fill="#fef9c3"><animate attributeName="ry" values="9;9;1;9" keyTimes="0;.85;.9;1" dur="3.3s" repeatCount="indefinite"/></ellipse><circle cx="60" cy="44" r="5" fill="#dc2626"><animate attributeName="cx" values="56;64;56" dur="2.6s" repeatCount="indefinite"/></circle>'
+        + '<path d="M48 60 q12 10 24 0" stroke="#fef9c3" stroke-width="2" fill="none"/><path d="M52 61 l2 4 2 -3 2 4 2 -3 2 4 2 -3 2 4 2 -4" stroke="#fef9c3" stroke-width="1.2" fill="none"/></svg>'; },
+    /* a shining dog with six golden wings and a burning halo */
+    seraph: (s) => { const u = uid(); const wing = (sx, y, len, ang) => '<path d="M60 ' + y + ' Q' + (60 + sx * len * 0.5) + ' ' + (y - ang) + ' ' + (60 + sx * len) + ' ' + (y - ang * 0.4) + ' Q' + (60 + sx * len * 0.6) + ' ' + (y + 6) + ' 60 ' + (y + 8) + 'Z" fill="url(#' + u + 'w)" stroke="#a16207" stroke-width="1"><animateTransform attributeName="transform" type="rotate" values="0 60 ' + y + ';' + (sx * -6) + ' 60 ' + y + ';0 60 ' + y + '" dur="1.8s" repeatCount="indefinite"/></path>';
+      return open(s) + '<defs><linearGradient id="' + u + 'w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><radialGradient id="' + u + 'b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#fef3c7"/><stop offset="1" stop-color="#fbbf24"/></radialGradient></defs>'
+        + AROUND.rays('#fde047')
+        + wing(-1, 40, 56, 24) + wing(1, 40, 56, 24) + wing(-1, 62, 50, 6) + wing(1, 62, 50, 6) + wing(-1, 84, 42, -12) + wing(1, 84, 42, -12)
+        + '<ellipse cx="60" cy="112" rx="28" ry="5" fill="rgba(0,0,0,.25)"/><ellipse cx="60" cy="88" rx="26" ry="19" fill="url(#' + u + 'b)" stroke="#d97706" stroke-width="1.2"/>'
+        + '<path d="M36 30 C26 36 26 58 33 62 C40 56 45 44 44 34Z M84 30 C94 36 94 58 87 62 C80 56 75 44 76 34Z" fill="#fde68a" stroke="#d97706" stroke-width="1"/>'
+        + '<circle cx="60" cy="50" r="25" fill="url(#' + u + 'b)" stroke="#d97706" stroke-width="1.2"/><ellipse cx="60" cy="60" rx="13" ry="9" fill="#ffffff"/>'
+        + '<circle cx="50" cy="47" r="4.2" fill="#0ea5e9"/><circle cx="70" cy="47" r="4.2" fill="#0ea5e9"/><circle cx="51.4" cy="45.6" r="1.5" fill="#fff"/><circle cx="71.4" cy="45.6" r="1.5" fill="#fff"/>'
+        + '<ellipse cx="60" cy="55" rx="4.6" ry="3.3" fill="#2b170c"/><path d="M54 62 q6 5 12 0" stroke="#78350f" stroke-width="2" fill="none" stroke-linecap="round"/>'
+        + '<ellipse cx="60" cy="16" rx="18" ry="5" fill="none" stroke="#f97316" stroke-width="4"><animate attributeName="stroke" values="#f97316;#fde047;#f97316" dur="1s" repeatCount="indefinite"/></ellipse></svg>'; },
+    /* a huge golem dog made of crystals that glow from the inside */
+    golem: (s) => { const u = uid(); const shard = (pts, c) => '<polygon points="' + pts + '" fill="' + c + '" stroke="#ecfeff" stroke-width="1.2"/>';
+      return open(s) + '<defs><linearGradient id="' + u + 'c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5f3fc"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#0e7490"/></linearGradient><linearGradient id="' + u + 'p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d0fe"/><stop offset="1" stop-color="#a21caf"/></linearGradient></defs>'
+        + AROUND.gems('#67e8f9') + '<ellipse cx="60" cy="112" rx="38" ry="6" fill="rgba(0,0,0,.35)"/>'
+        + shard('22,110 30,80 46,84 44,110', 'url(#' + u + 'c)') + shard('98,110 90,80 74,84 76,110', 'url(#' + u + 'c)')
+        + shard('24,86 36,62 60,56 84,62 96,86 60,98', 'url(#' + u + 'c)')
+        + '<polygon points="52,70 60,62 68,70 60,84" fill="#f0abfc" stroke="#ffffff" stroke-width="1"><animate attributeName="opacity" values="1;.5;1" dur="1.4s" repeatCount="indefinite"/></polygon>'
+        + shard('30,40 40,16 50,30', 'url(#' + u + 'p)') + shard('90,40 80,16 70,30', 'url(#' + u + 'p)')
+        + shard('32,44 46,22 74,22 88,44 78,62 42,62', 'url(#' + u + 'c)')
+        + '<polygon points="44,38 52,34 54,42 46,44" fill="#fdf4ff"><animate attributeName="fill" values="#fdf4ff;#f0abfc;#fdf4ff" dur="1.2s" repeatCount="indefinite"/></polygon><polygon points="76,38 68,34 66,42 74,44" fill="#fdf4ff"><animate attributeName="fill" values="#fdf4ff;#f0abfc;#fdf4ff" dur="1.2s" repeatCount="indefinite"/></polygon>'
+        + '<polygon points="56,48 64,48 60,54" fill="#164e63"/><path d="M50 56 l5 3 5 -3 5 3 5 -3" stroke="#164e63" stroke-width="1.6" fill="none"/>' + shard('54,14 60,0 66,14', '#f0abfc') + '</svg>'; },
+    /* a dragon dog with storm wings and lightning running through it */
+    wyvern: (s) => { const u = uid();
+      return open(s) + '<defs><linearGradient id="' + u + 'w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0f172a"/></linearGradient><radialGradient id="' + u + 'b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#93c5fd"/><stop offset=".5" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></radialGradient></defs>'
+        + AROUND.clouds('#cbd5e1')
+        + '<path d="M40 70 Q8 52 4 18 Q16 30 22 26 Q20 40 30 44 Q26 54 40 62Z" fill="url(#' + u + 'w)" stroke="#60a5fa" stroke-width="1.4"><animateTransform attributeName="transform" type="rotate" values="0 40 66;8 40 66;0 40 66" dur="1.2s" repeatCount="indefinite"/></path>'
+        + '<path d="M80 70 Q112 52 116 18 Q104 30 98 26 Q100 40 90 44 Q94 54 80 62Z" fill="url(#' + u + 'w)" stroke="#60a5fa" stroke-width="1.4"><animateTransform attributeName="transform" type="rotate" values="0 80 66;-8 80 66;0 80 66" dur="1.2s" repeatCount="indefinite"/></path>'
+        + '<path d="M14 30 l6 8 -4 2 6 9" stroke="#fde047" stroke-width="2" fill="none">' + TW(0.5) + '</path><path d="M106 28 l-6 8 4 2 -6 9" stroke="#fde047" stroke-width="2" fill="none">' + TW(0.6, 0.2) + '</path>'
+        + '<ellipse cx="60" cy="110" rx="28" ry="5" fill="rgba(0,0,0,.3)"/><path d="M84 92 q24 4 24 -16 l6 -2 -4 8" stroke="#1e3a8a" stroke-width="7" fill="none" stroke-linecap="round"/>'
+        + '<ellipse cx="60" cy="90" rx="26" ry="19" fill="url(#' + u + 'b)" stroke="#1e3a8a" stroke-width="1.4"/><path d="M50 80 l6 8 -4 2 8 10" stroke="#fde047" stroke-width="2.4" fill="none">' + TW(0.7) + '</path>'
+        + '<path d="M42 32 Q36 16 44 6 Q46 18 50 26Z M78 32 Q84 16 76 6 Q74 18 70 26Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>'
+        + '<circle cx="60" cy="50" r="25" fill="url(#' + u + 'b)" stroke="#1e3a8a" stroke-width="1.4"/><ellipse cx="60" cy="61" rx="14" ry="10" fill="#bfdbfe"/>'
+        + '<path d="M44 46 l10 -3 M76 46 l-10 -3" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="50" cy="50" rx="4" ry="3" fill="#fde047">' + TW(0.8) + '</ellipse><ellipse cx="70" cy="50" rx="4" ry="3" fill="#fde047">' + TW(0.8, 0.4) + '</ellipse>'
+        + '<ellipse cx="60" cy="57" rx="4.6" ry="3.2" fill="#0f172a"/><path d="M52 64 q8 5 16 0" stroke="#0f172a" stroke-width="2" fill="none"/><path d="M54 65 l1.6 4 1.4 -3.4 M66 65 l-1.6 4 -1.4 -3.4" fill="#fff" stroke="#fff"/></svg>'; },
+    /* two mirror copies of a ghost dog that blink in and out */
+    mirror: (s) => { const u = uid(); const ghost = (dx, c, op, dur) => '<g transform="translate(' + dx + ' 0)" opacity="' + op + '"><animate attributeName="opacity" values="' + op + ';' + (op < 1 ? 0.1 : 0.8) + ';' + op + '" dur="' + dur + 's" repeatCount="indefinite"/><path d="M34 100 V52 a26 26 0 0 1 52 0 V100 l-6.5 -7 -6.5 7 -6.5 -7 -6.5 7 -6.5 -7 -6.5 7 -6.5 -7z" fill="' + c + '"' + (op < 1 ? '' : ' stroke="#7c3aed" stroke-width="2"') + '/><path d="M34 40 C24 44 24 66 30 70 C36 64 40 52 40 44Z M86 40 C96 44 96 66 90 70 C84 64 80 52 80 44Z" fill="' + c + '"/><circle cx="50" cy="52" r="5" fill="#0f172a"/><circle cx="70" cy="52" r="5" fill="#0f172a"/><circle cx="51.5" cy="50.5" r="1.6" fill="#fff"/><circle cx="71.5" cy="50.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="60" rx="4.6" ry="3.2" fill="#334155"/><path d="M54 67 q6 4 12 0" stroke="#334155" stroke-width="2" fill="none"/></g>';
+      return open(s) + '<defs><linearGradient id="' + u + 'm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ecfeff"/><stop offset=".5" stop-color="#f5f3ff"/><stop offset="1" stop-color="#fdf2f8"/></linearGradient></defs>'
+        + '<rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="8 6"><animate attributeName="stroke-dashoffset" values="0;28" dur="2s" repeatCount="indefinite"/></rect>'
+        + ghost(-18, '#67e8f9', 0.4, 2.2) + ghost(18, '#f472b6', 0.4, 2.6) + ghost(0, 'url(#' + u + 'm)', 1, 3.4)
+        + AROUND.ghosts('#e9d5ff') + '</svg>'; }
+  };
+
+  /* ---------- the 18 families of Momo shaped dogs (5 each) ---------- */
+  /* c: three fur colors per dog [light, mid, dark] | at: attack makers | sp: special makers | g/p: gadget and power choices */
+  const T = [
+    { k: 'cosmic', names: ['Stardust Mochi', 'Orbit Bean', 'Nova Puff', 'Comet Sprinkle', 'Galaxy Gumdrop'], d: 'A round little dog full of stars',
+      c: [['#c4b5fd', '#7c3aed', '#312e81'], ['#a5b4fc', '#4f46e5', '#1e1b4b'], ['#f0abfc', '#c026d3', '#4a044e'], ['#bae6fd', '#6366f1', '#312e81'], ['#fbcfe8', '#8b5cf6', '#1e1b4b']],
+      glow: '#a78bfa', around: 'stars', heads: ['star', 'halo', 'gem', 'unihorn', 'tiara'], eyes: ['star', 'glow', 'normal', 'swirl', 'glow'],
+      txt: ['#ede9fe', '#e0e7ff', '#fae8ff', '#e0f2fe', '#fce7f3'], bg: ['#05041a', '#312e81'], pk: 'star', pc: ['#ffffff', '#c4b5fd', '#818cf8'], eff: ['inward'], pj: 'comet',
+      at: [['shot', 'Stardust Pop'], ['lob', 'Moon Marble'], ['bounce', 'Supernova Ping'], ['shot', 'Comet Flick'], ['ray', 'Galaxy Ray']],
+      sp: [['meteor', 'Stardust Storm'], ['ring', 'Orbit Loop'], ['laser', 'Nova Blast'], ['meteor', 'Comet Crash'], ['chain', 'Galaxy Swirl']],
+      g: [['Black Hole', 'fa-circle-notch', 'pull'], ['Warp Jump', 'fa-shuttle-space', 'leap'], ['Star Shield', 'fa-star', 'shield'], ['Big Bang', 'fa-sun', 'blast']], p: [['Star Power', 'fa-star', 'power'], ['Long Orbit', 'fa-satellite', 'rng'], ['Gravity', 'fa-magnet', 'knock'], ['Lucky Star', 'fa-clover', 'crit']] },
+    { k: 'inferno', names: ['Ember Muffin', 'Blazeberry', 'Cinder Puff', 'Scorchling', 'Firecracker Pom'], d: 'A warm little dog that crackles like a campfire',
+      c: [['#fed7aa', '#f97316', '#9a3412'], ['#fecaca', '#ef4444', '#7f1d1d'], ['#fde68a', '#ea580c', '#431407'], ['#fdba74', '#dc2626', '#450a0a'], ['#fef08a', '#f59e0b', '#b91c1c']],
+      glow: '#f97316', around: 'embers', heads: ['flame', 'horns', 'flame', 'horns', 'star'], eyes: ['normal', 'happy', 'glow', 'normal', 'star'], eyeC: '#fde047',
+      txt: ['#ffedd5', '#fee2e2', '#fef3c7', '#fff7ed', '#fefce8'], bg: ['#1c0a03', '#7c2d12'], pk: 'flame', pc: ['#f97316', '#fde047', '#ef4444'], eff: ['rise'], pj: 'fireball',
+      at: [['shot', 'Muffin Fireball'], ['ray', 'Berry Blaze'], ['lob', 'Cinder Bomb'], ['bite', 'Scorch Chomp'], ['bounce', 'Crackle Pop']],
+      sp: [['fire', 'Oven Breath'], ['meteor', 'Berry Fire Rain'], ['fire', 'Ash Puff Breath'], ['super', 'Scorch Smash'], ['burst', 'Firework Show']],
+      g: [['Fire Ring', 'fa-fire', 'blast'], ['Heat Wave', 'fa-temperature-high', 'rage'], ['Smoke Puff', 'fa-smog', 'decoy'], ['Rocket Hop', 'fa-rocket', 'leap']], p: [['Hot Paws', 'fa-paw', 'power'], ['Burning Bite', 'fa-fire-flame-curved', 'crit'], ['Fire Skin', 'fa-shield', 'thorns'], ['Rising Flame', 'fa-arrow-up', 'spMul']] },
+    { k: 'frost', names: ['Frostbun', 'Snowglobe', 'Icicle Mochi', 'Hailstone', 'Blizzard Bean'], d: 'A chilly little dog with frosty fur',
+      c: [['#f0f9ff', '#7dd3fc', '#0369a1'], ['#ecfeff', '#67e8f9', '#0e7490'], ['#e0f2fe', '#93c5fd', '#1d4ed8'], ['#f8fafc', '#cbd5e1', '#475569'], ['#e0e7ff', '#a5b4fc', '#3730a3']],
+      glow: '#7dd3fc', around: 'snow', heads: ['icecrown', 'none', 'icecrown', 'gem', 'cloud'], eyes: ['normal', 'happy', 'glow', 'sleepy', 'normal'], eyeLine: '#0c4a6e',
+      txt: ['#f0f9ff', '#ecfeff', '#eff6ff', '#f8fafc', '#eef2ff'], bg: ['#04121f', '#0c4a6e'], pk: 'snow', pc: ['#e0f2fe', '#7dd3fc', '#ffffff'], eff: ['fall'], pj: 'ice',
+      at: [['shot', 'Snowball'], ['ray', 'Snowglobe Shine'], ['shot', 'Icicle Dart'], ['lob', 'Hail Drop'], ['bounce', 'Blizzard Bounce']],
+      sp: [['stare', 'Frozen Hug'], ['ring', 'Snow Swirl'], ['snipe', 'Icicle Spear'], ['meteor', 'Hail Storm'], ['stare', 'Whiteout']],
+      g: [['Ice Block', 'fa-cube', 'shield'], ['Freeze Blast', 'fa-snowflake', 'frz'], ['Slippery Ice', 'fa-person-skating', 'slow'], ['Snow Fort', 'fa-igloo', 'teamshield']], p: [['Thick Fur', 'fa-shield-halved', 'tank'], ['Frozen Bite', 'fa-icicles', 'frzHit'], ['Cold Touch', 'fa-temperature-low', 'slowHit'], ['Ice Armor', 'fa-shield', 'startShield']] },
+    { k: 'thunder', names: ['Zapple', 'Voltbean', 'Sparkplug Pom', 'Thunderpuff', 'Static Sprout'], d: 'A bouncy little dog buzzing with electricity',
+      c: [['#fef9c3', '#facc15', '#a16207'], ['#fef08a', '#eab308', '#713f12'], ['#fde68a', '#f59e0b', '#78350f'], ['#e0f2fe', '#60a5fa', '#1e3a8a'], ['#ecfccb', '#a3e635', '#3f6212']],
+      glow: '#fde047', around: 'sparks', heads: ['bolt', 'antenna', 'bolt', 'cloud', 'sprout'], eyes: ['star', 'glow', 'normal', 'happy', 'swirl'], eyeC: '#fde047',
+      txt: ['#fefce8', '#fef9c3', '#fffbeb', '#eff6ff', '#f7fee7'], bg: ['#0f0d02', '#3f3a06'], pk: 'bolt', pc: ['#fde047', '#ffffff', '#facc15'], eff: ['burst', 'flash'], pj: 'spark',
+      at: [['ray', 'Apple Zap'], ['bounce', 'Volt Bounce'], ['ray', 'Spark Jolt'], ['shot', 'Thunder Pellet'], ['bounce', 'Static Hop']],
+      sp: [['chain', 'Zap Chain'], ['burst', 'Volt Volley'], ['chain', 'Sparkplug Surge'], ['stomp', 'Thunder Thump'], ['chain', 'Static Shock']],
+      g: [['Overcharge', 'fa-bolt', 'rage'], ['Lightning Dash', 'fa-forward', 'dash'], ['Shock Wave', 'fa-burst', 'push'], ['Thunder Strike', 'fa-cloud-bolt', 'lane']], p: [['Fast Paws', 'fa-gauge-high', 'aspd'], ['Static Fur', 'fa-bolt-lightning', 'thorns'], ['Supercharged', 'fa-battery-full', 'spDmg'], ['Quick Feet', 'fa-shoe-prints', 'swift']] },
+    { k: 'ocean', names: ['Tidepool', 'Coralbun', 'Wavelet', 'Pearl Diver', 'Riptide Pom'], d: 'A splashy little dog from the bottom of the sea',
+      c: [['#cffafe', '#22d3ee', '#155e75'], ['#fecdd3', '#fb7185', '#9f1239'], ['#bae6fd', '#0ea5e9', '#0c4a6e'], ['#f5f5f4', '#a5b4fc', '#1e3a8a'], ['#99f6e4', '#14b8a6', '#134e4a']],
+      glow: '#38bdf8', around: 'bubbles', heads: ['wave', 'shell', 'wave', 'shell', 'none'], eyes: ['normal', 'happy', 'normal', 'star', 'glow'], eyeLine: '#082f49',
+      txt: ['#ecfeff', '#fff1f2', '#f0f9ff', '#f5f5f4', '#f0fdfa'], bg: ['#020c1b', '#075985'], pk: 'bubble', pc: ['#7dd3fc', '#e0f2fe', '#38bdf8'], eff: ['rise'], pj: 'bubble',
+      at: [['shot', 'Bubble Blast'], ['bite', 'Coral Nip'], ['ray', 'Water Jet'], ['shot', 'Pearl Shot'], ['bounce', 'Riptide Ricochet']],
+      sp: [['heal', 'Healing Tide'], ['ring', 'Coral Wheel'], ['ring', 'Big Wave'], ['snipe', 'Pearl Cannon'], ['lobs', 'Whirlpool Bomb']],
+      g: [['Big Splash', 'fa-water', 'push'], ['Bubble Shield', 'fa-circle', 'shield'], ['Whirlpool', 'fa-hurricane', 'pull'], ['Surf', 'fa-person-swimming', 'dash']], p: [['Sea Legs', 'fa-anchor', 'tank'], ['Fresh Water', 'fa-droplet', 'regen'], ['Strong Current', 'fa-water', 'knock'], ['Deep Breath', 'fa-lungs', 'surv']] },
+    { k: 'forest', names: ['Mossbean', 'Sproutling', 'Fernpaw', 'Acorn Knight', 'Willowisp'], d: 'A leafy little dog that grows in the forest',
+      c: [['#d9f99d', '#65a30d', '#365314'], ['#bbf7d0', '#22c55e', '#14532d'], ['#a7f3d0', '#059669', '#064e3b'], ['#fde68a', '#a16207', '#422006'], ['#ccfbf1', '#2dd4bf', '#115e59']],
+      glow: '#4ade80', around: 'leaves', heads: ['sprout', 'sprout', 'mushroom', 'crown', 'lotus'], eyes: ['happy', 'normal', 'sleepy', 'normal', 'glow'], eyeLine: '#14290c', blush: 1,
+      txt: ['#f7fee7', '#f0fdf4', '#ecfdf5', '#fefce8', '#f0fdfa'], bg: ['#04140a', '#14532d'], pk: 'leaf', pc: ['#4ade80', '#bbf7d0', '#facc15'], eff: ['fall'], pj: 'seed',
+      at: [['shot', 'Moss Ball'], ['shot', 'Seed Spit'], ['bite', 'Fern Swipe'], ['bite', 'Acorn Bonk'], ['ray', 'Wisp Light']],
+      sp: [['halo', 'Mossy Glow'], ['heal', 'Spring Rain'], ['stomp', 'Root Quake'], ['super', 'Knight Smash'], ['halo', 'Willow Song']],
+      g: [['Healing Herbs', 'fa-leaf', 'heal'], ['Vine Trap', 'fa-seedling', 'slow'], ['Tree Bark', 'fa-tree', 'shield'], ['Spring Bloom', 'fa-spa', 'teamheal']], p: [['Deep Roots', 'fa-tree', 'tank'], ['Sunshine', 'fa-sun', 'regen'], ['Thorns', 'fa-shield', 'thorns'], ['Pollen Cloud', 'fa-wind', 'dodge']] },
+    { k: 'toxic', names: ['Slimeberry', 'Gooball', 'Venom Puff', 'Sludge Bean', 'Bubbletox'], d: 'A gooey little dog that drips green slime',
+      c: [['#d9f99d', '#84cc16', '#3f6212'], ['#bef264', '#65a30d', '#1a2e05'], ['#e9d5ff', '#a855f7', '#4c1d95'], ['#d6d3d1', '#78716c', '#292524'], ['#a7f3d0', '#10b981', '#064e3b']],
+      glow: '#a3e635', around: 'drips', heads: ['mushroom', 'none', 'horns', 'mushroom', 'none'], eyes: ['swirl', 'cyclops', 'glow', 'sleepy', 'normal'], eyeC: '#a3e635', eyeLine: '#1a2e05',
+      txt: ['#f7fee7', '#ecfccb', '#faf5ff', '#fafaf9', '#ecfdf5'], bg: ['#071003', '#365314'], pk: 'drop', pc: ['#a3e635', '#d9f99d', '#65a30d'], eff: ['fall'], pj: 'acid',
+      at: [['shot', 'Slime Spit'], ['lob', 'Goo Splat'], ['bite', 'Venom Nip'], ['lob', 'Sludge Toss'], ['shot', 'Toxic Bubble']],
+      sp: [['lobs', 'Slime Bomb'], ['fire', 'Goo Breath'], ['stare', 'Venom Glare'], ['lobs', 'Swamp Cloud'], ['fire', 'Fizzy Fumes']],
+      g: [['Sticky Slime', 'fa-droplet', 'slow'], ['Gas Bomb', 'fa-biohazard', 'blast'], ['Slime Clone', 'fa-clone', 'decoy'], ['Mutate', 'fa-dna', 'rage']], p: [['Venom Bite', 'fa-syringe', 'slowHit'], ['Slimy Skin', 'fa-shield', 'thorns'], ['Regrow', 'fa-seedling', 'regen'], ['Toxic Aura', 'fa-radiation', 'spDmg']] },
+    { k: 'candy', names: ['Marshmallow Mage', 'Taffy Twirl', 'Bubblegum Bean', 'Sprinkle Sorcerer', 'Jellybean Jester'], d: 'The sweetest little dog in the candy shop',
+      c: [['#fdf2f8', '#f9a8d4', '#be185d'], ['#fef3c7', '#fda4af', '#be123c'], ['#fce7f3', '#f472b6', '#9d174d'], ['#ede9fe', '#c4b5fd', '#6d28d9'], ['#dcfce7', '#86efac', '#15803d']],
+      glow: '#f472b6', around: 'hearts', heads: ['wizard', 'bow', 'bow', 'wizard', 'star'], eyes: ['heart', 'happy', 'normal', 'star', 'swirl'], eyeC: '#f472b6', eyeLine: '#701a75', blush: 1,
+      txt: ['#fdf2f8', '#fff1f2', '#fce7f3', '#f5f3ff', '#f0fdf4'], bg: ['#1a0612', '#831843'], pk: 'petal', pc: ['#f9a8d4', '#ffffff', '#c4b5fd'], eff: ['burst'], pj: 'candy',
+      at: [['ray', 'Marshmallow Magic'], ['bounce', 'Taffy Twang'], ['bounce', 'Gumball Bounce'], ['shot', 'Sprinkle Spell'], ['shot', 'Jellybean Juggle']],
+      sp: [['heal', 'Cocoa Heal'], ['ring', 'Taffy Lasso'], ['lobs', 'Bubblegum Bomb'], ['meteor', 'Sprinkle Shower'], ['rally', 'Party Trick']],
+      g: [['Sugar Rush', 'fa-candy-cane', 'dash'], ['Sticky Gum', 'fa-circle', 'slow'], ['Cake Party', 'fa-cake-candles', 'teamheal'], ['Candy Shield', 'fa-shield', 'shield']], p: [['Sweet Tooth', 'fa-cookie', 'vamp'], ['Sugar High', 'fa-gauge-high', 'aspd'], ['Sprinkles', 'fa-wand-sparkles', 'crit'], ['Gummy Body', 'fa-heart', 'tank']] },
+    { k: 'shadow', names: ['Duskbean', 'Gloomdrop', 'Nightshade Pom', 'Umbra Pup', 'Shadowmochi'], d: 'A sneaky little dog that hides in the dark',
+      c: [['#6b7280', '#374151', '#111827'], ['#64748b', '#334155', '#020617'], ['#7e22ce', '#3b0764', '#0b0420'], ['#52525b', '#27272a', '#09090b'], ['#4c1d95', '#1e1b4b', '#020617']],
+      glow: '#a855f7', around: 'wisps', heads: ['horns', 'none', 'horns', 'ghosthood', 'none'], eyes: ['glow', 'glow', 'cyclops', 'glow', 'swirl'], eyeC: '#e879f9', eyeLine: '#0b0b12', light: '#9ca3af', ear: '#0b0b12',
+      txt: ['#f5f3ff', '#f1f5f9', '#fae8ff', '#fafafa', '#ede9fe'], bg: ['#030308', '#2e1065'], pk: 'wisp', pc: ['#a855f7', '#c4b5fd', '#ffffff'], eff: ['scramble'], pj: 'shade',
+      at: [['bite', 'Dusk Bite'], ['ray', 'Gloom Bolt'], ['ray', 'Nightshade Beam'], ['bite', 'Umbra Snap'], ['shot', 'Shadow Ball']],
+      sp: [['blink', 'Dusk Step'], ['stare', 'Gloom Gaze'], ['blink', 'Night Pounce'], ['super', 'Umbra Crush'], ['stare', 'Nightmare Wink']],
+      g: [['Vanish', 'fa-eye-slash', 'decoy'], ['Shadow Strike', 'fa-user-ninja', 'blast'], ['Dark Pull', 'fa-hand', 'pull'], ['Night Run', 'fa-moon', 'dash']], p: [['Sneaky', 'fa-mask', 'dodge'], ['Life Steal', 'fa-droplet', 'vamp'], ['Sharp Fangs', 'fa-tooth', 'crit'], ['Last Breath', 'fa-skull', 'surv']] },
+    { k: 'solar', names: ['Sunburst Bun', 'Daybreak Pom', 'Goldenhour', 'Solstice Bean', 'Radiant Puff'], d: 'A sunny little dog that glows like the morning',
+      c: [['#fef3c7', '#fbbf24', '#b45309'], ['#ffedd5', '#fb923c', '#c2410c'], ['#fef08a', '#eab308', '#854d0e'], ['#fde68a', '#f59e0b', '#7c2d12'], ['#fffbeb', '#fcd34d', '#d97706']],
+      glow: '#fbbf24', around: 'rays', heads: ['halo', 'star', 'crown', 'halo', 'gem'], eyes: ['happy', 'normal', 'star', 'glow', 'happy'], eyeC: '#f97316',
+      txt: ['#fffbeb', '#fff7ed', '#fefce8', '#fef3c7', '#ffffff'], bg: ['#140b01', '#78350f'], pk: 'ember', pc: ['#fbbf24', '#fde047', '#ffffff'], eff: ['burst', 'flash'], pj: 'sun',
+      at: [['ray', 'Sunbeam'], ['shot', 'Dawn Spark'], ['ray', 'Golden Glare'], ['lob', 'Solstice Sun Ball'], ['shot', 'Radiant Pop']],
+      sp: [['snipe', 'Solar Lance'], ['halo', 'Warm Hug'], ['laser', 'Golden Beam'], ['meteor', 'Sun Drops'], ['halo', 'Radiant Glow']],
+      g: [['Blinding Light', 'fa-sun', 'frz'], ['Solar Shield', 'fa-shield', 'teamshield'], ['Flare', 'fa-fire', 'lane'], ['Dawn Rush', 'fa-forward', 'boost']], p: [['Sun Power', 'fa-sun', 'power'], ['Long Rays', 'fa-arrows-left-right', 'rng'], ['Sunburn', 'fa-fire', 'spDmg'], ['Morning Light', 'fa-shield', 'startShield']] },
+    { k: 'lunar', names: ['Moonbeam Mochi', 'Crescent Bun', 'Eclipse Pom', 'Silverglow', 'Twilight Bean'], d: 'A sleepy little dog that comes out at night',
+      c: [['#e0e7ff', '#a5b4fc', '#3730a3'], ['#f1f5f9', '#cbd5e1', '#334155'], ['#1f2937', '#111827', '#000000'], ['#f8fafc', '#e2e8f0', '#64748b'], ['#ddd6fe', '#818cf8', '#1e1b4b']],
+      glow: '#c7d2fe', around: 'moons', heads: ['halo', 'tiara', 'none', 'gem', 'star'], eyes: ['sleepy', 'happy', 'glow', 'normal', 'star'], eyeC: '#fef08a', eyeLine: '#1e1b4b',
+      txt: ['#eef2ff', '#f8fafc', '#fef9c3', '#ffffff', '#f5f3ff'], bg: ['#04051a', '#1e1b4b'], pk: 'star', pc: ['#e0e7ff', '#fef9c3', '#a5b4fc'], eff: ['fall', 'chime'], pj: 'moonbeam',
+      at: [['ray', 'Moonbeam'], ['shot', 'Crescent Toss'], ['ray', 'Eclipse Ray'], ['shot', 'Silver Spark'], ['bounce', 'Twilight Bounce']],
+      sp: [['stare', 'Lullaby Glow'], ['ring', 'Crescent Boomerang'], ['laser', 'Eclipse Beam'], ['heal', 'Silver Rain'], ['meteor', 'Star Fall']],
+      g: [['Moon Hop', 'fa-moon', 'leap'], ['Moon Shield', 'fa-shield', 'shield'], ['Howl', 'fa-volume-high', 'boost'], ['Bedtime', 'fa-bed', 'frz']], p: [['Night Vision', 'fa-eye', 'crit'], ['Moon Glow', 'fa-moon', 'regen'], ['Silver Fur', 'fa-shield', 'dodge'], ['Full Moon', 'fa-circle', 'spMul']] },
+    { k: 'crystal', names: ['Quartzling', 'Geode Pup', 'Prismbean', 'Opal Puff', 'Diamond Drop'], d: 'A sparkly little dog made of gems',
+      c: [['#fdf4ff', '#f0abfc', '#a21caf'], ['#ede9fe', '#8b5cf6', '#4c1d95'], ['#cffafe', '#67e8f9', '#7c3aed'], ['#fdf2f8', '#a5f3fc', '#db2777'], ['#ffffff', '#e0f2fe', '#0284c7']],
+      glow: '#67e8f9', around: 'gems', heads: ['gem', 'gem', 'unihorn', 'tiara', 'gem'], eyes: ['star', 'glow', 'normal', 'heart', 'star'], eyeC: '#22d3ee', eyeLine: '#164e63',
+      txt: ['#fdf4ff', '#f5f3ff', '#ecfeff', '#fdf2f8', '#f0f9ff'], bg: ['#031417', '#155e75'], pk: 'crystal', pc: ['#67e8f9', '#ffffff', '#c084fc'], eff: ['burst'], pj: 'shard',
+      at: [['shot', 'Quartz Shard'], ['lob', 'Geode Crack'], ['ray', 'Prism Ray'], ['bounce', 'Opal Bounce'], ['shot', 'Diamond Dart']],
+      sp: [['laser', 'Quartz Laser'], ['stomp', 'Geode Quake'], ['chain', 'Rainbow Split'], ['heal', 'Opal Glow'], ['snipe', 'Diamond Spear']],
+      g: [['Crystal Wall', 'fa-gem', 'shield'], ['Shatter', 'fa-burst', 'blast'], ['Mirror Copy', 'fa-clone', 'decoy'], ['Shine', 'fa-sun', 'frz']], p: [['Hard as Diamond', 'fa-gem', 'tank'], ['Reflect', 'fa-shield', 'thorns'], ['Sharp Edges', 'fa-scissors', 'crit'], ['Clear Aim', 'fa-crosshairs', 'rng']] },
+    { k: 'royal', names: ['Sir Fluffington', 'Baron Biscuit', 'Duchess Dumpling', 'King Kibble', 'Princess Pudding'], d: 'A fancy little dog from a royal castle',
+      c: [['#fef3c7', '#d97706', '#78350f'], ['#fde68a', '#b45309', '#451a03'], ['#fbcfe8', '#db2777', '#831843'], ['#fef08a', '#ca8a04', '#713f12'], ['#f5d0fe', '#c026d3', '#701a75']],
+      glow: '#facc15', around: 'coins', heads: ['crown', 'crown', 'tiara', 'crown', 'tiara'], eyes: ['normal', 'sleepy', 'happy', 'normal', 'heart'], eyeC: '#f472b6', charm: '#7c3aed',
+      txt: ['#fefce8', '#fef3c7', '#fdf2f8', '#fffbeb', '#fdf4ff'], bg: ['#120d00', '#713f12'], pk: 'coin', pc: ['#facc15', '#fde047', '#ffffff'], eff: ['rain', 'chime'], pj: 'coin',
+      at: [['bite', 'Knightly Bite'], ['shot', 'Biscuit Toss'], ['shot', 'Dumpling Drop'], ['bite', 'Royal Chomp'], ['ray', 'Pudding Wand']],
+      sp: [['super', 'Sword Dance'], ['rally', 'Tea Party'], ['heal', 'Royal Feast'], ['rally', 'Royal Command'], ['halo', 'Princess Sparkle']],
+      g: [['Royal Guard', 'fa-chess-king', 'teamshield'], ['Gold Rain', 'fa-coins', 'lane'], ['Knight Charge', 'fa-chess-knight', 'dash'], ['Crown Shine', 'fa-crown', 'frz']], p: [['Royal Blood', 'fa-crown', 'tank'], ['Golden Fangs', 'fa-tooth', 'power'], ['Rich Life', 'fa-coins', 'regen'], ['Castle Breaker', 'fa-chess-rook', 'baseDmg']] },
+    { k: 'mecha', names: ['Byte Bun', 'Gizmo Pom', 'Robo Mochi', 'Circuit Bean', 'Turbo Toaster'], d: 'A little robot dog that beeps and boops',
+      c: [['#e2e8f0', '#94a3b8', '#334155'], ['#cbd5e1', '#64748b', '#1e293b'], ['#f1f5f9', '#a1a1aa', '#3f3f46'], ['#d1fae5', '#34d399', '#065f46'], ['#fee2e2', '#f87171', '#7f1d1d']],
+      glow: '#22d3ee', around: 'circuit', heads: ['antenna', 'gear', 'antenna', 'gear', 'antenna'], eyes: ['visor', 'cyclops', 'visor', 'glow', 'visor'], eyeC: '#22d3ee', eyeLine: '#0f172a',
+      txt: ['#ecfeff', '#f1f5f9', '#f0fdfa', '#ecfdf5', '#fff1f2'], bg: ['#05080d', '#1e293b'], pk: 'gear', pc: ['#94a3b8', '#22d3ee', '#facc15'], eff: ['burst', 'shake'], pj: 'bolt',
+      at: [['shot', 'Byte Blaster'], ['bite', 'Gizmo Grab'], ['ray', 'Robo Laser'], ['bounce', 'Circuit Spark'], ['shot', 'Hot Toast']],
+      sp: [['burst', 'Data Burst'], ['super', 'Gizmo Punch'], ['laser', 'Mega Laser'], ['chain', 'Short Circuit'], ['burst', 'Toast Barrage']],
+      g: [['Rocket Boots', 'fa-rocket', 'fly'], ['Force Field', 'fa-shield-halved', 'shield'], ['Overdrive', 'fa-gears', 'rage'], ['EMP', 'fa-bolt', 'frz']], p: [['Steel Plates', 'fa-shield', 'tank'], ['Auto Repair', 'fa-screwdriver-wrench', 'regen'], ['Targeting Chip', 'fa-crosshairs', 'crit'], ['Siege Mode', 'fa-chess-rook', 'baseDmg']] },
+    { k: 'ghost', names: ['Boo Bean', 'Wisp Mochi', 'Spooky Snuggle', 'Phantom Puff', 'Specter Sprout'], d: 'A friendly little ghost dog that floats around',
+      c: [['#ffffff', '#ede9fe', '#a78bfa'], ['#f0fdfa', '#99f6e4', '#0d9488'], ['#fdf4ff', '#e9d5ff', '#9333ea'], ['#f8fafc', '#cbd5e1', '#6366f1'], ['#f0fdf4', '#bbf7d0', '#16a34a']],
+      glow: '#c4b5fd', around: 'ghosts', heads: ['ghosthood', 'none', 'bow', 'ghosthood', 'sprout'], eyes: ['glow', 'normal', 'heart', 'swirl', 'happy'], eyeC: '#7c3aed', eyeLine: '#4c1d95', blush: 1,
+      txt: ['#faf5ff', '#f0fdfa', '#fdf4ff', '#f8fafc', '#f0fdf4'], bg: ['#07031a', '#3b0764'], pk: 'wisp', pc: ['#ddd6fe', '#ffffff', '#a78bfa'], eff: ['inward', 'scramble'], pj: 'spirit',
+      at: [['ray', 'Boo Beam'], ['shot', 'Wisp Orb'], ['bite', 'Spooky Nibble'], ['ray', 'Phantom Ray'], ['shot', 'Specter Seed']],
+      sp: [['stare', 'Big Boo'], ['blink', 'Phase Through'], ['heal', 'Cozy Haunt'], ['blink', 'Phantom Pounce'], ['halo', 'Ghost Garden']],
+      g: [['Fade Away', 'fa-ghost', 'shield'], ['Boo', 'fa-face-surprise', 'frz'], ['Ghost Copy', 'fa-clone', 'decoy'], ['Float', 'fa-feather', 'fly']], p: [['See Through', 'fa-eye-slash', 'dodge'], ['Undying', 'fa-skull', 'surv'], ['Chill Touch', 'fa-snowflake', 'slowHit'], ['Soul Snack', 'fa-heart', 'vamp']] },
+    { k: 'music', names: ['Bassline Bun', 'Lullaby Pom', 'Jazz Bean', 'Remix Mochi', 'Encore Puff'], d: 'A little party dog that never stops dancing',
+      c: [['#e9d5ff', '#a855f7', '#581c87'], ['#e0e7ff', '#818cf8', '#3730a3'], ['#fde68a', '#d97706', '#78350f'], ['#fbcfe8', '#ec4899', '#831843'], ['#a5f3fc', '#06b6d4', '#164e63']],
+      glow: '#c084fc', around: 'notes', heads: ['headset', 'star', 'headset', 'headset', 'star'], eyes: ['happy', 'sleepy', 'normal', 'star', 'happy'], eyeC: '#22d3ee', eyeLine: '#3b0764',
+      txt: ['#faf5ff', '#eef2ff', '#fffbeb', '#fdf2f8', '#ecfeff'], bg: ['#0c0316', '#581c87'], pk: 'note', pc: ['#c084fc', '#f472b6', '#22d3ee'], eff: ['burst', 'arp'], pj: 'note',
+      at: [['shot', 'Bass Note'], ['bounce', 'Lullaby Echo'], ['shot', 'Sax Blast'], ['bounce', 'Remix Wave'], ['ray', 'Spotlight']],
+      sp: [['chain', 'Bass Drop'], ['stare', 'Sleepy Song'], ['burst', 'Jazz Solo'], ['rally', 'Hype Mix'], ['super', 'Grand Finale']],
+      g: [['Loud Speaker', 'fa-volume-high', 'push'], ['Encore', 'fa-repeat', 'spnow'], ['Dance Floor', 'fa-music', 'boost'], ['Mic Drop', 'fa-microphone', 'blast']], p: [['Rhythm', 'fa-drum', 'aspd'], ['Crowd Love', 'fa-heart', 'regen'], ['Big Finish', 'fa-star', 'spDmg'], ['Headliner', 'fa-crown', 'power']] },
+    { k: 'storm', names: ['Cloudpuff', 'Gale Bean', 'Cyclone Bun', 'Drizzle Pom', 'Thunderhead Mochi'], d: 'A breezy little dog that rides the wind',
+      c: [['#ffffff', '#e2e8f0', '#94a3b8'], ['#e0f2fe', '#7dd3fc', '#0369a1'], ['#f1f5f9', '#94a3b8', '#334155'], ['#dbeafe', '#93c5fd', '#1e40af'], ['#cbd5e1', '#64748b', '#1e293b']],
+      glow: '#e2e8f0', around: 'clouds', heads: ['cloud', 'wave', 'cloud', 'cloud', 'bolt'], eyes: ['sleepy', 'normal', 'swirl', 'happy', 'glow'], eyeC: '#fde047', eyeLine: '#1e293b',
+      txt: ['#ffffff', '#f0f9ff', '#f8fafc', '#eff6ff', '#fefce8'], bg: ['#050a14', '#334155'], pk: 'wisp', pc: ['#e2e8f0', '#bae6fd', '#ffffff'], eff: ['burst', 'shake'], pj: 'gust',
+      at: [['shot', 'Puff of Wind'], ['shot', 'Gale Blade'], ['bounce', 'Mini Twister'], ['lob', 'Rain Drop'], ['ray', 'Thunderhead Zap']],
+      sp: [['heal', 'Soft Rain'], ['ring', 'Gale Wheel'], ['stomp', 'Cyclone Spin'], ['lobs', 'Downpour'], ['chain', 'Storm Strike']],
+      g: [['Gust', 'fa-wind', 'push'], ['Sky Ride', 'fa-feather', 'fly'], ['Eye of the Storm', 'fa-hurricane', 'pull'], ['Tailwind', 'fa-forward', 'boost']], p: [['Wind Speed', 'fa-wind', 'swift'], ['Strong Wind', 'fa-fan', 'knock'], ['Light as Air', 'fa-feather', 'dodge'], ['Storm Power', 'fa-cloud-bolt', 'spDmg']] },
+    { k: 'sakura', names: ['Blossom Bean', 'Petalpuff', 'Lotus Mochi', 'Matcha Bun', 'Zen Dumpling'], d: 'A calm little dog that naps under the cherry trees',
+      c: [['#fce7f3', '#f9a8d4', '#be185d'], ['#fff1f2', '#fda4af', '#be123c'], ['#fdf4ff', '#f0abfc', '#86198f'], ['#ecfccb', '#84cc16', '#365314'], ['#fef3c7', '#fde68a', '#a16207']],
+      glow: '#f9a8d4', around: 'petals', heads: ['lotus', 'bow', 'lotus', 'sprout', 'halo'], eyes: ['happy', 'heart', 'sleepy', 'normal', 'sleepy'], eyeC: '#ec4899', eyeLine: '#500724', blush: 1,
+      txt: ['#fdf2f8', '#fff1f2', '#fdf4ff', '#f7fee7', '#fefce8'], bg: ['#16040c', '#831843'], pk: 'lotus', pc: ['#f9a8d4', '#ffffff', '#86efac'], eff: ['fall'], pj: 'blossom',
+      at: [['shot', 'Petal Dart'], ['bounce', 'Petal Twirl'], ['ray', 'Lotus Light'], ['shot', 'Tea Leaf'], ['bite', 'Zen Tap']],
+      sp: [['halo', 'Blossom Aura'], ['ring', 'Petal Storm'], ['heal', 'Lotus Bloom'], ['heal', 'Warm Tea'], ['stare', 'Deep Calm']],
+      g: [['Meditate', 'fa-spa', 'heal'], ['Petal Wind', 'fa-wind', 'push'], ['Calm Mind', 'fa-yin-yang', 'teamheal'], ['Blossom Step', 'fa-shoe-prints', 'leap']], p: [['Inner Peace', 'fa-yin-yang', 'regen'], ['Balance', 'fa-scale-balanced', 'dodge'], ['Focus', 'fa-bullseye', 'crit'], ['Spirit Guard', 'fa-shield', 'surv']] }
+  ];
+
+  /* how strong each kind of special is; stronger specials cost a bit more energy */
+  const SPWT = { meteor: 2, laser: 2, chain: 2, snipe: 3, burst: 1, super: 2, fire: 1, stare: 1, stomp: 1, blink: 2, ring: 1, halo: 0, heal: 0, rally: 0, lobs: 2 };
+  const ATWT = { shot: 1, ray: 1, bite: 2, lob: 1, bounce: 0 };
+  const ATDESC = { shot: 'Shoots at one enemy', ray: 'A beam at one enemy', bite: 'A strong close hit on one enemy', lob: 'Throws it high so it splashes everyone close', bounce: 'Bounces between 3 enemies' };
+  const mkAt = (a, pj) => { const [k, n] = a; return k === 'bite' ? AT.bite(n, ATDESC.bite + '.') : AT[k](pj, n, ATDESC[k] + '.'); };
+  const mkSp = (s, pj) => (s[0] === 'lobs' ? SP.lobs(s[1], pj) : SP[s[0]](s[1]));
+  /* energy E -> the money rate that makes exactly that energy cost */
+  const rateFor = (E) => Math.round(1000 * Math.pow(((E - 50) / 1.6) / 15, 2.5));
+
+  /* ---------- the 10 one of a kind creatures ---------- */
+  const SPECIAL = [
+    { art: 'horizon', name: 'Event Horizon Devourer', E: 400, glow: '#f97316', txt: '#fff7ed', bg: ['#000000', '#3b0764'], fx: { eff: ['inward', 'shake'], pk: 'orb', pc: ['#f97316', '#facc15', '#a855f7'] }, pj: 'comet', css: 'void',
+      at: AT.ray('comet', 'Gravity Gulp', 'Pulls one enemy toward its black hole mouth.', { every: 800, mult: 0.85 }), sp: { k: 'meteor', name: 'Spaghettify', desc: 'Every 5 seconds 4 pieces of the black hole crash down and splash everyone around them.', every: 5000, range: 300, mult: 1.25, splash: 80, n: 4 },
+      g: [['Event Horizon', 'fa-circle-notch', 'pull'], ['Collapse', 'fa-burst', 'blast']], p: [['Endless Hunger', 'fa-droplet', 'vamp'], ['Heavy as a Star', 'fa-weight-hanging', 'knock']], d: 'A dog made of a black hole. Light goes in and never comes out' },
+    { art: 'fractal', name: 'Fractal Hydra Overmind', E: 400, glow: '#22d3ee', txt: '#ecfeff', bg: ['#020617', '#4f46e5'], fx: { eff: ['burst', 'arp'], pk: 'crystal', pc: ['#22d3ee', '#d946ef', '#6366f1'] }, pj: 'shard', css: 'fractal',
+      at: AT.bounce('shard', 'Triple Mind Bolt', 'Each head fires a bolt that bounces between 4 enemies.', { every: 950, mult: 0.85, chain: 4 }), sp: { k: 'chain', name: 'Infinite Split', desc: 'Every 4 seconds a bolt splits again and again between 6 enemies.', every: 4000, range: 260, mult: 1.25, chain: 6 },
+      g: [['Grow a Head', 'fa-heart-pulse', 'heal'], ['Hive Mind', 'fa-brain', 'boost']], p: [['Three Brains', 'fa-brain', 'surv'], ['Pattern Shield', 'fa-shield', 'startShield']], d: 'Three crystal heads made of shapes inside shapes inside shapes' },
+    { art: 'chrono', name: 'Chrono Clockwork Leviathan', E: 400, glow: '#fbbf24', txt: '#fffbeb', bg: ['#1c0f02', '#78350f'], fx: { eff: ['burst', 'shake'], pk: 'gear', pc: ['#fbbf24', '#b45309', '#22d3ee'] }, pj: 'bolt', css: 'clock',
+      at: AT.shot('bolt', 'Gear Launcher', 'Launches spinning gears at one enemy.', { every: 600, mult: 0.6 }), sp: { k: 'stare', name: 'Time Stop', desc: 'Every 5 seconds stops time for every enemy in front of it for 2 seconds.', every: 5000, range: 240, mult: 1.1, frz: 2000 },
+      g: [['Rewind', 'fa-clock-rotate-left', 'heal'], ['Fast Forward', 'fa-forward', 'rage']], p: [['Brass Armor', 'fa-shield', 'tank'], ['Perfect Timing', 'fa-clock', 'spMul']], d: 'A long clockwork dog dragon that can stop time itself' },
+    { art: 'pixel', name: 'Pixelstorm Error Hound', E: 375, glow: '#22d3ee', txt: '#f0fdff', bg: ['#030014', '#4c1d95'], fx: { eff: ['type', 'scramble'], pk: 'binary', pc: ['#22d3ee', '#f472b6', '#ffffff'] }, pj: 'pixel', css: 'error',
+      at: AT.ray('pixel', 'Corrupted Beam', 'A broken pixel beam at one enemy.', { every: 650, mult: 0.75 }), sp: { k: 'blinkstun', name: 'Fatal Error', desc: 'Every 5 seconds crashes into an enemy and stuns everyone close for 1.5 seconds.', every: 5000, range: 300, stun: 1500, mult: 1.8 },
+      g: [['Lag Spike', 'fa-bug', 'frz'], ['Copy Paste', 'fa-clone', 'decoy']], p: [['Missing Texture', 'fa-ghost', 'dodge'], ['Critical Error', 'fa-triangle-exclamation', 'crit']], d: 'A dog made of broken pixels that keeps falling apart and putting itself back together' },
+    { art: 'kitsune', name: 'Ninefold Nebula Kitsune', E: 400, glow: '#c084fc', txt: '#faf5ff', bg: ['#0b0420', '#6b21a8'], fx: { eff: ['inward', 'chime'], pk: 'wisp', pc: ['#f0abfc', '#a855f7', '#fde68a'] }, pj: 'spirit', css: 'nebula',
+      at: AT.shot('spirit', 'Foxfire', 'Throws a ball of space fire at one enemy.', { every: 750, mult: 0.75, range: 240 }), sp: { k: 'burst', name: 'Nine Tail Volley', desc: 'Every 5 seconds every tail fires, 9 shots that reach very far.', every: 5000, range: 360, n: 9, mult: 0.45 },
+      g: [['Fox Trick', 'fa-clone', 'decoy'], ['Spirit Dash', 'fa-forward', 'dash']], p: [['Nine Lives', 'fa-heart', 'surv'], ['Sly Dodge', 'fa-wind', 'dodge']], d: 'A fox like dog with nine tails made of glowing space' },
+    { art: 'eyes', name: 'Abyssal Thousand Eye Hound', E: 400, glow: '#ef4444', txt: '#fef9c3', bg: ['#0b0420', '#450a0a'], fx: { eff: ['scramble', 'shake'], pk: 'orb', pc: ['#ef4444', '#fef9c3', '#7c3aed'] }, pj: 'shade', css: 'eyes',
+      at: AT.ray('shade', 'Piercing Stare', 'One of its eyes fires a beam at one enemy.', { every: 700, mult: 0.75 }), sp: { k: 'stare', name: 'Thousand Eye Glare', desc: 'Every 5 seconds every eye opens and freezes every enemy in front of it for 2 seconds.', every: 5000, range: 230, mult: 1.3, frz: 2000 },
+      g: [['Eyes Everywhere', 'fa-eye', 'lane'], ['Tentacle Grab', 'fa-hand', 'pull']], p: [['Sees Everything', 'fa-eye', 'crit'], ['Deep Dark', 'fa-moon', 'thorns']], d: 'A shadow hound from the deepest dark, covered in blinking eyes' },
+    { art: 'seraph', name: 'Seraphim Sunfire Hound', E: 400, glow: '#fde047', txt: '#fffbeb', bg: ['#1c1002', '#b45309'], fx: { eff: ['burst', 'flash'], pk: 'feather', pc: ['#ffffff', '#fde047', '#f97316'] }, pj: 'sun', css: 'holy',
+      at: AT.ray('sun', 'Sunfire Ray', 'A ray of holy sunfire at one enemy.', { every: 800, mult: 0.8 }), sp: { k: 'halo', name: 'Six Wing Blessing', desc: 'Every 4 seconds heals every friend nearby 15% and burns close enemies.', every: 4000, need: 'any', heal: 0.15, rad: 190, mult: 1 },
+      g: [['Holy Shield', 'fa-shield', 'teamshield'], ['Wing Flight', 'fa-feather', 'fly']], p: [['Blessed', 'fa-sun', 'regen'], ['Halo Light', 'fa-shield', 'startShield']], d: 'A shining dog with six golden wings and a burning halo' },
+    { art: 'golem', name: 'Prismatic Crystal Colossus', E: 375, glow: '#67e8f9', txt: '#ecfeff', bg: ['#031417', '#155e75'], fx: { eff: ['shake', 'burst'], pk: 'crystal', pc: ['#67e8f9', '#f0abfc', '#ffffff'] }, pj: 'shard', css: 'prism',
+      at: AT.bite('Crystal Crush', 'Smashes one enemy with a giant crystal paw.', { every: 900, mult: 1.2 }), sp: { k: 'stomp', name: 'Shatter Quake', desc: 'Every 5 seconds stomps so hard everyone close takes damage and flies back.', every: 5000, range: 140, mult: 1.6, push: 50 },
+      g: [['Crystal Wall', 'fa-gem', 'teamshield'], ['Shard Burst', 'fa-burst', 'blast']], p: [['Giant', 'fa-mountain', 'tank'], ['Spiky', 'fa-shield', 'thorns']], d: 'A huge dog made of crystals that glow from the inside' },
+    { art: 'wyvern', name: 'Voidwing Storm Wyvern', E: 400, glow: '#60a5fa', txt: '#eff6ff', bg: ['#020617', '#1e3a8a'], fx: { eff: ['flash', 'shake'], pk: 'bolt', pc: ['#fde047', '#60a5fa', '#ffffff'] }, pj: 'spark', css: 'storm',
+      at: AT.ray('spark', 'Storm Breath', 'A breath of lightning at one enemy.', { every: 750, mult: 0.8 }), sp: { k: 'laser', name: 'Thunder Dive', desc: 'Every 4 seconds a giant lightning beam hits every enemy in the lane.', every: 4000, range: 280, mult: 1 },
+      g: [['Storm Wings', 'fa-dragon', 'fly'], ['Thunder Clap', 'fa-cloud-bolt', 'push']], p: [['Dragon Scales', 'fa-shield-halved', 'tank'], ['Storm Heart', 'fa-bolt', 'spDmg']], d: 'Half dog, half dragon, with storm clouds for wings' },
+    { art: 'mirror', name: 'Infinite Mirror Wraith', E: 375, glow: '#c4b5fd', txt: '#faf5ff', bg: ['#0f0a1f', '#4c1d95'], fx: { eff: ['inward', 'scramble'], pk: 'wisp', pc: ['#a5f3fc', '#f9a8d4', '#ffffff'] }, pj: 'spirit', css: 'mirror',
+      at: AT.shot('spirit', 'Mirror Shard', 'Throws a piece of mirror at one enemy.', { every: 750, mult: 0.7 }), sp: { k: 'ring', name: 'Endless Reflection', desc: 'Every 4 seconds a mirror boomerang hits every enemy in the lane twice.', every: 4000, range: 280, mult: 0.95 },
+      g: [['Mirror Copy', 'fa-clone', 'decoy'], ['Reflect', 'fa-shield', 'shield']], p: [['Hard to Find', 'fa-eye-slash', 'dodge'], ['Reflection', 'fa-shield', 'thorns']], d: 'A ghost dog trapped between mirrors, there is always another one of it' }
+  ];
+
+  /* ---------- build the list ---------- */
+  const lst = [];
+  let idx = 0;
+  T.forEach((th, ti) => th.names.forEach((nm, j) => {
+    idx++;
+    const id = 'md' + idx;
+    const at = Object.assign({}, mkAt(th.at[j], th.pj)), sp = Object.assign({}, mkSp(th.sp[j], th.pj));
+    /* energy goes up with how much damage it does: 200 to 375 */
+    const E = Math.max(200, Math.min(375, 200 + 25 * (ATWT[th.at[j][0]] + SPWT[th.sp[j][0]] + ((idx * 7) % 3))));
+    const gi = [th.g[j % 4], th.g[(j + 2) % 4]], pi = [th.p[j % 4], th.p[(j + 1) % 4]];
+    const fixP = (x) => (x[2] === 'rng' && at.range <= RANGE ? [x[0], x[1], 'regen'] : x);
+    const look = { seed: idx, c: th.c[j], glow: th.glow, around: th.around, head: th.heads[j], eyes: th.eyes[j], eyeC: th.eyeC, eyeLine: th.eyeLine, light: th.light, ear: th.ear,
+      blush: th.blush && j % 2 === 0, mouth: ['smile', 'tongue', 'open', 'fang', 'smirk', 'o'][(idx + j) % 6], pattern: ['', 'dots', 'stripes', 'glyph', ''][j], charm: th.charm || (j === 2 || j === 4 ? th.glow : '') };
+    const name = nm + ' Dog';
+    const desc = th.d + '. ATTACK: ' + at.aname + ' (' + at.adesc.replace(/\.$/, '') + '). SPECIAL: ' + sp.name + ' (' + sp.desc.replace(/\.$/, '') + '). Comes from its Lucky Egg.';
+    lst.push({ id: id, name: name, theme: th.k, unique: false, rate: rateFor(E), energy: E, desc: desc, look: look, sty: Object.assign(at, { sp: sp }),
+      gear: { g: gi.map((x) => [x[0], x[1], GAD[x[2]][1], GAD[x[2]][0]]), p: pi.map(fixP).map((x) => [x[0], x[1], POW[x[2]][1], POW[x[2]][0]]) },
+      fx: { eff: th.eff, pk: th.pk, pc: th.pc, glow: th.glow }, chat: { bg: th.bg, glow: th.glow, txt: th.txt[j], fur: th.c[j][1], n: ti * 5 + j } });
+  }));
+  SPECIAL.forEach((S, si) => {
+    idx++;
+    const id = 'md' + idx, at = Object.assign({}, S.at), sp = Object.assign({}, S.sp);
+    const desc = S.d + '. ATTACK: ' + at.aname + ' (' + at.adesc.replace(/\.$/, '') + '). SPECIAL: ' + sp.name + ' (' + sp.desc.replace(/\.$/, '') + '). One of a kind. Comes from its Lucky Egg.';
+    lst.push({ id: id, name: S.name + ' Dog', theme: 'special', unique: true, rate: rateFor(S.E), energy: S.E, desc: desc, look: { special: S.art }, sty: Object.assign(at, { sp: sp }),
+      gear: { g: S.g.map((x) => [x[0], x[1], GAD[x[2]][1], GAD[x[2]][0]]), p: S.p.map((x) => [x[0], x[1], POW[x[2]][1], POW[x[2]][0]]) },
+      fx: Object.assign({ glow: S.glow }, S.fx), chat: { bg: S.bg, glow: S.glow, txt: S.txt, fur: S.glow, css: S.css, n: 90 + si } });
+  });
+
+  window.odDogSvg = function (look, size) { try { return look && look.special ? SPECIAL_ART[look.special](size || 120) : momoLike(look || {}, size || 120); } catch (e) { return ''; } };
+  window.OD_DOG_SPCOL = SPCOL;
+  window.OD_DOGS100 = lst;
+  window.OD_DOGS100_BY = {}; lst.forEach((d) => { window.OD_DOGS100_BY[d.id] = d; });
+  /* ---------- chat text effects: every dog gets its own; letters stay solid and bright with a dark outline so they are easy to read ---------- */
+  const O = '0 0 2px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000';   /* the dark outline every effect keeps */
+  const FX = [
+    /* 0 neon pulse */ (c, g) => ['@keyframes {N}{0%,100%{text-shadow:' + O + ',0 0 4px ' + g + '}50%{text-shadow:' + O + ',0 0 14px ' + g + ',0 0 24px ' + g + '}}', 'animation:{N} 1.8s ease-in-out infinite'],
+    /* 1 color split */ (c, g) => ['@keyframes {N}{0%,84%,100%{text-shadow:' + O + ',0 0 8px ' + g + '}87%{text-shadow:' + O + ',-2px 0 #22d3ee,2px 0 #f43f5e}93%{text-shadow:' + O + ',2px 0 #22d3ee,-2px 0 #f43f5e}}', 'animation:{N} 2.4s steps(1) infinite'],
+    /* 2 flicker flame */ (c, g) => ['@keyframes {N}{0%,100%{text-shadow:' + O + ',0 -2px 6px #f97316,0 -5px 10px #fde047}50%{text-shadow:' + O + ',0 -3px 9px #ef4444,0 -7px 14px #f97316}}', 'animation:{N} .9s ease-in-out infinite'],
+    /* 3 breathe */ (c, g) => ['@keyframes {N}{0%,100%{letter-spacing:0;text-shadow:' + O + ',0 0 6px ' + g + '}50%{letter-spacing:.6px;text-shadow:' + O + ',0 0 12px ' + g + '}}', 'animation:{N} 3s ease-in-out infinite'],
+    /* 4 rainbow glow */ (c, g) => ['@keyframes {N}{0%{text-shadow:' + O + ',0 0 10px #f43f5e}25%{text-shadow:' + O + ',0 0 10px #facc15}50%{text-shadow:' + O + ',0 0 10px #22c55e}75%{text-shadow:' + O + ',0 0 10px #3b82f6}100%{text-shadow:' + O + ',0 0 10px #f43f5e}}', 'animation:{N} 4s linear infinite'],
+    /* 5 bob */ (c, g) => ['@keyframes {N}{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}', 'display:inline-block;max-width:100%;text-shadow:' + O + ',0 0 8px ' + g + ';animation:{N} 1.6s ease-in-out infinite'],
+    /* 6 heartbeat */ (c, g) => ['@keyframes {N}{0%,40%,100%{transform:scale(1)}10%,30%{transform:scale(1.05)}}', 'display:inline-block;max-width:100%;transform-origin:left center;text-shadow:' + O + ',0 0 9px ' + g + ';animation:{N} 1.4s ease-in-out infinite'],
+    /* 7 electric flicker */ (c, g) => ['@keyframes {N}{0%,100%{opacity:1;text-shadow:' + O + ',0 0 10px ' + g + '}46%{opacity:1}48%{opacity:.72;text-shadow:' + O + ',0 0 2px ' + g + '}50%{opacity:1}52%{opacity:.8}54%{opacity:1;text-shadow:' + O + ',0 0 16px ' + g + '}}', 'animation:{N} 2.2s linear infinite'],
+    /* 8 ghost trail */ (c, g) => ['@keyframes {N}{0%,100%{text-shadow:' + O + ',4px 2px 6px ' + g + '88}50%{text-shadow:' + O + ',-4px -2px 6px ' + g + '88}}', 'animation:{N} 2.6s ease-in-out infinite'],
+    /* 9 shine */ (c, g) => ['@keyframes {N}{0%,70%,100%{color:' + c + ';-webkit-text-fill-color:' + c + '}80%{color:#ffffff;-webkit-text-fill-color:#ffffff}}', 'text-shadow:' + O + ',0 0 10px ' + g + ';animation:{N} 2.8s ease-in-out infinite'],
+    /* 10 3D letters */ (c, g) => ['@keyframes {N}{0%,100%{text-shadow:' + O + ',1px 1px 0 ' + g + ',2px 2px 0 ' + g + ',3px 3px 0 #000}50%{text-shadow:' + O + ',-1px 1px 0 ' + g + ',-2px 2px 0 ' + g + ',-3px 3px 0 #000}}', 'animation:{N} 3s ease-in-out infinite'],
+    /* 11 double glow */ (c, g) => ['@keyframes {N}{0%,100%{text-shadow:' + O + ',0 0 8px ' + g + ',0 0 16px #ffffff55}50%{text-shadow:' + O + ',0 0 8px #ffffff,0 0 18px ' + g + '}}', 'animation:{N} 2s ease-in-out infinite'],
+    /* 12 typing cursor */ (c, g) => ['@keyframes {N}{0%,49%{opacity:1}50%,100%{opacity:0}}', 'text-shadow:' + O + ',0 0 8px ' + g, '::after{content:"_";margin-left:2px;color:' + g + ';animation:{N} 1s steps(1) infinite}'],
+    /* 13 sway */ (c, g) => ['@keyframes {N}{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}', 'display:inline-block;max-width:100%;text-shadow:' + O + ',0 0 8px ' + g + ';animation:{N} 2.4s ease-in-out infinite'],
+    /* 14 jitter */ (c, g) => ['@keyframes {N}{0%,100%{transform:translate(0,0)}25%{transform:translate(.6px,-.6px)}50%{transform:translate(-.6px,.4px)}75%{transform:translate(.4px,.6px)}}', 'display:inline-block;max-width:100%;text-shadow:' + O + ',0 0 8px ' + g + ';animation:{N} .35s steps(1) infinite'],
+    /* 15 two color */ (c, g) => ['@keyframes {N}{0%,100%{color:' + c + ';-webkit-text-fill-color:' + c + '}50%{color:' + mix(g, '#ffffff', 0.45) + ';-webkit-text-fill-color:' + mix(g, '#ffffff', 0.45) + '}}', 'text-shadow:' + O + ',0 0 8px ' + g + ';animation:{N} 2.6s ease-in-out infinite'],
+    /* 16 sparkle */ (c, g) => ['@keyframes {N}{0%,100%{text-shadow:' + O + ',0 0 6px ' + g + ',6px -6px 2px #ffffff00}30%{text-shadow:' + O + ',0 0 6px ' + g + ',6px -6px 2px #ffffff}60%{text-shadow:' + O + ',0 0 6px ' + g + ',-6px 5px 2px #ffffff}}', 'animation:{N} 1.7s ease-in-out infinite'],
+    /* 17 laser underline */ (c, g) => ['@keyframes {N}{0%{background-size:0% 2px}60%,100%{background-size:100% 2px}}', 'text-shadow:' + O + ',0 0 8px ' + g + ';background-image:linear-gradient(90deg,' + g + ',#ffffff)!important;background-repeat:no-repeat!important;background-position:0 100%!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;padding-bottom:2px;animation:{N} 2.4s ease-in-out infinite'],
+    /* 18 hologram */ (c, g) => ['@keyframes {N}{0%{text-shadow:' + O + ',2px 0 0 ' + g + '99}25%{text-shadow:' + O + ',0 2px 0 ' + g + '99}50%{text-shadow:' + O + ',-2px 0 0 ' + g + '99}75%{text-shadow:' + O + ',0 -2px 0 ' + g + '99}100%{text-shadow:' + O + ',2px 0 0 ' + g + '99}}', 'animation:{N} 1.2s linear infinite'],
+    /* 19 lean */ (c, g) => ['@keyframes {N}{0%,100%{transform:skewX(0)}50%{transform:skewX(-6deg)}}', 'display:inline-block;max-width:100%;text-shadow:' + O + ',0 0 8px ' + g + ';animation:{N} 2s ease-in-out infinite']
+  ];
+  /* extra flashy looks for the 10 one of a kind creatures */
+  const SFX = {
+    void: ['@keyframes {N}{0%,100%{letter-spacing:0;text-shadow:' + O + ',0 0 10px #f97316,0 0 20px #a855f7}50%{letter-spacing:1px;text-shadow:' + O + ',0 0 4px #facc15,0 0 26px #7c3aed}}', 'animation:{N} 2.2s ease-in-out infinite'],
+    fractal: ['@keyframes {N}{0%{text-shadow:' + O + ',0 0 8px #22d3ee}33%{text-shadow:' + O + ',0 0 8px #d946ef}66%{text-shadow:' + O + ',0 0 8px #6366f1}100%{text-shadow:' + O + ',0 0 8px #22d3ee}}', 'animation:{N} 1.5s steps(1) infinite'],
+    clock: ['@keyframes {N}{0%,100%{transform:rotate(0)}25%{transform:rotate(1deg)}75%{transform:rotate(-1deg)}}', 'display:inline-block;max-width:100%;text-shadow:' + O + ',0 0 8px #fbbf24,2px 2px 0 #78350f;animation:{N} 1s steps(2) infinite'],
+    error: ['@keyframes {N}{0%,80%,100%{transform:translate(0);text-shadow:' + O + ',0 0 8px #22d3ee}82%{transform:translate(-2px,1px);text-shadow:' + O + ',-3px 0 #22d3ee,3px 0 #f472b6}86%{transform:translate(2px,-1px);text-shadow:' + O + ',3px 0 #22d3ee,-3px 0 #f472b6}90%{transform:translate(0)}}', 'display:inline-block;max-width:100%;font-family:monospace;animation:{N} 2s steps(1) infinite'],
+    nebula: ['@keyframes {N}{0%,100%{text-shadow:' + O + ',0 0 10px #f0abfc,0 0 20px #7c3aed}50%{text-shadow:' + O + ',0 0 10px #fde68a,0 0 20px #c084fc}}', 'animation:{N} 2.6s ease-in-out infinite'],
+    eyes: ['@keyframes {N}{0%,90%,100%{opacity:1;text-shadow:' + O + ',0 0 10px #ef4444}93%{opacity:.6;text-shadow:' + O + ',0 0 2px #ef4444}}', 'animation:{N} 3.3s linear infinite'],
+    holy: ['@keyframes {N}{0%,100%{text-shadow:' + O + ',0 0 8px #fde047,0 0 18px #ffffff}50%{text-shadow:' + O + ',0 0 14px #f97316,0 0 26px #fde047}}', 'animation:{N} 1.8s ease-in-out infinite'],
+    prism: ['@keyframes {N}{0%{text-shadow:' + O + ',2px 2px 0 #f87171,-2px -2px 0 #60a5fa}50%{text-shadow:' + O + ',-2px 2px 0 #4ade80,2px -2px 0 #c084fc}100%{text-shadow:' + O + ',2px 2px 0 #f87171,-2px -2px 0 #60a5fa}}', 'animation:{N} 2.4s linear infinite'],
+    storm: ['@keyframes {N}{0%,100%{text-shadow:' + O + ',0 0 8px #60a5fa}45%{text-shadow:' + O + ',0 0 8px #60a5fa}47%{text-shadow:' + O + ',0 0 18px #fde047,0 0 30px #ffffff}50%{text-shadow:' + O + ',0 0 8px #60a5fa}}', 'animation:{N} 2.2s linear infinite'],
+    mirror: ['@keyframes {N}{0%,100%{text-shadow:' + O + ',6px 0 0 #a5f3fc66,-6px 0 0 #f9a8d466}50%{text-shadow:' + O + ',2px 0 0 #a5f3fc66,-2px 0 0 #f9a8d466}}', 'animation:{N} 2.6s ease-in-out infinite']
+  };
+  let css = '@keyframes mdBg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}';
+  lst.forEach((d) => {
+    const c = d.chat, cl = 'pc-' + d.id, kf = 'mdk' + d.id.slice(2);
+    const fx = c.css ? SFX[c.css] : FX[(c.n * 7) % FX.length](c.txt, c.glow);
+    const R = (x) => x.split('{N}').join(kf);
+    css += R(fx[0])
+      + 'html body .fx-msg.' + cl + '{position:relative;--pg:' + c.glow + ';background:linear-gradient(135deg,' + c.bg[0] + ',' + c.bg[1] + ' 55%,' + mix(c.fur, '#000000', 0.55) + ')!important;background-size:220% 220%!important;border:1px solid ' + c.glow + '!important;box-shadow:0 0 12px ' + c.glow + '77!important;animation:mdBg 8s ease infinite}'
+      + 'html body .' + cl + ' .pc-txt{position:relative;z-index:1;color:' + c.txt + ';-webkit-text-fill-color:' + c.txt + ';font-weight:800;' + R(fx[1]) + '}'
+      + (fx[2] ? 'html body .' + cl + ' .pc-txt' + R(fx[2]) : '')
+      + '.w' + cl + ' .fx-prof:not(img){color:' + mix(c.glow, '#ffffff', 0.25) + '!important;text-shadow:0 0 2px #000,0 0 8px ' + c.glow + '99;font-weight:900}';
+  });
+  css += '@media (prefers-reduced-motion:reduce){[class*="pc-md"] .pc-txt{animation:none!important}}';
+  const st = document.createElement('style'); st.id = 'od-md100-css'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  } catch (e) { try { console.error('md100', e); } catch (e2) {} }
+})();
+
 (function () {
   'use strict';
   const low = (s) => String(s || '').trim().toLowerCase();
@@ -24375,7 +24900,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const prev = window.petSvg;
     const next = function (type, size) {
       if (type === 'taisei' || type === 'miyu' || type === 'babydog') return window.odSpecialDogSvg ? window.odSpecialDogSvg(type, size || 120) : type === 'taisei' ? taiseiSvg(size || 120) : type === 'miyu' ? miyuSvg(size || 120) : babySvg(size || 120);
-      if (typeof type === 'string' && /^xd\d+$/.test(type) && window.OD_DOGS100_BY && window.OD_DOGS100_BY[type]) return window.odDogSvg(window.OD_DOGS100_BY[type].look, size || 120);
+      if (typeof type === 'string' && /^(xd|md)\d+$/.test(type) && window.OD_DOGS100_BY && window.OD_DOGS100_BY[type]) return window.odDogSvg(window.OD_DOGS100_BY[type].look, size || 120);
       if (typeof type === 'string' && type.indexOf('lucky:') === 0) return luckySvg(type.slice(6), size || 120);
       return prev.apply(this, arguments);
     };
