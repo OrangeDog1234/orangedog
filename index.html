@@ -7331,8 +7331,8 @@ html:not(.dark) .dc-q{background:#f8fafc}
   document.documentElement.classList.add('od-locked');
   /* the browser tab looks like a math website */
   var realTitle = document.title, icons = [].slice.call(document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]')), realIcons = icons.map(function (l) { return l.getAttribute('href'); });
-  var mathIcon = 'od-bf2a045200.png';
-  function disguise() { if (!locked) return; if (document.title !== 'Dog Care Learning Center') document.title = 'Dog Care Learning Center'; icons.forEach(function (l) { if (l.getAttribute('href') !== mathIcon) l.setAttribute('href', mathIcon); }); }
+  var mathIcon = 'od-classico.png';
+  function disguise() { if (!locked) return; if (document.title !== 'Home - Classroom') document.title = 'Home - Classroom'; icons.forEach(function (l) { if (l.getAttribute('href') !== mathIcon) l.setAttribute('href', mathIcon); }); }
   disguise();
   var tObs = new MutationObserver(disguise); tObs.observe(document.head || document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['href'] });
   /* no site sounds or music while on the math website */
@@ -25000,11 +25000,11 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const c = H.shopCard(); c.classList.add('od-luckycard');
       const a = el('div', 'op-art op-egg-art'), h = el('h4', 'font-display text-lg font-extrabold dark:text-white text-slate-900');
       const nNew = list.filter((k) => P[k].luckyOnly).length;
-      const sub = el('p', 'od-lucky-sub', (nNew ? nNew + ' brand new Mythical dogs are only in Lucky Eggs! ' : '') + 'Every pet that no other egg has gets its own Lucky Egg (' + list.length + ' pets). Pick one:');
+      const sub = el('p', 'od-lucky-sub', (nNew ? nNew + ' brand new Mythical dogs are in the Mythical group! ' : '') + 'Every pet that no other egg has gets its own Lucky Egg (' + list.length + ' pets). Pick one:');
       const sel = el('select', 'od-lucky-sel'); sel.setAttribute('aria-label', 'Pick the pet for your Lucky Egg'); sel.setAttribute('data-noi18n', '');
-      const grpOf = (k) => (P[k].luckyOnly ? 'NEW Mythical Dogs' : RORD.indexOf(P[k].rarity) >= 0 ? P[k].rarity : 'Other');
-      ['NEW Mythical Dogs'].concat(RORD, ['Other']).forEach((rar) => {
-        const ks = list.filter((k) => grpOf(k) === rar); if (!ks.length) return;
+      const grpOf = (k) => (RORD.indexOf(P[k].rarity) >= 0 ? P[k].rarity : 'Other');   /* the new Mythical dogs are in the Mythical group, listed first */
+      RORD.concat(['Other']).forEach((rar) => {
+        const ks = list.filter((k) => grpOf(k) === rar).sort((x, y) => (P[y].luckyOnly ? 1 : 0) - (P[x].luckyOnly ? 1 : 0)); if (!ks.length) return;
         const og = el('optgroup'); og.label = rar + ' (' + ks.length + ')';
         ks.forEach((k) => { const o = el('option', null, P[k].name); o.value = k; og.appendChild(o); });
         sel.appendChild(og);
