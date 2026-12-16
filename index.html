@@ -4933,8 +4933,8 @@ html:not(.dark) .od-yard-card{background:#f8fafc;border-color:#e2e8f0}
 .fx-grain{display:none!important}
 html.od-paused #fx-bg *,html.od-paused .fx-orb,html.od-locked body>*:not(#odMathMode) *{animation-play-state:paused!important}
 .op-idx-card{content-visibility:auto;contain-intrinsic-size:auto 170px}
-html.od-paused header,html.od-paused header *,html.od-paused main *,html.od-paused footer *,html.od-paused #fx-dock *{animation-play-state:paused!important}
-html.od-paused header::before,html.od-paused header::after,html.od-paused main *::before,html.od-paused main *::after{animation-play-state:paused!important}
+html.od-paused header,html.od-paused header *,html.od-paused main:not(#mmMain) *,html.od-paused footer *,html.od-paused #fx-dock *{animation-play-state:paused!important}
+html.od-paused header::before,html.od-paused header::after,html.od-paused main:not(#mmMain) *::before,html.od-paused main:not(#mmMain) *::after{animation-play-state:paused!important}
 html body #home>div{animation:none!important}
 html body #heroHeading{animation:fx-rise 1s var(--fx-e) .1s both!important}
 html body .fx-robucks{animation:none!important}
@@ -6941,7 +6941,7 @@ html:not(.dark) .od-own-row{background:#f8fafc;border-color:#e2e8f0}
 </style>
 </head>
 <body class="bg-slate-950 dark:bg-slate-950 text-slate-100 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
-<div id="odMathMode" aria-label="Dog Care Learning Center">
+<div id="odMathMode" aria-label="Classroom">
 <style>
 html.od-locked,html.od-locked body{overflow:hidden!important}
 html.od-locked body>*:not(#odMathMode):not(.mc-xpfloat):not(.mc-levelup),html.od-locked body>*:not(#odMathMode):not(.mc-xpfloat):not(.mc-levelup) *{visibility:hidden!important}
@@ -7165,7 +7165,7 @@ html:not(.dark) .dc-q{background:#f8fafc}
 </section>
 
 </main>
-<p class="mm-foot">Dog Care Learning Center · Adopt, don't shop!</p>
+<p class="mm-foot"></p>
 <div id="mmCalc" class="hidden" role="dialog" aria-label="Calculator">
 <div class="oc-box">
 <div class="oc-top"><span class="oc-title">Calculator</span><button type="button" class="oc-x" id="mmCalcX" aria-label="Close">&#10005;</button></div>
@@ -7182,106 +7182,137 @@ html:not(.dark) .dc-q{background:#f8fafc}
 </div>
 </div>
 <style id="od-classroom-css">
-#odMathMode.cr{background:#fff!important;color:#3c4043;font-family:Roboto,"Segoe UI",Arial,sans-serif}
-#odMathMode.cr .mm-head,#odMathMode.cr .mm-tabs{display:none!important}
-#odMathMode.cr .cr-top{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:6px;height:64px;padding:0 12px 0 8px;background:#fff;border-bottom:1px solid #dadce0}
-#odMathMode.cr .cr-ib{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:none;color:#5f6368;font-size:19px;cursor:pointer;flex:none}
-#odMathMode.cr .cr-ib:hover{background:#f1f3f4}
-#odMathMode.cr .cr-brand{display:flex;align-items:center;gap:10px;margin-left:2px;min-width:0}
-#odMathMode.cr .cr-logo{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#f59e0b;color:#fff;font-size:17px;flex:none;overflow:hidden}
-#odMathMode.cr .cr-logo img{width:100%;height:100%;object-fit:cover}
-#odMathMode.cr .cr-name{font-size:22px;color:#5f6368;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the page before the secret code: a plain, light school "Classroom" home page */
+#odMathMode.cr{background:#f8fafd!important;color:#1f1f1f;font-family:Roboto,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#odMathMode.cr .mm-head,#odMathMode.cr .mm-tabs,#odMathMode.cr .mm-foot{display:none!important}
+#odMathMode.cr .cr-top{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:4px;height:64px;padding:0 16px 0 8px;background:#f8fafd}
+#odMathMode.cr .cr-ib{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:0;background:none;color:#444746;cursor:pointer;flex:none}
+#odMathMode.cr .cr-ib:hover{background:rgba(68,71,70,.08)}
+#odMathMode.cr .cr-brand{display:flex;align-items:center;gap:12px;margin-left:10px;min-width:0}
+#odMathMode.cr .cr-logo{display:block;width:40px;height:40px;flex:none}
+#odMathMode.cr .cr-logo img{width:100%;height:100%;object-fit:contain;display:block}
+#odMathMode.cr .cr-name{font-size:22px;font-weight:400;color:#444746;letter-spacing:0;white-space:nowrap}
 #odMathMode.cr .cr-sp{flex:1}
-#odMathMode.cr #mmCalcBtn{all:unset;box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#5f6368;font-size:19px;cursor:pointer}
-#odMathMode.cr #mmCalcBtn:hover{background:#f1f3f4}#odMathMode.cr #mmCalcBtn span{display:none}#odMathMode.cr #mmCalcBtn i{color:#5f6368}
-#odMathMode.cr .cr-av{display:grid;place-items:center;width:34px;height:34px;margin-left:6px;border-radius:50%;background:#7b1fa2;color:#fff;font-weight:500;font-size:15px;flex:none}
+#odMathMode.cr #mmCalcBtn{all:unset;box-sizing:border-box;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#444746;cursor:pointer}
+#odMathMode.cr #mmCalcBtn:hover{background:rgba(68,71,70,.08)}#odMathMode.cr #mmCalcBtn span,#odMathMode.cr #mmCalcBtn i{display:none}
+#odMathMode.cr .cr-av{display:grid;place-items:center;width:36px;height:36px;margin:0 6px 0 10px;border-radius:50%;background:#0b8a8f;color:#fff;font-size:17px;flex:none}
 #odMathMode.cr .cr-wrap{display:flex;min-height:calc(100vh - 64px)}
-#odMathMode.cr .cr-side{position:sticky;top:64px;align-self:flex-start;width:300px;flex:none;height:calc(100vh - 64px);overflow-y:auto;padding:8px 12px 20px 0;border-right:1px solid #dadce0;background:#fff}
-#odMathMode.cr .cr-nav{display:flex;align-items:center;gap:22px;width:100%;min-height:52px;padding:6px 16px 6px 24px;border:0;border-radius:0 26px 26px 0;background:none;color:#3c4043;font-size:14px;font-weight:500;text-align:left;cursor:pointer}
-#odMathMode.cr .cr-nav:hover{background:#f1f3f4}
-#odMathMode.cr .cr-nav.on{background:#e8f0fe;color:#1967d2}
-#odMathMode.cr .cr-nav>i{width:24px;text-align:center;font-size:18px;color:#5f6368}#odMathMode.cr .cr-nav.on>i{color:#1967d2}
-#odMathMode.cr .cr-hr{height:1px;background:#dadce0;margin:8px 0 8px 0}
-#odMathMode.cr .cr-grp .cr-chev{margin-left:auto;font-size:12px}
-#odMathMode.cr .cr-ci{display:grid;place-items:center;width:32px;height:32px;margin-left:-4px;border-radius:50%;color:#fff;font-size:15px;font-weight:500;flex:none;background:var(--c)}
-#odMathMode.cr .cr-cn{display:flex;flex-direction:column;min-width:0;margin-left:-8px}
-#odMathMode.cr .cr-cn b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#odMathMode.cr .cr-cn small{font-size:12px;color:#5f6368;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#odMathMode.cr .mm-main{flex:1;min-width:0;max-width:none;margin:0;padding:24px clamp(14px,3vw,32px) 60px}
-#odMathMode.cr .cr-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin:0 0 28px}
-#odMathMode.cr .cr-box{border:1px solid #dadce0;border-radius:8px;padding:18px 20px 14px;background:#fff}
-#odMathMode.cr .cr-box h3{margin:0 0 14px;font-size:16px;font-weight:500;color:#3c4043}
-#odMathMode.cr .cr-box p{margin:0 0 14px;font-size:14px;color:#5f6368;line-height:1.45}
-#odMathMode.cr .cr-link{border:0;background:none;padding:6px 8px;margin:-6px -8px 0 auto;display:block;color:#1967d2;font-size:14px;font-weight:500;cursor:pointer;border-radius:4px}
-#odMathMode.cr .cr-link:hover{background:#f6fafe}
-#odMathMode.cr .cr-tools{display:flex;gap:10px;flex-wrap:wrap}
-#odMathMode.cr .cr-tool{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #dadce0;border-radius:8px;background:#fff;color:#3c4043;font-size:14px;font-weight:500;cursor:pointer}
-#odMathMode.cr .cr-tool:hover{background:#f8f9fa}
-#odMathMode.cr .cr-tool i{color:var(--c);font-size:18px}
-#odMathMode.cr .cr-h2{margin:0 0 14px;font-size:22px;font-weight:400;color:#3c4043}
-#odMathMode.cr .cr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,302px));gap:24px}
-#odMathMode.cr .cr-card{position:relative;display:flex;flex-direction:column;height:296px;border:1px solid #dadce0;border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit}
-#odMathMode.cr .cr-card:hover{box-shadow:0 1px 2px rgba(60,64,67,.3),0 2px 6px 2px rgba(60,64,67,.15)}
-#odMathMode.cr .cr-ban{position:relative;height:100px;padding:16px 84px 0 16px;color:#fff;background:var(--c);overflow:hidden}
-#odMathMode.cr .cr-ban::after{content:"";position:absolute;right:-30px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.12)}
-#odMathMode.cr .cr-ban::before{content:"";position:absolute;right:40px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:rgba(0,0,0,.08)}
-#odMathMode.cr .cr-ban b{display:block;font-size:22px;font-weight:400;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1}
+#odMathMode.cr .cr-side{position:sticky;top:64px;align-self:flex-start;width:256px;flex:none;height:calc(100vh - 64px);overflow-y:auto;padding:4px 0 20px 4px;background:#f8fafd}
+#odMathMode.cr .cr-nav{display:flex;align-items:center;gap:20px;width:calc(100% - 8px);min-height:44px;padding:6px 16px 6px 16px;border:0;border-radius:999px;background:none;color:#1f1f1f;font-size:14px;font-weight:400;text-align:left;cursor:pointer;margin:1px 0;font-family:inherit}
+#odMathMode.cr .cr-nav:hover{background:rgba(31,31,31,.06)}
+#odMathMode.cr .cr-nav.on{background:#c2e7ff;color:#0b57d0;font-weight:500}
+#odMathMode.cr .cr-nav>svg{flex:none}
+#odMathMode.cr .cr-hr{height:12px}
+#odMathMode.cr .cr-grp{font-weight:500;cursor:default}
+#odMathMode.cr .cr-grp:hover{background:none}
+#odMathMode.cr .cr-grp .cr-chev{margin-left:auto}
+#odMathMode.cr .cr-ci{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:var(--c);background:var(--b);font-size:14px;font-weight:500;flex:none}
+#odMathMode.cr .cr-cn{display:flex;flex-direction:column;min-width:0}
+#odMathMode.cr .cr-cn b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#odMathMode.cr .cr-cn small{font-size:12px;color:#444746;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#odMathMode.cr .mm-main{flex:1;min-width:0;max-width:none;margin:0;padding:14px 20px 60px 16px}
+#odMathMode.cr .cr-box{position:relative;border-radius:28px;padding:26px 24px 30px 22px;background:#fff;margin:0 0 22px}
+#odMathMode.cr .cr-box h3{margin:0;font-size:22px;font-weight:400;color:#1f1f1f;display:flex;align-items:center;gap:10px}
+#odMathMode.cr .cr-box h3 svg{flex:none}
+#odMathMode.cr .cr-msg{margin:30px 0 4px;text-align:center;font-size:16px;color:#1f1f1f}
+#odMathMode.cr .cr-acts{position:absolute;right:22px;top:16px;display:flex;align-items:center;gap:12px}
+#odMathMode.cr .cr-pill{border:1.5px solid #0b57d0;background:#fff;color:#0b57d0;border-radius:999px;height:42px;padding:0 14px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit}
+#odMathMode.cr .cr-pill:hover{background:#f2f6fc}
+#odMathMode.cr .cr-mini{display:grid;place-items:center;width:32px;height:32px;border:0;background:none;border-radius:50%;cursor:pointer}
+#odMathMode.cr .cr-mini:hover{background:rgba(31,31,31,.06)}
+#odMathMode.cr .cr-tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+#odMathMode.cr .cr-tool{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid #c4c7c5;border-radius:999px;background:#fff;color:#1f1f1f;font-size:14px;cursor:pointer;font-family:inherit}
+#odMathMode.cr .cr-tool:hover{background:#f2f6fc}
+#odMathMode.cr .cr-chead{display:flex;align-items:center;justify-content:space-between;margin:0 0 24px}
+#odMathMode.cr .cr-add{display:flex;align-items:center;gap:8px;border:0;background:none;color:#0b57d0;font-size:14px;font-weight:500;cursor:pointer;padding:8px 12px;border-radius:999px;font-family:inherit}
+#odMathMode.cr .cr-add:hover{background:#f2f6fc}
+#odMathMode.cr .cr-h2{margin:0;font-size:22px;font-weight:400;color:#1f1f1f}
+#odMathMode.cr .cr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px}
+#odMathMode.cr .cr-card{position:relative;display:flex;flex-direction:column;height:264px;border:1px solid #dadce0;border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit}
+#odMathMode.cr .cr-card:hover{box-shadow:0 1px 3px rgba(60,64,67,.3),0 4px 8px 3px rgba(60,64,67,.15)}
+#odMathMode.cr .cr-ban{position:relative;height:90px;padding:16px 16px 0 15px;color:#fff;background:var(--c);overflow:hidden}
+#odMathMode.cr .cr-ban::after{content:"";position:absolute;right:-26px;top:-52px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.13)}
+#odMathMode.cr .cr-ban::before{content:"";position:absolute;left:38%;bottom:-70px;width:120px;height:120px;border-radius:50%;background:rgba(0,0,0,.07)}
+#odMathMode.cr .cr-ban b{display:block;font-size:22px;font-weight:400;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1}
 #odMathMode.cr .cr-card:hover .cr-ban b{text-decoration:underline}
-#odMathMode.cr .cr-ban span{display:block;font-size:14px;margin-top:2px;opacity:.95;position:relative;z-index:1}
-#odMathMode.cr .cr-ban em{display:block;font-style:normal;font-size:13px;margin-top:8px;opacity:.95;position:relative;z-index:1}
-#odMathMode.cr .cr-bav{position:absolute;right:16px;top:66px;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--c2);color:#fff;font-size:34px;border:3px solid #fff;z-index:2}
-#odMathMode.cr .cr-mid{flex:1;padding:56px 16px 0;font-size:13px;color:#5f6368}
-#odMathMode.cr .cr-foot{display:flex;justify-content:flex-end;gap:4px;padding:6px 8px;border-top:1px solid #dadce0}
-#odMathMode.cr .cr-foot i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#5f6368;font-size:17px}
-#odMathMode.cr .cr-pane-h{display:flex;align-items:flex-end;min-height:120px;margin:0 0 20px;padding:20px 24px;border-radius:8px;color:#fff;background:var(--c)}
-#odMathMode.cr .cr-pane-h b{display:block;font-size:30px;font-weight:400}#odMathMode.cr .cr-pane-h span{font-size:16px;opacity:.95}
-#odMathMode.cr .cr-empty{text-align:center;padding:40px 16px;color:#5f6368}
-#odMathMode.cr .cr-empty i{font-size:56px;color:#dadce0;display:block;margin-bottom:14px}
-#odMathMode.cr .cr-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid #dadce0;border-radius:8px;overflow:hidden}
-#odMathMode.cr .cr-day{min-height:150px;border-right:1px solid #dadce0;padding:10px;font-size:12px;color:#5f6368}
-#odMathMode.cr .cr-day:last-child{border-right:0}#odMathMode.cr .cr-day b{display:block;font-size:22px;font-weight:400;color:#3c4043}
-#odMathMode.cr .cr-day.today b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#1967d2;color:#fff}
-/* the lessons inside the classes use the same clean light look */
-#odMathMode.cr .dc-card,#odMathMode.cr .dc-goal,#odMathMode.cr .dc-q{background:#fff!important;border:1px solid #dadce0!important;box-shadow:none!important;color:#3c4043}
-#odMathMode.cr .dc-card.dc-warn{background:#fff5f5!important;border-color:#f5c2c7!important}
-#odMathMode.cr .dc-card.dc-good{background:#f3fbf5!important;border-color:#c3e6cb!important}
-#odMathMode.cr .dc-card ul,#odMathMode.cr .dc-card p,#odMathMode.cr .dc-goal p{color:#3c4043!important}
-#odMathMode.cr .dc-card li b{color:#c2410c!important}
-#odMathMode.cr .dc-sec{color:#3c4043}
-#odMathMode.cr .dc-hero{border-radius:8px}
-#odMathMode.cr .mm-foot{color:#5f6368}
-#odMathMode.cr #page-math{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:clamp(10px,2vw,20px)}
+#odMathMode.cr .cr-ban span{display:block;font-size:13px;margin-top:4px;position:relative;z-index:1}
+#odMathMode.cr .cr-ban em{display:block;font-style:normal;font-size:12px;margin-top:3px;position:relative;z-index:1}
+#odMathMode.cr .cr-bav{position:absolute;right:14px;top:56px;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--c2);color:#fff;font-size:30px;font-weight:400;z-index:2}
+#odMathMode.cr .cr-mid{flex:1}
+#odMathMode.cr .cr-foot{display:flex;justify-content:flex-end;gap:10px;padding:8px 10px;border-top:1px solid #dadce0}
+#odMathMode.cr .cr-foot span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+#odMathMode.cr .cr-foot span:hover{background:rgba(31,31,31,.06)}
+#odMathMode.cr .cr-pane-h{position:relative;overflow:hidden;display:flex;align-items:flex-end;height:240px;margin:0 0 24px;padding:24px;border-radius:12px;color:#fff;background:var(--c)}
+#odMathMode.cr .cr-pane-h::after{content:"";position:absolute;right:-60px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.12)}
+#odMathMode.cr .cr-pane-h b{display:block;font-size:36px;font-weight:400;position:relative;z-index:1}#odMathMode.cr .cr-pane-h span{display:block;font-size:20px;position:relative;z-index:1;margin-top:4px}
+#odMathMode.cr .cr-stream{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px}
+#odMathMode.cr .cr-up{border:1px solid #dadce0;border-radius:8px;padding:16px;background:#fff;font-size:14px;color:#444746;align-self:start}
+#odMathMode.cr .cr-up b{display:block;font-weight:500;color:#1f1f1f;margin-bottom:14px}
+#odMathMode.cr .cr-up p{margin:0 0 16px}
+#odMathMode.cr .cr-up a{display:block;text-align:right;color:#0b57d0;font-weight:500;cursor:pointer}
+#odMathMode.cr .cr-ann{display:flex;align-items:center;gap:16px;border-radius:8px;padding:16px 20px;background:#fff;box-shadow:0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15);color:#444746;font-size:14px;cursor:text;margin-bottom:24px}
+#odMathMode.cr .cr-ann .cr-av{margin:0}
+#odMathMode.cr .cr-emp{border:1px solid #dadce0;border-radius:8px;padding:40px 24px;text-align:center;color:#444746;font-size:14px;background:#fff}
+#odMathMode.cr .cr-emp b{display:block;font-size:20px;font-weight:400;color:#1f1f1f;margin-bottom:8px}
+#odMathMode.cr .cr-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-radius:12px;overflow:hidden;background:#fff;border:1px solid #dadce0}
+#odMathMode.cr .cr-day{min-height:160px;border-right:1px solid #dadce0;padding:12px;font-size:11px;font-weight:500;color:#444746;text-align:center}
+#odMathMode.cr .cr-day:last-child{border-right:0}#odMathMode.cr .cr-day b{display:block;margin:6px auto 0;font-size:24px;font-weight:400;color:#1f1f1f}
+#odMathMode.cr .cr-day.today b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#0b57d0;color:#fff}
+#odMathMode.cr .cr-th{margin:0 0 18px;font-size:22px;font-weight:400}
+#odMathMode.cr #page-math{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:clamp(10px,2vw,20px)}
 @media (max-width:900px){
   #odMathMode.cr .cr-side{position:fixed;left:0;top:64px;z-index:7;transform:translateX(-105%);transition:transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.2)}
   #odMathMode.cr.cr-open .cr-side{transform:none}
-  #odMathMode.cr .cr-row{grid-template-columns:1fr}
-  #odMathMode.cr .cr-name{font-size:18px}
-  #odMathMode.cr .cr-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-  #odMathMode.cr .cr-week{grid-template-columns:1fr}#odMathMode.cr .cr-day{min-height:auto;border-right:0;border-bottom:1px solid #dadce0}
+  #odMathMode.cr .cr-name{font-size:20px}
+  #odMathMode.cr .cr-stream{grid-template-columns:1fr}
+  #odMathMode.cr .cr-week{grid-template-columns:1fr}#odMathMode.cr .cr-day{min-height:auto;border-right:0;border-bottom:1px solid #dadce0;text-align:left}
+  #odMathMode.cr .cr-acts .cr-mini{display:none}
 }
 </style>
 <script id="od-classroom">
-/* the page you see before the secret calculator code: a classroom style home page (Home, Calendar, To-do, your classes) */
+/* the page you see before the secret calculator code: a plain school Classroom home page (Home, Calendar, To-do, classes). Nothing about dogs here. */
 (function () {
   var root = document.getElementById('odMathMode'); if (!root) return;
   var head = root.querySelector('.mm-head'), main = document.getElementById('mmMain'), tabs = root.querySelector('.mm-tabs');
   if (!head || !main || !tabs) return;
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  var I = function (d, s, c) { return '<svg viewBox="0 0 24 24" width="' + (s || 24) + '" height="' + (s || 24) + '" fill="' + (c || '#444746') + '" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  var IC = {
+    menu: 'M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z', plus: 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z', apps: 'M6 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 12c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0-6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM16 6c0 1.1.9 2 2 2s2-.9 2-2-.9-2-2-2-2 .9-2 2zm-4 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z',
+    calc: 'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM6.25 7.72h5v1.5h-5zM13 15.75h5v1.5h-5zm0-2.5h5v1.5h-5zM8 18h1.5v-2h2v-1.5h-2v-2H8v2H6V16h2zm6.09-7.05l1.41-1.41 1.41 1.41 1.06-1.06-1.41-1.42 1.41-1.41L16.91 6 15.5 7.41 14.09 6l-1.06 1.06 1.41 1.41-1.41 1.42z',
+    home: 'M12 3L4 9v12h5v-7h6v7h5V9l-8-6zm6 16h-1v-7H7v7H6V10l6-4.5 6 4.5v9z', cal: 'M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z',
+    cap: 'M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z',
+    todo: 'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h4v2H7zm0 4h4v2H7zm10.1-4.4l-3.5 3.5-1.4-1.4-1.1 1.1 2.5 2.5 4.6-4.6z',
+    up: 'M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z', arch: 'M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM6.24 5h11.52l.81.97H5.44l.8-.97zM5 19V8h14v11H5zm8.45-9h-2.9v3H8l4 4 4-4h-2.55z',
+    info: 'M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z',
+    shrink: 'M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z', badge: 'M19 4h-4.18C14.4 2.84 13.3 2 12 2s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm0 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 12H6v-1.4c0-2 4-3.1 6-3.1s6 1.1 6 3.1V20z',
+    folder: 'M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z', more: 'M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z'
+  };
+  /* made-up classes and teachers */
   var CLASSES = [
-    { tab: 'care', name: 'Caring for Dogs', sec: 'Period 1', who: 'Dog Care Team', c: '#1967d2', c2: '#4285f4', ic: 'fa-paw', l: 'C', note: 'Food, exercise, vet visits and love.' },
-    { tab: 'mills', name: 'Puppy Mills', sec: 'Period 2', who: 'Animal Rescue Club', c: '#c5221f', c2: '#e8710a', ic: 'fa-triangle-exclamation', l: 'P', note: 'Why they are bad and how to help.' },
-    { tab: 'goal', name: 'Our Goal', sec: 'Period 3', who: 'Helping Dogs Project', c: '#137333', c2: '#34a853', ic: 'fa-bullseye', l: 'O', note: 'Dogs saved, guide dogs and a home for dogs.' },
-    { tab: 'math', name: 'Math Practice', sec: 'Period 4', who: 'Math Lab', c: '#5f6368', c2: '#7b1fa2', ic: 'fa-square-root-variable', l: 'M', note: 'Practice problems, levels and streaks.' }
+    { tab: 'math', name: 'Math 6', sec: 'Period 2', who: 'Ms. Carter', c: '#1a73e8', c2: '#c5221f', b: '#e8f0fe' },
+    { tab: 'sci', name: 'Science 6', sec: 'Middle School', who: 'Mr. Patel', c: '#129eaf', c2: '#185abc', b: '#e4f7fb' },
+    { tab: 'eng', name: 'English 6-4', sec: 'Middle School', who: 'Ms. Lopez', c: '#5e6ac0', c2: '#e37400', b: '#eceefb' },
+    { tab: 'soc', name: 'Social Studies 6', sec: 'MS', who: 'Mr. Nguyen', c: '#e8710a', c2: '#137333', b: '#feefe3' },
+    { tab: 'art', name: 'Art 6', sec: 'MS', who: 'Ms. Kim', c: '#8e8e8e', c2: '#a142f4', b: '#f1f3f4' },
+    { tab: 'mus', name: 'Music 6', sec: 'Middle School', who: 'Mr. Brooks', c: '#0b8043', c2: '#f29900', b: '#e6f4ea' },
+    { tab: 'pe', name: 'PE 6 - Period 6', sec: 'Middle School', who: 'Coach Davis', c: '#d93025', c2: '#1a73e8', b: '#fce8e6' },
+    { tab: 'hr', name: 'Grade 6 Homeroom', sec: 'Room 204', who: 'Ms. Allen', c: '#a142f4', c2: '#129eaf', b: '#f3e8fd' }
   ];
-  root.classList.add('cr');
+  root.classList.add('cr'); root.setAttribute('aria-label', 'Classroom');
+  /* take away the old pages that are not school classes */
+  ['care', 'goal', 'mills'].forEach(function (id) { var p = main.querySelector('.dc-pane[data-pane="' + id + '"]'); if (p) p.remove(); var t = tabs.querySelector('.mm-tab[data-tab="' + id + '"]'); if (t) t.remove(); });
+  var foot = root.querySelector('.mm-foot'); if (foot) foot.textContent = '';
+  var oldLogo = head.querySelector('.mm-logo img'); if (oldLogo) oldLogo.setAttribute('src', 'od-classico.png');
+  var oldName = head.querySelector('.mm-name'); if (oldName) oldName.textContent = 'Classroom';
+  var oldTag = head.querySelector('.mm-tag'); if (oldTag) oldTag.textContent = '';
   /* top bar */
   var top = h('header', 'cr-top');
-  var burger = h('button', 'cr-ib', '<svg viewBox="0 0 24 24" width="24" height="24" fill="#5f6368"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>'); burger.type = 'button'; burger.setAttribute('aria-label', 'Main menu');
-  var logo = head.querySelector('.mm-logo img');
-  var brand = h('div', 'cr-brand', '<span class="cr-logo">' + (logo ? '<img src="' + logo.getAttribute('src') + '" alt="">' : '<i class="fa-solid fa-chalkboard"></i>') + '</span><span class="cr-name">Learning Center</span>');
-  var calcBtn = document.getElementById('mmCalcBtn'); if (calcBtn) { calcBtn.setAttribute('title', 'Calculator'); calcBtn.setAttribute('aria-label', 'Calculator'); var ci = calcBtn.querySelector('i'); if (ci) ci.style.display = 'none'; calcBtn.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" width="22" height="22" fill="#5f6368"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v4h10V4zm0 6v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm-8 4v2h2v-2zm4 0v2h2v-2zm4 0v6h2v-6zm-8 4v2h2v-2zm4 0v2h2v-2z"/></svg>'); }
-  var plus = h('button', 'cr-ib', '<svg viewBox="0 0 24 24" width="24" height="24" fill="#5f6368"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>'); plus.type = 'button'; plus.setAttribute('aria-label', 'Join class');
-  var apps = h('button', 'cr-ib', '<svg viewBox="0 0 24 24" width="22" height="22" fill="#5f6368"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/></svg>'); apps.type = 'button'; apps.setAttribute('aria-label', 'Apps');
+  var burger = h('button', 'cr-ib', I(IC.menu)); burger.type = 'button'; burger.setAttribute('aria-label', 'Main menu');
+  var brand = h('div', 'cr-brand', '<span class="cr-logo"><img src="od-classico.png" alt=""></span><span class="cr-name">Classroom</span>');
+  var calcBtn = document.getElementById('mmCalcBtn'); if (calcBtn) { calcBtn.setAttribute('title', 'Calculator'); calcBtn.setAttribute('aria-label', 'Calculator'); calcBtn.insertAdjacentHTML('afterbegin', I(IC.calc)); }
+  var plus = h('button', 'cr-ib', I(IC.plus)); plus.type = 'button'; plus.setAttribute('aria-label', 'Join class');
+  var apps = h('button', 'cr-ib', I(IC.apps)); apps.type = 'button'; apps.setAttribute('aria-label', 'Apps');
   top.append(burger, brand, h('span', 'cr-sp'), plus);
   if (calcBtn) top.appendChild(calcBtn);
   top.append(apps, h('span', 'cr-av', 'S'));
@@ -7289,29 +7320,35 @@ html:not(.dark) .dc-q{background:#f8fafc}
   /* side menu */
   var side = h('nav', 'cr-side'); side.setAttribute('aria-label', 'Classes');
   function nav(v, icon, label) { var b = h('button', 'cr-nav', icon + '<span>' + label + '</span>'); b.type = 'button'; b.dataset.v = v; b.onclick = function () { go(v); root.classList.remove('cr-open'); }; return b; }
-  side.append(nav('home', '<i class="fa-solid fa-house"></i>', 'Home'), nav('cal', '<i class="fa-regular fa-calendar"></i>', 'Calendar'), h('div', 'cr-hr'));
-  var grp = h('div', 'cr-nav cr-grp', '<i class="fa-solid fa-user-graduate"></i><span>Enrolled</span><i class="fa-solid fa-caret-down cr-chev"></i>'); side.appendChild(grp);
-  side.appendChild(nav('todo', '<i class="fa-solid fa-list-check"></i>', 'To-do'));
-  CLASSES.forEach(function (c) { var b = nav(c.tab, '<span class="cr-ci" style="--c:' + c.c2 + '">' + c.l + '</span>', ''); b.querySelector('span:last-child').outerHTML = '<span class="cr-cn"><b>' + c.name + '</b><small>' + c.sec + '</small></span>'; side.appendChild(b); });
-  side.append(h('div', 'cr-hr'), nav('todo', '<i class="fa-solid fa-box-archive"></i>', 'Archived classes'));
+  side.append(nav('home', I(IC.home), 'Home'), nav('cal', I(IC.cal), 'Calendar'), h('div', 'cr-hr'));
+  var grp = h('div', 'cr-nav cr-grp', I(IC.cap) + '<span>Enrolled</span><span class="cr-chev">' + I(IC.up) + '</span>'); side.appendChild(grp);
+  side.appendChild(nav('todo', I(IC.todo), 'To-do'));
+  CLASSES.forEach(function (c) { var b = nav(c.tab, '<span class="cr-ci" style="--c:' + c.c + ';--b:' + c.b + '">' + c.name.charAt(0) + '</span>', ''); b.querySelector('span:last-child').outerHTML = '<span class="cr-cn"><b>' + c.name + '</b><small>' + c.sec + '</small></span>'; side.appendChild(b); });
+  side.append(h('div', 'cr-hr'), nav('arch', I(IC.arch), 'Archived classes'));
   var wrap = h('div', 'cr-wrap'); main.parentNode.insertBefore(wrap, main); wrap.append(side, main);
   burger.onclick = function () { root.classList.toggle('cr-open'); };
-  /* the home page, calendar and to-do are three more panes next to the classes */
+  /* pages: home, calendar, to-do, archived, and one page for each class (Math 6 opens the math practice) */
   function pane(id, html) { var s = h('section', 'dc-pane hidden', html); s.setAttribute('data-pane', id); main.insertBefore(s, tabs.nextSibling); var t = h('button', 'mm-tab', id); t.type = 'button'; t.setAttribute('data-tab', id); tabs.appendChild(t); return s; }
-  var cards = CLASSES.map(function (c) { return '<button type="button" class="cr-card" data-go="' + c.tab + '" style="--c:' + c.c + ';--c2:' + c.c2 + '"><div class="cr-ban"><b>' + c.name + '</b><span>' + c.sec + '</span><em>' + c.who + '</em></div><span class="cr-bav"><i class="fa-solid ' + c.ic + '"></i></span><div class="cr-mid">' + c.note + '</div><div class="cr-foot"><i class="fa-solid fa-arrow-trend-up"></i><i class="fa-regular fa-folder"></i></div></button>'; }).join('');
-  pane('home', '<div class="cr-row"><div class="cr-box"><h3>Due soon</h3><p>You don\'t have any work due in the next 7 days</p><button type="button" class="cr-link" data-go="todo">View To-do</button></div>'
-    + '<div class="cr-box"><h3>Class learning tools</h3><div class="cr-tools"><button type="button" class="cr-tool" data-go="math" style="--c:#7b1fa2"><i class="fa-solid fa-square-root-variable"></i>Math Practice</button><button type="button" class="cr-tool" data-go="care" style="--c:#1967d2"><i class="fa-solid fa-book-open"></i>Dog Care Guide</button><button type="button" class="cr-tool" data-calc="1" style="--c:#e8710a"><i class="fa-solid fa-calculator"></i>Calculator</button></div></div></div>'
-    + '<h2 class="cr-h2">Classes</h2><div class="cr-grid">' + cards + '</div>');
+  var cards = CLASSES.map(function (c) { return '<button type="button" class="cr-card" data-go="' + c.tab + '" style="--c:' + c.c + ';--c2:' + c.c2 + '"><div class="cr-ban"><b>' + c.name + '</b><span>' + c.sec + '</span><em>' + c.who + '</em></div><span class="cr-bav">' + c.who.replace(/^(Ms\.|Mr\.|Coach)\s*/, '').charAt(0) + '</span><div class="cr-mid"></div><div class="cr-foot"><span>' + I(IC.badge, 22) + '</span><span>' + I(IC.folder, 22) + '</span><span>' + I(IC.more, 22) + '</span></div></button>'; }).join('');
+  var acts = function (extra) { return '<div class="cr-acts">' + (extra || '') + '<button type="button" class="cr-mini" aria-label="Collapse">' + I(IC.shrink, 20) + '</button></div>'; };
+  pane('home', '<div class="cr-box"><h3>Due soon</h3>' + acts('<button type="button" class="cr-pill" data-go="todo">View To-do</button>') + '<p class="cr-msg">You don\'t have any work due in the next 7 days</p></div>'
+    + '<div class="cr-box"><h3>Class learning tools ' + I(IC.info, 22) + '</h3>' + acts() + '<div class="cr-tools"><button type="button" class="cr-tool" data-go="math">' + I('M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z', 20, '#1a73e8') + 'Math practice</button><button type="button" class="cr-tool" data-calc="1">' + I(IC.calc, 20, '#e8710a') + 'Calculator</button></div></div>'
+    + '<div class="cr-box"><div class="cr-chead"><h2 class="cr-h2">Classes</h2><button type="button" class="cr-add">' + I(IC.plus, 20, '#0b57d0') + 'Add class</button></div><div class="cr-grid">' + cards + '</div></div>');
   var d0 = new Date(), mon = new Date(d0); mon.setDate(d0.getDate() - ((d0.getDay() + 6) % 7));
   var days = ''; for (var i = 0; i < 7; i++) { var d = new Date(mon); d.setDate(mon.getDate() + i); days += '<div class="cr-day' + (d.toDateString() === d0.toDateString() ? ' today' : '') + '">' + ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'][i] + '<b>' + d.getDate() + '</b></div>'; }
-  pane('cal', '<h2 class="cr-h2">Calendar</h2><div class="cr-week">' + days + '</div>');
-  pane('todo', '<h2 class="cr-h2">To-do</h2><div class="cr-box cr-empty"><i class="fa-regular fa-circle-check"></i>No work due right now. Nice job!</div>');
-  /* each class opens with a banner like a class page */
-  CLASSES.forEach(function (c) { var p = main.querySelector('.dc-pane[data-pane="' + c.tab + '"]'); var bn = h('div', 'cr-pane-h', '<div><b>' + c.name + '</b><span>' + c.sec + ' · ' + c.who + '</span></div>'); bn.style.setProperty('--c', c.c); if (p) p.insertBefore(bn, p.firstChild); else if (c.tab === 'math') { bn.classList.add('cr-mathh'); main.insertBefore(bn, tabs.nextSibling); } });
+  pane('cal', '<h2 class="cr-th">Calendar</h2><div class="cr-week">' + days + '</div>');
+  pane('todo', '<h2 class="cr-th">To-do</h2><div class="cr-emp"><b>No work due</b>You\'re all caught up!</div>');
+  pane('arch', '<h2 class="cr-th">Archived classes</h2><div class="cr-emp"><b>No archived classes</b>Classes your teachers archive will show up here.</div>');
+  CLASSES.forEach(function (c) {
+    var bn = '<div class="cr-pane-h" style="--c:' + c.c + '"><div><b>' + c.name + '</b><span>' + c.sec + ' · ' + c.who + '</span></div></div>';
+    if (c.tab === 'math') { var mb = h('div', 'cr-mathh', bn); main.insertBefore(mb, tabs.nextSibling); return; }
+    pane(c.tab, bn + '<div class="cr-stream"><div class="cr-up"><b>Upcoming</b><p>Woohoo, no work due soon!</p><a data-go="todo">View all</a></div><div><div class="cr-ann"><span class="cr-av">S</span>Announce something to your class</div><div class="cr-emp"><b>This is where you\'ll see updates for this class</b>Use the stream to talk with your class and check for announcements</div></div></div>');
+  });
   var css = document.createElement('style'); css.textContent = '#odMathMode.cr .mm-main:not(.show-math) .cr-mathh{display:none}'; document.head.appendChild(css);
   /* start on Home */
   [].forEach.call(root.querySelectorAll('.mm-tab'), function (x) { x.classList.toggle('on', x.getAttribute('data-tab') === 'home'); });
   [].forEach.call(main.querySelectorAll('.dc-pane'), function (p) { p.classList.toggle('hidden', p.getAttribute('data-pane') !== 'home'); });
+  main.classList.remove('show-math');
   function go(v) {
     var t = root.querySelector('.mm-tab[data-tab="' + v + '"]'); if (t) t.click();
     [].forEach.call(side.querySelectorAll('.cr-nav[data-v]'), function (b) { b.classList.toggle('on', b.dataset.v === v); });
@@ -16046,102 +16083,101 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 
   /* ---------- the 10 one of a kind creatures, each drawn on its own ---------- */
   const uid = () => 'sx' + (++N) + Math.random().toString(36).slice(2, 5);
+  /* a small dog head used inside the special drawings */
+  const dh = (x, y, r, f, e, o) => { o = o || {}; const k = r / 27;
+    return '<g transform="translate(' + (x - 60 * k).toFixed(2) + ' ' + (y - 50 * k).toFixed(2) + ') scale(' + k.toFixed(3) + ')">'
+      + '<path d="M33 27 C22 34 21 58 30 64 C38 58 44 44 43 33 Z M87 27 C98 34 99 58 90 64 C82 58 76 44 77 33 Z" fill="' + e + '"/>'
+      + '<circle cx="60" cy="50" r="27" fill="' + f + '"/><ellipse cx="60" cy="61" rx="15" ry="11" fill="' + (o.m || '#fff7ed') + '"/>'
+      + (o.closed ? '<path d="M44 48 q5 -6 10 0 M66 48 q5 -6 10 0" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round"/>'
+        : '<circle cx="49" cy="47" r="4.6" fill="' + (o.eye || '#1f2937') + '"/><circle cx="71" cy="47" r="4.6" fill="' + (o.eye || '#1f2937') + '"/><circle cx="50.8" cy="45.2" r="1.7" fill="#fff"/><circle cx="72.8" cy="45.2" r="1.7" fill="#fff"/>')
+      + '<ellipse cx="60" cy="55.5" rx="5.2" ry="3.7" fill="#2b170c"/><path d="M54 63 q6 5 12 0" stroke="#1f2937" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+      + (o.blush ? '<ellipse cx="41" cy="58" rx="4.4" ry="2.6" fill="#fb7185" opacity=".55"/><ellipse cx="79" cy="58" rx="4.4" ry="2.6" fill="#fb7185" opacity=".55"/>' : '') + '</g>'; };
   const SPECIAL_ART = {
-    /* a dog made of a black hole: a spinning ring of light and a mouth that swallows everything */
-    horizon: (s) => { const u = uid(); let st = ''; for (let i = 0; i < 14; i++) { const a = i * 0.45, r = 18 + (i % 5) * 8; st += '<circle cx="' + (60 + Math.cos(a) * r).toFixed(1) + '" cy="' + (58 + Math.sin(a) * r * 0.5).toFixed(1) + '" r="' + (0.8 + (i % 3) * 0.5) + '" fill="#fff">' + TW(1 + (i % 4) * 0.3, i * 0.1) + '</circle>'; }
-      return open(s) + '<defs><radialGradient id="' + u + 'd" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#000"/><stop offset=".72" stop-color="#f97316"/><stop offset=".85" stop-color="#facc15" stop-opacity=".7"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient><radialGradient id="' + u + 'b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#3b0764"/><stop offset="1" stop-color="#020617"/></radialGradient></defs>'
-        + '<g><animateTransform attributeName="transform" type="rotate" from="0 60 58" to="360 60 58" dur="10s" repeatCount="indefinite"/><ellipse cx="60" cy="58" rx="56" ry="20" fill="none" stroke="#f97316" stroke-width="3" opacity=".85"/><ellipse cx="60" cy="58" rx="50" ry="15" fill="none" stroke="#facc15" stroke-width="1.5" stroke-dasharray="4 6"/>' + st + '</g>'
-        + '<ellipse cx="60" cy="110" rx="30" ry="5" fill="rgba(0,0,0,.4)"/><ellipse cx="60" cy="90" rx="28" ry="20" fill="url(#' + u + 'b)" stroke="#a855f7" stroke-width="1.4"/>'
-        + '<path d="M34 30 L26 6 L48 22Z M86 30 L94 6 L72 22Z" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.3"/>'
-        + '<circle cx="60" cy="50" r="28" fill="url(#' + u + 'b)" stroke="#a855f7" stroke-width="1.5"/>'
-        + '<circle cx="60" cy="58" r="13" fill="url(#' + u + 'd)"><animate attributeName="r" values="11;14;11" dur="1.6s" repeatCount="indefinite"/></circle>'
-        + '<path d="M44 40 l10 4 M76 40 l-10 4" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/><circle cx="48" cy="46" r="3.2" fill="#facc15">' + TW(1) + '</circle><circle cx="72" cy="46" r="3.2" fill="#facc15">' + TW(1, 0.5) + '</circle>'
-        + '<path d="M86 88 q22 -2 22 -26" stroke="#020617" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="108" cy="60" r="5" fill="#000" stroke="#f97316" stroke-width="2"/></svg>'; },
-    /* three crystal heads made of shapes inside shapes */
-    fractal: (s) => { const u = uid(); const head = (x, y, r, c) => '<g><polygon points="' + [0, 1, 2, 3, 4, 5].map((i) => { const a = i * Math.PI / 3 - Math.PI / 2; return (x + Math.cos(a) * r).toFixed(1) + ',' + (y + Math.sin(a) * r).toFixed(1); }).join(' ') + '" fill="' + c + '" stroke="#ecfeff" stroke-width="1.4"/><polygon points="' + [0, 1, 2].map((i) => { const a = i * 2 * Math.PI / 3 - Math.PI / 2; return (x + Math.cos(a) * r * 0.55).toFixed(1) + ',' + (y + Math.sin(a) * r * 0.55).toFixed(1); }).join(' ') + '" fill="none" stroke="#ffffff" stroke-width="1"><animateTransform attributeName="transform" type="rotate" from="0 ' + x + ' ' + y + '" to="360 ' + x + ' ' + y + '" dur="5s" repeatCount="indefinite"/></polygon><circle cx="' + (x - r * 0.3) + '" cy="' + (y - r * 0.1) + '" r="' + (r * 0.12) + '" fill="#f0abfc">' + TW(1.2) + '</circle><circle cx="' + (x + r * 0.3) + '" cy="' + (y - r * 0.1) + '" r="' + (r * 0.12) + '" fill="#f0abfc">' + TW(1.2, 0.3) + '</circle></g>';
-      return open(s) + '<defs><linearGradient id="' + u + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#6366f1"/><stop offset="1" stop-color="#d946ef"/></linearGradient></defs>'
-        + '<circle cx="60" cy="60" r="54" fill="none" stroke="#67e8f9" stroke-width="1" stroke-dasharray="2 5" opacity=".7"><animateTransform attributeName="transform" type="rotate" from="360 60 60" to="0 60 60" dur="20s" repeatCount="indefinite"/></circle>'
-        + '<ellipse cx="60" cy="112" rx="30" ry="5" fill="rgba(0,0,0,.3)"/>'
-        + '<path d="M44 80 Q30 60 26 40 M76 80 Q90 60 94 40 M60 80 V44" stroke="url(#' + u + 'g)" stroke-width="9" fill="none" stroke-linecap="round"/>'
-        + '<polygon points="34,78 86,78 96,104 24,104" fill="url(#' + u + 'g)" stroke="#ecfeff" stroke-width="1.5"/><path d="M42 104 v8 M54 104 v8 M66 104 v8 M78 104 v8" stroke="#6366f1" stroke-width="6" stroke-linecap="round"/>'
-        + head(26, 36, 14, '#0891b2') + head(94, 36, 14, '#a21caf') + head(60, 32, 18, '#4f46e5') + '</svg>'; },
-    /* a long dog-dragon built from clock parts, its tail is a spinning gear chain */
-    chrono: (s) => { const u = uid(); const gear = (x, y, r, dur, c) => { let d = ''; for (let i = 0; i < 20; i++) { const a = i * Math.PI / 10, rr = i % 2 ? r * 0.82 : r; d += (i ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(1) + ' ' + (y + Math.sin(a) * rr).toFixed(1); } return '<g><animateTransform attributeName="transform" type="rotate" from="0 ' + x + ' ' + y + '" to="' + (dur > 0 ? 360 : -360) + ' ' + x + ' ' + y + '" dur="' + Math.abs(dur) + 's" repeatCount="indefinite"/><path d="' + d + 'Z" fill="' + c + '" stroke="#78350f" stroke-width="1.2"/><circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.35) + '" fill="#451a03"/></g>'; };
-      return open(s) + '<defs><radialGradient id="' + u + 'b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#d97706"/><stop offset="1" stop-color="#78350f"/></radialGradient></defs>'
-        + gear(100, 92, 13, 4, '#b45309') + gear(108, 70, 9, -3, '#f59e0b') + gear(98, 52, 7, 2.5, '#fbbf24')
-        + '<ellipse cx="54" cy="110" rx="30" ry="5" fill="rgba(0,0,0,.3)"/><ellipse cx="54" cy="88" rx="30" ry="20" fill="url(#' + u + 'b)" stroke="#78350f" stroke-width="1.5"/>'
-        + '<circle cx="54" cy="88" r="11" fill="#fef3c7" stroke="#78350f" stroke-width="1.5"/><path d="M54 88 V80"stroke="#1f2937" stroke-width="1.8"><animateTransform attributeName="transform" type="rotate" from="0 54 88" to="360 54 88" dur="4s" repeatCount="indefinite"/></path><path d="M54 88 h6" stroke="#1f2937" stroke-width="2.2"><animateTransform attributeName="transform" type="rotate" from="0 54 88" to="360 54 88" dur="40s" repeatCount="indefinite"/></path>'
-        + '<path d="M30 32 L20 10 L42 24Z M78 32 L88 10 L66 24Z" fill="#b45309" stroke="#451a03" stroke-width="1.3"/>'
-        + '<circle cx="54" cy="48" r="26" fill="url(#' + u + 'b)" stroke="#78350f" stroke-width="1.5"/><ellipse cx="54" cy="59" rx="14" ry="10" fill="#fde68a"/>'
-        + '<circle cx="44" cy="44" r="6" fill="#0f172a" stroke="#facc15" stroke-width="2"/><circle cx="44" cy="44" r="2.4" fill="#22d3ee">' + TW(1) + '</circle><circle cx="64" cy="44" r="4.6" fill="#1f2937"/><circle cx="65.5" cy="42.5" r="1.5" fill="#fff"/>'
-        + '<ellipse cx="54" cy="54" rx="5" ry="3.5" fill="#2b170c"/><path d="M48 62 q6 4 12 0" stroke="#451a03" stroke-width="2" fill="none"/>' + gear(54, 18, 8, 3, '#fbbf24') + '</svg>'; },
-    /* a dog drawn in big pixels that keeps breaking apart */
-    pixel: (s) => { const u = uid(); const P = [];
-      const map = ['.##..........##...', '.###........###...', '.####......####...', '.##############...', '.##############...', '.###oo####oo###...', '.###oo####oo###...', '.##############...', '..#####nn#####....', '...###mmmm###.....', '....########...##.', '...##########.##..', '..############....', '..############....', '..###..####..###..', '..###..####..###..'];
-      map.forEach((row, y) => row.split('').forEach((c, x) => { if (c === '.') return; const col = c === 'o' ? '#22d3ee' : c === 'n' ? '#0f172a' : c === 'm' ? '#f472b6' : ((x + y) % 3 === 0 ? '#7c3aed' : (x + y) % 3 === 1 ? '#6d28d9' : '#8b5cf6'); P.push('<rect x="' + (8 + x * 6) + '" y="' + (12 + y * 6) + '" width="6" height="6" fill="' + col + '"/>'); }));
-      return open(s) + '<defs><filter id="' + u + 'f"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.4" numOctaves="1" seed="2"><animate attributeName="seed" values="1;9;3;7;1" dur="1.2s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="0"><animate attributeName="scale" values="0;0;7;0;0;5;0" keyTimes="0;.6;.65;.7;.85;.88;1" dur="2.4s" repeatCount="indefinite"/></feDisplacementMap></filter></defs>'
-        + '<ellipse cx="60" cy="112" rx="34" ry="5" fill="rgba(0,0,0,.3)"/>'
-        + '<g filter="url(#' + u + 'f)">' + P.join('') + '</g>'
-        + '<g fill="#22d3ee"><rect x="4" y="30" width="5" height="5">' + TW(0.6) + '</rect><rect x="110" y="20" width="4" height="4">' + TW(0.8, 0.3) + '</rect><rect x="108" y="90" width="6" height="3">' + TW(0.5, 0.2) + '</rect></g>'
-        + '<g fill="#f472b6"><rect x="12" y="96" width="4" height="4">' + TW(0.7, 0.4) + '</rect><rect x="100" y="8" width="5" height="5">' + TW(0.9) + '</rect></g></svg>'; },
-    /* a fox-like dog with nine glowing tails made of space */
-    kitsune: (s) => { const u = uid(); let tails = ''; for (let i = 0; i < 9; i++) { const a = -150 + i * 15; tails += '<path d="M60 92 Q' + (60 + Math.cos(a * Math.PI / 180) * 30).toFixed(1) + ' ' + (92 + Math.sin(a * Math.PI / 180) * 30).toFixed(1) + ' ' + (60 + Math.cos(a * Math.PI / 180) * 54).toFixed(1) + ' ' + (92 + Math.sin(a * Math.PI / 180) * 54).toFixed(1) + '" stroke="url(#' + u + 't)" stroke-width="9" fill="none" stroke-linecap="round" opacity=".95"><animateTransform attributeName="transform" type="rotate" values="0 60 92;' + (i % 2 ? 5 : -5) + ' 60 92;0 60 92" dur="' + (2 + i * 0.15) + 's" repeatCount="indefinite"/></path>'; }
-      return open(s) + '<defs><linearGradient id="' + u + 't" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#312e81"/><stop offset=".6" stop-color="#a855f7"/><stop offset="1" stop-color="#f0abfc"/></linearGradient><radialGradient id="' + u + 'b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f97316"/></radialGradient></defs>'
-        + tails + '<ellipse cx="60" cy="112" rx="28" ry="5" fill="rgba(0,0,0,.3)"/><ellipse cx="60" cy="92" rx="24" ry="18" fill="url(#' + u + 'b)"/><ellipse cx="60" cy="96" rx="12" ry="11" fill="#fff7ed"/>'
-        + '<path d="M38 34 L32 6 L54 24Z M82 34 L88 6 L66 24Z" fill="#f97316" stroke="#7c2d12" stroke-width="1.2"/><path d="M40 28 L36 12 L50 24Z M80 28 L84 12 L70 24Z" fill="#fde68a"/>'
-        + '<circle cx="60" cy="52" r="24" fill="url(#' + u + 'b)"/><path d="M42 58 Q60 78 78 58 Q70 66 60 66 Q50 66 42 58Z" fill="#fff7ed"/>'
-        + '<path d="M44 48 q6 -5 12 0 M64 48 q6 -5 12 0" stroke="#7c2d12" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M46 38 l6 3 M74 38 l-6 3" stroke="#a855f7" stroke-width="2" stroke-linecap="round"/>'
-        + '<ellipse cx="60" cy="57" rx="4" ry="3" fill="#2b170c"/>' + STAR(60, 30, 5, '#f0abfc', '') + SPARK(20, 20, 4, '#f0abfc', 1.4, 0) + SPARK(102, 14, 3, '#ffffff', 1.1, 0.4) + '</svg>'; },
-    /* a shadow hound covered in blinking eyes, with tentacles for legs */
-    eyes: (s) => { const u = uid(); let ey = ''; [[38, 84, 4], [52, 96, 3], [70, 98, 3.5], [82, 84, 4.5], [60, 80, 3], [30, 46, 3], [90, 44, 3.5]].forEach(([x, y, r], i) => { ey += '<g><ellipse cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + r + '" fill="#fef9c3"><animate attributeName="ry" values="' + r + ';' + r + ';0.4;' + r + '" keyTimes="0;.8;.88;1" dur="' + (2.4 + i * 0.37) + 's" repeatCount="indefinite"/></ellipse><circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.45) + '" fill="#dc2626"/></g>'; });
-      let ten = ''; [[34, 104, -1], [48, 108, -0.5], [72, 108, 0.5], [86, 104, 1]].forEach(([x, y, d], i) => { ten += '<path d="M' + x + ' 96 q' + (d * 10) + ' 10 ' + (d * 4) + ' 18" stroke="#1e1b4b" stroke-width="7" fill="none" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 ' + x + ' 96;' + (d * 12) + ' ' + x + ' 96;0 ' + x + ' 96" dur="' + (1.4 + i * 0.2) + 's" repeatCount="indefinite"/></path>'; });
-      return open(s) + '<defs><radialGradient id="' + u + 'b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#4c1d95"/><stop offset="1" stop-color="#0b0420"/></radialGradient><radialGradient id="' + u + 'a"><stop offset=".3" stop-color="#7f1d1d" stop-opacity=".6"/><stop offset="1" stop-color="#7f1d1d" stop-opacity="0"/></radialGradient></defs>'
-        + '<circle cx="60" cy="62" r="58" fill="url(#' + u + 'a)"/>' + ten + '<ellipse cx="60" cy="88" rx="30" ry="20" fill="url(#' + u + 'b)"/>'
-        + '<path d="M32 30 C20 36 22 60 30 64 C38 58 44 44 42 34Z M88 30 C100 36 98 60 90 64 C82 58 76 44 78 34Z" fill="#0b0420"/>'
-        + '<circle cx="60" cy="48" r="27" fill="url(#' + u + 'b)"/>' + ey
-        + '<ellipse cx="60" cy="44" rx="11" ry="9" fill="#fef9c3"><animate attributeName="ry" values="9;9;1;9" keyTimes="0;.85;.9;1" dur="3.3s" repeatCount="indefinite"/></ellipse><circle cx="60" cy="44" r="5" fill="#dc2626"><animate attributeName="cx" values="56;64;56" dur="2.6s" repeatCount="indefinite"/></circle>'
-        + '<path d="M48 60 q12 10 24 0" stroke="#fef9c3" stroke-width="2" fill="none"/><path d="M52 61 l2 4 2 -3 2 4 2 -3 2 4 2 -3 2 4 2 -4" stroke="#fef9c3" stroke-width="1.2" fill="none"/></svg>'; },
-    /* a shining dog with six golden wings and a burning halo */
-    seraph: (s) => { const u = uid(); const wing = (sx, y, len, ang) => '<path d="M60 ' + y + ' Q' + (60 + sx * len * 0.5) + ' ' + (y - ang) + ' ' + (60 + sx * len) + ' ' + (y - ang * 0.4) + ' Q' + (60 + sx * len * 0.6) + ' ' + (y + 6) + ' 60 ' + (y + 8) + 'Z" fill="url(#' + u + 'w)" stroke="#a16207" stroke-width="1"><animateTransform attributeName="transform" type="rotate" values="0 60 ' + y + ';' + (sx * -6) + ' 60 ' + y + ';0 60 ' + y + '" dur="1.8s" repeatCount="indefinite"/></path>';
-      return open(s) + '<defs><linearGradient id="' + u + 'w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><radialGradient id="' + u + 'b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#fef3c7"/><stop offset="1" stop-color="#fbbf24"/></radialGradient></defs>'
-        + AROUND.rays('#fde047')
-        + wing(-1, 40, 56, 24) + wing(1, 40, 56, 24) + wing(-1, 62, 50, 6) + wing(1, 62, 50, 6) + wing(-1, 84, 42, -12) + wing(1, 84, 42, -12)
-        + '<ellipse cx="60" cy="112" rx="28" ry="5" fill="rgba(0,0,0,.25)"/><ellipse cx="60" cy="88" rx="26" ry="19" fill="url(#' + u + 'b)" stroke="#d97706" stroke-width="1.2"/>'
-        + '<path d="M36 30 C26 36 26 58 33 62 C40 56 45 44 44 34Z M84 30 C94 36 94 58 87 62 C80 56 75 44 76 34Z" fill="#fde68a" stroke="#d97706" stroke-width="1"/>'
-        + '<circle cx="60" cy="50" r="25" fill="url(#' + u + 'b)" stroke="#d97706" stroke-width="1.2"/><ellipse cx="60" cy="60" rx="13" ry="9" fill="#ffffff"/>'
-        + '<circle cx="50" cy="47" r="4.2" fill="#0ea5e9"/><circle cx="70" cy="47" r="4.2" fill="#0ea5e9"/><circle cx="51.4" cy="45.6" r="1.5" fill="#fff"/><circle cx="71.4" cy="45.6" r="1.5" fill="#fff"/>'
-        + '<ellipse cx="60" cy="55" rx="4.6" ry="3.3" fill="#2b170c"/><path d="M54 62 q6 5 12 0" stroke="#78350f" stroke-width="2" fill="none" stroke-linecap="round"/>'
-        + '<ellipse cx="60" cy="16" rx="18" ry="5" fill="none" stroke="#f97316" stroke-width="4"><animate attributeName="stroke" values="#f97316;#fde047;#f97316" dur="1s" repeatCount="indefinite"/></ellipse></svg>'; },
-    /* a huge golem dog made of crystals that glow from the inside */
-    golem: (s) => { const u = uid(); const shard = (pts, c) => '<polygon points="' + pts + '" fill="' + c + '" stroke="#ecfeff" stroke-width="1.2"/>';
-      return open(s) + '<defs><linearGradient id="' + u + 'c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5f3fc"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#0e7490"/></linearGradient><linearGradient id="' + u + 'p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d0fe"/><stop offset="1" stop-color="#a21caf"/></linearGradient></defs>'
-        + AROUND.gems('#67e8f9') + '<ellipse cx="60" cy="112" rx="38" ry="6" fill="rgba(0,0,0,.35)"/>'
-        + shard('22,110 30,80 46,84 44,110', 'url(#' + u + 'c)') + shard('98,110 90,80 74,84 76,110', 'url(#' + u + 'c)')
-        + shard('24,86 36,62 60,56 84,62 96,86 60,98', 'url(#' + u + 'c)')
-        + '<polygon points="52,70 60,62 68,70 60,84" fill="#f0abfc" stroke="#ffffff" stroke-width="1"><animate attributeName="opacity" values="1;.5;1" dur="1.4s" repeatCount="indefinite"/></polygon>'
-        + shard('30,40 40,16 50,30', 'url(#' + u + 'p)') + shard('90,40 80,16 70,30', 'url(#' + u + 'p)')
-        + shard('32,44 46,22 74,22 88,44 78,62 42,62', 'url(#' + u + 'c)')
-        + '<polygon points="44,38 52,34 54,42 46,44" fill="#fdf4ff"><animate attributeName="fill" values="#fdf4ff;#f0abfc;#fdf4ff" dur="1.2s" repeatCount="indefinite"/></polygon><polygon points="76,38 68,34 66,42 74,44" fill="#fdf4ff"><animate attributeName="fill" values="#fdf4ff;#f0abfc;#fdf4ff" dur="1.2s" repeatCount="indefinite"/></polygon>'
-        + '<polygon points="56,48 64,48 60,54" fill="#164e63"/><path d="M50 56 l5 3 5 -3 5 3 5 -3" stroke="#164e63" stroke-width="1.6" fill="none"/>' + shard('54,14 60,0 66,14', '#f0abfc') + '</svg>'; },
-    /* a dragon dog with storm wings and lightning running through it */
-    wyvern: (s) => { const u = uid();
-      return open(s) + '<defs><linearGradient id="' + u + 'w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0f172a"/></linearGradient><radialGradient id="' + u + 'b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#93c5fd"/><stop offset=".5" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></radialGradient></defs>'
-        + AROUND.clouds('#cbd5e1')
-        + '<path d="M40 70 Q8 52 4 18 Q16 30 22 26 Q20 40 30 44 Q26 54 40 62Z" fill="url(#' + u + 'w)" stroke="#60a5fa" stroke-width="1.4"><animateTransform attributeName="transform" type="rotate" values="0 40 66;8 40 66;0 40 66" dur="1.2s" repeatCount="indefinite"/></path>'
-        + '<path d="M80 70 Q112 52 116 18 Q104 30 98 26 Q100 40 90 44 Q94 54 80 62Z" fill="url(#' + u + 'w)" stroke="#60a5fa" stroke-width="1.4"><animateTransform attributeName="transform" type="rotate" values="0 80 66;-8 80 66;0 80 66" dur="1.2s" repeatCount="indefinite"/></path>'
-        + '<path d="M14 30 l6 8 -4 2 6 9" stroke="#fde047" stroke-width="2" fill="none">' + TW(0.5) + '</path><path d="M106 28 l-6 8 4 2 -6 9" stroke="#fde047" stroke-width="2" fill="none">' + TW(0.6, 0.2) + '</path>'
-        + '<ellipse cx="60" cy="110" rx="28" ry="5" fill="rgba(0,0,0,.3)"/><path d="M84 92 q24 4 24 -16 l6 -2 -4 8" stroke="#1e3a8a" stroke-width="7" fill="none" stroke-linecap="round"/>'
-        + '<ellipse cx="60" cy="90" rx="26" ry="19" fill="url(#' + u + 'b)" stroke="#1e3a8a" stroke-width="1.4"/><path d="M50 80 l6 8 -4 2 8 10" stroke="#fde047" stroke-width="2.4" fill="none">' + TW(0.7) + '</path>'
-        + '<path d="M42 32 Q36 16 44 6 Q46 18 50 26Z M78 32 Q84 16 76 6 Q74 18 70 26Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>'
-        + '<circle cx="60" cy="50" r="25" fill="url(#' + u + 'b)" stroke="#1e3a8a" stroke-width="1.4"/><ellipse cx="60" cy="61" rx="14" ry="10" fill="#bfdbfe"/>'
-        + '<path d="M44 46 l10 -3 M76 46 l-10 -3" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="50" cy="50" rx="4" ry="3" fill="#fde047">' + TW(0.8) + '</ellipse><ellipse cx="70" cy="50" rx="4" ry="3" fill="#fde047">' + TW(0.8, 0.4) + '</ellipse>'
-        + '<ellipse cx="60" cy="57" rx="4.6" ry="3.2" fill="#0f172a"/><path d="M52 64 q8 5 16 0" stroke="#0f172a" stroke-width="2" fill="none"/><path d="M54 65 l1.6 4 1.4 -3.4 M66 65 l-1.6 4 -1.4 -3.4" fill="#fff" stroke="#fff"/></svg>'; },
-    /* two mirror copies of a ghost dog that blink in and out */
-    mirror: (s) => { const u = uid(); const ghost = (dx, c, op, dur) => '<g transform="translate(' + dx + ' 0)" opacity="' + op + '"><animate attributeName="opacity" values="' + op + ';' + (op < 1 ? 0.1 : 0.8) + ';' + op + '" dur="' + dur + 's" repeatCount="indefinite"/><path d="M34 100 V52 a26 26 0 0 1 52 0 V100 l-6.5 -7 -6.5 7 -6.5 -7 -6.5 7 -6.5 -7 -6.5 7 -6.5 -7z" fill="' + c + '"' + (op < 1 ? '' : ' stroke="#7c3aed" stroke-width="2"') + '/><path d="M34 40 C24 44 24 66 30 70 C36 64 40 52 40 44Z M86 40 C96 44 96 66 90 70 C84 64 80 52 80 44Z" fill="' + c + '"/><circle cx="50" cy="52" r="5" fill="#0f172a"/><circle cx="70" cy="52" r="5" fill="#0f172a"/><circle cx="51.5" cy="50.5" r="1.6" fill="#fff"/><circle cx="71.5" cy="50.5" r="1.6" fill="#fff"/><ellipse cx="60" cy="60" rx="4.6" ry="3.2" fill="#334155"/><path d="M54 67 q6 4 12 0" stroke="#334155" stroke-width="2" fill="none"/></g>';
-      return open(s) + '<defs><linearGradient id="' + u + 'm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ecfeff"/><stop offset=".5" stop-color="#f5f3ff"/><stop offset="1" stop-color="#fdf2f8"/></linearGradient></defs>'
-        + '<rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="8 6"><animate attributeName="stroke-dashoffset" values="0;28" dur="2s" repeatCount="indefinite"/></rect>'
-        + ghost(-18, '#67e8f9', 0.4, 2.2) + ghost(18, '#f472b6', 0.4, 2.6) + ghost(0, 'url(#' + u + 'm)', 1, 3.4)
-        + AROUND.ghosts('#e9d5ff') + '</svg>'; }
+    /* a dog shaped lighthouse: striped tower body, its head is the lamp room and a beam sweeps around */
+    lighthouse: (s) => { const u = uid();
+      return open(s) + '<defs><linearGradient id="' + u + 'b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fde68a" stop-opacity=".85"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></linearGradient></defs>'
+        + '<rect x="0" y="96" width="120" height="24" fill="#0ea5e9" opacity=".35"/><path d="M0 102 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#e0f2fe" stroke-width="2" fill="none"><animateTransform attributeName="transform" type="translate" values="0 0;-20 0;0 0" dur="3s" repeatCount="indefinite"/></path>'
+        + '<g><animateTransform attributeName="transform" type="rotate" values="-30 60 30;30 60 30;-30 60 30" dur="4s" repeatCount="indefinite"/><path d="M60 30 L124 12 L124 48Z" fill="url(#' + u + 'b)"/></g>'
+        + '<path d="M42 104 L48 52 H72 L78 104Z" fill="#ffffff" stroke="#991b1b" stroke-width="1.5"/><path d="M45.5 78 H74.5 L76 90 H44Z M47 62 H73 L73.8 70 H46.2Z" fill="#dc2626"/>'
+        + '<rect x="54" y="88" width="12" height="16" rx="6" fill="#7c2d12"/><circle cx="60" cy="74" r="3" fill="#0f172a"/>'
+        + '<path d="M40 54 H80" stroke="#1f2937" stroke-width="3"/>'
+        + dh(60, 32, 17, '#fef3c7', '#b45309', { m: '#ffffff' })
+        + '<path d="M44 16 L60 4 L76 16Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/><circle cx="60" cy="3" r="2.4" fill="#fde047">' + TW(0.9) + '</circle></svg>'; },
+    /* a dog riding a merry go round pole under a spinning striped roof */
+    carousel: (s) => { let roof = ''; for (let i = 0; i < 8; i++) roof += '<path d="M60 8 L' + (14 + i * 11.5) + ' 30 L' + (25.5 + i * 11.5) + ' 30Z" fill="' + (i % 2 ? '#ffffff' : '#ec4899') + '"/>';
+      let bulbs = ''; for (let i = 0; i < 9; i++) bulbs += '<circle cx="' + (14 + i * 11.5) + '" cy="32" r="2.2" fill="#fde047">' + TW(0.8, i * 0.1) + '</circle>';
+      return open(s) + roof + '<path d="M12 30 H108" stroke="#be185d" stroke-width="3"/>' + bulbs + '<circle cx="60" cy="7" r="3.4" fill="#fde047"/>'
+        + '<ellipse cx="60" cy="110" rx="46" ry="7" fill="#a855f7" stroke="#7e22ce" stroke-width="1.5"/>'
+        + '<g><animateTransform attributeName="transform" type="translate" values="0 -5;0 5;0 -5" dur="1.6s" repeatCount="indefinite"/>'
+        + '<path d="M60 30 V108" stroke="#facc15" stroke-width="3.4"/><path d="M60 30 V108" stroke="#ffffff" stroke-width="3.4" stroke-dasharray="4 6" opacity=".7"/>'
+        + '<ellipse cx="60" cy="84" rx="24" ry="13" fill="#fbcfe8" stroke="#be185d" stroke-width="1.3"/><path d="M38 80 q22 -8 44 0 v6 q-22 -6 -44 0z" fill="#a855f7"/>'
+        + '<path d="M40 92 l-8 12 M80 92 l8 12" stroke="#fbcfe8" stroke-width="6" stroke-linecap="round"/><path d="M82 82 q14 -4 10 -16" stroke="#f9a8d4" stroke-width="6" fill="none" stroke-linecap="round"/>'
+        + dh(56, 60, 15, '#fbcfe8', '#f472b6', { blush: 1 }) + '</g></svg>'; },
+    /* a dog in a basket under a big patchwork hot air balloon */
+    balloon: (s) => { const u = uid();
+      return open(s) + '<defs><clipPath id="' + u + 'c"><ellipse cx="60" cy="38" rx="34" ry="34"/></clipPath></defs>'
+        + AROUND.clouds('#ffffff')
+        + '<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3s" repeatCount="indefinite"/>'
+        + '<g clip-path="url(#' + u + 'c)"><rect x="20" y="0" width="80" height="80" fill="#f97316"/><path d="M42 0 Q36 40 50 80 H70 Q84 40 78 0Z" fill="#facc15"/><path d="M53 0 Q50 40 56 80 H64 Q70 40 67 0Z" fill="#22c55e"/><rect x="20" y="30" width="80" height="6" fill="#ef4444" opacity=".8"/></g>'
+        + '<ellipse cx="60" cy="38" rx="34" ry="34" fill="none" stroke="#9a3412" stroke-width="1.5"/>'
+        + '<path d="M38 66 L46 86 M82 66 L74 86 M54 72 L54 86 M66 72 L66 86" stroke="#78350f" stroke-width="1.3"/>'
+        + dh(60, 84, 11, '#fde68a', '#b45309', { closed: 1 })
+        + '<path d="M44 88 H76 L72 108 H48Z" fill="#a16207" stroke="#713f12" stroke-width="1.3"/><path d="M46 94 H74 M47 100 H73" stroke="#713f12" stroke-width="1"/></g></svg>'; },
+    /* a round cactus dog with spines, a flower on its head and a desert sun */
+    cactus: (s) => { let sp = ''; [[40, 76], [80, 78], [48, 96], [72, 96], [36, 40], [84, 40]].forEach(([x, y]) => { sp += '<path d="M' + x + ' ' + y + ' l-3 -3 M' + x + ' ' + y + ' l3 -3 M' + x + ' ' + y + ' l0 -4" stroke="#fef9c3" stroke-width="1"/>'; });
+      return open(s) + '<circle cx="98" cy="20" r="12" fill="#fde047" opacity=".85">' + TW(3) + '</circle>'
+        + '<path d="M0 108 q30 -10 60 0 t60 0 V120 H0Z" fill="#fcd34d"/><ellipse cx="60" cy="110" rx="28" ry="4.5" fill="rgba(0,0,0,.22)"/>'
+        + '<path d="M28 84 q-14 0 -14 -16 v-6" stroke="#15803d" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M92 80 q14 0 14 -14 v-8" stroke="#15803d" stroke-width="9" fill="none" stroke-linecap="round"/>'
+        + '<rect x="34" y="66" width="52" height="42" rx="20" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/><path d="M48 70 V104 M60 68 V106 M72 70 V104" stroke="#15803d" stroke-width="2"/>'
+        + dh(60, 46, 24, '#4ade80', '#15803d', { m: '#bbf7d0' }) + sp
+        + '<g><animateTransform attributeName="transform" type="rotate" values="-8 60 18;8 60 18;-8 60 18" dur="2.4s" repeatCount="indefinite"/>' + [0, 72, 144, 216, 288].map((a) => '<ellipse cx="60" cy="13" rx="3.4" ry="5.5" fill="#f472b6" transform="rotate(' + a + ' 60 18)"/>').join('') + '<circle cx="60" cy="18" r="3" fill="#fde047"/></g>'
+        + '<circle cx="14" cy="60" r="3" fill="#f97316"/><circle cx="106" cy="56" r="3" fill="#f43f5e"/></svg>'; },
+    /* a slow wise dog carrying a giant swirly shell */
+    snail: (s) => { const u = uid(); let sw = 'M74 64'; for (let i = 0; i < 40; i++) { const a = i * 0.45, r = 3 + i * 0.7; sw += ' L' + (74 + Math.cos(a) * r).toFixed(1) + ' ' + (64 + Math.sin(a) * r).toFixed(1); }
+      return open(s) + '<defs><radialGradient id="' + u + 's" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fde68a"/><stop offset=".6" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></radialGradient></defs>'
+        + '<path d="M4 110 q20 -6 40 -2" stroke="#a5f3fc" stroke-width="3" fill="none" opacity=".7"/><ellipse cx="62" cy="108" rx="44" ry="5" fill="rgba(0,0,0,.25)"/>'
+        + '<path d="M18 104 Q16 90 34 88 H100 Q110 92 108 104Z" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/>'
+        + '<circle cx="74" cy="64" r="32" fill="url(#' + u + 's)" stroke="#78350f" stroke-width="1.8"/><path d="' + sw + '" stroke="#78350f" stroke-width="2.4" fill="none"><animateTransform attributeName="transform" type="rotate" from="0 74 64" to="360 74 64" dur="14s" repeatCount="indefinite"/></path>'
+        + dh(30, 66, 18, '#ddd6fe', '#7c3aed', { closed: 1, m: '#f5f3ff' })
+        + '<path d="M22 50 Q18 36 12 30 M38 50 Q40 36 46 28" stroke="#7c3aed" stroke-width="2" fill="none"/><circle cx="12" cy="29" r="3" fill="#fde047">' + TW(1.4) + '</circle><circle cx="46" cy="27" r="3" fill="#fde047">' + TW(1.4, 0.5) + '</circle></svg>'; },
+    /* a dog whose fur is a dandelion puff, seeds keep floating away */
+    dandelion: (s) => { let puff = ''; for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12; puff += '<path d="M60 50 L' + (60 + Math.cos(a) * 40).toFixed(1) + ' ' + (50 + Math.sin(a) * 40).toFixed(1) + '" stroke="#ffffff" stroke-width=".9" opacity=".8"/><circle cx="' + (60 + Math.cos(a) * 40).toFixed(1) + '" cy="' + (50 + Math.sin(a) * 40).toFixed(1) + '" r="2.6" fill="#ffffff"/>'; }
+      let seeds = ''; [[14, 20, 0], [100, 16, 1], [106, 70, 2], [10, 64, 1.5]].forEach(([x, y, b]) => { seeds += '<g><animateTransform attributeName="transform" type="translate" values="0 0;8 -10;16 -4" dur="3.6s" begin="' + b + 's" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="3.6s" begin="' + b + 's" repeatCount="indefinite"/><path d="M' + x + ' ' + y + ' v8" stroke="#a3a3a3" stroke-width=".8"/><path d="M' + (x - 4) + ' ' + (y - 2) + ' L' + x + ' ' + y + ' L' + (x + 4) + ' ' + (y - 2) + ' M' + x + ' ' + (y - 4) + ' V' + y + '" stroke="#ffffff" stroke-width="1"/></g>'; });
+      return open(s) + '<circle cx="60" cy="50" r="44" fill="#bae6fd" opacity=".45"/>' + puff + seeds
+        + '<path d="M60 90 Q58 100 62 116" stroke="#16a34a" stroke-width="4" fill="none"/><path d="M61 104 q-14 -6 -18 -16 q12 2 18 14z M61 108 q14 -6 18 -16 q-12 2 -18 14z" fill="#22c55e"/>'
+        + dh(60, 50, 22, '#fef9c3', '#facc15', { blush: 1 }) + '</svg>'; },
+    /* a huge dog turtle with a little island growing on its shell */
+    island: (s) => '<svg viewBox="0 0 120 120" width="' + s + '" height="' + s + '" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="92" width="120" height="28" fill="#38bdf8" opacity=".45"/><path d="M0 96 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#e0f2fe" stroke-width="2" fill="none"><animateTransform attributeName="transform" type="translate" values="0 0;-20 0;0 0" dur="4s" repeatCount="indefinite"/></path>'
+        + '<path d="M22 94 Q28 58 66 56 Q106 58 108 94Z" fill="#15803d" stroke="#14532d" stroke-width="1.6"/><path d="M36 92 L44 70 L60 66 L76 68 L92 76 L98 92 M44 70 L50 92 M60 66 L64 92 M76 68 L80 92" stroke="#14532d" stroke-width="1.4" fill="none"/>'
+        + '<path d="M46 60 Q64 48 84 60Z" fill="#fde68a"/><path d="M66 56 Q64 38 68 26" stroke="#92400e" stroke-width="3" fill="none"/><path d="M68 26 q-14 -2 -20 6 M68 26 q-6 -10 -16 -10 M68 26 q8 -10 18 -8 M68 26 q14 0 18 8" stroke="#16a34a" stroke-width="3.6" fill="none" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-4 68 26;4 68 26;-4 68 26" dur="2.6s" repeatCount="indefinite"/></path>'
+        + '<circle cx="64" cy="30" r="2.4" fill="#78350f"/><circle cx="70" cy="31" r="2.4" fill="#78350f"/>'
+        + '<path d="M40 96 v8 M92 96 v8" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/>' + dh(24, 78, 16, '#86efac', '#166534', { m: '#dcfce7' }) + '</svg>',
+    /* an open music box with a tiny dancing dog on top */
+    musicbox: (s) => open(s) + '<path d="M22 30 L30 6 H90 L98 30Z" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.5"/><path d="M30 26 L35 10 H85 L90 26Z" fill="#c4b5fd"/><circle cx="60" cy="18" r="5" fill="#fde047" stroke="#a16207"/>'
+        + '<rect x="20" y="70" width="80" height="38" rx="4" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.5"/><rect x="20" y="66" width="80" height="8" rx="2" fill="#a78bfa" stroke="#4c1d95" stroke-width="1.2"/>'
+        + '<path d="M30 80 h60 M30 98 h60" stroke="#fde047" stroke-width="1.6"/>' + STAR(60, 89, 6, '#fde047', '')
+        + '<path d="M104 84 h8 M108 80 v8" stroke="#a16207" stroke-width="3"><animateTransform attributeName="transform" type="rotate" from="0 108 84" to="360 108 84" dur="2s" repeatCount="indefinite"/></path>'
+        + '<ellipse cx="60" cy="66" rx="12" ry="3" fill="#fde68a"/>'
+        + '<g><animateTransform attributeName="transform" type="rotate" values="-6 60 64;6 60 64;-6 60 64" dur="1.2s" repeatCount="indefinite"/>'
+        + '<path d="M48 64 Q60 44 72 64Z" fill="#f9a8d4" stroke="#be185d" stroke-width="1.2"/><path d="M56 48 l-8 -6 M64 48 l8 -6" stroke="#fbcfe8" stroke-width="3.4" stroke-linecap="round"/>'
+        + dh(60, 38, 11, '#fbcfe8', '#ec4899', { closed: 1, blush: 1 }) + '</g>'
+        + [[12, 50], [104, 46], [14, 16]].map(([x, y], i) => '<g fill="#c084fc">' + TW(1.2 + i * 0.3, i * 0.2) + '<ellipse cx="' + x + '" cy="' + (y + 8) + '" rx="3.2" ry="2.4"/><path d="M' + (x + 3) + ' ' + (y + 8) + ' v-10" stroke="#c084fc" stroke-width="1.6"/></g>').join('') + '</svg>',
+    /* a dog made of sand, sitting inside its own sandcastle with flags on the towers */
+    sandcastle: (s) => { const tower = (x, w, h) => '<rect x="' + x + '" y="' + (106 - h) + '" width="' + w + '" height="' + h + '" fill="#fcd34d" stroke="#b45309" stroke-width="1.3"/><path d="M' + x + ' ' + (106 - h) + ' v-5 h' + (w / 4) + ' v5 h' + (w / 4) + ' v-5 h' + (w / 4) + ' v5 h' + (w / 4) + ' v-5" fill="#fcd34d" stroke="#b45309" stroke-width="1.3"/>';
+      return open(s) + '<path d="M0 104 H120 V120 H0Z" fill="#fde68a"/><path d="M0 112 q15 -4 30 0 t30 0 t30 0 t30 0 V120 H0Z" fill="#38bdf8" opacity=".6"/>'
+        + tower(10, 22, 56) + tower(88, 22, 56) + '<path d="M21 45 V30 L31 34 L21 38" stroke="#7c2d12" stroke-width="1.2" fill="#ef4444"/><path d="M99 45 V30 L109 34 L99 38" stroke="#7c2d12" stroke-width="1.2" fill="#3b82f6"/>'
+        + '<rect x="30" y="66" width="60" height="40" fill="#fbbf24" stroke="#b45309" stroke-width="1.3"/><path d="M52 106 v-14 a8 8 0 0 1 16 0 v14" fill="#92400e"/>'
+        + '<circle cx="40" cy="96" r="2" fill="#f472b6"/><path d="M78 96 l4 -4 4 4z" fill="#fff7ed"/>'
+        + dh(60, 50, 22, '#fcd34d', '#d97706', { m: '#fef3c7' }) + '</svg>'; },
+    /* a jack in the box: a jester dog popping out of a gift box on a spring */
+    popbox: (s) => { let spring = ''; for (let i = 0; i < 6; i++) spring += '<ellipse cx="60" cy="' + (82 - i * 6) + '" rx="10" ry="3" fill="none" stroke="#94a3b8" stroke-width="2.4"/>';
+      return open(s) + '<rect x="28" y="78" width="64" height="32" rx="3" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/><path d="M56 78 V110 M64 78 V110" stroke="#fde047" stroke-width="4"/><path d="M28 92 H92" stroke="#fde047" stroke-width="4"/>'
+        + '<path d="M28 78 L8 62 L32 58Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.3"/><path d="M92 78 L112 62 L88 58Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.3"/>'
+        + '<g><animateTransform attributeName="transform" type="translate" values="0 6;0 -6;0 6" dur="1s" repeatCount="indefinite"/>' + spring
+        + dh(60, 36, 20, '#c7d2fe', '#4f46e5', { blush: 1 })
+        + '<path d="M40 18 L36 2 L50 14Z M80 18 L84 2 L70 14Z" fill="#22c55e" stroke="#166534" stroke-width="1"/><circle cx="36" cy="2.5" r="2.6" fill="#fde047"/><circle cx="84" cy="2.5" r="2.6" fill="#fde047"/>'
+        + '<path d="M42 54 q18 10 36 0 l-4 6 q-14 6 -28 0z" fill="#fde047" stroke="#a16207" stroke-width="1"/></g>'
+        + [[16, 30, '#f472b6'], [104, 28, '#22d3ee'], [14, 100, '#a3e635'], [104, 100, '#fde047']].map(([x, y, c], i) => '<rect x="' + x + '" y="' + y + '" width="4" height="7" fill="' + c + '" transform="rotate(' + (i * 40) + ' ' + x + ' ' + y + ')">' + TW(1 + i * 0.2, i * 0.15) + '</rect>').join('') + '</svg>'; }
   };
 
   /* ---------- the 18 families of Momo shaped dogs (5 each) ---------- */
@@ -16235,7 +16271,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       c: [['#fef3c7', '#d97706', '#78350f'], ['#fde68a', '#b45309', '#451a03'], ['#fbcfe8', '#db2777', '#831843'], ['#fef08a', '#ca8a04', '#713f12'], ['#f5d0fe', '#c026d3', '#701a75']],
       glow: '#facc15', around: 'coins', heads: ['crown', 'crown', 'tiara', 'crown', 'tiara'], eyes: ['normal', 'sleepy', 'happy', 'normal', 'heart'], eyeC: '#f472b6', charm: '#7c3aed',
       txt: ['#fefce8', '#fef3c7', '#fdf2f8', '#fffbeb', '#fdf4ff'], bg: ['#120d00', '#713f12'], pk: 'coin', pc: ['#facc15', '#fde047', '#ffffff'], eff: ['rain', 'chime'], pj: 'coin',
-      at: [['bite', 'Knightly Bite'], ['shot', 'Biscuit Toss'], ['shot', 'Dumpling Drop'], ['bite', 'Royal Chomp'], ['ray', 'Pudding Wand']],
+      at: [['bite', 'Knightly Bite'], ['shot', 'Biscuit Toss'], ['shot', 'Dumpling Drop'], ['bite', 'Kibble Crunch'], ['ray', 'Pudding Wand']],
       sp: [['super', 'Sword Dance'], ['rally', 'Tea Party'], ['heal', 'Royal Feast'], ['rally', 'Royal Command'], ['halo', 'Princess Sparkle']],
       g: [['Royal Guard', 'fa-chess-king', 'teamshield'], ['Gold Rain', 'fa-coins', 'lane'], ['Knight Charge', 'fa-chess-knight', 'dash'], ['Crown Shine', 'fa-crown', 'frz']], p: [['Royal Blood', 'fa-crown', 'tank'], ['Golden Fangs', 'fa-tooth', 'power'], ['Rich Life', 'fa-coins', 'regen'], ['Castle Breaker', 'fa-chess-rook', 'baseDmg']] },
     { k: 'mecha', names: ['Byte Bun', 'Gizmo Pom', 'Robo Mochi', 'Circuit Bean', 'Turbo Toaster'], d: 'A little robot dog that beeps and boops',
@@ -16286,36 +16322,36 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 
   /* ---------- the 10 one of a kind creatures ---------- */
   const SPECIAL = [
-    { art: 'horizon', name: 'Event Horizon Devourer', E: 400, glow: '#f97316', txt: '#fff7ed', bg: ['#000000', '#3b0764'], fx: { eff: ['inward', 'shake'], pk: 'orb', pc: ['#f97316', '#facc15', '#a855f7'] }, pj: 'comet', css: 'void',
-      at: AT.ray('comet', 'Gravity Gulp', 'Pulls one enemy toward its black hole mouth.', { every: 800, mult: 0.85 }), sp: { k: 'meteor', name: 'Spaghettify', desc: 'Every 5 seconds 4 pieces of the black hole crash down and splash everyone around them.', every: 5000, range: 300, mult: 1.25, splash: 80, n: 4 },
-      g: [['Event Horizon', 'fa-circle-notch', 'pull'], ['Collapse', 'fa-burst', 'blast']], p: [['Endless Hunger', 'fa-droplet', 'vamp'], ['Heavy as a Star', 'fa-weight-hanging', 'knock']], d: 'A dog made of a black hole. Light goes in and never comes out' },
-    { art: 'fractal', name: 'Fractal Hydra Overmind', E: 400, glow: '#22d3ee', txt: '#ecfeff', bg: ['#020617', '#4f46e5'], fx: { eff: ['burst', 'arp'], pk: 'crystal', pc: ['#22d3ee', '#d946ef', '#6366f1'] }, pj: 'shard', css: 'fractal',
-      at: AT.bounce('shard', 'Triple Mind Bolt', 'Each head fires a bolt that bounces between 4 enemies.', { every: 950, mult: 0.85, chain: 4 }), sp: { k: 'chain', name: 'Infinite Split', desc: 'Every 4 seconds a bolt splits again and again between 6 enemies.', every: 4000, range: 260, mult: 1.25, chain: 6 },
-      g: [['Grow a Head', 'fa-heart-pulse', 'heal'], ['Hive Mind', 'fa-brain', 'boost']], p: [['Three Brains', 'fa-brain', 'surv'], ['Pattern Shield', 'fa-shield', 'startShield']], d: 'Three crystal heads made of shapes inside shapes inside shapes' },
-    { art: 'chrono', name: 'Chrono Clockwork Leviathan', E: 400, glow: '#fbbf24', txt: '#fffbeb', bg: ['#1c0f02', '#78350f'], fx: { eff: ['burst', 'shake'], pk: 'gear', pc: ['#fbbf24', '#b45309', '#22d3ee'] }, pj: 'bolt', css: 'clock',
-      at: AT.shot('bolt', 'Gear Launcher', 'Launches spinning gears at one enemy.', { every: 600, mult: 0.6 }), sp: { k: 'stare', name: 'Time Stop', desc: 'Every 5 seconds stops time for every enemy in front of it for 2 seconds.', every: 5000, range: 240, mult: 1.1, frz: 2000 },
-      g: [['Rewind', 'fa-clock-rotate-left', 'heal'], ['Fast Forward', 'fa-forward', 'rage']], p: [['Brass Armor', 'fa-shield', 'tank'], ['Perfect Timing', 'fa-clock', 'spMul']], d: 'A long clockwork dog dragon that can stop time itself' },
-    { art: 'pixel', name: 'Pixelstorm Error Hound', E: 375, glow: '#22d3ee', txt: '#f0fdff', bg: ['#030014', '#4c1d95'], fx: { eff: ['type', 'scramble'], pk: 'binary', pc: ['#22d3ee', '#f472b6', '#ffffff'] }, pj: 'pixel', css: 'error',
-      at: AT.ray('pixel', 'Corrupted Beam', 'A broken pixel beam at one enemy.', { every: 650, mult: 0.75 }), sp: { k: 'blinkstun', name: 'Fatal Error', desc: 'Every 5 seconds crashes into an enemy and stuns everyone close for 1.5 seconds.', every: 5000, range: 300, stun: 1500, mult: 1.8 },
-      g: [['Lag Spike', 'fa-bug', 'frz'], ['Copy Paste', 'fa-clone', 'decoy']], p: [['Missing Texture', 'fa-ghost', 'dodge'], ['Critical Error', 'fa-triangle-exclamation', 'crit']], d: 'A dog made of broken pixels that keeps falling apart and putting itself back together' },
-    { art: 'kitsune', name: 'Ninefold Nebula Kitsune', E: 400, glow: '#c084fc', txt: '#faf5ff', bg: ['#0b0420', '#6b21a8'], fx: { eff: ['inward', 'chime'], pk: 'wisp', pc: ['#f0abfc', '#a855f7', '#fde68a'] }, pj: 'spirit', css: 'nebula',
-      at: AT.shot('spirit', 'Foxfire', 'Throws a ball of space fire at one enemy.', { every: 750, mult: 0.75, range: 240 }), sp: { k: 'burst', name: 'Nine Tail Volley', desc: 'Every 5 seconds every tail fires, 9 shots that reach very far.', every: 5000, range: 360, n: 9, mult: 0.45 },
-      g: [['Fox Trick', 'fa-clone', 'decoy'], ['Spirit Dash', 'fa-forward', 'dash']], p: [['Nine Lives', 'fa-heart', 'surv'], ['Sly Dodge', 'fa-wind', 'dodge']], d: 'A fox like dog with nine tails made of glowing space' },
-    { art: 'eyes', name: 'Abyssal Thousand Eye Hound', E: 400, glow: '#ef4444', txt: '#fef9c3', bg: ['#0b0420', '#450a0a'], fx: { eff: ['scramble', 'shake'], pk: 'orb', pc: ['#ef4444', '#fef9c3', '#7c3aed'] }, pj: 'shade', css: 'eyes',
-      at: AT.ray('shade', 'Piercing Stare', 'One of its eyes fires a beam at one enemy.', { every: 700, mult: 0.75 }), sp: { k: 'stare', name: 'Thousand Eye Glare', desc: 'Every 5 seconds every eye opens and freezes every enemy in front of it for 2 seconds.', every: 5000, range: 230, mult: 1.3, frz: 2000 },
-      g: [['Eyes Everywhere', 'fa-eye', 'lane'], ['Tentacle Grab', 'fa-hand', 'pull']], p: [['Sees Everything', 'fa-eye', 'crit'], ['Deep Dark', 'fa-moon', 'thorns']], d: 'A shadow hound from the deepest dark, covered in blinking eyes' },
-    { art: 'seraph', name: 'Seraphim Sunfire Hound', E: 400, glow: '#fde047', txt: '#fffbeb', bg: ['#1c1002', '#b45309'], fx: { eff: ['burst', 'flash'], pk: 'feather', pc: ['#ffffff', '#fde047', '#f97316'] }, pj: 'sun', css: 'holy',
-      at: AT.ray('sun', 'Sunfire Ray', 'A ray of holy sunfire at one enemy.', { every: 800, mult: 0.8 }), sp: { k: 'halo', name: 'Six Wing Blessing', desc: 'Every 4 seconds heals every friend nearby 15% and burns close enemies.', every: 4000, need: 'any', heal: 0.15, rad: 190, mult: 1 },
-      g: [['Holy Shield', 'fa-shield', 'teamshield'], ['Wing Flight', 'fa-feather', 'fly']], p: [['Blessed', 'fa-sun', 'regen'], ['Halo Light', 'fa-shield', 'startShield']], d: 'A shining dog with six golden wings and a burning halo' },
-    { art: 'golem', name: 'Prismatic Crystal Colossus', E: 375, glow: '#67e8f9', txt: '#ecfeff', bg: ['#031417', '#155e75'], fx: { eff: ['shake', 'burst'], pk: 'crystal', pc: ['#67e8f9', '#f0abfc', '#ffffff'] }, pj: 'shard', css: 'prism',
-      at: AT.bite('Crystal Crush', 'Smashes one enemy with a giant crystal paw.', { every: 900, mult: 1.2 }), sp: { k: 'stomp', name: 'Shatter Quake', desc: 'Every 5 seconds stomps so hard everyone close takes damage and flies back.', every: 5000, range: 140, mult: 1.6, push: 50 },
-      g: [['Crystal Wall', 'fa-gem', 'teamshield'], ['Shard Burst', 'fa-burst', 'blast']], p: [['Giant', 'fa-mountain', 'tank'], ['Spiky', 'fa-shield', 'thorns']], d: 'A huge dog made of crystals that glow from the inside' },
-    { art: 'wyvern', name: 'Voidwing Storm Wyvern', E: 400, glow: '#60a5fa', txt: '#eff6ff', bg: ['#020617', '#1e3a8a'], fx: { eff: ['flash', 'shake'], pk: 'bolt', pc: ['#fde047', '#60a5fa', '#ffffff'] }, pj: 'spark', css: 'storm',
-      at: AT.ray('spark', 'Storm Breath', 'A breath of lightning at one enemy.', { every: 750, mult: 0.8 }), sp: { k: 'laser', name: 'Thunder Dive', desc: 'Every 4 seconds a giant lightning beam hits every enemy in the lane.', every: 4000, range: 280, mult: 1 },
-      g: [['Storm Wings', 'fa-dragon', 'fly'], ['Thunder Clap', 'fa-cloud-bolt', 'push']], p: [['Dragon Scales', 'fa-shield-halved', 'tank'], ['Storm Heart', 'fa-bolt', 'spDmg']], d: 'Half dog, half dragon, with storm clouds for wings' },
-    { art: 'mirror', name: 'Infinite Mirror Wraith', E: 375, glow: '#c4b5fd', txt: '#faf5ff', bg: ['#0f0a1f', '#4c1d95'], fx: { eff: ['inward', 'scramble'], pk: 'wisp', pc: ['#a5f3fc', '#f9a8d4', '#ffffff'] }, pj: 'spirit', css: 'mirror',
-      at: AT.shot('spirit', 'Mirror Shard', 'Throws a piece of mirror at one enemy.', { every: 750, mult: 0.7 }), sp: { k: 'ring', name: 'Endless Reflection', desc: 'Every 4 seconds a mirror boomerang hits every enemy in the lane twice.', every: 4000, range: 280, mult: 0.95 },
-      g: [['Mirror Copy', 'fa-clone', 'decoy'], ['Reflect', 'fa-shield', 'shield']], p: [['Hard to Find', 'fa-eye-slash', 'dodge'], ['Reflection', 'fa-shield', 'thorns']], d: 'A ghost dog trapped between mirrors, there is always another one of it' }
+    { art: 'lighthouse', name: 'Lighthouse Beacon Hound', E: 400, glow: '#fde047', txt: '#fefce8', bg: ['#04121f', '#0c4a6e'], fx: { eff: ['flash', 'ring'], pk: 'orb', pc: ['#fde047', '#ffffff', '#38bdf8'] }, pj: 'sun', css: 'beacon',
+      at: AT.ray('sun', 'Beacon Beam', 'A sweeping beam of light at one enemy.', { every: 750, mult: 0.8, range: 240 }), sp: { k: 'laser', name: 'Lighthouse Sweep', desc: 'Every 4 seconds its giant light sweeps across and hits every enemy in the lane.', every: 4000, range: 300, mult: 1 },
+      g: [['Fog Horn', 'fa-bullhorn', 'push'], ['Safe Harbor', 'fa-anchor', 'teamshield']], p: [['Far Sight', 'fa-binoculars', 'rng'], ['Sturdy Tower', 'fa-tower-observation', 'tank']], d: 'A dog that is also a lighthouse. Its head is the lamp that guides lost pets home' },
+    { art: 'carousel', name: 'Carousel Dream Dog', E: 375, glow: '#f472b6', txt: '#fdf2f8', bg: ['#1a0612', '#831843'], fx: { eff: ['ring', 'arp'], pk: 'star', pc: ['#f472b6', '#fde047', '#c084fc'] }, pj: 'candy', css: 'carousel',
+      at: AT.bounce('candy', 'Merry Go Ricochet', 'A spinning ride ticket that bounces between 3 enemies.', { every: 800, mult: 0.7 }), sp: { k: 'ring', name: 'Round and Round', desc: 'Every 4 seconds the whole carousel spins out and hits every enemy in the lane twice.', every: 4000, range: 280, mult: 0.95 },
+      g: [['Ride Again', 'fa-rotate', 'spnow'], ['Music Ride', 'fa-music', 'boost']], p: [['Up and Down', 'fa-arrows-up-down', 'dodge'], ['Happy Ride', 'fa-heart', 'regen']], d: 'A dog that rides forever on a magic merry go round' },
+    { art: 'balloon', name: 'Hot Air Balloon Voyager Dog', E: 375, glow: '#fb923c', txt: '#fff7ed', bg: ['#0b1220', '#1d4ed8'], fx: { eff: ['rise', 'fall'], pk: 'wisp', pc: ['#fb923c', '#facc15', '#ffffff'] }, pj: 'gust', css: 'balloon',
+      at: AT.lob('gust', 'Sandbag Drop', 'Drops a sandbag from the sky that splashes everyone close.', { every: 1000, mult: 0.9, splash: 60 }), sp: { k: 'meteor', name: 'Sky Supply Drop', desc: 'Every 5 seconds 4 crates fall from the balloon and splash everyone around them.', every: 5000, range: 300, mult: 1.15, splash: 70, n: 4 },
+      g: [['Lift Off', 'fa-feather', 'fly'], ['Wind Ride', 'fa-wind', 'dash']], p: [['High Flyer', 'fa-cloud', 'dodge'], ['Bird View', 'fa-binoculars', 'crit']], d: 'A brave dog that travels the world in a patchwork hot air balloon' },
+    { art: 'cactus', name: 'Cactus Desert Sentinel Dog', E: 400, glow: '#4ade80', txt: '#f0fdf4', bg: ['#140d02', '#3f6212'], fx: { eff: ['burst', 'shake'], pk: 'leaf', pc: ['#4ade80', '#f472b6', '#fde047'] }, pj: 'seed', css: 'cactus',
+      at: AT.shot('seed', 'Needle Shot', 'Shoots a sharp cactus needle at one enemy.', { every: 600, mult: 0.6, range: 220 }), sp: { k: 'burst', name: 'Needle Storm', desc: 'Every 5 seconds fires 8 cactus needles at once.', every: 5000, range: 320, n: 8, mult: 0.5 },
+      g: [['Spike Wall', 'fa-shield', 'shield'], ['Desert Bloom', 'fa-seedling', 'heal']], p: [['Prickly', 'fa-shield-halved', 'thorns'], ['Stores Water', 'fa-droplet', 'surv']], d: 'A prickly dog cactus that guards the desert, with a flower on its head' },
+    { art: 'snail', name: 'Spiral Shell Sage Dog', E: 400, glow: '#c084fc', txt: '#faf5ff', bg: ['#0c0316', '#4c1d95'], fx: { eff: ['inward', 'chime'], pk: 'orb', pc: ['#c084fc', '#fde047', '#f59e0b'] }, pj: 'spirit', css: 'spiral',
+      at: AT.ray('spirit', 'Slow Wisdom', 'A calm glowing beam at one enemy.', { every: 900, mult: 0.85 }), sp: { k: 'stare', name: 'Spiral Hypnosis', desc: 'Every 5 seconds its shell spins and freezes every enemy in front of it for 2 seconds.', every: 5000, range: 230, mult: 1.2, frz: 2000 },
+      g: [['Hide in Shell', 'fa-shield', 'shield'], ['Slime Trail', 'fa-droplet', 'slow']], p: [['Hard Shell', 'fa-shield-halved', 'tank'], ['Old and Wise', 'fa-book', 'spMul']], d: 'A slow, wise old dog that carries a giant spiral shell on its back' },
+    { art: 'dandelion', name: 'Dandelion Wish Spirit Dog', E: 375, glow: '#fef08a', txt: '#fefce8', bg: ['#04140a', '#166534'], fx: { eff: ['rise', 'fall'], pk: 'feather', pc: ['#ffffff', '#fef08a', '#bbf7d0'] }, pj: 'blossom', css: 'wish',
+      at: AT.shot('blossom', 'Wish Seed', 'Blows a wish seed at one enemy.', { every: 700, mult: 0.7, range: 240 }), sp: { k: 'halo', name: 'Make a Wish', desc: 'Every 4 seconds heals every friend nearby 15% and hurts close enemies.', every: 4000, need: 'any', heal: 0.15, rad: 190, mult: 1 },
+      g: [['Seed Cloud', 'fa-cloud', 'decoy'], ['Wish Wind', 'fa-wind', 'teamheal']], p: [['Light Puff', 'fa-feather', 'dodge'], ['Lucky Wish', 'fa-clover', 'regen']], d: 'A fluffy dandelion dog. Every seed that floats away grants a tiny wish' },
+    { art: 'island', name: 'Tortoise Island Titan Dog', E: 400, glow: '#34d399', txt: '#ecfdf5', bg: ['#021716', '#0e7490'], fx: { eff: ['shake', 'rise'], pk: 'leaf', pc: ['#34d399', '#38bdf8', '#fde68a'] }, pj: 'bubble', css: 'island',
+      at: AT.bite('Island Stomp', 'Stomps one enemy with a giant shell foot.', { every: 950, mult: 1.2 }), sp: { k: 'stomp', name: 'Tidal Quake', desc: 'Every 5 seconds shakes the ground so everyone close takes damage and flies back.', every: 5000, range: 140, mult: 1.6, push: 50 },
+      g: [['Island Shelter', 'fa-umbrella-beach', 'teamshield'], ['Coconut Snack', 'fa-heart', 'heal']], p: [['Giant Shell', 'fa-shield-halved', 'tank'], ['Ancient', 'fa-hourglass', 'surv']], d: 'A giant dog turtle so old that a little island grew on its shell' },
+    { art: 'musicbox', name: 'Music Box Waltz Dog', E: 375, glow: '#c084fc', txt: '#faf5ff', bg: ['#0c0316', '#6b21a8'], fx: { eff: ['arp', 'ring'], pk: 'note', pc: ['#c084fc', '#f9a8d4', '#fde047'] }, pj: 'note', css: 'ballet',
+      at: AT.bounce('note', 'Twirl Tune', 'A spinning note that bounces between 3 enemies.', { every: 800, mult: 0.7 }), sp: { k: 'chain', name: 'Pirouette Chain', desc: 'Every 4 seconds a song jumps between 5 enemies.', every: 4000, range: 260, mult: 1.15, chain: 5 },
+      g: [['Lullaby', 'fa-moon', 'frz'], ['Encore Spin', 'fa-rotate', 'rage']], p: [['Graceful', 'fa-feather', 'dodge'], ['Perfect Pitch', 'fa-music', 'crit']], d: 'A tiny dancing dog that twirls on top of a magic music box' },
+    { art: 'sandcastle', name: 'Sandcastle Fortress Dog', E: 375, glow: '#fbbf24', txt: '#fffbeb', bg: ['#140b01', '#92400e'], fx: { eff: ['burst', 'fall'], pk: 'sand', pc: ['#fbbf24', '#fde68a', '#38bdf8'] }, pj: 'shard', css: 'sand',
+      at: AT.lob('shard', 'Sand Bucket', 'Throws a bucket of sand that splashes everyone close.', { every: 1000, mult: 0.9, splash: 60 }), sp: { k: 'lob', name: 'Castle Cannons', desc: 'Every 5 seconds a big sand cannonball splashes everyone where it lands and slows them.', every: 5000, range: 260, mult: 1.4, splash: 100, pj: 'shard', slow: 2000 },
+      g: [['Build a Wall', 'fa-chess-rook', 'teamshield'], ['Sandstorm', 'fa-wind', 'slow']], p: [['Castle Walls', 'fa-shield-halved', 'tank'], ['Tower Guard', 'fa-chess-rook', 'baseDmg']], d: 'A dog made of beach sand that lives in a sandcastle it built itself' },
+    { art: 'popbox', name: 'Pop Up Surprise Box Dog', E: 400, glow: '#818cf8', txt: '#eef2ff', bg: ['#0b0420', '#3730a3'], fx: { eff: ['burst', 'shake'], pk: 'star', pc: ['#f472b6', '#22d3ee', '#fde047'] }, pj: 'candy', css: 'pop',
+      at: AT.shot('candy', 'Confetti Pop', 'Pops a ball of confetti at one enemy.', { every: 650, mult: 0.7 }), sp: { k: 'blinkstun', name: 'Surprise', desc: 'Every 5 seconds springs onto an enemy and stuns everyone close for 1.5 seconds.', every: 5000, range: 300, stun: 1500, mult: 1.8 },
+      g: [['Spring Jump', 'fa-arrow-up', 'leap'], ['Fake Box', 'fa-box', 'decoy']], p: [['Boing', 'fa-arrows-up-down', 'knock'], ['Big Surprise', 'fa-gift', 'spDmg']], d: 'A silly dog that pops out of a gift box when you least expect it' }
   ];
 
   /* ---------- build the list ---------- */
@@ -16334,14 +16370,14 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const name = nm + ' Dog';
     const desc = th.d + '. ATTACK: ' + at.aname + ' (' + at.adesc.replace(/\.$/, '') + '). SPECIAL: ' + sp.name + ' (' + sp.desc.replace(/\.$/, '') + '). Comes from its Lucky Egg.';
     lst.push({ id: id, name: name, theme: th.k, unique: false, rate: rateFor(E), energy: E, desc: desc, look: look, sty: Object.assign(at, { sp: sp }),
-      gear: { g: gi.map((x) => [x[0], x[1], GAD[x[2]][1], GAD[x[2]][0]]), p: pi.map(fixP).map((x) => [x[0], x[1], POW[x[2]][1], POW[x[2]][0]]) },
+      gear: { g: gi.map((x) => [nm.split(' ')[0] + ' ' + x[0], x[1], GAD[x[2]][1], GAD[x[2]][0]]), p: pi.map(fixP).map((x) => [nm.split(' ')[0] + ' ' + x[0], x[1], POW[x[2]][1], POW[x[2]][0]]) },   /* each dog's gadget and power names are its own */
       fx: { eff: th.eff, pk: th.pk, pc: th.pc, glow: th.glow }, chat: { bg: th.bg, glow: th.glow, txt: th.txt[j], fur: th.c[j][1], n: ti * 5 + j } });
   }));
   SPECIAL.forEach((S, si) => {
     idx++;
     const id = 'md' + idx, at = Object.assign({}, S.at), sp = Object.assign({}, S.sp);
     const desc = S.d + '. ATTACK: ' + at.aname + ' (' + at.adesc.replace(/\.$/, '') + '). SPECIAL: ' + sp.name + ' (' + sp.desc.replace(/\.$/, '') + '). One of a kind. Comes from its Lucky Egg.';
-    lst.push({ id: id, name: S.name + ' Dog', theme: 'special', unique: true, rate: rateFor(S.E), energy: S.E, desc: desc, look: { special: S.art }, sty: Object.assign(at, { sp: sp }),
+    lst.push({ id: id, name: /\b(Dog|Hound)$/.test(S.name) ? S.name : S.name + ' Dog', theme: 'special', unique: true, rate: rateFor(S.E), energy: S.E, desc: desc, look: { special: S.art }, sty: Object.assign(at, { sp: sp }),
       gear: { g: S.g.map((x) => [x[0], x[1], GAD[x[2]][1], GAD[x[2]][0]]), p: S.p.map((x) => [x[0], x[1], POW[x[2]][1], POW[x[2]][0]]) },
       fx: Object.assign({ glow: S.glow }, S.fx), chat: { bg: S.bg, glow: S.glow, txt: S.txt, fur: S.glow, css: S.css, n: 90 + si } });
   });
@@ -16376,16 +16412,16 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   ];
   /* extra flashy looks for the 10 one of a kind creatures */
   const SFX = {
-    void: ['@keyframes {N}{0%,100%{letter-spacing:0;text-shadow:' + O + ',0 0 10px #f97316,0 0 20px #a855f7}50%{letter-spacing:1px;text-shadow:' + O + ',0 0 4px #facc15,0 0 26px #7c3aed}}', 'animation:{N} 2.2s ease-in-out infinite'],
-    fractal: ['@keyframes {N}{0%{text-shadow:' + O + ',0 0 8px #22d3ee}33%{text-shadow:' + O + ',0 0 8px #d946ef}66%{text-shadow:' + O + ',0 0 8px #6366f1}100%{text-shadow:' + O + ',0 0 8px #22d3ee}}', 'animation:{N} 1.5s steps(1) infinite'],
-    clock: ['@keyframes {N}{0%,100%{transform:rotate(0)}25%{transform:rotate(1deg)}75%{transform:rotate(-1deg)}}', 'display:inline-block;max-width:100%;text-shadow:' + O + ',0 0 8px #fbbf24,2px 2px 0 #78350f;animation:{N} 1s steps(2) infinite'],
-    error: ['@keyframes {N}{0%,80%,100%{transform:translate(0);text-shadow:' + O + ',0 0 8px #22d3ee}82%{transform:translate(-2px,1px);text-shadow:' + O + ',-3px 0 #22d3ee,3px 0 #f472b6}86%{transform:translate(2px,-1px);text-shadow:' + O + ',3px 0 #22d3ee,-3px 0 #f472b6}90%{transform:translate(0)}}', 'display:inline-block;max-width:100%;font-family:monospace;animation:{N} 2s steps(1) infinite'],
-    nebula: ['@keyframes {N}{0%,100%{text-shadow:' + O + ',0 0 10px #f0abfc,0 0 20px #7c3aed}50%{text-shadow:' + O + ',0 0 10px #fde68a,0 0 20px #c084fc}}', 'animation:{N} 2.6s ease-in-out infinite'],
-    eyes: ['@keyframes {N}{0%,90%,100%{opacity:1;text-shadow:' + O + ',0 0 10px #ef4444}93%{opacity:.6;text-shadow:' + O + ',0 0 2px #ef4444}}', 'animation:{N} 3.3s linear infinite'],
-    holy: ['@keyframes {N}{0%,100%{text-shadow:' + O + ',0 0 8px #fde047,0 0 18px #ffffff}50%{text-shadow:' + O + ',0 0 14px #f97316,0 0 26px #fde047}}', 'animation:{N} 1.8s ease-in-out infinite'],
-    prism: ['@keyframes {N}{0%{text-shadow:' + O + ',2px 2px 0 #f87171,-2px -2px 0 #60a5fa}50%{text-shadow:' + O + ',-2px 2px 0 #4ade80,2px -2px 0 #c084fc}100%{text-shadow:' + O + ',2px 2px 0 #f87171,-2px -2px 0 #60a5fa}}', 'animation:{N} 2.4s linear infinite'],
-    storm: ['@keyframes {N}{0%,100%{text-shadow:' + O + ',0 0 8px #60a5fa}45%{text-shadow:' + O + ',0 0 8px #60a5fa}47%{text-shadow:' + O + ',0 0 18px #fde047,0 0 30px #ffffff}50%{text-shadow:' + O + ',0 0 8px #60a5fa}}', 'animation:{N} 2.2s linear infinite'],
-    mirror: ['@keyframes {N}{0%,100%{text-shadow:' + O + ',6px 0 0 #a5f3fc66,-6px 0 0 #f9a8d466}50%{text-shadow:' + O + ',2px 0 0 #a5f3fc66,-2px 0 0 #f9a8d466}}', 'animation:{N} 2.6s ease-in-out infinite']
+    beacon: ['@keyframes {N}{0%,100%{text-shadow:' + O + ',0 0 6px #fde047}45%{text-shadow:' + O + ',0 0 6px #fde047}50%{text-shadow:' + O + ',0 0 16px #fde047,0 0 28px #ffffff}55%{text-shadow:' + O + ',0 0 6px #fde047}}', 'animation:{N} 2.4s linear infinite'],
+    carousel: ['@keyframes {N}{0%,100%{transform:translateY(-1px);text-shadow:' + O + ',0 0 8px #f472b6}50%{transform:translateY(1px);text-shadow:' + O + ',0 0 8px #fde047}}', 'display:inline-block;max-width:100%;animation:{N} 1.6s ease-in-out infinite'],
+    balloon: ['@keyframes {N}{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}', 'display:inline-block;max-width:100%;text-shadow:' + O + ',0 2px 0 #f97316,0 0 10px #facc15;animation:{N} 3s ease-in-out infinite'],
+    cactus: ['@keyframes {N}{0%,100%{text-shadow:' + O + ',0 0 8px #4ade80}50%{text-shadow:' + O + ',0 0 8px #f472b6,0 0 14px #4ade80}}', 'letter-spacing:.3px;animation:{N} 2.2s ease-in-out infinite'],
+    spiral: ['@keyframes {N}{0%{text-shadow:' + O + ',3px 0 0 #c084fc99}25%{text-shadow:' + O + ',0 3px 0 #f59e0b99}50%{text-shadow:' + O + ',-3px 0 0 #c084fc99}75%{text-shadow:' + O + ',0 -3px 0 #f59e0b99}100%{text-shadow:' + O + ',3px 0 0 #c084fc99}}', 'animation:{N} 2.8s linear infinite'],
+    wish: ['@keyframes {N}{0%,100%{text-shadow:' + O + ',0 0 6px #fef08a,8px -6px 2px #ffffff00}40%{text-shadow:' + O + ',0 0 6px #fef08a,8px -6px 2px #ffffff}80%{text-shadow:' + O + ',0 0 6px #fef08a,16px -12px 3px #ffffff00}}', 'animation:{N} 2.6s ease-out infinite'],
+    island: ['@keyframes {N}{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}', 'display:inline-block;max-width:100%;text-shadow:' + O + ',0 0 8px #34d399,0 3px 6px #38bdf8;animation:{N} 3s ease-in-out infinite'],
+    ballet: ['@keyframes {N}{0%,100%{letter-spacing:0;text-shadow:' + O + ',0 0 8px #c084fc}50%{letter-spacing:1px;text-shadow:' + O + ',0 0 12px #f9a8d4}}', 'animation:{N} 2s ease-in-out infinite'],
+    sand: ['@keyframes {N}{0%,100%{text-shadow:' + O + ',1px 1px 0 #b45309,2px 2px 0 #92400e}50%{text-shadow:' + O + ',1px 1px 0 #b45309,2px 2px 0 #92400e,0 0 10px #fbbf24}}', 'animation:{N} 2.4s ease-in-out infinite'],
+    pop: ['@keyframes {N}{0%,70%,100%{transform:scale(1)}78%{transform:scale(1.07)}86%{transform:scale(.98)}}', 'display:inline-block;max-width:100%;transform-origin:left center;text-shadow:' + O + ',0 0 8px #818cf8,0 0 14px #f472b6;animation:{N} 2s ease-in-out infinite']
   };
   let css = '@keyframes mdBg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}';
   lst.forEach((d) => {
@@ -16445,7 +16481,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   };
   const RATE = { Common: 1000, Uncommon: 5000, Rare: 6000, Epic: 6500, Legendary: 10000, Mythical: 50000 };
   (window.PET_LIST || []).forEach((c) => { PET['d' + c[0]] = { name: c[1], rarity: c[2], desc: c[3], sell: 1, rate: RATE[c[2]], list: true, num: c[0], cat: (window.PET_CAT || {})[c[0]] || (c[0] <= 100 ? 'The first 100' : '') }; });
-  (window.OD_DOGS100 || []).forEach((d) => { PET[d.id] = { name: d.name, rarity: 'Mythical', sell: 1, rate: d.rate, luckyOnly: true, desc: d.desc }; });   /* the 100 Lucky Egg dogs */
+  (window.OD_DOGS100 || []).forEach((d, i) => { PET[d.id] = { name: d.name, rarity: 'Mythical', sell: 1, rate: d.rate, luckyOnly: true, desc: d.desc, num: 1001 + i }; });   /* the 100 Lucky Egg dogs */
   const SELL = { Common: 100, Uncommon: 350, Rare: 500, Epic: 750, Legendary: 850, Mythical: 1000 };
   Object.keys(PET).forEach((k) => { PET[k].sell = SELL[PET[k].rarity] || 900; });
   /* every pet makes money: pets that never got their own rate (Social Studies Dog, Lemon Dog, Perro, Verity, Exotic list pets...) used to make 0 and were left out of "Robucks per hour" */
@@ -18272,7 +18308,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   /* ---------- PET INDEX ---------- */
   const IDX_TABS = ['All', 'Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythical', 'Special'];
   let idxTab = 'All', idxQ = '', idxObs = null;
-  const isSpecial = (k) => !PET[k].list;
+  const isSpecial = (k) => !PET[k].list && !PET[k].luckyOnly;   /* the 100 new Mythical dogs show in the Mythical tab */
   function idxOrder() {
     const tierIdx = (k) => { const r = PET[k].rarity; const i = TIERS.indexOf(r); return i < 0 ? 3.5 : i; };
     return Object.keys(PET).sort((a, b) => (tierIdx(a) - tierIdx(b)) || ((PET[a].num || 0) - (PET[b].num || 0)));
@@ -21205,7 +21241,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const p = page(); p.innerHTML = '';
     const top = el('div', 'flex items-center justify-between gap-3 p-4 dark:bg-slate-900 bg-white dark:border-slate-800 border-slate-200 border rounded-2xl shadow-lg mc-top');
     top.innerHTML = '<button type="button" class="btn-hover-lift px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm transition flex items-center gap-2 shadow-md shadow-brand-600/20 mc-back"><i class="fa-solid fa-arrow-left"></i><span>' + (view.v === 'dash' ? 'Back to Home' : 'Back') + '</span></button>'
-      + '<h2 class="font-display text-xl font-bold dark:text-white text-slate-900 flex items-center gap-2 mc-title"><i class="fa-solid fa-graduation-cap text-brand-500"></i> <span>Math Learning Center</span></h2>'
+      + '<h2 class="font-display text-xl font-bold dark:text-white text-slate-900 flex items-center gap-2 mc-title"><i class="fa-solid fa-graduation-cap text-brand-500"></i> <span>Math Practice</span></h2>'
       + '<div id="mcChip" class="mc-chip" title="Your level and XP"><span class="mc-chip-l"></span><div class="mc-chip-m"><span class="mc-chip-x" data-noi18n></span><span class="mc-chip-bar"><i></i></span></div></div>';
     if (view.v === 'dash' && window.__odLocked) top.querySelector('.mc-back').style.display = 'none';
     top.querySelector('.mc-back').onclick = () => { if (view.v === 'dash') navigateTo('home'); else if (view.back) go(view.back); else go({ v: 'dash' }); };
@@ -21253,7 +21289,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const L = levelInfo(S.xp), name = (window.currentUser && window.currentUser.name) || 'Student', ns = nextStep(), nt = M.topicById[ns.topic];
     const hero = el('section', 'mc-hero');
     const R = 46, C = 2 * Math.PI * R;
-    hero.innerHTML = '<div class="mc-hero-l"><p class="mc-kicker"><i class="fa-solid fa-sparkles"></i> Math Learning Center</p><h3 class="mc-hero-h">Welcome back, <span data-noi18n>' + esc(name) + '</span>!</h3><p class="mc-hero-p">Pick a topic, learn it step by step, practise with fresh questions and earn XP as you go.</p><div class="mc-hero-btns"></div><div class="mc-rewards"><span><b>+10</b> correct answer</span><span><b>+25</b> lesson done</span><span><b>+50</b> quiz done</span><span><b>+100</b> perfect quiz</span></div></div>'
+    hero.innerHTML = '<div class="mc-hero-l"><p class="mc-kicker"><i class="fa-solid fa-sparkles"></i> Math Practice</p><h3 class="mc-hero-h">Welcome back, <span data-noi18n>' + esc(name) + '</span>!</h3><p class="mc-hero-p">Pick a topic, learn it step by step, practise with fresh questions and earn XP as you go.</p><div class="mc-hero-btns"></div><div class="mc-rewards"><span><b>+10</b> correct answer</span><span><b>+25</b> lesson done</span><span><b>+50</b> quiz done</span><span><b>+100</b> perfect quiz</span></div></div>'
       + '<div class="mc-hero-r"><div class="mc-ring"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="' + R + '" class="mc-ring-bg"/><circle cx="55" cy="55" r="' + R + '" class="mc-ring-fg" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - L.pct / 100)) + '"/></svg><div><b>' + L.level + '</b><span>Level</span></div></div><p class="mc-ring-t" data-noi18n>' + L.into + ' / ' + L.need + ' XP to level ' + (L.level + 1) + '</p>' + bar(L.pct) + '</div>';
     const hb = hero.querySelector('.mc-hero-btns');
     hb.append(btn('Continue Learning', 'mc-btn-p mc-btn-lg', () => go(Object.assign({ back: { v: 'dash' } }, ns)), 'fa-play'));
