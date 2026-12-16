@@ -3911,6 +3911,7 @@ html:not(.dark) .op-r-common{color:#475569}
 .op-odds-art{width:30px;height:30px;flex:none}
 .op-odds-empty{color:#94a3b8}
 .op-eggbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.op-eggbtns.op-eggbtns4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.op-eggbtns.op-eggbtns4 .op-eggbtn small{font-size:.68rem;overflow-wrap:anywhere}
 .op-eggbtn{display:flex;flex-direction:column;align-items:center;padding:9px 4px;border-radius:12px;background:linear-gradient(180deg,#d97706,#b45309);color:#fff;font-weight:900;font-size:14px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2);transition:transform .12s,filter .2s}
 .op-eggbtn small{font-size:11px;font-weight:800;opacity:.85}
 .op-eggbtn:hover{filter:brightness(1.1)}.op-eggbtn:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 rgba(0,0,0,.2)}
@@ -6338,6 +6339,19 @@ html.od-touch .fx-blob,html.od-touch .fx-orb{display:none!important}
 .olb-btn{height:80px}
 .olb-btn-ic svg{width:46px;height:46px}
 /* drugs + cancer */
+.od-cpop-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,3,3,.72);animation:odCpIn .25s ease}
+.od-cpop-ov.out{opacity:0;transition:opacity .2s}
+@keyframes odCpIn{from{opacity:0}to{opacity:1}}
+.od-cpop{width:min(420px,100%);text-align:center;background:linear-gradient(180deg,#450a0a,#1c0606);border:3px solid #ef4444;border-radius:20px;padding:18px 18px 16px;color:#fff1f2;box-shadow:0 0 40px rgba(239,68,68,.45),0 8px 0 #0b1220;animation:odCpPop .35s cubic-bezier(.2,1.4,.4,1)}
+.od-cpop-ov.dead .od-cpop{background:linear-gradient(180deg,#1f2937,#030712);border-color:#9ca3af;box-shadow:0 0 40px rgba(148,163,184,.35),0 8px 0 #0b1220}
+.od-cpop-ov.dead .od-cpop-pet svg{filter:grayscale(1) brightness(.75)}
+@keyframes odCpPop{from{transform:scale(.7)}to{transform:scale(1)}}
+.od-cpop-art{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.od-cpop-h{font-family:var(--font-display,inherit);font-weight:900;font-size:1.4rem;margin:.2rem 0 .4rem;color:#fecaca}
+.od-cpop-ov.dead .od-cpop-h{color:#e5e7eb}
+.od-cpop-t{font-weight:700;font-size:.95rem;line-height:1.4;margin:0 0 14px;color:#fee2e2}
+.od-cpop-ok{min-width:140px;padding:.7rem 1.4rem;border-radius:12px;font-weight:900;color:#fff;background:#dc2626;border:2px solid #0b1220;box-shadow:0 4px 0 #0b1220}
+.od-cpop-ov.dead .od-cpop-ok{background:#475569}
 .od-cancer{border-color:#a855f7!important}
 .od-cancer.sick{border-color:#ef4444!important;background:linear-gradient(180deg,rgba(127,29,29,.85),rgba(11,18,32,.85))!important}
 .od-cancer h4{color:#f0abfc!important}.od-cancer.sick h4{color:#fecaca!important}
@@ -7135,6 +7149,149 @@ html:not(.dark) .dc-q{background:#f8fafc}
 </div>
 </div>
 </div>
+<style id="od-classroom-css">
+#odMathMode.cr{background:#fff!important;color:#3c4043;font-family:Roboto,"Segoe UI",Arial,sans-serif}
+#odMathMode.cr .mm-head,#odMathMode.cr .mm-tabs{display:none!important}
+#odMathMode.cr .cr-top{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:6px;height:64px;padding:0 12px 0 8px;background:#fff;border-bottom:1px solid #dadce0}
+#odMathMode.cr .cr-ib{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:none;color:#5f6368;font-size:19px;cursor:pointer;flex:none}
+#odMathMode.cr .cr-ib:hover{background:#f1f3f4}
+#odMathMode.cr .cr-brand{display:flex;align-items:center;gap:10px;margin-left:2px;min-width:0}
+#odMathMode.cr .cr-logo{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#f59e0b;color:#fff;font-size:17px;flex:none;overflow:hidden}
+#odMathMode.cr .cr-logo img{width:100%;height:100%;object-fit:cover}
+#odMathMode.cr .cr-name{font-size:22px;color:#5f6368;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#odMathMode.cr .cr-sp{flex:1}
+#odMathMode.cr #mmCalcBtn{all:unset;box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#5f6368;font-size:19px;cursor:pointer}
+#odMathMode.cr #mmCalcBtn:hover{background:#f1f3f4}#odMathMode.cr #mmCalcBtn span{display:none}#odMathMode.cr #mmCalcBtn i{color:#5f6368}
+#odMathMode.cr .cr-av{display:grid;place-items:center;width:34px;height:34px;margin-left:6px;border-radius:50%;background:#7b1fa2;color:#fff;font-weight:500;font-size:15px;flex:none}
+#odMathMode.cr .cr-wrap{display:flex;min-height:calc(100vh - 64px)}
+#odMathMode.cr .cr-side{position:sticky;top:64px;align-self:flex-start;width:300px;flex:none;height:calc(100vh - 64px);overflow-y:auto;padding:8px 12px 20px 0;border-right:1px solid #dadce0;background:#fff}
+#odMathMode.cr .cr-nav{display:flex;align-items:center;gap:22px;width:100%;min-height:52px;padding:6px 16px 6px 24px;border:0;border-radius:0 26px 26px 0;background:none;color:#3c4043;font-size:14px;font-weight:500;text-align:left;cursor:pointer}
+#odMathMode.cr .cr-nav:hover{background:#f1f3f4}
+#odMathMode.cr .cr-nav.on{background:#e8f0fe;color:#1967d2}
+#odMathMode.cr .cr-nav>i{width:24px;text-align:center;font-size:18px;color:#5f6368}#odMathMode.cr .cr-nav.on>i{color:#1967d2}
+#odMathMode.cr .cr-hr{height:1px;background:#dadce0;margin:8px 0 8px 0}
+#odMathMode.cr .cr-grp .cr-chev{margin-left:auto;font-size:12px}
+#odMathMode.cr .cr-ci{display:grid;place-items:center;width:32px;height:32px;margin-left:-4px;border-radius:50%;color:#fff;font-size:15px;font-weight:500;flex:none;background:var(--c)}
+#odMathMode.cr .cr-cn{display:flex;flex-direction:column;min-width:0;margin-left:-8px}
+#odMathMode.cr .cr-cn b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#odMathMode.cr .cr-cn small{font-size:12px;color:#5f6368;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#odMathMode.cr .mm-main{flex:1;min-width:0;max-width:none;margin:0;padding:24px clamp(14px,3vw,32px) 60px}
+#odMathMode.cr .cr-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin:0 0 28px}
+#odMathMode.cr .cr-box{border:1px solid #dadce0;border-radius:8px;padding:18px 20px 14px;background:#fff}
+#odMathMode.cr .cr-box h3{margin:0 0 14px;font-size:16px;font-weight:500;color:#3c4043}
+#odMathMode.cr .cr-box p{margin:0 0 14px;font-size:14px;color:#5f6368;line-height:1.45}
+#odMathMode.cr .cr-link{border:0;background:none;padding:6px 8px;margin:-6px -8px 0 auto;display:block;color:#1967d2;font-size:14px;font-weight:500;cursor:pointer;border-radius:4px}
+#odMathMode.cr .cr-link:hover{background:#f6fafe}
+#odMathMode.cr .cr-tools{display:flex;gap:10px;flex-wrap:wrap}
+#odMathMode.cr .cr-tool{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #dadce0;border-radius:8px;background:#fff;color:#3c4043;font-size:14px;font-weight:500;cursor:pointer}
+#odMathMode.cr .cr-tool:hover{background:#f8f9fa}
+#odMathMode.cr .cr-tool i{color:var(--c);font-size:18px}
+#odMathMode.cr .cr-h2{margin:0 0 14px;font-size:22px;font-weight:400;color:#3c4043}
+#odMathMode.cr .cr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,302px));gap:24px}
+#odMathMode.cr .cr-card{position:relative;display:flex;flex-direction:column;height:296px;border:1px solid #dadce0;border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit}
+#odMathMode.cr .cr-card:hover{box-shadow:0 1px 2px rgba(60,64,67,.3),0 2px 6px 2px rgba(60,64,67,.15)}
+#odMathMode.cr .cr-ban{position:relative;height:100px;padding:16px 84px 0 16px;color:#fff;background:var(--c);overflow:hidden}
+#odMathMode.cr .cr-ban::after{content:"";position:absolute;right:-30px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.12)}
+#odMathMode.cr .cr-ban::before{content:"";position:absolute;right:40px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:rgba(0,0,0,.08)}
+#odMathMode.cr .cr-ban b{display:block;font-size:22px;font-weight:400;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1}
+#odMathMode.cr .cr-card:hover .cr-ban b{text-decoration:underline}
+#odMathMode.cr .cr-ban span{display:block;font-size:14px;margin-top:2px;opacity:.95;position:relative;z-index:1}
+#odMathMode.cr .cr-ban em{display:block;font-style:normal;font-size:13px;margin-top:8px;opacity:.95;position:relative;z-index:1}
+#odMathMode.cr .cr-bav{position:absolute;right:16px;top:66px;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--c2);color:#fff;font-size:34px;border:3px solid #fff;z-index:2}
+#odMathMode.cr .cr-mid{flex:1;padding:56px 16px 0;font-size:13px;color:#5f6368}
+#odMathMode.cr .cr-foot{display:flex;justify-content:flex-end;gap:4px;padding:6px 8px;border-top:1px solid #dadce0}
+#odMathMode.cr .cr-foot i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#5f6368;font-size:17px}
+#odMathMode.cr .cr-pane-h{display:flex;align-items:flex-end;min-height:120px;margin:0 0 20px;padding:20px 24px;border-radius:8px;color:#fff;background:var(--c)}
+#odMathMode.cr .cr-pane-h b{display:block;font-size:30px;font-weight:400}#odMathMode.cr .cr-pane-h span{font-size:16px;opacity:.95}
+#odMathMode.cr .cr-empty{text-align:center;padding:40px 16px;color:#5f6368}
+#odMathMode.cr .cr-empty i{font-size:56px;color:#dadce0;display:block;margin-bottom:14px}
+#odMathMode.cr .cr-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid #dadce0;border-radius:8px;overflow:hidden}
+#odMathMode.cr .cr-day{min-height:150px;border-right:1px solid #dadce0;padding:10px;font-size:12px;color:#5f6368}
+#odMathMode.cr .cr-day:last-child{border-right:0}#odMathMode.cr .cr-day b{display:block;font-size:22px;font-weight:400;color:#3c4043}
+#odMathMode.cr .cr-day.today b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#1967d2;color:#fff}
+/* the lessons inside the classes use the same clean light look */
+#odMathMode.cr .dc-card,#odMathMode.cr .dc-goal,#odMathMode.cr .dc-q{background:#fff!important;border:1px solid #dadce0!important;box-shadow:none!important;color:#3c4043}
+#odMathMode.cr .dc-card.dc-warn{background:#fff5f5!important;border-color:#f5c2c7!important}
+#odMathMode.cr .dc-card.dc-good{background:#f3fbf5!important;border-color:#c3e6cb!important}
+#odMathMode.cr .dc-card ul,#odMathMode.cr .dc-card p,#odMathMode.cr .dc-goal p{color:#3c4043!important}
+#odMathMode.cr .dc-card li b{color:#c2410c!important}
+#odMathMode.cr .dc-sec{color:#3c4043}
+#odMathMode.cr .dc-hero{border-radius:8px}
+#odMathMode.cr .mm-foot{color:#5f6368}
+#odMathMode.cr #page-math{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:clamp(10px,2vw,20px)}
+@media (max-width:900px){
+  #odMathMode.cr .cr-side{position:fixed;left:0;top:64px;z-index:7;transform:translateX(-105%);transition:transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  #odMathMode.cr.cr-open .cr-side{transform:none}
+  #odMathMode.cr .cr-row{grid-template-columns:1fr}
+  #odMathMode.cr .cr-name{font-size:18px}
+  #odMathMode.cr .cr-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  #odMathMode.cr .cr-week{grid-template-columns:1fr}#odMathMode.cr .cr-day{min-height:auto;border-right:0;border-bottom:1px solid #dadce0}
+}
+</style>
+<script id="od-classroom">
+/* the page you see before the secret calculator code: a classroom style home page (Home, Calendar, To-do, your classes) */
+(function () {
+  var root = document.getElementById('odMathMode'); if (!root) return;
+  var head = root.querySelector('.mm-head'), main = document.getElementById('mmMain'), tabs = root.querySelector('.mm-tabs');
+  if (!head || !main || !tabs) return;
+  function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  var CLASSES = [
+    { tab: 'care', name: 'Caring for Dogs', sec: 'Period 1', who: 'Dog Care Team', c: '#1967d2', c2: '#4285f4', ic: 'fa-paw', l: 'C', note: 'Food, exercise, vet visits and love.' },
+    { tab: 'mills', name: 'Puppy Mills', sec: 'Period 2', who: 'Animal Rescue Club', c: '#c5221f', c2: '#e8710a', ic: 'fa-triangle-exclamation', l: 'P', note: 'Why they are bad and how to help.' },
+    { tab: 'goal', name: 'Our Goal', sec: 'Period 3', who: 'Helping Dogs Project', c: '#137333', c2: '#34a853', ic: 'fa-bullseye', l: 'O', note: 'Dogs saved, guide dogs and a home for dogs.' },
+    { tab: 'math', name: 'Math Practice', sec: 'Period 4', who: 'Math Lab', c: '#5f6368', c2: '#7b1fa2', ic: 'fa-square-root-variable', l: 'M', note: 'Practice problems, levels and streaks.' }
+  ];
+  root.classList.add('cr');
+  /* top bar */
+  var top = h('header', 'cr-top');
+  var burger = h('button', 'cr-ib', '<svg viewBox="0 0 24 24" width="24" height="24" fill="#5f6368"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>'); burger.type = 'button'; burger.setAttribute('aria-label', 'Main menu');
+  var logo = head.querySelector('.mm-logo img');
+  var brand = h('div', 'cr-brand', '<span class="cr-logo">' + (logo ? '<img src="' + logo.getAttribute('src') + '" alt="">' : '<i class="fa-solid fa-chalkboard"></i>') + '</span><span class="cr-name">Learning Center</span>');
+  var calcBtn = document.getElementById('mmCalcBtn'); if (calcBtn) { calcBtn.setAttribute('title', 'Calculator'); calcBtn.setAttribute('aria-label', 'Calculator'); var ci = calcBtn.querySelector('i'); if (ci) ci.style.display = 'none'; calcBtn.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" width="22" height="22" fill="#5f6368"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v4h10V4zm0 6v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm-8 4v2h2v-2zm4 0v2h2v-2zm4 0v6h2v-6zm-8 4v2h2v-2zm4 0v2h2v-2z"/></svg>'); }
+  var plus = h('button', 'cr-ib', '<svg viewBox="0 0 24 24" width="24" height="24" fill="#5f6368"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>'); plus.type = 'button'; plus.setAttribute('aria-label', 'Join class');
+  var apps = h('button', 'cr-ib', '<svg viewBox="0 0 24 24" width="22" height="22" fill="#5f6368"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/></svg>'); apps.type = 'button'; apps.setAttribute('aria-label', 'Apps');
+  top.append(burger, brand, h('span', 'cr-sp'), plus);
+  if (calcBtn) top.appendChild(calcBtn);
+  top.append(apps, h('span', 'cr-av', 'S'));
+  head.parentNode.insertBefore(top, head);
+  /* side menu */
+  var side = h('nav', 'cr-side'); side.setAttribute('aria-label', 'Classes');
+  function nav(v, icon, label) { var b = h('button', 'cr-nav', icon + '<span>' + label + '</span>'); b.type = 'button'; b.dataset.v = v; b.onclick = function () { go(v); root.classList.remove('cr-open'); }; return b; }
+  side.append(nav('home', '<i class="fa-solid fa-house"></i>', 'Home'), nav('cal', '<i class="fa-regular fa-calendar"></i>', 'Calendar'), h('div', 'cr-hr'));
+  var grp = h('div', 'cr-nav cr-grp', '<i class="fa-solid fa-user-graduate"></i><span>Enrolled</span><i class="fa-solid fa-caret-down cr-chev"></i>'); side.appendChild(grp);
+  side.appendChild(nav('todo', '<i class="fa-solid fa-list-check"></i>', 'To-do'));
+  CLASSES.forEach(function (c) { var b = nav(c.tab, '<span class="cr-ci" style="--c:' + c.c2 + '">' + c.l + '</span>', ''); b.querySelector('span:last-child').outerHTML = '<span class="cr-cn"><b>' + c.name + '</b><small>' + c.sec + '</small></span>'; side.appendChild(b); });
+  side.append(h('div', 'cr-hr'), nav('todo', '<i class="fa-solid fa-box-archive"></i>', 'Archived classes'));
+  var wrap = h('div', 'cr-wrap'); main.parentNode.insertBefore(wrap, main); wrap.append(side, main);
+  burger.onclick = function () { root.classList.toggle('cr-open'); };
+  /* the home page, calendar and to-do are three more panes next to the classes */
+  function pane(id, html) { var s = h('section', 'dc-pane hidden', html); s.setAttribute('data-pane', id); main.insertBefore(s, tabs.nextSibling); var t = h('button', 'mm-tab', id); t.type = 'button'; t.setAttribute('data-tab', id); tabs.appendChild(t); return s; }
+  var cards = CLASSES.map(function (c) { return '<button type="button" class="cr-card" data-go="' + c.tab + '" style="--c:' + c.c + ';--c2:' + c.c2 + '"><div class="cr-ban"><b>' + c.name + '</b><span>' + c.sec + '</span><em>' + c.who + '</em></div><span class="cr-bav"><i class="fa-solid ' + c.ic + '"></i></span><div class="cr-mid">' + c.note + '</div><div class="cr-foot"><i class="fa-solid fa-arrow-trend-up"></i><i class="fa-regular fa-folder"></i></div></button>'; }).join('');
+  pane('home', '<div class="cr-row"><div class="cr-box"><h3>Due soon</h3><p>You don\'t have any work due in the next 7 days</p><button type="button" class="cr-link" data-go="todo">View To-do</button></div>'
+    + '<div class="cr-box"><h3>Class learning tools</h3><div class="cr-tools"><button type="button" class="cr-tool" data-go="math" style="--c:#7b1fa2"><i class="fa-solid fa-square-root-variable"></i>Math Practice</button><button type="button" class="cr-tool" data-go="care" style="--c:#1967d2"><i class="fa-solid fa-book-open"></i>Dog Care Guide</button><button type="button" class="cr-tool" data-calc="1" style="--c:#e8710a"><i class="fa-solid fa-calculator"></i>Calculator</button></div></div></div>'
+    + '<h2 class="cr-h2">Classes</h2><div class="cr-grid">' + cards + '</div>');
+  var d0 = new Date(), mon = new Date(d0); mon.setDate(d0.getDate() - ((d0.getDay() + 6) % 7));
+  var days = ''; for (var i = 0; i < 7; i++) { var d = new Date(mon); d.setDate(mon.getDate() + i); days += '<div class="cr-day' + (d.toDateString() === d0.toDateString() ? ' today' : '') + '">' + ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'][i] + '<b>' + d.getDate() + '</b></div>'; }
+  pane('cal', '<h2 class="cr-h2">Calendar</h2><div class="cr-week">' + days + '</div>');
+  pane('todo', '<h2 class="cr-h2">To-do</h2><div class="cr-box cr-empty"><i class="fa-regular fa-circle-check"></i>No work due right now. Nice job!</div>');
+  /* each class opens with a banner like a class page */
+  CLASSES.forEach(function (c) { var p = main.querySelector('.dc-pane[data-pane="' + c.tab + '"]'); var bn = h('div', 'cr-pane-h', '<div><b>' + c.name + '</b><span>' + c.sec + ' · ' + c.who + '</span></div>'); bn.style.setProperty('--c', c.c); if (p) p.insertBefore(bn, p.firstChild); else if (c.tab === 'math') { bn.classList.add('cr-mathh'); main.insertBefore(bn, tabs.nextSibling); } });
+  var css = document.createElement('style'); css.textContent = '#odMathMode.cr .mm-main:not(.show-math) .cr-mathh{display:none}'; document.head.appendChild(css);
+  /* start on Home */
+  [].forEach.call(root.querySelectorAll('.mm-tab'), function (x) { x.classList.toggle('on', x.getAttribute('data-tab') === 'home'); });
+  [].forEach.call(main.querySelectorAll('.dc-pane'), function (p) { p.classList.toggle('hidden', p.getAttribute('data-pane') !== 'home'); });
+  function go(v) {
+    var t = root.querySelector('.mm-tab[data-tab="' + v + '"]'); if (t) t.click();
+    [].forEach.call(side.querySelectorAll('.cr-nav[data-v]'), function (b) { b.classList.toggle('on', b.dataset.v === v); });
+  }
+  side.querySelector('.cr-nav[data-v="home"]').classList.add('on');
+  main.addEventListener('click', function (e) {
+    var g = e.target.closest && e.target.closest('[data-go],[data-calc]'); if (!g || !main.contains(g)) return;
+    if (g.hasAttribute('data-calc')) { if (calcBtn) calcBtn.click(); return; }
+    go(g.getAttribute('data-go'));
+  });
+})();
+</script>
 <script id="od-math-mode">
 (function () {
   var root = document.getElementById('odMathMode'); if (!root) return;
@@ -11103,6 +11260,11 @@ const getDoc = function (ref) {
                 else if (x.kind === 'profileEquip' && typeof x.ms === 'number' && x.ms >= (eqMs[k] || 0)) { eqMs[k] = x.ms; eq[k] = x.pic || ''; }
             });
             const out = {};
+            /* your own change that is still on its way to the server wins over an older copy of the data */
+            const me = myLowerName(), lp = window.__odLocalPfp;
+            if (me && lp && lp.who === me && Date.now() - lp.ms < 120000 && lp.ms > (eqMs[me] || 0)) eq[me] = lp.id;
+            if (lp && lp.id && me && lp.who === me) (owned[me] = owned[me] || new Set());
+            if (lp && lp.id && me && lp.who === me && lp.bought) owned[me].add(lp.id);
             Object.keys(eq).forEach((k) => { if (eq[k] && owned[k] && owned[k].has(eq[k])) out[k] = eq[k]; });
             window.profileOwned = owned;
             window.profileEquipped = out;
@@ -11150,6 +11312,7 @@ const getDoc = function (ref) {
                     kind: 'profileEquip', chatId: '__profile__', sender: window.currentUser.name, pic: id, ms: Date.now(), createdAt: window.firebaseTimestamp()
                 });
                 if (id) window.profileEquipped[myLowerName()] = id; else delete window.profileEquipped[myLowerName()];
+                window.__odLocalPfp = { who: myLowerName(), id: id, ms: Date.now() };
                 refreshBadges();
                 profMsg(id ? 'Profile picture equipped!' : 'Profile picture removed.', true);
             } catch (e) { profMsg(e.message, false); }
@@ -11175,6 +11338,7 @@ const getDoc = function (ref) {
                 (window.profileOwned[myLowerName()] = window.profileOwned[myLowerName()] || new Set()).add(id);
                 await window.firebaseAddDoc(col, { kind: 'profileEquip', chatId: '__profile__', sender: window.currentUser.name, pic: id, ms: Date.now(), createdAt: window.firebaseTimestamp() });
                 window.profileEquipped[myLowerName()] = id;
+                window.__odLocalPfp = { who: myLowerName(), id: id, ms: Date.now(), bought: true };
                 refreshBadges();
                 profMsg(p.name + ' profile picture bought and equipped!', true);
             } catch (e) { profMsg(e.message, false); }
@@ -12217,6 +12381,8 @@ const getDoc = function (ref) {
         document.addEventListener('DOMContentLoaded', () => {
             const ci = document.getElementById('chatInput');
             if (ci) ci.addEventListener('input', () => { if (ci.value.trim() && ci.value.trim().indexOf('::') !== 0) startTyping(); else stopTyping(); });
+            /* typing stays fast: while you type, the animated pet effects in chat hold still (they look the same), then move again */
+            if (ci) { const H = document.documentElement; let tT = null; const hold = () => { if (!H.classList.contains('od-ctyping')) H.classList.add('od-ctyping'); clearTimeout(tT); tT = setTimeout(() => H.classList.remove('od-ctyping'), 1500); }; ci.addEventListener('keydown', hold); ci.addEventListener('input', hold); ci.addEventListener('blur', () => { clearTimeout(tT); H.classList.remove('od-ctyping'); }); }
             const origSub = window.subscribeToChat;
             if (typeof origSub === 'function') window.subscribeToChat = function () { const r = origSub.apply(this, arguments); setTimeout(setTypingScope, 0); setTimeout(chatToBottom, 50); return r; };
             setTimeout(setTypingScope, 1500);
@@ -12360,11 +12526,14 @@ const getDoc = function (ref) {
 
         /* ---------- PLAYER PROFILES (click a name or picture in chat) ---------- */
         function profilePicSrc(name) {
-            const sp = window.odSpecialPfp && window.odSpecialPfp(name); if (sp) return sp;
+            /* the picture you picked always wins; a pet's picture only shows when you did not pick one */
             const pic = window.profileEquipped && window.profileEquipped[String(name).toLowerCase()];
             let def = null; try { def = pic ? PROFILE_PICS[pic] : null; } catch (e) {}
-            return def ? def.src : DEFAULT_AVATAR;
+            if (def) return def.src;
+            const sp = window.odSpecialPfp && window.odSpecialPfp(name); if (sp) return sp;
+            return DEFAULT_AVATAR;
         }
+        window.odHasChosenPfp = (name) => { const pic = window.profileEquipped && window.profileEquipped[String(name || '').toLowerCase()]; return !!(pic && PROFILE_PICS[pic]); };
         async function accountCreatedMs(name) {
             const k = String(name).trim().toLowerCase();
             const get = (c) => window.firebaseGetDocs(window.firebaseCollection(window.firebaseDB, c));
@@ -13369,8 +13538,10 @@ const getDoc = function (ref) {
                 const pic = window.profileEquipped && window.profileEquipped[(img.getAttribute('data-an') || '').toLowerCase()];
                 let def = null;
                 try { def = pic ? PROFILE_PICS[pic] : null; } catch (e) {}
-                const sp = window.odSpecialPfp && window.odSpecialPfp(img.getAttribute('data-an') || ''); if (sp) { img.src = sp; img.classList.remove('hidden'); }
-                else if (def) { img.src = def.src; img.classList.remove('hidden'); } else { img.src = DEFAULT_AVATAR; img.classList.remove('hidden'); }
+                const sp = def ? null : window.odSpecialPfp && window.odSpecialPfp(img.getAttribute('data-an') || '');
+                const src = def ? def.src : sp || DEFAULT_AVATAR;
+                if (img.getAttribute('src') !== src) img.src = src;   /* only when it really changed (no flicker) */
+                img.classList.remove('hidden');
             });
             r.querySelectorAll('.fx-msg').forEach((m) => { const tcx = textColorOf((m.getAttribute('data-mn') || '').toLowerCase()); m.classList.toggle('fx-gold', tcx === 'gold'); m.classList.toggle('fx-aura', tcx === 'blue'); });
             if (!root) {
@@ -15662,6 +15833,331 @@ petSvg = function (type, size) {
 
 window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b5fd", "#7c3aed"], "glow": "#7c3aed"}, "957": {"eff": ["fall"], "pk": "sand", "pc": ["#fbbf24", "#fde68a", "#d97706"], "glow": "#fbbf24"}, "958": {"eff": ["type", "rain"], "pk": "binary", "pc": ["#22d3ee", "#67e8f9"], "glow": "#22d3ee"}, "959": {"eff": ["rise"], "pk": "bubble", "pc": ["#99f6e4", "#5eead4", "#ffffff"], "glow": "#2dd4bf"}, "960": {"eff": ["fall"], "pk": "petal", "pc": ["#f9a8d4", "#fbcfe8", "#fda4af"], "glow": "#f472b6"}, "961": {"eff": ["burst"], "pk": "gear", "pc": ["#d6a14a", "#2dd4bf"], "glow": "#14b8a6"}, "962": {"eff": ["fall"], "pk": "leaf", "pc": ["#84cc16", "#22c55e", "#facc15"], "glow": "#84cc16"}, "963": {"eff": ["burst", "shake"], "pk": "flame", "pc": ["#f97316", "#fbbf24", "#ef4444"], "glow": "#f97316"}, "964": {"eff": ["inward"], "pk": "orb", "pc": ["#a3e635", "#4d7c0f", "#ecfccb"], "glow": "#a3e635"}, "965": {"eff": ["burst"], "pk": "star", "pc": ["#f43f5e", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7"], "glow": "#a855f7"}, "966": {"eff": ["fall"], "pk": "snow", "pc": ["#ffffff", "#e0f2fe", "#7dd3fc"], "glow": "#38bdf8"}, "967": {"eff": ["burst", "flash"], "pk": "bolt", "pc": ["#fde047", "#60a5fa", "#ffffff"], "glow": "#60a5fa"}, "968": {"eff": ["fall"], "pk": "drop", "pc": ["#dc2626", "#991b1b"], "glow": "#dc2626"}, "969": {"eff": ["burst"], "pk": "gem", "pc": ["#10b981", "#6ee7b7", "#fbbf24"], "glow": "#10b981"}, "970": {"eff": ["ring", "burst"], "pk": "star", "pc": ["#ffffff", "#fde047", "#fb923c"], "glow": "#fb923c"}, "971": {"eff": ["rise"], "pk": "sand", "pc": ["#fde68a", "#f59e0b", "#c4b5fd"], "glow": "#f59e0b"}, "972": {"eff": ["burst"], "pk": "feather", "pc": ["#ffffff"], "glow": "#cbd5e1"}, "973": {"eff": ["ring", "rise"], "pk": "bubble", "pc": ["#fde047", "#a5f3fc"], "glow": "#06b6d4"}, "974": {"eff": ["burst"], "pk": "gear", "pc": ["#d97706", "#fcd34d", "#a8a29e"], "glow": "#d97706"}, "975": {"eff": ["burst"], "pk": "orb", "pc": ["#22d3ee", "#e879f9"], "glow": "#e879f9"}, "976": {"eff": ["flash"], "pk": "orb", "pc": ["#ffffff", "#000000"], "glow": "#a3a3a3"}, "977": {"eff": ["burst", "arp"], "pk": "note", "pc": ["#fef9c3", "#c7d2fe", "#f0abfc"], "glow": "#818cf8"}, "978": {"eff": ["rise"], "pk": "flame", "pc": ["#60a5fa", "#1d4ed8", "#bfdbfe"], "glow": "#3b82f6"}, "979": {"eff": ["burst", "shake"], "pk": "bolt", "pc": ["#fbbf24", "#fde047"], "glow": "#fbbf24"}, "980": {"eff": ["rise"], "pk": "lotus", "pc": ["#f0abfc", "#fbcfe8", "#ffffff"], "glow": "#e879f9"}, "981": {"eff": ["burst"], "pk": "gem", "pc": ["#ffffff", "#a5f3fc", "#67e8f9"], "glow": "#67e8f9"}, "982": {"eff": ["fall"], "pk": "rose", "pc": ["#dc2626", "#991b1b"], "glow": "#e4e4e7"}, "983": {"eff": ["rise"], "pk": "ember", "pc": ["#f97316", "#fbbf24", "#ef4444"], "glow": "#ea580c"}, "984": {"eff": ["fall"], "pk": "snow", "pc": ["#ffffff", "#a5f3fc"], "glow": "#22d3ee"}, "985": {"eff": ["rise"], "pk": "bubble", "pc": ["#a3e635", "#bef264", "#facc15"], "glow": "#a3e635"}, "986": {"eff": ["scramble"], "pk": "binary", "pc": ["#ec4899", "#22d3ee"], "glow": "#ec4899"}, "987": {"eff": ["fall"], "pk": "coin", "pc": ["#fbbf24", "#fde047"], "glow": "#fbbf24"}, "988": {"eff": ["burst", "chime"], "pk": "orb", "pc": ["#f472b6", "#67e8f9", "#ffffff"], "glow": "#f472b6"}, "989": {"eff": ["burst"], "pk": "gem", "pc": ["#a855f7", "#3b82f6", "#ef4444", "#f97316", "#eab308", "#22c55e"], "glow": "#eab308"}, "990": {"eff": ["flash"], "pk": "orb", "pc": ["#67e8f9", "#a5f3fc"], "glow": "#67e8f9"}, "991": {"eff": ["ring"], "pk": "star", "pc": ["#fde68a", "#f97316"], "glow": "#f97316"}, "992": {"eff": ["rise"], "pk": "wisp", "pc": ["#ede9fe", "#c4b5fd"], "glow": "#c4b5fd"}, "993": {"eff": ["fall"], "pk": "coin", "pc": ["#fde047", "#fbbf24"], "glow": "#fbbf24"}, "994": {"eff": ["burst"], "pk": "crystal", "pc": ["#ffffff", "#a5f3fc", "#22d3ee"], "glow": "#22d3ee"}, "995": {"eff": ["inward", "shake"], "pk": "wisp", "pc": ["#e2e8f0", "#94a3b8"], "glow": "#94a3b8"}, "996": {"eff": ["burst"], "pk": "star", "pc": ["#f9a8d4", "#a5f3fc", "#ffffff"], "glow": "#f472b6"}, "997": {"eff": ["rise"], "pk": "bubble", "pc": ["#10b981", "#fbbf24", "#a7f3d0"], "glow": "#10b981"}, "998": {"eff": ["burst", "shake"], "pk": "flame", "pc": ["#ef4444", "#fbbf24"], "glow": "#ef4444"}, "999": {"eff": ["ring"], "pk": "orb", "pc": ["#f8fafc", "#94a3b8"], "glow": "#f8fafc"}, "1000": {"eff": ["burst", "ring", "chime"], "pk": "star", "pc": ["#f43f5e", "#f59e0b", "#22c55e", "#06b6d4", "#8b5cf6", "#ffffff"], "glow": "#ffffff"}};
 
+/* ===== 100 new Mythical dogs (Lucky Egg) + one shared dog drawing used by them, Taisei, Miyu, Baby Dog and Leo ===== */
+(function () {
+  'use strict';
+  try {
+  let N = 0;
+  const open = (s) => '<svg viewBox="0 0 120 120" width="' + s + '" height="' + s + '" xmlns="http://www.w3.org/2000/svg">';
+  const HRT = (x, y, s, c, extra) => '<path d="M' + x + ' ' + (y + s * 0.9) + 'C' + (x - s * 1.6) + ' ' + (y - s * 0.1) + ' ' + (x - s * 0.6) + ' ' + (y - s * 1.3) + ' ' + x + ' ' + (y - s * 0.35) + 'C' + (x + s * 0.6) + ' ' + (y - s * 1.3) + ' ' + (x + s * 1.6) + ' ' + (y - s * 0.1) + ' ' + x + ' ' + (y + s * 0.9) + 'Z" fill="' + c + '"' + (extra || '') + '/>';
+  const STAR = (x, y, r, c) => { let d = ''; for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; d += (i ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(1) + ' ' + (y + Math.sin(a) * rr).toFixed(1); } return '<path d="' + d + 'Z" fill="' + c + '"/>'; };
+  const MIR = (svg) => '<g transform="matrix(-1 0 0 1 120 0)">' + svg + '</g>';
+  /* a lighter / darker version of a #rrggbb color */
+  const mix = (c, t, k) => { const a = parseInt(c.slice(1), 16), b = parseInt(t.slice(1), 16); const ch = (s) => Math.round(((a >> s) & 255) * (1 - k) + ((b >> s) & 255) * k); return '#' + [16, 8, 0].map((s) => ch(s).toString(16).padStart(2, '0')).join(''); };
+
+  /* ---------- the dog: sitting, facing you, floppy (or pointy / fluffy) ears, snout, nose, tongue, collar, tail ---------- */
+  function face(o, u) {
+    const L = o.line || '#2b1a10', F = o.fur, S = o.fur2 || mix(F, '#000000', 0.28), B = o.belly || mix(F, '#ffffff', 0.72), E = o.earC || S;
+    let s = '';
+    if (o.ears === 'pointy') s += '<path d="M36 42 L31 9 L56 27 Z" fill="' + E + '" stroke="' + L + '" stroke-width="2" stroke-linejoin="round"/><path d="M38 35 L35 17 L50 28Z" fill="' + (o.earIn || '#fda4af') + '"/>' + MIR('<path d="M36 42 L31 9 L56 27 Z" fill="' + E + '" stroke="' + L + '" stroke-width="2" stroke-linejoin="round"/><path d="M38 35 L35 17 L50 28Z" fill="' + (o.earIn || '#fda4af') + '"/>');
+    s += '<ellipse cx="60" cy="50" rx="28" ry="25" fill="url(#' + u + 'h)" stroke="' + L + '" stroke-width="2.2"/>';
+    if (o.spot) s += '<ellipse cx="72" cy="44" rx="9.5" ry="8.5" fill="' + S + '" opacity=".95"/>';
+    if (o.ears === 'fluffy') { let c = ''; [[33, 40, 8], [29, 52, 8], [31, 64, 7], [37, 72, 6]].forEach(([x, y, r]) => { c += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + E + '" stroke="' + L + '" stroke-width="1.6"/>'; }); s += c + MIR(c); }
+    else if (o.ears !== 'pointy') { const ear = '<path d="M39 31 C24 28 17 50 22 66 C25 75 36 71 39 59 C41 49 43 38 39 31Z" fill="' + E + '" stroke="' + L + '" stroke-width="2" stroke-linejoin="round"/>'; s += ear + MIR(ear); }
+    s += '<ellipse cx="60" cy="61" rx="15.5" ry="11" fill="' + B + '"/>';
+    const eye = o.eye || 'n', ec = o.eyeC || '#111827';
+    if (eye === 'heart') s += HRT(48, 45, 5, '#e11d48', ' stroke="#7f1d1d" stroke-width="1"') + HRT(72, 45, 5, '#e11d48', ' stroke="#7f1d1d" stroke-width="1"');
+    else if (eye === 'happy') s += '<path d="M43 47 q5 -6 10 0 M67 47 q5 -6 10 0" stroke="' + L + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    else if (eye === 'lash') s += '<path d="M43 47 q5 -6 10 0 M67 47 q5 -6 10 0" stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M43 47 l-3 -3 M46 43.5 l-1 -4 M74 43.5 l1 -4 M77 47 l3 -3" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/>';
+    else if (eye === 'glow') s += '<ellipse cx="48" cy="46" rx="5" ry="5.4" fill="' + ec + '" filter="url(#' + u + 'g)"/><ellipse cx="72" cy="46" rx="5" ry="5.4" fill="' + ec + '" filter="url(#' + u + 'g)"/><circle cx="48" cy="46" r="2" fill="#fff"/><circle cx="72" cy="46" r="2" fill="#fff"/>';
+    else if (eye === 'big') s += '<circle cx="48" cy="46" r="6.6" fill="#0f172a"/><circle cx="72" cy="46" r="6.6" fill="#0f172a"/><circle cx="50.4" cy="43.6" r="2.5" fill="#fff"/><circle cx="74.4" cy="43.6" r="2.5" fill="#fff"/><circle cx="46" cy="48.5" r="1.1" fill="#fff"/><circle cx="70" cy="48.5" r="1.1" fill="#fff"/>';
+    else if (eye === 'visor') s += '<rect x="36" y="39" width="48" height="13" rx="6.5" fill="#0f172a" stroke="' + L + '" stroke-width="1.5"/><rect x="39" y="42" width="42" height="7" rx="3.5" fill="' + ec + '" filter="url(#' + u + 'g)"/>';
+    else s += '<ellipse cx="48" cy="46" rx="4.6" ry="5.2" fill="' + ec + '"/><ellipse cx="72" cy="46" rx="4.6" ry="5.2" fill="' + ec + '"/><circle cx="49.7" cy="44" r="1.7" fill="#fff"/><circle cx="73.7" cy="44" r="1.7" fill="#fff"/>';
+    if (o.brow) s += '<path d="M42 37 l11 3 M78 37 l-11 3" stroke="' + L + '" stroke-width="2.6" stroke-linecap="round"/>';
+    if (o.blush) s += '<ellipse cx="39" cy="59" rx="5.5" ry="3.2" fill="#fb7185" opacity=".6"/><ellipse cx="81" cy="59" rx="5.5" ry="3.2" fill="#fb7185" opacity=".6"/>';
+    s += '<path d="M53.5 54 Q60 50.5 66.5 54 Q66.5 59.5 60 60.5 Q53.5 59.5 53.5 54Z" fill="' + (o.nose || '#1c1917') + '"/><ellipse cx="57.6" cy="54.3" rx="2.2" ry="1.1" fill="#fff" opacity=".7"/>';
+    if (o.mouth === 'kiss') s += '<path d="M56 65.5 q4 -3.5 8 0 q-4 4.5 -8 0z" fill="#e11d48"/>';
+    else if (o.mouth === 'pout') s += '<path d="M55 66 q5 -2.5 10 0" stroke="#9d174d" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+    else if (o.mouth === 'paci') s += '<ellipse cx="60" cy="66" rx="8" ry="4.6" fill="#38bdf8" stroke="#0369a1" stroke-width="1.4"/><circle cx="60" cy="66" r="3.2" fill="#f472b6" stroke="#be185d" stroke-width="1.1"/>';
+    else if (o.mouth === 'fang') s += '<path d="M60 60.5 v2.5 M60 63 Q54.5 67 50 63 M60 63 Q65.5 67 70 63" stroke="' + L + '" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M52 64 l2 5 l2 -4.5 M68 64 l-2 5 l-2 -4.5" fill="#fff" stroke="' + L + '" stroke-width=".8"/>';
+    else {
+      s += '<path d="M60 60.5 v2.5 M60 63 Q54.5 67 50 63 M60 63 Q65.5 67 70 63" stroke="' + L + '" stroke-width="2" fill="none" stroke-linecap="round"/>';
+      if (o.tongue !== false) s += '<path d="M56.5 64.5 Q56.5 72.5 60.5 72.5 Q64.5 72.5 64.5 64.5 Q60.5 67 56.5 64.5Z" fill="#fb7185" stroke="#be123c" stroke-width="1"/><path d="M60.5 66.5 v4" stroke="#be123c" stroke-width=".8"/>';
+    }
+    return s;
+  }
+  function dogSvg(o, size) {
+    const u = 'dg' + (++N), L = o.line || '#2b1a10', F = o.fur, S = o.fur2 || mix(F, '#000000', 0.28), B = o.belly || mix(F, '#ffffff', 0.72);
+    const hi = mix(F, '#ffffff', 0.35);
+    let s = open(size || 120) + '<defs><radialGradient id="' + u + 'h" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="' + hi + '"/><stop offset="1" stop-color="' + F + '"/></radialGradient>'
+      + '<radialGradient id="' + u + 'b" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="' + hi + '"/><stop offset="1" stop-color="' + S + '"/></radialGradient>'
+      + '<radialGradient id="' + u + 'a" cx="50%" cy="50%" r="50%"><stop offset=".45" stop-color="' + (o.glow || '#ffffff') + '" stop-opacity=".55"/><stop offset="1" stop-color="' + (o.glow || '#ffffff') + '" stop-opacity="0"/></radialGradient>'
+      + '<filter id="' + u + 'g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+      + (o.defs ? o.defs(u) : '') + '</defs>';
+    if (o.glow) s += '<circle cx="60" cy="62" r="56" fill="url(#' + u + 'a)"/>';
+    if (o.back) s += typeof o.back === 'function' ? o.back(u) : o.back;
+    s += '<ellipse cx="60" cy="113" rx="32" ry="5" fill="rgba(0,0,0,.3)"/>';
+    if (o.tail !== false) s += '<path d="M79 99 Q101 95 98 71" stroke="' + L + '" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M79 99 Q101 95 98 71" stroke="' + S + '" stroke-width="7.5" fill="none" stroke-linecap="round"/>';
+    s += '<ellipse cx="60" cy="92" rx="25" ry="19" fill="' + (o.bodyFill ? o.bodyFill(u) : 'url(#' + u + 'b)') + '" stroke="' + L + '" stroke-width="2"/>';
+    if (o.bodyFx) s += o.bodyFx;
+    else s += '<ellipse cx="60" cy="96" rx="13" ry="12" fill="' + B + '"/>';
+    s += '<rect x="43" y="95" width="13" height="17" rx="6" fill="' + F + '" stroke="' + L + '" stroke-width="1.8"/><rect x="64" y="95" width="13" height="17" rx="6" fill="' + F + '" stroke="' + L + '" stroke-width="1.8"/>'
+      + '<ellipse cx="49.5" cy="110.5" rx="7.6" ry="4" fill="' + B + '" stroke="' + L + '" stroke-width="1.5"/><ellipse cx="70.5" cy="110.5" rx="7.6" ry="4" fill="' + B + '" stroke="' + L + '" stroke-width="1.5"/>';
+    if (o.paw) s += o.paw;
+    if (o.collar !== false) s += '<path d="M40 72 Q60 83 80 72" stroke="' + (o.collar || '#ef4444') + '" stroke-width="5.5" fill="none" stroke-linecap="round"/><circle cx="60" cy="80" r="4.2" fill="#facc15" stroke="#a16207" stroke-width="1.2"/>';
+    if (o.neck) s += o.neck;
+    s += face(o, u);
+    if (o.heads) o.heads.forEach(([cx, cy, k]) => { s += '<path d="M' + (cx < 60 ? 44 : 76) + ' 84 Q' + cx + ' 80 ' + cx + ' ' + (cy + 10) + '" stroke="' + L + '" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M' + (cx < 60 ? 44 : 76) + ' 84 Q' + cx + ' 80 ' + cx + ' ' + (cy + 10) + '" stroke="' + F + '" stroke-width="11" fill="none" stroke-linecap="round"/><g transform="translate(' + cx + ' ' + cy + ') scale(' + k + ') translate(-60 -50)">' + face(o, u) + '</g>'; });
+    if (o.acc) s += (typeof o.acc === 'function' ? o.acc(u) : o.acc).replace(/#FILT/g, '#' + u + 'g');
+    return s + '</svg>';
+  }
+  window.odDogSvg = dogSvg;
+
+  /* ---------- decorations ---------- */
+  const A = {
+    crown: '<path d="M44 29 l3 -15 l7 9 l6 -13 l6 13 l7 -9 l3 15z" fill="#facc15" stroke="#a16207" stroke-width="1.5" stroke-linejoin="round"/><circle cx="60" cy="22" r="2.4" fill="#ef4444"/><circle cx="50" cy="25" r="1.8" fill="#38bdf8"/><circle cx="70" cy="25" r="1.8" fill="#22c55e"/>',
+    flames: '<path d="M46 28 C44 18 50 14 50 6 C56 12 54 18 58 20 C58 12 62 8 64 2 C68 12 72 16 70 26 C74 22 76 18 76 14 C82 22 78 30 74 32 Z" fill="#f97316" stroke="#9a3412" stroke-width="1.4"/><path d="M52 28 C52 22 56 18 56 14 C60 20 62 22 64 14 C68 22 68 26 66 30Z" fill="#fde047"/>',
+    icecrown: '<path d="M42 30 L46 14 L51 26 L56 6 L60 24 L64 6 L69 26 L74 14 L78 30Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round"/><path d="M56 10 L60 24 M64 10 L60 24" stroke="#7dd3fc" stroke-width="1"/>',
+    bolts: '<path d="M30 20 L22 34 H29 L25 46 L37 29 H30 L35 20Z M90 20 L98 34 H91 L95 46 L83 29 H90 L85 20Z" fill="#fde047" stroke="#a16207" stroke-width="1.3" stroke-linejoin="round"/>',
+    halo: '<ellipse cx="60" cy="18" rx="17" ry="5" fill="none" stroke="#fde047" stroke-width="3.5"/><ellipse cx="60" cy="18" rx="17" ry="5" fill="none" stroke="#fff" stroke-width="1" opacity=".8"/>',
+    mask: '<path d="M34 41 Q60 33 86 41 Q86 52 74 52 Q66 52 60 46 Q54 52 46 52 Q34 52 34 41Z" fill="#111827" opacity=".92"/><ellipse cx="48" cy="45" rx="4" ry="3.4" fill="#a855f7"/><ellipse cx="72" cy="45" rx="4" ry="3.4" fill="#a855f7"/>',
+    horn: '<path d="M60 26 L55 4 L64 24Z" fill="#67e8f9" stroke="#0e7490" stroke-width="1.2"/>',
+    slime: '<path d="M38 34 Q44 26 52 30 Q60 24 68 30 Q76 26 82 34 Q80 40 78 36 Q76 44 73 36 Q66 32 60 36 Q52 32 47 37 Q45 44 43 37 Q40 40 38 34Z" fill="#84cc16" stroke="#3f6212" stroke-width="1.2"/>',
+    fin: '<path d="M52 28 Q60 2 74 4 Q66 14 68 28Z" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.5"/>',
+    leaves: '<g stroke="#14532d" stroke-width="1"><path d="M40 30 q-8 -10 4 -14 q4 8 -4 14z" fill="#22c55e"/><path d="M52 25 q-4 -12 8 -13 q1 9 -8 13z" fill="#16a34a"/><path d="M68 25 q4 -12 -8 -13 q-1 9 8 13z" fill="#4ade80"/><path d="M80 30 q8 -10 -4 -14 q-4 8 4 14z" fill="#22c55e"/></g><circle cx="60" cy="16" r="3.4" fill="#f472b6"/>',
+    antenna: '<path d="M48 28 L42 10 M72 28 L78 10" stroke="#64748b" stroke-width="2.4"/><circle cx="42" cy="9" r="3.4" fill="#22d3ee" filter="url(#FILT)"/><circle cx="78" cy="9" r="3.4" fill="#22d3ee" filter="url(#FILT)"/><circle cx="34" cy="58" r="2.2" fill="#94a3b8"/><circle cx="86" cy="58" r="2.2" fill="#94a3b8"/>',
+    bow: '<path d="M30 26 L44 20 L42 34 Z M58 24 L44 20 L46 34 Z" fill="#ec4899" stroke="#9d174d" stroke-width="1.4"/><circle cx="44" cy="26" r="3.6" fill="#be185d"/>',
+    lolli: '<path d="M86 72 L98 46" stroke="#fff" stroke-width="3"/><circle cx="99" cy="42" r="9" fill="#f472b6" stroke="#9d174d" stroke-width="1.5"/><path d="M99 42 m-6 0 a6 6 0 1 1 6 6 a3.6 3.6 0 1 1 -3.6 -3.6" stroke="#fff" stroke-width="2" fill="none"/>',
+    sunhalo: '<circle cx="60" cy="20" r="9" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/><g stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"><path d="M60 4 v4 M60 32 v4 M44 20 h4 M72 20 h4 M49 9 l3 3 M68 28 l3 3 M71 9 l-3 3 M52 28 l-3 3"/></g>',
+    moon: '<path d="M66 14 A11 11 0 1 0 66 34 A8.5 8.5 0 1 1 66 14Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.2"/>',
+    gem: '<path d="M54 30 L60 22 L66 30 L60 36Z" fill="#a855f7" stroke="#fff" stroke-width="1"/>',
+    neon: '<rect x="35" y="38" width="22" height="14" rx="5" fill="rgba(34,211,238,.25)" stroke="#22d3ee" stroke-width="2.2"/><rect x="63" y="38" width="22" height="14" rx="5" fill="rgba(244,114,182,.25)" stroke="#f472b6" stroke-width="2.2"/><path d="M57 44 h6" stroke="#e5e7eb" stroke-width="2"/>',
+    flower: '<g transform="translate(82 26)"><circle r="4" cx="0" cy="-5" fill="#fbcfe8"/><circle r="4" cx="5" cy="-1" fill="#fbcfe8"/><circle r="4" cx="3" cy="5" fill="#fbcfe8"/><circle r="4" cx="-3" cy="5" fill="#fbcfe8"/><circle r="4" cx="-5" cy="-1" fill="#fbcfe8"/><circle r="2.6" fill="#facc15"/></g>',
+    swirl: '<path d="M60 26 q-10 -6 -4 -14 q10 -4 12 6 q0 8 -8 6" stroke="#cbd5e1" stroke-width="4" fill="none" stroke-linecap="round"/>',
+    cracks: '<path d="M46 32 l4 6 l-3 5 M70 30 l-3 6 l4 4 M60 26 l0 5" stroke="#fb923c" stroke-width="2" fill="none" filter="url(#FILT)"/>',
+    sheet: '',
+    phones: '<path d="M32 46 Q32 16 60 16 Q88 16 88 46" stroke="#111827" stroke-width="5" fill="none"/><rect x="25" y="40" width="12" height="18" rx="5" fill="#a855f7" stroke="#111827" stroke-width="2"/><rect x="83" y="40" width="12" height="18" rx="5" fill="#a855f7" stroke="#111827" stroke-width="2"/>'
+  };
+  const B = {
+    stars: (c) => STAR(16, 24, 6, c) + STAR(104, 30, 5, c) + STAR(100, 94, 4, c) + STAR(14, 86, 4, c),
+    rays: (c) => { let s = '<g opacity=".55">'; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; s += '<path d="M60 58 L' + (60 + Math.cos(a - 0.12) * 62).toFixed(1) + ' ' + (58 + Math.sin(a - 0.12) * 62).toFixed(1) + ' L' + (60 + Math.cos(a + 0.12) * 62).toFixed(1) + ' ' + (58 + Math.sin(a + 0.12) * 62).toFixed(1) + 'Z" fill="' + c + '"/>'; } return s + '</g>'; },
+    snow: () => '<g stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"><path d="M14 22 v12 M8 28 h12 M10 24 l8 8 M18 24 l-8 8"/><path d="M104 80 v10 M99 85 h10"/><path d="M100 20 v8 M96 24 h8"/></g>',
+    bubbles: () => '<g fill="rgba(186,230,253,.35)" stroke="#bae6fd" stroke-width="1.2"><circle cx="16" cy="30" r="6"/><circle cx="24" cy="16" r="3.5"/><circle cx="104" cy="40" r="5"/><circle cx="98" cy="22" r="3"/></g>',
+    gears: () => { const g = (x, y, r, c) => { let d = ''; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, rr = i % 2 ? r : r * 1.2; d += (i ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(1) + ' ' + (y + Math.sin(a) * rr).toFixed(1); } return '<path d="' + d + 'Z" fill="' + c + '" stroke="#334155" stroke-width="1.5"/><circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.35) + '" fill="#1e293b"/>'; }; return g(22, 30, 14, '#b45309') + g(100, 36, 11, '#94a3b8') + g(98, 88, 9, '#ca8a04'); },
+    notes: () => '<g fill="#c084fc"><path d="M14 34 v-14 l10 -3 v14" stroke="#c084fc" stroke-width="2" fill="none"/><ellipse cx="12" cy="34" rx="3.5" ry="2.6"/><ellipse cx="22" cy="31" rx="3.5" ry="2.6"/><path d="M100 30 v-12" stroke="#c084fc" stroke-width="2"/><ellipse cx="98" cy="30" rx="3.5" ry="2.6"/></g>',
+    clouds: () => '<g fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"><path d="M10 40 q0 -8 8 -8 q2 -8 10 -6 q6 -4 10 4 q6 0 6 6 q0 6 -6 6 h-22 q-6 0 -6 -2z"/><path d="M82 26 q0 -6 6 -6 q2 -6 8 -4 q6 -2 8 4 q4 0 4 4 q0 5 -5 5 h-16 q-5 0 -5 -3z"/></g>',
+    petals: () => '<g fill="#f9a8d4"><path d="M14 30 q6 -6 10 0 q-4 6 -10 0z"/><path d="M100 24 q6 -6 10 0 q-4 6 -10 0z"/><path d="M104 86 q5 -5 9 0 q-4 5 -9 0z"/><path d="M12 84 q5 -5 9 0 q-4 5 -9 0z"/></g>',
+    coins: () => '<g><circle cx="16" cy="30" r="6" fill="#facc15" stroke="#a16207" stroke-width="1.5"/><circle cx="104" cy="34" r="5" fill="#facc15" stroke="#a16207" stroke-width="1.5"/><circle cx="102" cy="90" r="4" fill="#facc15" stroke="#a16207" stroke-width="1.2"/></g>',
+    drips: () => '<g fill="#a3e635" opacity=".85"><path d="M14 22 q4 8 0 12 q-4 -4 0 -12z"/><path d="M104 30 q4 8 0 12 q-4 -4 0 -12z"/><circle cx="20" cy="90" r="4"/><circle cx="102" cy="92" r="3"/></g>',
+    embers: () => '<g fill="#fb923c"><circle cx="16" cy="30" r="3"/><circle cx="24" cy="18" r="2"/><circle cx="104" cy="26" r="3"/><circle cx="98" cy="88" r="2.4"/><circle cx="14" cy="88" r="2"/></g>',
+    wisps: () => '<g fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M8 40 q8 -12 16 0 t16 0"/><path d="M84 24 q6 -10 12 0 t12 0"/></g>',
+    grid: () => '<g stroke="#22d3ee" stroke-width=".8" opacity=".45"><path d="M0 100 H120 M0 108 H120 M0 116 H120 M20 96 L0 120 M40 96 L30 120 M60 96 V120 M80 96 L90 120 M100 96 L120 120"/></g>'
+  };
+
+
+  /* ---------- the special dogs drawn as real dogs ---------- */
+  const SHOE = (x) => '<path d="M' + (x - 10) + ' 113 Q' + (x - 10) + ' 104 ' + (x - 2) + ' 104 L' + (x + 4) + ' 104 Q' + (x + 11) + ' 106 ' + (x + 11) + ' 113Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/><path d="M' + (x - 10) + ' 113 H' + (x + 11) + '" stroke="#fff" stroke-width="3"/><path d="M' + (x - 3) + ' 106 l4 3 M' + x + ' 105 l4 3" stroke="#fff" stroke-width="1.3"/>';
+  window.OD_SPECIAL_LOOKS = {
+    taisei: { fur: '#a16207', fur2: '#78350f', belly: '#fde68a', eye: 'heart', blush: 1, mouth: 'kiss', collar: false, glow: '#f472b6',
+      bodyFill: () => '#1f2937', bodyFx: '<path d="M50 76 L60 98 L70 76Z" fill="#fff" stroke="#9ca3af" stroke-width="1"/><path d="M60 80 l-8 -5 v10z M60 80 l8 -5 v10z" fill="#e11d48" stroke="#881337" stroke-width="1.2"/><circle cx="60" cy="80" r="2.4" fill="#be123c"/><path d="M42 80 L55 98 M78 80 L65 98" stroke="#111827" stroke-width="2"/>',
+      acc: '<path d="M48 30 Q52 18 64 20 Q74 21 74 30 Q66 24 58 28 Q52 30 48 30Z" fill="#422006"/>' + HRT(98, 30, 6, '#f472b6') + HRT(18, 40, 4.5, '#fb7185') },
+    miyu: { fur: '#ffffff', fur2: '#e2e8f0', belly: '#ffffff', ears: 'fluffy', earC: '#fbcfe8', eye: 'lash', blush: 1, mouth: 'pout', collar: '#ec4899', line: '#475569', tongue: false,
+      acc: '<path d="M64 24 L80 16 L78 32 Z M92 22 L80 16 L82 32 Z" fill="#f472b6" stroke="#9d174d" stroke-width="1.4"/><circle cx="80" cy="24" r="3.6" fill="#be185d"/>',
+      tail: false, paw: '<path d="M80 96 Q98 92 102 80" stroke="#475569" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M80 96 Q98 92 102 80" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="103" cy="76" rx="8" ry="7.5" fill="#fff" stroke="#475569" stroke-width="1.8"/><ellipse cx="103" cy="78" rx="3" ry="2.4" fill="#f9a8d4"/><circle cx="99" cy="73" r="1.5" fill="#f9a8d4"/><circle cx="103" cy="71.5" r="1.5" fill="#f9a8d4"/><circle cx="107" cy="73" r="1.5" fill="#f9a8d4"/><path d="M111 66 l5 -4 M113 76 l5 0 M111 86 l5 3" stroke="#f472b6" stroke-width="2" stroke-linecap="round"/>' },
+    babydog: { fur: '#fde68a', fur2: '#f59e0b', belly: '#fffbeb', eye: 'big', blush: 1, mouth: 'paci', collar: '#93c5fd', tail: true,
+      acc: '<path d="M60 26 q-6 -8 0 -12 q6 -2 6 4" stroke="#b45309" stroke-width="3" fill="none" stroke-linecap="round"/>' },
+    leo: { fur: '#fbbf24', fur2: '#b45309', belly: '#fef3c7', ears: 'flop', brow: 1, collar: '#2563eb', glow: '#fde047',
+      back: '<g stroke="#f59e0b" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M2 56 H20 M0 70 H16 M4 84 H22 M98 58 H118 M102 72 H120 M100 86 H116"/></g>',
+      acc: A.crown, paw: SHOE(49.5) + SHOE(70.5) }
+  };
+  window.odSpecialDogSvg = (type, size) => { const L = window.OD_SPECIAL_LOOKS[type]; return L ? dogSvg(L, size || 120) : ''; };
+
+  /* ---------- battle building blocks (only things the battle already knows how to do) ---------- */
+  const GAD = {
+    frz: [[['frz', 160, 1500]], 'Freezes close enemies for 1.5 seconds.'],
+    blast: [[['dmg', 150, 2.5]], 'Blows up close enemies for 2.5x damage.'],
+    lane: [[['dmg', 999, 1.5]], 'Hits every enemy in its lane for 1.5x damage.'],
+    heal: [[['heal', 0.35]], 'Heals itself 35%.'],
+    teamheal: [[['teamHeal', 0.2, 1]], 'Heals every hurt friend in its lane 20%.'],
+    shield: [[['shield', 3000]], 'A shield: it takes no damage for 3 seconds.'],
+    teamshield: [[['teamShield', 2000]], 'Shields every friend in its lane for 2 seconds.'],
+    rage: [[['haste', 3000], ['rage', 3000]], 'Double attack speed and double damage for 3 seconds.'],
+    dash: [[['dash', 2500]], 'Runs twice as fast for 2.5 seconds.'],
+    pull: [[['pull', 220, 60], ['slow', 220, 2000]], 'Pulls close enemies in and slows them for 2 seconds.'],
+    push: [[['push', 200, 60]], 'Blows close enemies back.'],
+    decoy: [[['decoy', 0.4]], 'Leaves a copy of itself with 40% of its health.'],
+    spnow: [[['spnow']], 'Uses its special right now.'],
+    leap: [[['leap', 120]], 'Leaps forward.'],
+    fly: [[['fly']], 'Flies over everything to the enemy castle.'],
+    boost: [[['teamBoost', 3000]], 'Every friend gets faster and hits harder for 3 seconds.'],
+    slow: [[['slow', 200, 3000]], 'Slows close enemies for 3 seconds.']
+  };
+  const POW = {
+    tank: [{ hp: 1.25 }, '+25% health.'], power: [{ dmg: 1.2 }, '+20% damage.'], swift: [{ spd: 1.2 }, '+20% walking speed.'],
+    regen: [{ regen: 0.02 }, 'Heals 2% of its health every second.'], vamp: [{ vamp: 0.15 }, 'Heals 15% of the damage it does.'],
+    crit: [{ crit: 0.15, critX: 2 }, '15% of its hits are critical (2x damage).'], thorns: [{ thorns: 0.15 }, 'Enemies that hit it take 15% of that damage back.'],
+    surv: [{ surv: 1 }, 'Survives one hit that would knock it out.'], rng: [{ rng: 1.2 }, 'Its attacks reach 20% farther.'],
+    spMul: [{ spMul: 0.8 }, 'Its special comes 20% sooner.'], aspd: [{ aspd: 1.2 }, 'Attacks 20% faster.'], spDmg: [{ spDmg: 1.3 }, 'Its special does 30% more damage.'],
+    slowHit: [{ slowHit: 1000 }, 'Every hit slows the enemy for 1 second.'], frzHit: [{ frzHit: 0.08 }, 'Every hit has an 8% chance to freeze the enemy.'],
+    baseDmg: [{ baseDmg: 1.4 }, 'Does 40% more damage to the enemy castle.'], dodge: [{ dodge: 0.12 }, '12% of attacks miss it.'],
+    startShield: [{ startShield: 2500 }, 'Starts every fight with a 2.5 second shield.'], knock: [{ knock: 12 }, 'Every hit knocks the enemy back a little.']
+  };
+  const RANGE = 44;
+  /* attacks: [kind, extra fields, name, description] */
+  const AT = {
+    shot: (pj, n, d, ex) => Object.assign({ k: 'shot', pj: pj, aname: n, adesc: d, range: 210, every: 900, mult: 0.7 }, ex || {}),
+    ray: (bm, n, d, ex) => Object.assign({ k: 'ray', bm: bm, aname: n, adesc: d, range: 200, every: 900, mult: 0.7 }, ex || {}),
+    bite: (n, d, ex) => Object.assign({ k: 'bite', aname: n, adesc: d, range: RANGE, every: 800, mult: 1 }, ex || {}),
+    lob: (pj, n, d, ex) => Object.assign({ k: 'lob', pj: pj, aname: n, adesc: d, range: 240, every: 1400, mult: 1.1, splash: 60 }, ex || {}),
+    bounce: (pj, n, d, ex) => Object.assign({ k: 'bounce', pj: pj, aname: n, adesc: d, range: 220, every: 1100, mult: 0.8, chain: 3 }, ex || {})
+  };
+  const SP = {
+    fire: (n) => ({ k: 'fire', name: n, desc: 'Every 5 seconds breathes on everyone in front of it.', every: 5000, range: 120, mult: 1.3 }),
+    laser: (n) => ({ k: 'laser', name: n, desc: 'Every 5 seconds a giant beam hits every enemy in the lane.', every: 5000, range: 260, mult: 0.9 }),
+    meteor: (n) => ({ k: 'meteor', name: n, desc: 'Every 6 seconds 3 big crashes splash everyone around them.', every: 6000, range: 280, mult: 1.1, splash: 70, n: 3 }),
+    chain: (n) => ({ k: 'chain', name: n, desc: 'Every 5 seconds a bolt jumps between 4 enemies.', every: 5000, range: 220, mult: 1.2, chain: 4 }),
+    stare: (n) => ({ k: 'stare', name: n, desc: 'Every 5 seconds freezes every enemy in front of it for 1.5 seconds.', every: 5000, range: 190, mult: 1, frz: 1500 }),
+    stomp: (n) => ({ k: 'stomp', name: n, desc: 'Every 5 seconds a shockwave hits everyone close and knocks them back.', every: 5000, range: 120, mult: 1.2, push: 40 }),
+    snipe: (n) => ({ k: 'snipe', name: n, desc: 'Every 5 seconds a shot from super far away that does 2.4x damage.', every: 5000, range: 420, mult: 2.4 }),
+    burst: (n) => ({ k: 'burst', name: n, desc: 'Every 6 seconds fires 6 quick shots that reach almost twice as far.', every: 6000, range: 340, n: 6, mult: 0.5 }),
+    halo: (n) => ({ k: 'halo', name: n, desc: 'Every 5 seconds heals every friend nearby 12% and hurts close enemies.', every: 5000, need: 'any', heal: 0.12, rad: 170, mult: 0.8 }),
+    heal: (n) => ({ k: 'healall', name: n, desc: 'Every 5 seconds heals every hurt friend in its lane 15%.', every: 5000, need: 'hurt', heal: 0.15 }),
+    blink: (n) => ({ k: 'blinkstun', name: n, desc: 'Every 6 seconds teleports up to an enemy and stuns everyone close for 1.2 seconds.', every: 6000, range: 260, stun: 1200, mult: 1.5 }),
+    ring: (n) => ({ k: 'ring', name: n, desc: 'Every 5 seconds a boomerang hits every enemy in the lane twice.', every: 5000, range: 260, mult: 0.8 }),
+    rally: (n) => ({ k: 'rally', name: n, desc: 'Every 10 seconds your other pets get faster and hit harder for 4 seconds.', every: 10000, need: 'any' }),
+    super: (n) => ({ k: 'super', name: n, desc: 'Every 8 seconds a super hit that does 2.5x damage and knocks the enemy back.', every: 8000, mult: 2.5, push: 30 }),
+    lobs: (n, pj) => ({ k: 'lob', name: n, desc: 'Every 6 seconds a big bomb that splashes everyone around where it lands and slows them.', every: 6000, range: 240, mult: 1.4, splash: 100, pj: pj, slow: 2000 })
+  };
+  const SPCOL = { fireball: '#f97316', ice: '#7dd3fc', spark: '#fde047', comet: '#c4b5fd', shade: '#a855f7', shard: '#67e8f9', acid: '#a3e635', bubble: '#38bdf8', seed: '#4ade80', bolt: '#cbd5e1', candy: '#f472b6', sun: '#fbbf24', moonbeam: '#e0e7ff', coin: '#facc15', pixel: '#22d3ee', blossom: '#f9a8d4', gust: '#e2e8f0', magma: '#ef4444', spirit: '#ddd6fe', note: '#c084fc' };
+  window.OD_DOG_SPCOL = SPCOL;
+
+  /* ---------- 20 themes x 5 dogs ---------- */
+  const T = [
+    { k: 'fire', names: ['Blaze Fang Dog', 'Ember Paw Dog', 'Inferno King Dog', 'Phoenix Tail Dog', 'Wildfire Dog'], fur: ['#f97316', '#ea580c', '#dc2626', '#fb923c', '#f59e0b'], glow: '#f97316', bg: ['#1c0a03', '#7c2d12'], txt: '#fff7ed', pk: 'flame', pc: ['#f97316', '#fde047', '#ef4444'], eff: ['rise'], acc: A.flames, back: B.embers, collar: '#111827', eye: 'n', brow: 1,
+      at: [AT.ray('fireball', 'Flame Breath', 'A burst of fire at one enemy.'), AT.shot('fireball', 'Fireball', 'Throws a fireball at one enemy.')], sp: [SP.fire('Inferno Roar'), SP.meteor('Fire Rain')],
+      g: [['Fire Ring', 'fa-fire', 'blast'], ['Heat Wave', 'fa-temperature-high', 'rage'], ['Smoke Bomb', 'fa-smog', 'decoy'], ['Rocket Jump', 'fa-rocket', 'leap']], p: [['Hot Paws', 'fa-paw', 'power'], ['Burning Bite', 'fa-fire-flame-curved', 'crit'], ['Fire Skin', 'fa-shield', 'thorns'], ['Rising Flame', 'fa-arrow-up', 'spMul']], d: 'A dog made of living fire' },
+    { k: 'ice', names: ['Frostbite Dog', 'Glacier Guard Dog', 'Blizzard Howl Dog', 'Snowflake Prince Dog', 'Polar Crown Dog'], fur: ['#bae6fd', '#e0f2fe', '#93c5fd', '#f0f9ff', '#a5f3fc'], glow: '#38bdf8', bg: ['#04121f', '#0c4a6e'], txt: '#f0f9ff', pk: 'snow', pc: ['#e0f2fe', '#7dd3fc', '#ffffff'], eff: ['fall'], acc: A.icecrown, back: B.snow, collar: '#0284c7', eye: 'n', ears: 'pointy', line: '#0c4a6e',
+      at: [AT.shot('ice', 'Ice Shard', 'Throws a sharp ice shard at one enemy.'), AT.ray('ice', 'Frost Beam', 'A freezing beam at one enemy.')], sp: [SP.stare('Deep Freeze'), SP.ring('Snow Boomerang')],
+      g: [['Ice Block', 'fa-cube', 'shield'], ['Freeze Blast', 'fa-snowflake', 'frz'], ['Slippery Ice', 'fa-person-skating', 'slow'], ['Snow Fort', 'fa-igloo', 'teamshield']], p: [['Thick Fur', 'fa-shield-halved', 'tank'], ['Frozen Bite', 'fa-icicles', 'frzHit'], ['Cold Touch', 'fa-temperature-low', 'slowHit'], ['Ice Armor', 'fa-shield', 'startShield']], d: 'A frosty dog from the North Pole' },
+    { k: 'thunder', names: ['Thunderclap Dog', 'Volt Runner Dog', 'Storm Bolt Dog', 'Static Shock Dog', 'Lightning Lord Dog'], fur: ['#facc15', '#fde047', '#eab308', '#fef08a', '#f59e0b'], glow: '#facc15', bg: ['#0f0d02', '#3f3a06'], txt: '#fefce8', pk: 'bolt', pc: ['#fde047', '#ffffff', '#facc15'], eff: ['burst', 'flash'], acc: A.bolts, back: B.rays, backC: '#fde047', collar: '#1e3a8a', eye: 'n', ears: 'pointy',
+      at: [AT.ray('spark', 'Zap', 'A quick zap at one enemy.', { every: 700, mult: 0.55 }), AT.bounce('spark', 'Ball Lightning', 'A ball of lightning bounces between 3 enemies.')], sp: [SP.chain('Thunder Chain'), SP.burst('Static Storm')],
+      g: [['Overcharge', 'fa-bolt', 'rage'], ['Lightning Dash', 'fa-forward', 'dash'], ['Shock Wave', 'fa-burst', 'push'], ['Thunder Strike', 'fa-cloud-bolt', 'lane']], p: [['Fast Paws', 'fa-gauge-high', 'aspd'], ['Static Fur', 'fa-bolt-lightning', 'thorns'], ['Supercharged', 'fa-battery-full', 'spDmg'], ['Quick Feet', 'fa-shoe-prints', 'swift']], d: 'A dog that runs on pure electricity' },
+    { k: 'cosmic', names: ['Nebula Dog', 'Starlight Dog', 'Comet Chaser Dog', 'Aurora Dragon Dog', 'Supernova Dog'], fur: ['#6366f1', '#818cf8', '#4f46e5', '#7c3aed', '#a855f7'], glow: '#818cf8', bg: ['#05041a', '#312e81'], txt: '#eef2ff', pk: 'star', pc: ['#ffffff', '#c4b5fd', '#818cf8'], eff: ['inward'], acc: A.gem, back: (u) => B.stars('#e0e7ff'), collar: '#facc15', eye: 'big',
+      at: [AT.shot('comet', 'Star Shot', 'Shoots a star at one enemy.', { range: 240 }), AT.lob('comet', 'Comet Toss', 'Throws a comet that splashes everyone close.')], sp: [SP.meteor('Meteor Shower'), SP.laser('Cosmic Beam')],
+      g: [['Black Hole', 'fa-circle-notch', 'pull'], ['Warp Jump', 'fa-shuttle-space', 'leap'], ['Star Shield', 'fa-star', 'shield'], ['Supernova', 'fa-sun', 'blast']], p: [['Star Power', 'fa-star', 'power'], ['Long Orbit', 'fa-satellite', 'rng'], ['Gravity Field', 'fa-magnet', 'knock'], ['Cosmic Luck', 'fa-clover', 'crit']], d: 'A dog born inside a glowing nebula' },
+    { k: 'shadow', names: ['Shadow Stalker Dog', 'Midnight Dog', 'Eclipse Dog', 'Phantom Fang Dog', 'Void Walker Dog'], fur: ['#374151', '#1f2937', '#334155', '#4b5563', '#27272a'], glow: '#a855f7', bg: ['#030308', '#2e1065'], txt: '#f5f3ff', pk: 'wisp', pc: ['#a855f7', '#c4b5fd', '#ffffff'], eff: ['scramble'], acc: A.mask, back: B.wisps, collar: '#7c3aed', eye: 'n', ears: 'pointy', line: '#0b0b12', belly: '#6b7280',
+      at: [AT.bite('Shadow Bite', 'Bites one enemy from the shadows.', { every: 700 }), AT.ray('shade', 'Dark Bolt', 'A bolt of darkness at one enemy.')], sp: [SP.blink('Shadow Step'), SP.stare('Nightmare Gaze')],
+      g: [['Vanish', 'fa-eye-slash', 'decoy'], ['Shadow Strike', 'fa-user-ninja', 'blast'], ['Dark Pull', 'fa-hand', 'pull'], ['Night Run', 'fa-moon', 'dash']], p: [['Sneaky', 'fa-mask', 'dodge'], ['Life Steal', 'fa-droplet', 'vamp'], ['Sharp Fangs', 'fa-tooth', 'crit'], ['Last Breath', 'fa-skull', 'surv']], d: 'A dog that hides in every shadow' },
+    { k: 'crystal', names: ['Crystal Heart Dog', 'Diamond Dust Dog', 'Amethyst Dog', 'Prism Phantom Dog', 'Sapphire Dog'], fur: ['#a5f3fc', '#e0f2fe', '#c084fc', '#f0abfc', '#60a5fa'], glow: '#67e8f9', bg: ['#031417', '#155e75'], txt: '#ecfeff', pk: 'crystal', pc: ['#67e8f9', '#ffffff', '#c084fc'], eff: ['burst'], acc: A.horn, back: (u) => B.stars('#ecfeff'), collar: '#7c3aed', eye: 'big', line: '#164e63',
+      at: [AT.shot('shard', 'Crystal Shard', 'Shoots a crystal shard at one enemy.'), AT.ray('shard', 'Prism Ray', 'A rainbow ray at one enemy.')], sp: [SP.laser('Diamond Laser'), SP.snipe('Crystal Spear')],
+      g: [['Crystal Wall', 'fa-gem', 'shield'], ['Shatter', 'fa-burst', 'blast'], ['Mirror Copy', 'fa-clone', 'decoy'], ['Shine', 'fa-sun', 'frz']], p: [['Hard as Diamond', 'fa-gem', 'tank'], ['Reflect', 'fa-shield', 'thorns'], ['Sharp Edges', 'fa-scissors', 'crit'], ['Clear Aim', 'fa-crosshairs', 'rng']], d: 'A shining dog cut from crystal' },
+    { k: 'toxic', names: ['Toxic Slime Dog', 'Venom Fang Dog', 'Acid Rain Dog', 'Radioactive Dog', 'Hydra Three Head Dog'], fur: ['#84cc16', '#65a30d', '#a3e635', '#bef264', '#4d7c0f'], glow: '#a3e635', bg: ['#071003', '#365314'], txt: '#f7fee7', pk: 'drop', pc: ['#a3e635', '#d9f99d', '#65a30d'], eff: ['fall'], acc: A.slime, back: B.drips, collar: '#581c87', eye: 'n', line: '#1a2e05',
+      at: [AT.shot('acid', 'Acid Spit', 'Spits acid at one enemy.'), AT.lob('acid', 'Slime Bomb', 'Throws a slime bomb that splashes everyone close.')], sp: [SP.lobs('Toxic Cloud', 'acid'), SP.fire('Poison Breath')],
+      g: [['Sticky Slime', 'fa-droplet', 'slow'], ['Gas Bomb', 'fa-biohazard', 'blast'], ['Slime Clone', 'fa-clone', 'decoy'], ['Mutate', 'fa-dna', 'rage']], p: [['Venom Bite', 'fa-syringe', 'slowHit'], ['Slimy Skin', 'fa-shield', 'thorns'], ['Regrow', 'fa-seedling', 'regen'], ['Toxic Aura', 'fa-radiation', 'spDmg']], d: 'A slimy green dog from the swamp' },
+    { k: 'ocean', names: ['Tidal Wave Dog', 'Coral Reef Dog', 'Deep Sea Dog', 'Abyss Kraken Dog', 'Bubble Pop Dog'], fur: ['#0ea5e9', '#38bdf8', '#0284c7', '#0f766e', '#22d3ee'], glow: '#38bdf8', bg: ['#020c1b', '#075985'], txt: '#f0f9ff', pk: 'bubble', pc: ['#7dd3fc', '#e0f2fe', '#38bdf8'], eff: ['rise'], acc: A.fin, back: B.bubbles, collar: '#f97316', eye: 'big', line: '#082f49',
+      at: [AT.shot('bubble', 'Bubble Blast', 'Shoots a big bubble at one enemy.'), AT.ray('bubble', 'Water Jet', 'A jet of water at one enemy.')], sp: [SP.ring('Tidal Wave'), SP.heal('Healing Spring')],
+      g: [['Big Splash', 'fa-water', 'push'], ['Bubble Shield', 'fa-circle', 'shield'], ['Whirlpool', 'fa-hurricane', 'pull'], ['Surf', 'fa-person-swimming', 'dash']], p: [['Sea Legs', 'fa-anchor', 'tank'], ['Fresh Water', 'fa-droplet', 'regen'], ['Strong Current', 'fa-water', 'knock'], ['Deep Breath', 'fa-lungs', 'surv']], d: 'A dog that lives deep under the sea' },
+    { k: 'nature', names: ['Forest Guardian Dog', 'Thorn Vine Dog', 'Mossy Oak Dog', 'Wild Bloom Dog', 'Ancient Tree Dog'], fur: ['#65a30d', '#4d7c0f', '#84cc16', '#a16207', '#15803d'], glow: '#4ade80', bg: ['#04140a', '#14532d'], txt: '#f0fdf4', pk: 'leaf', pc: ['#4ade80', '#bbf7d0', '#facc15'], eff: ['fall'], acc: A.leaves, back: B.petals, collar: '#92400e', eye: 'n', line: '#14290c',
+      at: [AT.shot('seed', 'Seed Shot', 'Shoots a hard seed at one enemy.'), AT.bite('Thorn Bite', 'A thorny bite on one enemy.')], sp: [SP.halo('Nature Aura'), SP.stomp('Root Quake')],
+      g: [['Healing Herbs', 'fa-leaf', 'heal'], ['Vine Trap', 'fa-seedling', 'slow'], ['Tree Bark', 'fa-tree', 'shield'], ['Spring Bloom', 'fa-spa', 'teamheal']], p: [['Deep Roots', 'fa-tree', 'tank'], ['Photosynthesis', 'fa-sun', 'regen'], ['Thorns', 'fa-shield', 'thorns'], ['Pollen Cloud', 'fa-wind', 'dodge']], d: 'A leafy dog that guards the old forest' },
+    { k: 'mecha', names: ['Clockwork Titan Dog', 'Cyborg Dog', 'Iron Jaw Dog', 'Rocket Boost Dog', 'Turbo Drill Dog'], fur: ['#94a3b8', '#64748b', '#cbd5e1', '#71717a', '#a1a1aa'], glow: '#22d3ee', bg: ['#05080d', '#1e293b'], txt: '#f1f5f9', pk: 'gear', pc: ['#94a3b8', '#22d3ee', '#facc15'], eff: ['burst', 'shake'], acc: A.antenna, back: B.gears, collar: '#f59e0b', eye: 'visor', eyeC: '#22d3ee', line: '#0f172a',
+      at: [AT.shot('bolt', 'Rivet Gun', 'Fires metal rivets at one enemy.', { every: 650, mult: 0.5 }), AT.bite('Iron Jaw', 'A crushing metal bite on one enemy.')], sp: [SP.burst('Missile Barrage'), SP.super('Hydraulic Punch')],
+      g: [['Rocket Boots', 'fa-rocket', 'fly'], ['Force Field', 'fa-shield-halved', 'shield'], ['Overdrive', 'fa-gears', 'rage'], ['EMP', 'fa-bolt', 'frz']], p: [['Steel Plates', 'fa-shield', 'tank'], ['Auto Repair', 'fa-screwdriver-wrench', 'regen'], ['Targeting Chip', 'fa-crosshairs', 'crit'], ['Siege Mode', 'fa-chess-rook', 'baseDmg']], d: 'A robot dog built from gears and steel' },
+    { k: 'candy', names: ['Cotton Candy Dog', 'Gummy Bear Dog', 'Lollipop Dog', 'Sugar Rush Dog', 'Cupcake Dog'], fur: ['#f9a8d4', '#fda4af', '#f472b6', '#c4b5fd', '#fbcfe8'], glow: '#f472b6', bg: ['#1a0612', '#831843'], txt: '#fdf2f8', pk: 'petal', pc: ['#f9a8d4', '#ffffff', '#c4b5fd'], eff: ['burst'], acc: A.bow, back: B.petals, collar: '#22d3ee', eye: 'big', blush: 1, ears: 'fluffy', line: '#701a75',
+      at: [AT.shot('candy', 'Candy Toss', 'Throws hard candy at one enemy.'), AT.bounce('candy', 'Gumball Bounce', 'A gumball bounces between 3 enemies.')], sp: [SP.heal('Sugar Heal'), SP.lobs('Sprinkle Bomb', 'candy')],
+      g: [['Sugar Rush', 'fa-candy-cane', 'dash'], ['Sticky Gum', 'fa-circle', 'slow'], ['Cake Party', 'fa-cake-candles', 'teamheal'], ['Candy Shield', 'fa-shield', 'shield']], p: [['Sweet Tooth', 'fa-cookie', 'vamp'], ['Sugar High', 'fa-gauge-high', 'aspd'], ['Sprinkles', 'fa-wand-sparkles', 'crit'], ['Gummy Body', 'fa-heart', 'tank']], d: 'The sweetest dog in the candy shop' },
+    { k: 'solar', names: ['Solar Flare Dog', 'Sunbeam Dog', 'Daybreak Dog', 'Golden Dawn Dog', 'Sunspot Dog'], fur: ['#fbbf24', '#f59e0b', '#fcd34d', '#fde68a', '#d97706'], glow: '#fbbf24', bg: ['#140b01', '#78350f'], txt: '#fffbeb', pk: 'ember', pc: ['#fbbf24', '#fde047', '#ffffff'], eff: ['burst', 'flash'], acc: A.sunhalo, back: B.rays, backC: '#fde68a', collar: '#dc2626', eye: 'n',
+      at: [AT.ray('sun', 'Sunbeam', 'A hot beam of sunlight at one enemy.'), AT.shot('sun', 'Sun Ball', 'Throws a tiny sun at one enemy.')], sp: [SP.snipe('Solar Lance'), SP.halo('Warm Glow')],
+      g: [['Blinding Light', 'fa-sun', 'frz'], ['Solar Shield', 'fa-shield', 'teamshield'], ['Flare', 'fa-fire', 'lane'], ['Dawn Rush', 'fa-forward', 'boost']], p: [['Sun Power', 'fa-sun', 'power'], ['Long Rays', 'fa-arrows-left-right', 'rng'], ['Sunburn', 'fa-fire', 'spDmg'], ['Morning Light', 'fa-shield', 'startShield']], d: 'A dog that glows like the morning sun' },
+    { k: 'lunar', names: ['Moonlight Dog', 'Crescent Dog', 'Lunar Howl Dog', 'Star Gazer Dog', 'Twilight Dog'], fur: ['#c7d2fe', '#e0e7ff', '#a5b4fc', '#ddd6fe', '#94a3b8'], glow: '#c7d2fe', bg: ['#04051a', '#1e1b4b'], txt: '#eef2ff', pk: 'star', pc: ['#e0e7ff', '#fef9c3', '#a5b4fc'], eff: ['fall', 'chime'], acc: A.moon, back: (u) => B.stars('#fef9c3'), collar: '#4338ca', eye: 'happy', ears: 'pointy', line: '#1e1b4b',
+      at: [AT.ray('moonbeam', 'Moonbeam', 'A cold beam of moonlight at one enemy.'), AT.shot('moonbeam', 'Moon Rock', 'Throws a moon rock at one enemy.')], sp: [SP.stare('Moon Trance'), SP.meteor('Star Fall')],
+      g: [['Lunar Leap', 'fa-moon', 'leap'], ['Moon Shield', 'fa-shield', 'shield'], ['Howl', 'fa-volume-high', 'boost'], ['Night Sleep', 'fa-bed', 'frz']], p: [['Night Vision', 'fa-eye', 'crit'], ['Moon Glow', 'fa-moon', 'regen'], ['Silver Fur', 'fa-shield', 'dodge'], ['Full Moon', 'fa-circle', 'spMul']], d: 'A dog that howls at the full moon' },
+    { k: 'royal', names: ['Royal Emperor Dog', 'Golden Crown Dog', 'Duke Dog', 'Treasure Hunter Dog', 'Jackpot Dog'], fur: ['#eab308', '#ca8a04', '#facc15', '#a16207', '#fde047'], glow: '#facc15', bg: ['#120d00', '#713f12'], txt: '#fefce8', pk: 'coin', pc: ['#facc15', '#fde047', '#ffffff'], eff: ['rain', 'chime'], acc: A.crown, back: B.coins, collar: '#7c3aed', eye: 'n',
+      at: [AT.shot('coin', 'Coin Toss', 'Throws a gold coin at one enemy.'), AT.bite('Royal Bite', 'A royal bite on one enemy.')], sp: [SP.rally('Royal Command'), SP.super('Golden Smash')],
+      g: [['Royal Guard', 'fa-chess-king', 'teamshield'], ['Gold Rain', 'fa-coins', 'lane'], ['Knight Charge', 'fa-chess-knight', 'dash'], ['Crown Shine', 'fa-crown', 'frz']], p: [['Royal Blood', 'fa-crown', 'tank'], ['Golden Fangs', 'fa-tooth', 'power'], ['Rich Life', 'fa-coins', 'regen'], ['Castle Breaker', 'fa-chess-rook', 'baseDmg']], d: 'A rich dog wearing a golden crown' },
+    { k: 'neon', names: ['Neon Rider Dog', 'Singularity Glitch Beast Dog', 'Laser Grid Dog', 'Hologram Dog', 'Synthwave Dog'], fur: ['#22d3ee', '#111827', '#ec4899', '#a78bfa', '#f472b6'], glow: '#22d3ee', bg: ['#030014', '#4c1d95'], txt: '#f0fdff', pk: 'binary', pc: ['#22d3ee', '#f472b6', '#ffffff'], eff: ['type', 'arp'], acc: A.neon, back: B.grid, collar: '#f472b6', eye: 'n', line: '#0b1020',
+      at: [AT.ray('pixel', 'Neon Laser', 'A neon laser at one enemy.', { every: 750, mult: 0.6 }), AT.shot('pixel', 'Pixel Shot', 'Shoots a pixel at one enemy.')], sp: [SP.laser('Laser Grid'), SP.blink('Teleport')],
+      g: [['Hologram', 'fa-clone', 'decoy'], ['Turbo', 'fa-gauge-high', 'dash'], ['Glitch', 'fa-bug', 'frz'], ['Bass Blast', 'fa-volume-high', 'push']], p: [['Overclock', 'fa-microchip', 'aspd'], ['Firewall', 'fa-shield', 'startShield'], ['Hack', 'fa-code', 'crit'], ['Signal Boost', 'fa-wifi', 'rng']], d: 'A dog from a neon city of the future' },
+    { k: 'sakura', names: ['Sakura Dog', 'Cherry Blossom Dog', 'Lotus Dream Dog', 'Jade Spirit Dog', 'Zen Master Dog'], fur: ['#fbcfe8', '#f9a8d4', '#fce7f3', '#86efac', '#fde68a'], glow: '#f9a8d4', bg: ['#16040c', '#831843'], txt: '#fff1f2', pk: 'lotus', pc: ['#f9a8d4', '#ffffff', '#86efac'], eff: ['fall'], acc: A.flower, back: B.petals, collar: '#be123c', eye: 'happy', blush: 1, line: '#500724',
+      at: [AT.shot('blossom', 'Petal Dart', 'Throws a sharp petal at one enemy.'), AT.bite('Zen Strike', 'A calm, strong strike on one enemy.')], sp: [SP.halo('Petal Aura'), SP.ring('Petal Storm')],
+      g: [['Meditate', 'fa-spa', 'heal'], ['Petal Wind', 'fa-wind', 'push'], ['Calm Mind', 'fa-yin-yang', 'teamheal'], ['Blossom Step', 'fa-shoe-prints', 'leap']], p: [['Inner Peace', 'fa-yin-yang', 'regen'], ['Balance', 'fa-scale-balanced', 'dodge'], ['Focus', 'fa-bullseye', 'crit'], ['Spirit Guard', 'fa-shield', 'surv']], d: 'A calm dog that lives under the cherry trees' },
+    { k: 'storm', names: ['Hurricane Dog', 'Tornado Dog', 'Cyclone Spin Dog', 'Sky Glider Dog', 'Thunder Cloud Dog'], fur: ['#94a3b8', '#7dd3fc', '#cbd5e1', '#bae6fd', '#64748b'], glow: '#e2e8f0', bg: ['#050a14', '#334155'], txt: '#f8fafc', pk: 'wisp', pc: ['#e2e8f0', '#bae6fd', '#ffffff'], eff: ['burst', 'shake'], acc: A.swirl, back: B.clouds, collar: '#0ea5e9', eye: 'n', ears: 'pointy', line: '#1e293b',
+      at: [AT.shot('gust', 'Wind Blade', 'A sharp blade of wind at one enemy.'), AT.bounce('gust', 'Twister', 'A small twister bounces between 3 enemies.')], sp: [SP.stomp('Tornado Spin'), SP.chain('Storm Strike')],
+      g: [['Gust', 'fa-wind', 'push'], ['Sky Ride', 'fa-feather', 'fly'], ['Eye of the Storm', 'fa-hurricane', 'pull'], ['Tailwind', 'fa-forward', 'boost']], p: [['Wind Speed', 'fa-wind', 'swift'], ['Strong Wind', 'fa-fan', 'knock'], ['Light as Air', 'fa-feather', 'dodge'], ['Storm Power', 'fa-cloud-bolt', 'spDmg']], d: 'A dog that spins up wild storms' },
+    { k: 'lava', names: ['Magma Core Dog', 'Volcano Dog', 'Obsidian Dog', 'Molten Rock Dog', 'Lava Surfer Dog'], fur: ['#7f1d1d', '#991b1b', '#1c1917', '#b91c1c', '#9a3412'], glow: '#ef4444', bg: ['#0f0303', '#7f1d1d'], txt: '#fff1f2', pk: 'ember', pc: ['#ef4444', '#f97316', '#fde047'], eff: ['rise', 'shake'], acc: A.cracks, back: B.embers, collar: '#f59e0b', eye: 'glow', eyeC: '#f97316', line: '#0c0a09', belly: '#fb923c',
+      at: [AT.lob('magma', 'Lava Ball', 'Throws a ball of lava that splashes everyone close.'), AT.bite('Molten Bite', 'A burning bite on one enemy.')], sp: [SP.meteor('Eruption'), SP.fire('Magma Breath')],
+      g: [['Lava Burst', 'fa-volcano', 'blast'], ['Rock Armor', 'fa-mountain', 'shield'], ['Magma Rush', 'fa-fire', 'rage'], ['Ash Cloud', 'fa-smog', 'slow']], p: [['Rock Skin', 'fa-mountain', 'tank'], ['Hot Blood', 'fa-fire', 'thorns'], ['Molten Core', 'fa-circle-radiation', 'power'], ['Heat Up', 'fa-temperature-arrow-up', 'spMul']], d: 'A dog that climbed out of a volcano' },
+    { k: 'ghost', names: ['Ghostly Dog', 'Spirit Howl Dog', 'Poltergeist Dog', 'Haunted Dog', 'Wraith Dog'], fur: ['#ede9fe', '#ddd6fe', '#e9d5ff', '#f5f3ff', '#c4b5fd'], glow: '#c4b5fd', bg: ['#07031a', '#3b0764'], txt: '#faf5ff', pk: 'wisp', pc: ['#ddd6fe', '#ffffff', '#a78bfa'], eff: ['inward', 'scramble'], acc: '', back: B.wisps, collar: '#6d28d9', eye: 'glow', eyeC: '#a78bfa', line: '#4c1d95', ghost: 1,
+      at: [AT.ray('spirit', 'Spooky Beam', 'A spooky beam at one enemy.'), AT.shot('spirit', 'Spirit Orb', 'Throws a ghost orb at one enemy.')], sp: [SP.blink('Phase Through'), SP.stare('Haunting Stare')],
+      g: [['Fade Away', 'fa-ghost', 'shield'], ['Boo!', 'fa-face-surprise', 'frz'], ['Ghost Copy', 'fa-clone', 'decoy'], ['Float', 'fa-feather', 'fly']], p: [['See-Through', 'fa-eye-slash', 'dodge'], ['Undying', 'fa-skull', 'surv'], ['Chill Touch', 'fa-snowflake', 'slowHit'], ['Soul Steal', 'fa-heart', 'vamp']], d: 'A friendly ghost dog that floats around' },
+    { k: 'music', names: ['DJ Beat Dog', 'Bass Drop Dog', 'Rock Star Dog', 'Disco Fever Dog', 'Melody Dog'], fur: ['#a855f7', '#7c3aed', '#ec4899', '#c084fc', '#f0abfc'], glow: '#c084fc', bg: ['#0c0316', '#581c87'], txt: '#fdf4ff', pk: 'note', pc: ['#c084fc', '#f472b6', '#22d3ee'], eff: ['burst', 'arp'], acc: A.phones, back: B.notes, collar: '#22d3ee', eye: 'happy', line: '#3b0764',
+      at: [AT.shot('note', 'Note Shot', 'Shoots a music note at one enemy.'), AT.bounce('note', 'Echo', 'A sound wave bounces between 3 enemies.')], sp: [SP.chain('Bass Drop'), SP.rally('Hype Song')],
+      g: [['Loud Speaker', 'fa-volume-high', 'push'], ['Encore', 'fa-repeat', 'spnow'], ['Dance Floor', 'fa-music', 'boost'], ['Mic Drop', 'fa-microphone', 'blast']], p: [['Rhythm', 'fa-drum', 'aspd'], ['Crowd Love', 'fa-heart', 'regen'], ['Big Finish', 'fa-star', 'spDmg'], ['Headliner', 'fa-crown', 'power']], d: 'A party dog that never stops dancing' }
+  ];
+
+  /* the few one of a kind dogs */
+  const UNIQUE = {
+    'Singularity Glitch Beast Dog': { fur: '#0f172a', fur2: '#020617', belly: '#312e81', eye: 'glow', eyeC: '#f0abfc', line: '#000000', glow: '#d946ef', mouth: 'fang', ears: 'pointy', earIn: '#d946ef', collar: '#22d3ee',
+      back: () => { let s = '<g><circle cx="60" cy="58" r="50" fill="#000" opacity=".55"/><circle cx="60" cy="58" r="44" fill="none" stroke="#d946ef" stroke-width="2" stroke-dasharray="6 5"/><circle cx="60" cy="58" r="36" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="3 6"/></g>'; [[8, 30, 22, '#22d3ee'], [92, 44, 24, '#d946ef'], [6, 84, 18, '#d946ef'], [96, 96, 16, '#22d3ee'], [14, 56, 10, '#fff']].forEach(([x, y, w, c]) => { s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="4" fill="' + c + '" opacity=".85"/>'; }); return s; },
+      acc: '<path d="M40 28 Q30 14 34 2 Q42 12 48 24Z M80 28 Q90 14 86 2 Q78 12 72 24Z" fill="#7e22ce" stroke="#f0abfc" stroke-width="1.4"/><g fill="#22d3ee"><rect x="30" y="64" width="5" height="5"/><rect x="85" y="34" width="4" height="4"/><rect x="88" y="70" width="6" height="3"/></g><g fill="#d946ef"><rect x="26" y="40" width="4" height="4"/><rect x="82" y="58" width="5" height="5"/></g><path d="M36 52 h14 M70 40 h16" stroke="#22d3ee" stroke-width="1.6" opacity=".9"/>',
+      at: AT.ray('pixel', 'Glitch Beam', 'A broken beam of pure glitch at one enemy.', { every: 700, mult: 0.8 }), sp: { k: 'blinkstun', name: 'Reality Glitch', desc: 'Every 5 seconds glitches right up to an enemy and stuns everyone close for 1.5 seconds.', every: 5000, range: 300, stun: 1500, mult: 2 },
+      g: [['Corrupt', 'fa-bug', 'frz'], ['Duplicate', 'fa-clone', 'decoy']], p: [['Glitch Body', 'fa-ghost', 'dodge'], ['Error 404', 'fa-triangle-exclamation', 'crit']], d: 'A beast that broke out of the game itself. Nobody knows what it really looks like', css: 'glitch' },
+    'Hydra Three Head Dog': { heads: [[19, 40, 0.5], [101, 40, 0.5]], mouth: 'fang', brow: 1,
+      at: AT.bite('Triple Bite', 'All three heads bite one enemy.', { every: 600, mult: 0.9 }), sp: { k: 'fire', name: 'Hydra Venom Breath', desc: 'Every 4 seconds all three heads breathe poison on everyone in front of it.', every: 4000, range: 140, mult: 1.6 },
+      g: [['Grow a Head', 'fa-heart-pulse', 'heal'], ['Three Way Bite', 'fa-burst', 'blast']], p: [['Three Brains', 'fa-brain', 'surv'], ['Venom Fangs', 'fa-syringe', 'slowHit']], d: 'A dog with three heads that never agree' },
+    'Clockwork Titan Dog': { fur: '#b45309', fur2: '#78350f', belly: '#fcd34d', eyeC: '#facc15',
+      at: AT.shot('bolt', 'Gear Launcher', 'Launches spinning gears at one enemy.', { every: 600, mult: 0.55 }), sp: { k: 'burst', name: 'Clockwork Barrage', desc: 'Every 5 seconds fires 6 gears that reach almost twice as far.', every: 5000, range: 340, n: 6, mult: 0.6 },
+      g: [['Wind Up', 'fa-gears', 'rage'], ['Titan Shield', 'fa-shield-halved', 'teamshield']], p: [['Brass Armor', 'fa-shield', 'tank'], ['Perfect Timing', 'fa-clock', 'spMul']], d: 'A giant dog powered by a thousand ticking gears' },
+    'Aurora Dragon Dog': { fur: '#22d3ee', fur2: '#7c3aed', belly: '#ecfeff', eye: 'glow', eyeC: '#a7f3d0', mouth: 'fang', ears: 'pointy', earIn: '#a78bfa', glow: '#5eead4',
+      back: '<path d="M38 76 Q6 50 4 22 Q18 34 24 30 Q22 44 34 50 Q30 60 42 66Z" fill="#7c3aed" stroke="#2e1065" stroke-width="1.5" opacity=".9"/><path d="M82 76 Q114 50 116 22 Q102 34 96 30 Q98 44 86 50 Q90 60 78 66Z" fill="#7c3aed" stroke="#2e1065" stroke-width="1.5" opacity=".9"/>',
+      acc: '<path d="M42 30 Q36 16 44 6 Q46 18 50 26Z M78 30 Q84 16 76 6 Q74 18 70 26Z" fill="#fef3c7" stroke="#a16207" stroke-width="1.3"/>',
+      bodyFill: (u) => 'url(#' + u + 'au)', defs: (u) => '<linearGradient id="' + u + 'au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#34d399"/></linearGradient>',
+      at: AT.ray('comet', 'Aurora Breath', 'A shimmering breath at one enemy.', { every: 800, mult: 0.75 }), sp: { k: 'laser', name: 'Northern Lights', desc: 'Every 4 seconds a giant aurora beam hits every enemy in the lane.', every: 4000, range: 280, mult: 1 },
+      g: [['Dragon Wings', 'fa-dragon', 'fly'], ['Aurora Veil', 'fa-shield', 'teamshield']], p: [['Dragon Scales', 'fa-shield-halved', 'tank'], ['Sky Fire', 'fa-fire', 'spDmg']], d: 'Half dog, half dragon, with wings that glow like the northern lights' },
+    'Prism Phantom Dog': { glow: '#f0abfc',
+      bodyFill: (u) => 'url(#' + u + 'pr)', defs: (u) => '<linearGradient id="' + u + 'pr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f87171"/><stop offset=".25" stop-color="#facc15"/><stop offset=".5" stop-color="#4ade80"/><stop offset=".75" stop-color="#60a5fa"/><stop offset="1" stop-color="#c084fc"/></linearGradient>',
+      at: AT.ray('shard', 'Rainbow Ray', 'A rainbow ray at one enemy.', { every: 800 }), sp: { k: 'chain', name: 'Prism Split', desc: 'Every 5 seconds its light splits and jumps between 5 enemies.', every: 5000, range: 240, mult: 1.2, chain: 5 },
+      g: [['Phase Shift', 'fa-ghost', 'shield'], ['Light Copy', 'fa-clone', 'decoy']], p: [['Bent Light', 'fa-eye-slash', 'dodge'], ['Spectrum', 'fa-rainbow', 'crit']], d: 'A see-through dog that splits light into every color' },
+    'Abyss Kraken Dog': { eye: 'glow', eyeC: '#5eead4', mouth: 'fang',
+      back: '<g fill="#115e59" stroke="#042f2e" stroke-width="1.5"><path d="M30 104 Q6 100 8 76 Q16 92 30 92Z"/><path d="M90 104 Q114 100 112 76 Q104 92 90 92Z"/><path d="M40 108 Q20 118 10 108 Q24 106 36 100Z"/><path d="M80 108 Q100 118 110 108 Q96 106 84 100Z"/></g><g fill="#5eead4"><circle cx="14" cy="84" r="2"/><circle cx="106" cy="84" r="2"/></g>',
+      at: AT.bite('Tentacle Grab', 'Grabs one enemy with a tentacle.', { range: 70, every: 750, mult: 1 }), sp: { k: 'ring', name: 'Ink Whirlpool', desc: 'Every 5 seconds a whirlpool hits every enemy in the lane twice.', every: 5000, range: 280, mult: 0.95 },
+      g: [['Ink Cloud', 'fa-smog', 'slow'], ['Deep Pull', 'fa-anchor', 'pull']], p: [['Eight Arms', 'fa-hand', 'aspd'], ['Pressure', 'fa-water', 'thorns']], d: 'A dog that rules the dark bottom of the ocean' }
+  };
+
+  const lst = [];
+  let idx = 0;
+  T.forEach((th, ti) => th.names.forEach((name, j) => {
+    idx++;
+    const id = 'xd' + idx, U = UNIQUE[name] || null;
+    const look = { fur: th.fur[j], glow: th.glow, collar: th.collar, eye: th.eye, eyeC: th.eyeC, ears: th.ears || (j % 2 ? 'flop' : th.ears), line: th.line, belly: th.belly, brow: th.brow || j === 2, blush: th.blush, spot: j === 1 || j === 4, tongue: j !== 3, mouth: j === 3 ? 'fang' : undefined,
+      acc: th.acc, back: typeof th.back === 'function' ? th.back.length ? th.back : th.back(th.backC || th.glow) : th.back };
+    if (th.back === B.rays) look.back = B.rays(th.backC || th.glow);
+    if (th.ghost) { look.bodyFx = '<path d="M35 100 q6 8 12 0 q6 8 12 0 q6 8 12 0 q6 8 12 0" fill="none" stroke="#a78bfa" stroke-width="2"/>'; look.tail = false; }
+    if (U) Object.keys(U).forEach((k) => { if (['at', 'sp', 'g', 'p', 'd', 'css'].indexOf(k) < 0) look[k] = U[k]; });
+    if (name === 'Clockwork Titan Dog') { look.back = B.gears(); look.eye = 'visor'; }
+    if (name === 'Hydra Three Head Dog') look.fur = '#4d7c0f';
+    const at = U ? U.at : th.at[j % 2], sp = U ? U.sp : th.sp[(j + 1) % 2];
+    const gi = U ? U.g : [th.g[j % 4], th.g[(j + 2) % 4]], pi = U ? U.p : [th.p[j % 4], th.p[(j + 1) % 4]];
+    const fixP = (x) => (x[2] === 'rng' && at.range <= RANGE ? [x[0], x[1], 'regen'] : x);
+    const rate = U ? 1000000 : 500000 + Math.round(((idx * 37) % 101) / 100 * 500) * 1000;
+    const attack = Object.assign({}, at), special = Object.assign({}, sp);
+    const desc = (U ? U.d : th.d) + '. ATTACK: ' + attack.aname + ' (' + attack.adesc.replace(/\.$/, '') + '). SPECIAL: ' + special.name + ' (' + special.desc.replace(/\.$/, '') + '). Comes from its Lucky Egg.';
+    lst.push({ id: id, name: name, theme: th.k, unique: !!U, rate: rate, desc: desc, look: look, sty: Object.assign(attack, { sp: special }),
+      gear: { g: gi.map((x) => [x[0], x[1], GAD[x[2]][1], GAD[x[2]][0]]), p: pi.map(fixP).map((x) => [x[0], x[1], POW[x[2]][1], POW[x[2]][0]]) },
+      fx: { eff: th.eff, pk: th.pk, pc: th.pc, glow: th.glow }, chat: { bg: th.bg, glow: U && U.glow ? U.glow : th.glow, txt: th.txt, fur: look.fur, css: U ? U.css : '' } });
+  }));
+  window.OD_DOGS100 = lst;
+  window.OD_DOGS100_BY = {}; lst.forEach((d) => { window.OD_DOGS100_BY[d.id] = d; });
+
+  /* ---------- their chat look: a dark glowing bubble with bright, easy to read letters ---------- */
+  let css = '@keyframes xdBg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}'
+    + '@keyframes xdShine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}'
+    + '@keyframes xdGlitch{0%,86%,100%{text-shadow:0 0 2px #000,0 1px 0 #000,0 0 10px #d946ef}88%{text-shadow:-2px 0 #22d3ee,2px 0 #d946ef,0 0 2px #000}92%{text-shadow:2px 0 #22d3ee,-2px 0 #d946ef,0 0 2px #000}}';
+  lst.forEach((d) => {
+    const c = d.chat, cl = 'pc-' + d.id;
+    css += 'html body .fx-msg.' + cl + '{position:relative;overflow:hidden;--pg:' + c.glow + ';background:linear-gradient(135deg,' + c.bg[0] + ',' + c.bg[1] + ' 55%,' + mix(c.fur, '#000000', 0.55) + ')!important;background-size:220% 220%!important;border:1px solid ' + c.glow + '!important;box-shadow:0 0 14px ' + c.glow + '88!important;animation:xdBg 7s ease infinite}'
+      + 'html body .fx-msg.' + cl + '::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:xdShine 3.6s ease-in-out infinite;pointer-events:none}'
+      + '.' + cl + ' .pc-txt{position:relative;z-index:1;color:' + c.txt + ';-webkit-text-fill-color:' + c.txt + ';font-weight:900;text-shadow:0 0 2px #000,0 1px 0 #000,0 0 10px ' + c.glow + (c.css === 'glitch' ? ';animation:xdGlitch 2.6s steps(1) infinite' : '') + '}'
+      + '.w' + cl + ' .fx-prof:not(img){color:' + c.glow + '!important;text-shadow:0 0 8px ' + c.glow + '99;font-weight:900}';
+  });
+  /* the older effects that were hard to read: solid bright letters with a dark outline (the bubbles keep their look) */
+  const READ = { 'pc-kiwi': ['#fdf4ff', '#a855f7'], 'pc-maple': ['#fff7ed', '#f97316'], 'pc-m961': ['#ffffff', '#14b8a6'], 'pc-m972': ['#f8fafc', '#94a3b8'], 'pc-m974': ['#fef3c7', '#d97706'], 'pc-sigma': ['#ecfeff', '#14b8a6'], 'pc-arf': ['#ffffff', '#ec4899'], 'pc-trophy': ['#fff1f2', '#ef4444'], 'pc-toes': ['#f7fee7', '#65a30d'] };
+  Object.keys(READ).forEach((k) => { const [c, g] = READ[k]; css += 'html body .' + k + ' .pc-txt{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:' + c + '!important;-webkit-text-fill-color:' + c + '!important;filter:none!important;animation:none!important;text-shadow:0 0 2px #000,0 1px 0 #000,0 -1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 0 10px ' + g + '!important}'; });
+  css += 'html body .pc-lulu .pc-txt{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#3b1d0a!important;-webkit-text-fill-color:#3b1d0a!important;filter:none!important;text-shadow:0 0 2px #fff,0 0 6px #fef08a!important}';
+  const st = document.createElement('style'); st.id = 'od-dogs100-css'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  } catch (e) { try { console.log('dogs100', e); } catch (x) {} }
+})();
+
 (function () {
   'use strict';
   const low = (s) => String(s || '').trim().toLowerCase();
@@ -15689,7 +16185,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     mrduck: { name: 'Mr. Duck', rarity: 'Epic', sell: 1, rate: 6500, desc: 'The fanciest duck in the pond. From the Mr. Escat Egg.' },
     mrparrot: { name: 'Mr. Parrot', rarity: 'Legendary', sell: 1, rate: 10000, desc: 'A rich parrot who repeats your money back to you. From the Mr. Escat Egg.' },
     mrdog: { name: 'Mr. Dog', rarity: 'Mythical', sell: 1, rate: 50000, desc: 'The boss of all dogs: golden tuxedo, crown and a diamond monocle. Equip it for golden chat text and royal sparkles.' },
-    mrpuppy: { name: 'Mr. Puppy', rarity: 'Mythical', sell: 1, rate: 50000, desc: 'The cutest millionaire alive. Equip it for holographic chat text and flying hearts.' },
+    mrpuppy: { name: 'Mrs. Puppy', rarity: 'Mythical', sell: 1, rate: 50000, desc: 'The cutest millionaire alive. Equip it for holographic chat text and flying hearts.' },
     kiwi: { name: 'Kiwi', rarity: 'Mythical', sell: 100000000, rate: 500000, adminOnly: true, desc: 'A real golden dog living inside a black hole. In battle he EATS: every hit makes him bigger and stronger. Equip it for black-hole chat with orbiting stars.' },
     leo: { name: 'Leo Dog', rarity: 'Seasons', sell: 50000000, rate: 550000, desc: 'Only from the Season 2 Dog Pass (level 47), Seasons rarity. In battle his Run Away fires every 10 seconds: your other pets on the ground get a burst of speed, attack speed and damage. Leo Dogs never boost each other.' },
     reindeer: { name: 'Reindeer Dog', rarity: 'Secret', sell: 1, rate: 15000000, adminOnly: true, noTrade: true, desc: 'The Christmas Doglidays Secret. ATTACK: Candy Cane Boomerang that comes back. SPECIAL: Sleigh Ride, every 15 seconds one of your pets flies straight to the enemy castle. Equip him for Christmas chat and a candy cane profile picture. Can not be traded or given away.' },
@@ -15706,6 +16202,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   };
   const RATE = { Common: 1000, Uncommon: 5000, Rare: 6000, Epic: 6500, Legendary: 10000, Mythical: 50000 };
   (window.PET_LIST || []).forEach((c) => { PET['d' + c[0]] = { name: c[1], rarity: c[2], desc: c[3], sell: 1, rate: RATE[c[2]], list: true, num: c[0], cat: (window.PET_CAT || {})[c[0]] || (c[0] <= 100 ? 'The first 100' : '') }; });
+  (window.OD_DOGS100 || []).forEach((d) => { PET[d.id] = { name: d.name, rarity: 'Mythical', sell: 1, rate: d.rate, luckyOnly: true, desc: d.desc }; });   /* the 100 Lucky Egg dogs */
   const SELL = { Common: 100, Uncommon: 350, Rare: 500, Epic: 750, Legendary: 850, Mythical: 1000 };
   Object.keys(PET).forEach((k) => { PET[k].sell = SELL[PET[k].rarity] || 900; });
   /* every pet makes money: pets that never got their own rate (Social Studies Dog, Lemon Dog, Perro, Verity, Exotic list pets...) used to make 0 and were left out of "Robucks per hour" */
@@ -15722,6 +16219,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   window.ORANGE_DOG_COST = ORANGE_DOG_COST; window.EGG_PRICES = EGG_PRICES;
   function rollEgg() { const r = Math.random(); if (r < 0.001) return 'momo'; if (r < 0.021) return 'lemon'; if (r < 0.671) return 'social'; return null; }
   function rollVerity() { const r = Math.random(); if (r < 0.001) return 'verity'; if (r < 0.011) return 'perro'; if (r < 0.661) return 'social'; return null; }
+  window.odRollEgg = rollEgg; window.odRollVerity = rollVerity;
   window.rollVerity = rollVerity;
   const VERITY_PRICES = { 1: 245000, 5: 1225000, 10: 2400000 }; window.VERITY_PRICES = VERITY_PRICES;
   window.rollEgg = rollEgg;
@@ -15781,7 +16279,10 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const petMsg = (t, ok) => storeMsg('petResult', t, ok);
   function fmtLeft(ms) { ms = Math.max(0, ms); const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4), sc = Math.floor(ms % 6e4 / 1e3); return (h ? h + 'h ' : '') + (h || m ? m + 'm ' : '') + sc + 's'; }
   function oddsList(rows) { const odds = el('ul', 'op-odds'); rows.forEach(([ty, pc]) => { const li = el('li', ty ? '' : 'op-odds-empty'); if (ty) { const m = el('span', 'op-odds-art'); m.innerHTML = petSvg(ty, 30); li.append(m, el('span', 'op-odds-n', PET[ty].name), rarityPill(ty), el('b', null, pc)); } else li.append(el('span', 'op-odds-n', 'Empty egg'), el('b', null, pc)); odds.appendChild(li); }); return odds; }
-  function eggButtons(prices, fn, cb, counts) { const bw = el('div', 'op-eggbtns'); (counts || [1, 5, 10]).forEach((n) => { const b = el('button', 'op-eggbtn'); b.innerHTML = '<span>Buy ' + n + '</span><small data-noi18n>' + prices[n].toLocaleString() + '</small>'; b.onclick = () => (cb ? cb(n) : window[fn](n)); bw.appendChild(b); }); return bw; }
+  /* every pet egg can open 100 at once (100 eggs cost the same as 10 packs of 10) */
+  const add100 = (prices) => { if (prices && prices[10] > 0 && !(prices[100] > 0)) prices[100] = prices[10] * 10; return prices; };
+  window.odAdd100 = add100;
+  function eggButtons(prices, fn, cb, counts) { const bw = el('div', 'op-eggbtns'); let cs = (counts || [1, 5, 10]).slice(); if (fn !== 'buyCosmoEggs' && cs.indexOf(10) >= 0 && cs.indexOf(100) < 0 && add100(prices)[100]) cs.push(100); bw.classList.toggle('op-eggbtns4', cs.length > 3); cs.forEach((n) => { const b = el('button', 'op-eggbtn'); b.innerHTML = '<span>Buy ' + n + '</span><small data-noi18n>' + prices[n].toLocaleString() + '</small>'; b.onclick = () => (cb ? cb(n) : window[fn](n)); bw.appendChild(b); }); return bw; }
   const shopCard = () => el('div', 'rounded-2xl p-5 dark:bg-slate-950 bg-slate-50 border dark:border-slate-800 border-slate-200 space-y-3 op-shop');
   const storeHidden = () => { const sm = document.getElementById('storeModal'); return !!sm && sm.classList.contains('hidden'); };
   function renderStorePets() {
@@ -15941,7 +16442,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (i >= cells.length) return finish();
       const o = cells[i++]; o.egg.classList.add('crack'); if (!skipping) sfx([[300, .08, 'square', .05]]);
       const many = results.length > 15;
-      timer = setTimeout(() => { reveal(o); if (many) try { o.c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} timer = setTimeout(step, results.length === 1 ? 300 : many ? 70 : 260); }, skipping ? 0 : (results.length === 1 ? 1300 : many ? 160 : 650));
+      timer = setTimeout(() => { reveal(o); if (many) try { o.c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} timer = setTimeout(step, results.length === 1 ? 300 : results.length > 40 ? 30 : many ? 70 : 260); }, skipping ? 0 : (results.length === 1 ? 1300 : results.length > 40 ? 70 : many ? 160 : 650));
     };
     done.onclick = () => { if (done.textContent === 'Done') return; skipping = true; clearTimeout(timer); i = cells.length; cells.forEach((o) => { o.egg.classList.remove('crack'); reveal(o); }); finish(); };
     setTimeout(step, 450);
@@ -17269,7 +17770,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   const GALAXY_AV = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><radialGradient id="g" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f0abfc"/><stop offset=".3" stop-color="#a855f7"/><stop offset=".65" stop-color="#3730a3"/><stop offset="1" stop-color="#0f0c29"/></radialGradient><radialGradient id="n" cx="70%" cy="70%" r="50%"><stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs><rect width="120" height="120" fill="url(#g)"/><rect width="120" height="120" fill="url(#n)"/>' + [[18, 22, 1.6], [96, 18, 1.2], [80, 96, 1.4], [26, 90, 1.1], [60, 12, 1], [104, 64, 1.3], [12, 60, 1], [44, 104, 1.2], [70, 40, .8], [36, 46, .9]].map(([x, y, r]) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff"/>').join('') + '<path d="M60 30 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="#fff" opacity=".9"/><path d="M40 70 q20 -14 40 0 q-20 14 -40 0z" fill="#fff" opacity=".18"/></svg>');
   window.GALAXY_AV = GALAXY_AV;
   const origPPS = window.profilePicSrc;
-  window.profilePicSrc = function (name) { const ep = equippedPetOf(name); if (ep && ep.type === 'momo') return GALAXY_AV; return origPPS.apply(this, arguments); };
+  window.profilePicSrc = function (name) { const ep = equippedPetOf(name); if (ep && ep.type === 'momo' && !(window.odHasChosenPfp && window.odHasChosenPfp(name))) return GALAXY_AV; return origPPS.apply(this, arguments); };
   function wrapText(m) {
     if (m.querySelector('.pc-txt') || m.querySelector('img,.fx-env,div')) return;
     const t = m.textContent.trim(); if (!t) return;
@@ -17277,6 +17778,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   const ALL_PC = ['pc-uncommon', 'pc-rare', 'pc-epic', 'pc-legendary', 'pc-m96', 'pc-m97', 'pc-m98', 'pc-m99', 'pc-m100', 'pc-galaxy', 'pc-verity', 'pc-lulu', 'pc-zack', 'pc-arf', 'pc-mrdog', 'pc-mrpuppy', 'pc-trophy', 'pc-kiwi', 'pc-maple', 'pc-sigma', 'pc-toes', 'pc-reindeer', 'pc-doglidays', 'pc-haru'];
   Object.keys(window.MYTH2 || {}).forEach((n) => { MYTH_CLASS['d' + n] = 'pc-m' + n; ALL_PC.push('pc-m' + n); });
+  (window.OD_DOGS100 || []).forEach((d) => { MYTH_CLASS[d.id] = 'pc-' + d.id; ALL_PC.push('pc-' + d.id); });
   const PK = {
     sand: (c) => '<svg viewBox="0 0 10 10" width="6" height="6"><circle cx="5" cy="5" r="4" fill="' + c + '"/></svg>',
     binary: (c) => '<span style="font:700 13px ui-monospace,Menlo,monospace;color:' + c + ';text-shadow:0 0 6px ' + c + '">' + (Math.random() < .5 ? '0' : '1') + '</span>',
@@ -17341,8 +17843,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       m.__pc = cls;
       if (cls) { m.classList.add(cls); if (bubble) bubble.classList.add('w' + cls); if (cls !== 'pc-uncommon' && cls !== 'pc-rare' && cls !== 'pc-epic') wrapText(m); }
     });
-    r.querySelectorAll('.fx-av').forEach((img) => { const ep = equippedPetOf(img.getAttribute('data-an') || ''); if (ep && ep.type === 'momo') { img.src = GALAXY_AV; img.classList.add('pc-galav'); } else img.classList.remove('pc-galav'); });
-    const pp = document.getElementById('profPic'), pn = document.getElementById('profName'); if (pp && pn) { const ep = equippedPetOf(pn.textContent); pp.classList.toggle('pc-galav', !!(ep && ep.type === 'momo')); }
+    r.querySelectorAll('.fx-av').forEach((img) => { const an = img.getAttribute('data-an') || '', ep = equippedPetOf(an); if (ep && ep.type === 'momo' && !(window.odHasChosenPfp && window.odHasChosenPfp(an))) { if (img.getAttribute('src') !== GALAXY_AV) img.src = GALAXY_AV; img.classList.add('pc-galav'); } else img.classList.remove('pc-galav'); });
+    const pp = document.getElementById('profPic'), pn = document.getElementById('profName'); if (pp && pn) { const ep = equippedPetOf(pn.textContent); pp.classList.toggle('pc-galav', !!(ep && ep.type === 'momo' && !(window.odHasChosenPfp && window.odHasChosenPfp(pn.textContent)))); }
   }
   const origRB = window.refreshBadges;
   window.refreshBadges = function (root) { const res = origRB.apply(this, arguments); try { applyChatPerks(root); } catch (e) {} return res; };
@@ -17376,6 +17878,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const cls = chatClassFor(type);
     const M2 = window.MYTH2 && /^d\d+$/.test(type) && window.MYTH2[type.slice(1)];
     if (M2) return myth2Fx(m, M2);
+    const XD = window.OD_DOGS100_BY && window.OD_DOGS100_BY[type]; if (XD) return myth2Fx(m, XD.fx);
     if (type === 'd96') particles(m, 'star', 8, { colors: ['#e0f2fe', '#38bdf8', '#ffffff'] });
     else if (type === 'd97') { m.classList.add('pc-shake'); setTimeout(() => m.classList.remove('pc-shake'), 320); }
     else if (type === 'd98') scramble(m);
@@ -20971,7 +21474,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (window.EGG_PRICES) t.homo = { name: 'Homo Erectus Egg', prices: window.EGG_PRICES };
     if (window.VERITY_PRICES) t.verity = { name: 'Verity Egg', prices: window.VERITY_PRICES };
     (window.THEME_EGGS || []).forEach((e) => { t[e.id] = { name: e.name, prices: e.prices, egg: e }; });
-    Object.keys(t).forEach((k) => { if (!DEF[k]) DEF[k] = Object.assign({}, t[k].prices); });
+    Object.keys(t).forEach((k) => { if (window.odAdd100) window.odAdd100(t[k].prices); if (!DEF[k]) DEF[k] = Object.assign({}, t[k].prices); if (DEF[k][10] > 0 && !(DEF[k][100] > 0)) DEF[k][100] = DEF[k][10] * 10; });
     return t;
   }
   window.odEggPrice = {};
@@ -22858,7 +23361,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
      0.5% nothing · 0.5% a random Common pet (no more curses) */
   const EXEC_PRICE = 50000000, EXEC_PRICES = { 1: EXEC_PRICE, 3: EXEC_PRICE * 3 };
   window.EXEC_PRICES = EXEC_PRICES;
-  const mythics = () => Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Mythical' && k !== 'arf' && k !== 'kiwi' && !PETS()[k].noBot);
+  const mythics = () => Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Mythical' && k !== 'arf' && k !== 'kiwi' && !PETS()[k].noBot && !PETS()[k].luckyOnly);
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   function rollExec() {
     const T = (window.PetTraits && window.PetTraits.TRAITS) || {}, r = Math.random() * 100;
@@ -24051,7 +24554,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   };
   window.addEventListener('load', () => {
     const W = window.odBuyWrap; if (!W || window.buyEscatEggs.__rbx) return;
-    W('buyEscatEggs', (count) => (meLow() ? { item: (count || 1) + ' Mr. Escat Egg' + ((count || 1) > 1 ? 's' : ''), price: PRICES[count] || PRICES[1], html: eggSvg(120), sub: 'Mr. Cat, Mr. Bear, Mr. Fish, Mr. Bird, Mr. Duck, Mr. Parrot, Mr. Dog or Mr. Puppy!', resultId: 'petResult', after: () => { if (window.showHatch && (window.lastHatch || []).length) window.showHatch(window.lastHatch, 'escategg', 'Mr. Escat Egg'); } } : null));
+    W('buyEscatEggs', (count) => (meLow() ? { item: (count || 1) + ' Mr. Escat Egg' + ((count || 1) > 1 ? 's' : ''), price: PRICES[count] || PRICES[1], html: eggSvg(120), sub: 'Mr. Cat, Mr. Bear, Mr. Fish, Mr. Bird, Mr. Duck, Mr. Parrot, Mr. Dog or Mrs. Puppy!', resultId: 'petResult', after: () => { if (window.showHatch && (window.lastHatch || []).length) window.showHatch(window.lastHatch, 'escategg', 'Mr. Escat Egg'); } } : null));
     window.buyEscatEggs.__rbx = true;
   });
 })();
@@ -24153,9 +24656,8 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     if (typeof window.petSvg !== 'function') return setTimeout(hookSvg, 300);
     const prev = window.petSvg;
     const next = function (type, size) {
-      if (type === 'taisei') return taiseiSvg(size || 120);
-      if (type === 'miyu') return miyuSvg(size || 120);
-      if (type === 'babydog') return babySvg(size || 120);
+      if (type === 'taisei' || type === 'miyu' || type === 'babydog') return window.odSpecialDogSvg ? window.odSpecialDogSvg(type, size || 120) : type === 'taisei' ? taiseiSvg(size || 120) : type === 'miyu' ? miyuSvg(size || 120) : babySvg(size || 120);
+      if (typeof type === 'string' && /^xd\d+$/.test(type) && window.OD_DOGS100_BY && window.OD_DOGS100_BY[type]) return window.odDogSvg(window.OD_DOGS100_BY[type].look, size || 120);
       if (typeof type === 'string' && type.indexOf('lucky:') === 0) return luckySvg(type.slice(6), size || 120);
       return prev.apply(this, arguments);
     };
@@ -24181,7 +24683,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   window.odLuckyPets = luckyPets;
 
   /* ---------- the egg: 65% a random Common pet · 2% a random Mythical · 0.1% its pet · 32.9% empty ---------- */
-  const PRICES = { 1: 2000000, 5: 10000000, 10: 19000000 };
+  const PRICES = { 1: 2000000, 5: 10000000, 10: 19000000, 100: 190000000 };
   window.LUCKY_PRICES = PRICES;
   const commons = () => Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Common' && !PETS()[k].adminOnly && !PETS()[k].noBot);
   const mythics = () => Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Mythical' && !PETS()[k].adminOnly && !PETS()[k].noBot);
@@ -24251,13 +24753,15 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
     const r = prevExtra ? prevExtra.apply(this, arguments) : undefined;
     try {
       const list = luckyPets(), P = PETS(); if (!list.length) return r;
-      if (list.indexOf(cur) < 0) { let s = ''; try { s = localStorage.getItem('od_lucky_pick') || ''; } catch (e) {} cur = list.indexOf(s) >= 0 ? s : (list.indexOf('taisei') >= 0 ? 'taisei' : list[0]); }
+      if (list.indexOf(cur) < 0) { let s = ''; try { s = localStorage.getItem('od_lucky_pick') || ''; } catch (e) {} cur = list.indexOf(s) >= 0 ? s : (list.indexOf('xd72') >= 0 ? 'xd72' : list.indexOf('taisei') >= 0 ? 'taisei' : list[0]); }
       const c = H.shopCard(); c.classList.add('od-luckycard');
       const a = el('div', 'op-art op-egg-art'), h = el('h4', 'font-display text-lg font-extrabold dark:text-white text-slate-900');
-      const sub = el('p', 'od-lucky-sub', 'Every pet that no other egg has gets its own Lucky Egg (' + list.length + ' pets). Pick one:');
+      const nNew = list.filter((k) => P[k].luckyOnly).length;
+      const sub = el('p', 'od-lucky-sub', (nNew ? nNew + ' brand new Mythical dogs are only in Lucky Eggs! ' : '') + 'Every pet that no other egg has gets its own Lucky Egg (' + list.length + ' pets). Pick one:');
       const sel = el('select', 'od-lucky-sel'); sel.setAttribute('aria-label', 'Pick the pet for your Lucky Egg'); sel.setAttribute('data-noi18n', '');
-      RORD.concat(['Other']).forEach((rar) => {
-        const ks = list.filter((k) => (RORD.indexOf(P[k].rarity) >= 0 ? P[k].rarity : 'Other') === rar); if (!ks.length) return;
+      const grpOf = (k) => (P[k].luckyOnly ? 'NEW Mythical Dogs' : RORD.indexOf(P[k].rarity) >= 0 ? P[k].rarity : 'Other');
+      ['NEW Mythical Dogs'].concat(RORD, ['Other']).forEach((rar) => {
+        const ks = list.filter((k) => grpOf(k) === rar); if (!ks.length) return;
         const og = el('optgroup'); og.label = rar + ' (' + ks.length + ')';
         ks.forEach((k) => { const o = el('option', null, P[k].name); o.value = k; og.appendChild(o); });
         sel.appendChild(og);
@@ -24267,8 +24771,11 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const paint = () => { a.innerHTML = luckySvg(cur, 120); h.textContent = eggName(cur); const o2 = oddsFor(cur); odds.replaceWith(o2); odds = o2; };
       sel.onchange = () => { cur = sel.value; try { localStorage.setItem('od_lucky_pick', cur); } catch (e) {} paint(); };
       a.innerHTML = luckySvg(cur, 120); h.textContent = eggName(cur);
-      c.append(el('span', 'op-abuse-tag od-exectag', 'NEW'), a, h, sub, sel, odds, H.eggButtons(PRICES, 'buyLuckyEggs', null, [1, 5, 10]));
-      box.appendChild(c);
+      c.append(el('span', 'op-abuse-tag od-exectag', 'NEW DOGS'), a, h, sub, sel, odds, H.eggButtons(PRICES, 'buyLuckyEggs', null, [1, 5, 10, 100]));
+      c.classList.add('od-featured');
+      /* promoted: the very first egg in the shop */
+      const firstEgg = Array.prototype.find.call(box.children, (x) => x !== c && x.querySelector && x.querySelector(':scope > .op-egg-art'));
+      if (firstEgg) box.insertBefore(c, firstEgg); else box.appendChild(c);
     } catch (e) { console.log('lucky egg', e); }
     return r;
   };
@@ -24281,6 +24788,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
 </script>
 <style id="od-lucky-css">
 .od-botbtn.mirror{background:linear-gradient(180deg,#c084fc,#6d28d9 55%,#2e1065)!important;box-shadow:0 0 0 2px #e9d5ff inset,0 3px 0 #0b1220!important}
+.od-luckycard.od-featured{box-shadow:0 0 0 3px #facc15,0 0 26px rgba(250,204,21,.55)!important;animation:odFeat 2.4s ease-in-out infinite}@keyframes odFeat{50%{box-shadow:0 0 0 3px #fde68a,0 0 38px rgba(250,204,21,.8)}}@media (prefers-reduced-motion:reduce){.od-luckycard.od-featured{animation:none}}
 .od-luckycard .od-lucky-sub{margin:.2rem 0 .35rem;font-size:.8rem;font-weight:700;opacity:.8}
 .od-luckycard .od-lucky-sel{display:block;width:100%;max-width:340px;margin:0 0 .5rem;padding:.45rem .6rem;border-radius:10px;border:2px solid #0b1220;background:#fff;color:#0f172a;font-weight:800;font-size:.9rem}
 html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-color:#475569}
@@ -24527,7 +25035,7 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
   /* egg prizes are opened right away (and the Merchant's Executive Eggs are never cursed) */
   window.odOpenPrizeEggs = (k, n) => openPrizeEggs(k, n);
   async function openPrizeEggs(kind, count) {
-    const T = TR(), my = Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Mythical' && k !== 'arf' && !PETS()[k].adminOnly), pick = (a) => a[Math.floor(Math.random() * a.length)];
+    const T = TR(), my = Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Mythical' && k !== 'arf' && !PETS()[k].adminOnly && !PETS()[k].luckyOnly), pick = (a) => a[Math.floor(Math.random() * a.length)];
     const ES = [['mrcat', 45.83], ['mrbear', 20], ['mrfish', 15], ['mrbird', 9.97], ['mrduck', 4.5], ['mrparrot', 4.5], ['mrdog', 0.1], ['mrpuppy', 0.1]];
     const rollOne = () => {
       if (kind === 'escat') { let r = Math.random() * 100; for (const [t, pc] of ES) { if (r < pc) return { type: t }; r -= pc; } return { type: 'mrcat' }; }
@@ -25315,7 +25823,7 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
   });
 
   /* ---------- credits: save up to unlock a pet you choose (in Inventory) ---------- */
-  const pickable = () => Object.keys(PETS()).filter((k) => { const P = PETS()[k]; return P && CRED_COST[P.rarity] && !P.adminOnly && k !== 'orangedog'; });
+  const pickable = () => Object.keys(PETS()).filter((k) => { const P = PETS()[k]; return P && CRED_COST[P.rarity] && !P.adminOnly && !P.luckyOnly && k !== 'orangedog'; });
   const RORDER = ['Exotic', 'Mythical', 'Legendary', 'Epic', 'Rare', 'Uncommon', 'Common'];
   function creditBar() {
     const m = document.getElementById('invModal'); if (!m) return null;
@@ -26092,7 +26600,7 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
   window.odLeoSvg = leoSvg; window.odAccEggSvg = accEggSvg;
   if (typeof petSvg === 'function') {
     const prevSvg = window.petSvg || petSvg;
-    petSvg = function (type, size) { if (type === 'leo') return leoSvg(size || 120); if (type === 'accegg') return accEggSvg(size || 120); return prevSvg(type, size); };
+    petSvg = function (type, size) { if (type === 'leo') return window.odSpecialDogSvg ? window.odSpecialDogSvg('leo', size || 120) : leoSvg(size || 120); if (type === 'accegg') return accEggSvg(size || 120); return prevSvg(type, size); };
     window.petSvg = petSvg;
   }
 
@@ -26361,7 +26869,7 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
   function rollAccident() {
     let r = Math.random() * 100, rar = 'Common';
     for (const [k, pc] of ACC_ODDS) { if (r < pc) { rar = k; break; } r -= pc; }
-    let pool = Object.keys(PETS()).filter((t) => PETS()[t].rarity === rar && !PETS()[t].adminOnly && t !== 'orangedog');
+    let pool = Object.keys(PETS()).filter((t) => PETS()[t].rarity === rar && !PETS()[t].adminOnly && !PETS()[t].luckyOnly && t !== 'orangedog');
     if (!pool.length) pool = Object.keys(PETS()).filter((t) => PETS()[t].rarity === 'Common');
     return { type: pick(pool), traits: [pick(Object.keys(TR()))] };
   }
@@ -27466,13 +27974,39 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
   };
   /* a pet that has had cancer for a week dies. It is gone for good: it never shows up in Revive */
   const cancerDead = new Set();
+  /* popups: "your pet got cancer" and "this pet died from cancer" (each one only once) */
+  const popQ = []; let popOn = false;
+  function cancerPopup(kind, pets) {
+    popQ.push({ kind: kind, pets: pets }); if (!popOn) nextPop();
+  }
+  function nextPop() {
+    const it = popQ.shift(); if (!it) { popOn = false; return; } popOn = true;
+    const dead = it.kind === 'dead', ps = it.pets, one = ps.length === 1, nm = pname(ps[0].type);
+    const ov = el('div', 'od-cpop-ov' + (dead ? ' dead' : '')); ov.setAttribute('role', 'alertdialog');
+    const box = el('div', 'od-cpop');
+    const art = el('div', 'od-cpop-art');
+    ps.slice(0, 4).forEach((p) => { const a = el('span', 'od-cpop-pet'); try { a.innerHTML = window.petSvg(p.type, one ? 120 : 70); } catch (e) {} art.appendChild(a); });
+    const h = el('h3', 'od-cpop-h', dead ? (one ? 'This pet died from cancer' : ps.length + ' pets died from cancer') : (one ? 'Your pet got cancer!' : ps.length + ' of your pets got cancer!'));
+    const nl = ps.slice(0, 6).map((p) => pname(p.type)), names = ps.length > 6 ? nl.join(', ') + ' and ' + (ps.length - 6) + ' more' : nl.length > 1 ? nl.slice(0, -1).join(', ') + ' and ' + nl[nl.length - 1] : nl[0];
+    const t = el('p', 'od-cpop-t', dead
+      ? (one ? 'Your ' + nm + ' had cancer for a week and died. It is gone forever and can not be revived.' : names + ' had cancer for a week and died. They are gone forever and can not be revived.')
+      : (one ? 'Your ' + nm + ' got cancer from the Drugs. ' : names + ' got cancer from the Drugs. ') + 'Give ' + (one ? 'it' : 'each one') + ' 10 Vitamins (from the Shop) within 7 days or ' + (one ? 'it' : 'they') + ' will die. A pet with cancer makes no Robucks and can not battle, merge, be sold or traded.');
+    const ok = el('button', 'od-cpop-ok', dead ? 'OK' : 'Got it'); ok.type = 'button';
+    ok.onclick = () => { ov.classList.add('out'); setTimeout(() => { ov.remove(); nextPop(); }, 220); };
+    box.append(art, h, t, ok); ov.appendChild(box);
+    (document.fullscreenElement || document.body).appendChild(ov);
+    try { ok.focus(); } catch (e) {}
+  }
+  window.odCancerPopup = cancerPopup;
+  function sickTold() { try { return new Set(JSON.parse(localStorage.getItem('od_cancersick_' + meLow()) || '[]')); } catch (e) { return new Set(); } }
   function toldSet() { try { return new Set(JSON.parse(localStorage.getItem('od_cancerdead_' + meLow()) || '[]')); } catch (e) { return new Set(); } }
   function applyCancer() {
-    const pets = window.petsById || {}, now = Date.now(), me = meLow(), died = [];
+    const pets = window.petsById || {}, now = Date.now(), me = meLow(), died = [], sickNow = [];
     Object.keys(pets).forEach((id) => {
       const p = pets[id]; if (!p || !p.immune || !window.odCancerOf) return;
       if (String(p.owner || '').indexOf('__') === 0) return;
       let c; try { c = window.odCancerOf(p); } catch (e) { return; }
+      if (c && c.sick && c.since && me && p.owner === me && now < c.since + CANCER_DAYS * DAY) sickNow.push([p, c.since]);
       if (!c || !c.sick || !c.since || now < c.since + CANCER_DAYS * DAY) return;
       cancerDead.add(id); delete pets[id];
       if (me && p.owner === me) died.push(p);
@@ -27481,8 +28015,15 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
       const t = toldSet(), fresh = died.filter((p) => !t.has(p.id));
       if (fresh.length) {
         fresh.forEach((p) => t.add(p.id)); try { localStorage.setItem('od_cancerdead_' + me, JSON.stringify(Array.from(t).slice(-500))); } catch (e) {}
-        toast(fresh.length === 1 ? 'Your ' + pname(fresh[0].type) + ' died of cancer. It is gone forever.' : fresh.length + ' of your pets died of cancer. They are gone forever.');
+        cancerPopup('dead', fresh);
         try { if (window.renderInventory) window.renderInventory(); } catch (e) {}
+      }
+    }
+    if (sickNow.length && window.odDataReady) {   /* only once everything is loaded (no false alarms) */
+      const t = sickTold(), fresh = sickNow.filter(([p, since]) => !t.has(p.id + '|' + since));
+      if (fresh.length) {
+        fresh.forEach(([p, since]) => t.add(p.id + '|' + since)); try { localStorage.setItem('od_cancersick_' + me, JSON.stringify(Array.from(t).slice(-500))); } catch (e) {}
+        cancerPopup('sick', fresh.map((x) => x[0]));
       }
     }
   }
@@ -27767,6 +28308,7 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
     social: [[G('Group Hug', 'fa-people-group', 'Hugs every friend in its lane: they heal 15% and take no damage for 1.5 seconds.', [['teamHeal', 0.15, 1], ['teamShield', 1500]]), G('Best Friends', 'fa-user-group', 'Cheers on the team: all your pets get faster and hit harder for 4 seconds.', [['teamBoost', 4000]])],
       [P('Popular', 'fa-star', '+15% health.', { hp: 1.15 }), P('Team Player', 'fa-handshake', 'Attacks 15% faster.', { aspd: 1.15 })]]
   };
+  (window.OD_DOGS100 || []).forEach((d) => { OWN[d.id] = [d.gear.g.map((x) => G(x[0], x[1], x[2], JSON.parse(JSON.stringify(x[3])))), d.gear.p.map((x) => P(x[0], x[1], x[2], Object.assign({}, x[3])))]; });   /* the 100 Lucky Egg dogs */
   /* every other pet gets gear that matches its own attack (its name comes from the attack too) */
   const ATK_BASES = ['Bark Blast', 'Tail Whip', 'Zoomies Charge', 'Paw Punch', 'Howl Wave', 'Bone Toss', 'Fetch Smash', 'Chomp', 'Belly Flop', 'Sniff Strike', 'Fur Tornado', 'Puppy Eyes', 'Growl Rumble', 'Slobber Splash', 'Dig Ambush', 'Wag Slam', 'Pounce', 'Snout Boop', 'Ear Flap', 'Squeaky Toy Bomb'];
   const BYATK = {
@@ -28250,7 +28792,7 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
     const bal = await getFreshBalance();
     await persistBalance(bal + n, { t: 'Reward', d: why });
   }
-  const poolOf = (rar) => Object.keys(PETS()).filter((k) => PETS()[k].rarity === rar && !PETS()[k].adminOnly && !PETS()[k].limited);
+  const poolOf = (rar) => Object.keys(PETS()).filter((k) => PETS()[k].rarity === rar && !PETS()[k].adminOnly && !PETS()[k].limited && !PETS()[k].luckyOnly);
   const rnd = (a) => a[Math.floor(Math.random() * a.length)];
   const myPets = () => (window.petsOf ? window.petsOf(meName()) : []).filter((p) => p && p.type !== 'reindeer');
 
@@ -29591,6 +30133,7 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
     sp: { k: 'reproduce', name: 'Reproduce', desc: 'When Taisei O Dog is in the same lane, a Baby Dog is born. It just dances around.', every: 8000, need: 'any', first: 3000 } };
   /* pets without their own style still get a special: a big super hit */
   const GEN_SP = { k: 'super', name: 'Super Hit', desc: 'Every 8 seconds a super hit that does 2.5x damage and knocks the enemy back.', every: 8000, mult: 2.5, push: 30 };
+  (window.OD_DOGS100 || []).forEach((d) => { STY[d.id] = JSON.parse(JSON.stringify(d.sty)); });   /* the 100 Lucky Egg dogs */
   Object.keys(STY).forEach((k) => { const v = STY[k]; v.name = v.sp.name + ' (' + v.sp.desc + ')'; });
   window.odPetMoves = (type, atkName) => {
     const v = STY[type];
@@ -30438,6 +30981,7 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
     ctx.restore();
   }
   const SPCOL = { bullet: '#fde047', heart: '#f472b6', ring: '#fb923c', poo: '#7c2d12', ypoo: '#eab308', holy: '#fef3c7', laser: '#f43f5e', snipe: '#22d3ee', zap: '#fde047', glint: '#a5f3fc', stare: '#6ee7b7', star: '#c4b5fd', orange: '#fb923c', ornament: '#ef4444', pee: '#facc15', super: '#f97316', bomb: '#111827', ball: '#ea580c' };
+  Object.keys(window.OD_DOG_SPCOL || {}).forEach((k) => { if (!SPCOL[k]) SPCOL[k] = window.OD_DOG_SPCOL[k]; });
   function drawFx(ctx, g, X, f) {
     const T = f.T || 600, p = 1 - Math.max(0, f.t) / T, a = Math.min(1, f.t / 220), mine = f.side === g.mySide, now = performance.now();
     ctx.save(); ctx.globalAlpha = Math.max(0, a);
@@ -31667,6 +32211,30 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
 })();
 
 </script>
+<style id="od-shopedit-css">
+.od-shop-owner{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,#1e1b4b,#312e81);border:2px solid #facc15;color:#fef9c3;box-shadow:0 4px 0 #0b1220}
+.od-so-l{font-weight:900;letter-spacing:.02em;margin-right:auto}
+.od-so-btn{padding:.5rem .9rem;border-radius:10px;font-weight:900;color:#fff;background:#16a34a;border:2px solid #0b1220;box-shadow:0 3px 0 #0b1220}
+.od-so-btn.ed{background:#e11d48}.od-so-btn.ed.on{background:#f59e0b;color:#1e1b4b}
+.od-so-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0b1220}
+#storeModal:not(.od-shopedit) .od-shop-gone{display:none!important}
+#storeModal.od-shopedit .od-shop-gone{opacity:.45;outline:3px dashed #f43f5e;outline-offset:-3px}
+.od-shop-ec{position:relative}
+.od-shop-x{position:absolute;top:8px;right:8px;z-index:6;padding:.35rem .7rem;border-radius:999px;font-weight:900;font-size:.78rem;color:#fff;background:#e11d48;border:2px solid #0b1220;box-shadow:0 2px 0 #0b1220}
+.od-shop-x.back{background:#16a34a}
+.od-sa-ov{position:fixed;inset:0;z-index:100000;background:rgba(2,6,23,.7);display:flex;align-items:center;justify-content:center;padding:16px}
+.od-sa-box{position:relative;width:min(520px,100%);max-height:92vh;overflow:auto;background:#0f172a;color:#f8fafc;border:2px solid #facc15;border-radius:18px;padding:18px 18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.od-sa-h{font-weight:900;font-size:1.25rem;margin:0 0 10px}
+.od-sa-x{position:absolute;top:8px;right:12px;font-size:1.6rem;line-height:1;color:#cbd5e1;background:none;border:0}
+.od-sa-row{margin:0 0 10px}.od-sa-l{font-size:.78rem;font-weight:800;opacity:.85;margin:0 0 4px}
+.od-sa-box .op-input{width:100%;margin:0 0 6px;padding:.5rem .6rem;border-radius:10px;border:2px solid #334155;background:#1e293b;color:#f8fafc}
+.od-sa-box .od-sl-time{display:flex;gap:6px;align-items:center;margin:0 0 10px}.od-sa-box .od-sl-time .op-input{width:90px;margin:0}
+.od-sa-go{width:100%;padding:.75rem;font-size:1rem}
+</style>
+<style id="od-chatfast-css">
+html.od-ctyping #chatMessages *,html.od-ctyping #chatMessages *::before,html.od-ctyping #chatMessages *::after{animation-play-state:paused!important}
+#chatMessages>:nth-last-child(n+13) *,#chatMessages>:nth-last-child(n+13) *::before,#chatMessages>:nth-last-child(n+13) *::after{animation-play-state:paused!important}
+</style>
 <script id="od-shoplist">
 /* ===== Admin Abuse: sell ANYTHING in the Store's pet area, for Robucks or as a trade, with a message ===== */
 (function () {
@@ -31682,9 +32250,9 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
   const fmtLeft = (ms) => { ms = Math.max(0, ms); const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4), sc = Math.floor(ms % 6e4 / 1e3); return (h ? h + 'h ' : '') + (h || m ? m + 'm ' : '') + sc + 's'; };
 
   /* what can be sold, and what players can be asked to give */
-  const SELL = [['pet', 'Pet'], ['rb', 'Robucks'], ['cred', 'Credits'], ['pp', 'Power Points'], ['food', 'Dog Food'], ['med', 'Drugs'], ['pass', 'Merge Passes'], ['cosmo', 'Cosmetics Eggs'], ['exec', 'Executive Eggs (opened right away)'], ['escat', 'Mr. Escat Eggs (opened right away)']];
+  const SELL = [['pet', 'Pet'], ['egg', 'Eggs (any egg, opened right away)'], ['rb', 'Robucks'], ['cred', 'Credits'], ['pp', 'Power Points'], ['food', 'Dog Food'], ['med', 'Drugs'], ['pass', 'Merge Passes'], ['cosmo', 'Cosmetics Eggs'], ['exec', 'Executive Eggs (opened right away)'], ['escat', 'Mr. Escat Eggs (opened right away)']];
   const PAY = [['rb', 'Robucks'], ['pet', 'Pets (they hand them over)'], ['food', 'Dog Food'], ['pp', 'Power Points'], ['cred', 'Credits']];
-  const MAX = { pet: 50, rb: 1e13, cred: 1e5, pp: 1e5, food: 1e6, med: 1e4, pass: 1e4, cosmo: 1000, exec: 100, escat: 100 };
+  const MAX = { pet: 50, egg: 100, rb: 1e13, cred: 1e5, pp: 1e5, food: 1e6, med: 1e4, pass: 1e4, cosmo: 1000, exec: 100, escat: 100 };
   const NAME = { pet: 'Pet', rb: 'Robucks', cred: 'Credits', pp: 'Power Points', food: 'Dog Food', med: 'Drugs', pass: 'Merge Passes', cosmo: 'Cosmetics Eggs', exec: 'Executive Eggs', escat: 'Mr. Escat Eggs' };
   const ONE = { rb: 'Robuck', cred: 'Credit', pp: 'Power Point', food: 'Dog Food', med: 'Drug', pass: 'Merge Pass', cosmo: 'Cosmetics Egg', exec: 'Executive Egg', escat: 'Mr. Escat Egg' };
   const ICON = { rb: 'fa-sack-dollar', cred: 'fa-coins', pp: 'fa-bolt', food: 'fa-bone', med: 'fa-pills', pass: 'fa-ticket', cosmo: 'fa-wand-magic-sparkles', exec: 'fa-egg', escat: 'fa-egg' };
@@ -31693,9 +32261,35 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
     if (!t || !list.some(([k]) => k === t.k)) return null;
     const n = Math.max(1, Math.min(MAX[t.k], Math.floor(Number(t.n) || 0)));
     if (t.k === 'pet') return PETS()[t.pet] ? { k: 'pet', n: n, pet: String(t.pet) } : null;
+    if (t.k === 'egg') return eggOk(t.egg) ? { k: 'egg', n: n, egg: String(t.egg) } : null;
     return { k: t.k, n: n };
   }
-  const text = (t) => t.k === 'pet' ? (t.n > 1 ? t.n + '× ' : '') + ((PETS()[t.pet] || {}).name || t.pet) : fmt(t.n) + ' ' + (t.n === 1 ? ONE[t.k] : NAME[t.k]);
+  /* every egg in the game: the owner can sell any number of any of them */
+  function eggList() {
+    const l = [['homo', 'Homo Erectus Egg'], ['verity', 'Verity Egg'], ['escat', 'Mr. Escat Egg'], ['exec', 'Executive Egg']];
+    (window.THEME_EGGS || []).forEach((e) => l.push(['tegg:' + e.id, e.name]));
+    (window.odLuckyPets ? window.odLuckyPets() : []).forEach((t) => { if (PETS()[t]) l.push(['lucky:' + t, PETS()[t].name + ' Lucky Egg']); });
+    return l;
+  }
+  function eggOk(id) {
+    id = String(id || ''); if (/^(homo|verity|escat|exec)$/.test(id)) return true;
+    if (id.indexOf('tegg:') === 0) return (window.THEME_EGGS || []).some((e) => e.id === id.slice(5));
+    if (id.indexOf('lucky:') === 0) return !!PETS()[id.slice(6)] && !!window.odRollLucky;
+    return false;
+  }
+  function eggName(id) { const f = eggList().find((x) => x[0] === id); return f ? f[1] : 'Egg'; }
+  const eggArt = (id) => id === 'homo' ? 'egg' : id === 'verity' ? 'verityegg' : id === 'exec' ? 'execegg' : id === 'escat' ? 'escategg' : id;
+  function rollEggId(id) {
+    if (id === 'homo') return window.odRollEgg ? window.odRollEgg() : null;
+    if (id === 'verity') return window.odRollVerity ? window.odRollVerity() : null;
+    if (id.indexOf('tegg:') === 0) { const e = (window.THEME_EGGS || []).find((x) => x.id === id.slice(5)); return e && window.rollTheme ? window.rollTheme(e) : null; }
+    if (id.indexOf('lucky:') === 0) return window.odRollLucky ? window.odRollLucky(id.slice(6)) : null;
+    return null;
+  }
+  const text = (t) => t.k === 'pet' ? (t.n > 1 ? t.n + '× ' : '') + ((PETS()[t.pet] || {}).name || t.pet) : t.k === 'egg' ? (t.n > 1 ? t.n + '× ' : '') + eggName(t.egg) : fmt(t.n) + ' ' + (t.n === 1 ? ONE[t.k] : NAME[t.k]);
+  /* the Store's sections: owner listings can go in any of them */
+  const SECS = [['featured', 'Featured'], ['items', 'Items'], ['pets', 'Pets'], ['wheel', 'Wheel'], ['lottery', 'Lottery'], ['pfp', 'Profile Pictures'], ['pins', 'Pins'], ['food', 'Food'], ['troll', 'Troll Shop']];
+  const secOk = (v) => SECS.some(([k]) => k === v) ? v : 'pets';
 
   /* ---------- reading the listings (only the owners' count) ---------- */
   let L = {}, lSnap = null; const localBuys = [];
@@ -31703,19 +32297,20 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
   function read() {
     const snap = window.__liveSnap && window.__liveSnap('directMessages');
     if (snap && snap !== lSnap) {
-      lSnap = snap; const out = {}, ended = new Set(), buys = {};
+      lSnap = snap; const out = {}, ended = new Set(), buys = {}, hides = {};
       (snap.kinded || snap).forEach((d) => {
         const x = d.data(); if (!x) return;
         if (x.kind === 'shopList' && x.lid && owner(x.sender)) {
           const item = cleanThing(x.item, SELL), pay = cleanThing(x.pay, PAY);
-          if (item && pay && typeof x.until === 'number') out[x.lid] = { lid: x.lid, item: item, pay: pay, note: String(x.note || '').slice(0, 200), until: x.until, limit: Math.max(0, Math.floor(Number(x.limit) || 0)), ms: x.ms || 0 };
+          if (item && pay && typeof x.until === 'number') out[x.lid] = { lid: x.lid, item: item, pay: pay, note: String(x.note || '').slice(0, 200), until: x.until, limit: Math.max(0, Math.floor(Number(x.limit) || 0)), ms: x.ms || 0, sec: secOk(x.sec) };
         } else if (x.kind === 'shopListEnd' && x.lid && owner(x.sender)) ended.add(x.lid);
+        else if (x.kind === 'shopHide' && x.key && owner(x.sender)) { const k = String(x.key).slice(0, 140), ms = x.ms || 0; if (!hides[k] || hides[k].ms <= ms) hides[k] = { on: !!x.on, ms: ms }; }
         else if (x.kind === 'shopBuy' && x.lid && x.sender) { const k = x.lid + '|' + low(x.sender); buys[k] = (buys[k] || 0) + 1; }
       });
       ended.forEach((id) => { if (out[id]) out[id].ended = true; });
-      L = { lists: out, buys: buys };
+      L = { lists: out, buys: buys, hides: hides };
     }
-    if (!L.lists) L = { lists: {}, buys: {} };
+    if (!L.lists) L = { lists: {}, buys: {}, hides: {} };
     Object.keys(localLists).forEach((id) => { if (!L.lists[id] || localLists[id].ended) L.lists[id] = Object.assign({}, L.lists[id] || {}, localLists[id]); });
     return L;
   }
@@ -31758,6 +32353,12 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
       /* 2. what you get */
       const it = x.item; let pets = [];
       if (it.k === 'pet') { for (let i = 0; i < it.n; i++) { const pt = { id: newId() + Math.random().toString(36).slice(2, 4), type: it.pet }; const ev = window.odRollEventTraits ? window.odRollEventTraits() : []; if (ev.length) pt.traits = ev; pets.push(pt); } docs.push({ kind: 'petGet', chatId: '__pet__', sender: meName(), pets: pets, source: 'shop', shop: lid, ms: t + 2 }); }
+      let eggRes = null, eggTr = null;
+      if (it.k === 'egg' && it.egg !== 'exec' && it.egg !== 'escat') {
+        eggRes = []; eggTr = [];
+        for (let i = 0; i < it.n; i++) { const ty = rollEggId(it.egg); const ok = ty && PETS()[ty]; eggRes.push(ok ? ty : null); const ev = ok && window.odRollEventTraits ? window.odRollEventTraits() : []; eggTr.push(ev); if (ok) { const pt = { id: newId() + Math.random().toString(36).slice(2, 4), type: ty }; if (ev.length) pt.traits = ev; pets.push(pt); } }
+        if (pets.length) docs.push({ kind: 'petGet', chatId: '__pet__', sender: meName(), pets: pets, source: 'shop', shop: lid, ms: t + 2 });
+      }
       docs.forEach((d) => { if (window.odHungerPending) window.odHungerPending(d); });
       if (window.odBatchAdd) await window.odBatchAdd('directMessages', docs.map((d) => Object.assign({ createdAt: window.firebaseTimestamp() }, d))); else for (const d of docs) await addDM(d);
       localBuys.push({ lid: lid, ms: t });
@@ -31768,6 +32369,10 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
       say('Done! You got ' + text(it) + '.', true);
       paint(true);
       if (it.k === 'exec' || it.k === 'escat') { if (window.odOpenPrizeEggs) await window.odOpenPrizeEggs(it.k, it.n); }
+      else if (it.k === 'egg') {
+        if (it.egg === 'exec' || it.egg === 'escat') { if (window.odOpenPrizeEggs) await window.odOpenPrizeEggs(it.egg, it.n); }
+        else if (window.showHatch && eggRes) { window.lastHatch = eggRes; window.lastHatchTraits = eggTr; window.lastHatchEgg = eggArt(it.egg); window.showHatch(eggRes, eggArt(it.egg), eggName(it.egg)); }
+      }
       else if (it.k === 'pet') { window.lastHatch = pets.map((q) => q.type); window.lastHatchTraits = pets.map((q) => q.traits || []); if (window.odBigReward) { const P = PETS()[it.pet]; await window.odBigReward({ top: 'From the Admin shop', name: P.name + (it.n > 1 ? ' ×' + it.n : ''), rarity: P.rarity, node: art(it, 220), sub: 'It is in your Inventory now.' }); } }
       else if (window.odBigReward) await window.odBigReward({ top: 'From the Admin shop', name: text(it), rarity: 'Admin', color: COLOR[it.k], node: art(it, 160), big: false });
       try { if (window.renderInventory) window.renderInventory(); } catch (e) {}
@@ -31779,22 +32384,26 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
   function art(t, size) {
     if (t.k === 'pet') { try { if (window.odPetArt) return window.odPetArt({ type: t.pet, traits: [] }, size); } catch (e) {} const d = el('div'); d.innerHTML = window.petSvg ? window.petSvg(t.pet, size) : ''; return d; }
     if ((t.k === 'exec' || t.k === 'escat') && window.petSvg) { const d = el('div'); d.innerHTML = window.petSvg(t.k === 'exec' ? 'execegg' : 'escategg', size); return d; }
+    if (t.k === 'egg' && window.petSvg) { const d = el('div'); d.innerHTML = window.petSvg(eggArt(t.egg), size); return d; }
     const d = el('div', 'od-sl-ico'); d.style.setProperty('--c', COLOR[t.k] || '#fde047'); d.style.fontSize = Math.round(size * 0.5) + 'px'; d.innerHTML = '<i class="fa-solid ' + (ICON[t.k] || 'fa-gift') + '"></i>'; return d;
   }
   let sig = '';
   function paint(force) {
     const box = document.getElementById('storePetCards'); if (!box || !box.isConnected) return;
-    const list = active(), s2 = list.map((x) => x.lid + ':' + boughtCount(x.lid)).join(',');
-    const have = Array.from(box.querySelectorAll('.od-sl-card'));
+    const sm = document.getElementById('storeModal'), grid = sm && sm.firstElementChild;
+    const list = active(), s2 = list.map((x) => x.lid + ':' + boughtCount(x.lid) + ':' + x.sec).join(',');
+    const have = Array.from((sm || box).querySelectorAll('.od-sl-card'));
     if (!force && s2 === sig && have.length === list.length) return;
     sig = s2; have.forEach((c) => c.remove());
     const anchor = box.querySelector('.op-petbar'); let after = anchor;
+    const gTop = grid ? (document.getElementById('odShopOwnerBar') || grid.querySelector(':scope > .od-top')) : null, gAfter = {};
     list.forEach((x) => {
       const c = el('div', 'rounded-2xl p-5 dark:bg-slate-950 bg-slate-50 border dark:border-slate-800 border-slate-200 space-y-3 op-shop op-spawn od-sl-card'); c.dataset.lid = x.lid;
       const a = el('div', 'op-art op-shop-art od-sl-art'); a.appendChild(art(x.item, 120));
       const row = el('div', 'op-row'); const tm = el('span', 'op-timer', 'Ends in ' + fmtLeft(x.until - Date.now())); tm.dataset.until = x.until; tm.setAttribute('data-noi18n', '');
       if (x.item.k === 'pet') { const P = PETS()[x.item.pet] || {}; row.appendChild(el('span', 'op-rar op-r-' + String(P.rarity || 'common').toLowerCase(), P.rarity || '')); }
-      row.appendChild(tm);
+      const forever = x.until - Date.now() > 1e11;   /* "keep it in the Store until I remove it" */
+      if (!forever) row.appendChild(tm);
       const got = boughtCount(x.lid), done = x.limit && got >= x.limit;
       const cost = el('div', 'od-sl-cost' + (x.pay.k === 'rb' ? '' : ' trade'));
       cost.innerHTML = '<small>' + (x.pay.k === 'rb' ? 'Price' : 'Trade: you give') + '</small>';
@@ -31803,12 +32412,16 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
       b.type = 'button'; b.disabled = !!done;
       const msg = el('p', 'text-sm font-bold'); msg.setAttribute('data-noi18n', '');
       b.onclick = () => buy(x.lid, msg);
-      const lim = el('p', 'text-xs dark:text-slate-400 text-slate-500', 'Only here for a limited time! ' + (x.limit ? 'Everyone can get it ' + (x.limit === 1 ? 'once' : x.limit + ' times') + (got ? ' (you got it ' + got + (got === 1 ? ' time' : ' times') + ').' : '.') : 'Get it as many times as you want.'));
-      const tag = el('span', 'op-abuse-tag', 'ADMIN SHOP');
+      const lim = el('p', 'text-xs dark:text-slate-400 text-slate-500', (forever ? '' : 'Only here for a limited time! ') + (x.limit ? 'Everyone can get it ' + (x.limit === 1 ? 'once' : x.limit + ' times') + (got ? ' (you got it ' + got + (got === 1 ? ' time' : ' times') + ').' : '.') : 'Get it as many times as you want.'));
+      const tag = el('span', 'op-abuse-tag', forever ? 'NEW' : 'ADMIN SHOP');
       const parts = [tag];
       if (x.note) { const n = window.odNoteEl ? window.odNoteEl(x.note) : el('p', 'od-sl-note', x.note); if (n) parts.push(n); }
       parts.push(a, el('h4', 'font-display text-lg font-extrabold dark:text-white text-slate-900', text(x.item)), row, cost, lim, b, msg);
       c.append.apply(c, parts.filter(Boolean));
+      if (x.sec !== 'pets' && grid && gTop && gTop.parentNode === grid) {
+        /* another section of the Store: the card goes at the top of that section */
+        c.dataset.cat = x.sec; const af = gAfter[x.sec] || gTop; grid.insertBefore(c, af.nextSibling); gAfter[x.sec] = c; return;
+      }
       if (after && after.parentNode === box) { box.insertBefore(c, after.nextSibling); after = c; } else box.insertBefore(c, box.firstChild);
     });
   }
@@ -31822,10 +32435,15 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
     const n = el('input', 'op-input'); n.type = 'number'; n.min = '1'; n.placeholder = 'How many';
     const pet = el('select', 'op-input');
     Object.keys(PETS()).sort((a, b) => String(PETS()[a].name).localeCompare(String(PETS()[b].name))).forEach((v) => { const o = el('option', null, PETS()[v].name + ' (' + PETS()[v].rarity + ')'); o.value = v; pet.appendChild(o); });
-    const sync = () => { pet.style.display = k.value === 'pet' ? '' : 'none'; };
-    k.onchange = sync; k.value = val.k; n.value = String(val.n); if (val.pet) pet.value = val.pet; sync();
-    wrap.append(k, n, pet);
-    wrap.get = () => ({ k: k.value, n: n.value, pet: pet.value });
+    const egg = el('select', 'op-input');
+    if (list.some(([v]) => v === 'egg')) {
+      const gs = [['Store eggs', (id) => !/^(tegg|lucky):/.test(id)], ['Themed eggs', (id) => id.indexOf('tegg:') === 0], ['Lucky Eggs', (id) => id.indexOf('lucky:') === 0]];
+      const all = eggList(); gs.forEach(([lab, f]) => { const og = el('optgroup'); og.label = lab; all.filter(([id]) => f(id)).forEach(([id, nm]) => { const o = el('option', null, nm); o.value = id; og.appendChild(o); }); if (og.children.length) egg.appendChild(og); });
+    }
+    const sync = () => { pet.style.display = k.value === 'pet' ? '' : 'none'; egg.style.display = k.value === 'egg' ? '' : 'none'; };
+    k.onchange = sync; k.value = val.k; n.value = String(val.n); if (val.pet) pet.value = val.pet; if (val.egg) egg.value = val.egg; sync();
+    wrap.append(k, n, pet, egg);
+    wrap.get = () => ({ k: k.value, n: n.value, pet: pet.value, egg: egg.value });
     return wrap;
   }
   function addSection() {
@@ -31837,6 +32455,7 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
     const l1 = el('p', 'op-sm', 'What they get'), item = picker(SELL, { k: 'pet', n: 1 });
     const l2 = el('p', 'op-sm', 'What they pay or give'), pay = picker(PAY, { k: 'rb', n: 1000000 });
     const note = el('input', 'op-input'); note.placeholder = 'Message on the card (optional)'; note.maxLength = 200;
+    const secSel = el('select', 'op-input'); SECS.forEach(([k, n]) => { const o = el('option', null, 'In the Store section: ' + n); o.value = k; secSel.appendChild(o); }); secSel.value = 'pets';
     const tr = el('div', 'od-sl-time'); const h = el('input', 'op-input'); h.type = 'number'; h.min = '0'; h.value = '24'; const mi = el('input', 'op-input'); mi.type = 'number'; mi.min = '0'; mi.value = '0';
     tr.append(h, el('span', 'op-sm', 'hours'), mi, el('span', 'op-sm', 'minutes'));
     const lim = el('select', 'op-input'); [['1', 'Each player can get it 1 time'], ['3', 'Each player can get it 3 times'], ['10', 'Each player can get it 10 times'], ['0', 'No limit']].forEach(([v, t]) => { const o = el('option', null, t); o.value = v; lim.appendChild(o); });
@@ -31847,7 +32466,7 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
     const live = el('div', 'od-sl-live');
     const paintLive = () => {
       live.innerHTML = ''; const l = active(); if (!l.length) { live.appendChild(el('p', 'op-sm', 'Nothing from here is in the Store right now.')); return; }
-      l.forEach((x) => { const r = el('div', 'op-arow'); const t = el('span', 'op-arow-t', text(x.item) + ' for ' + text(x.pay) + ' · ends in ' + fmtLeft(x.until - Date.now())); t.setAttribute('data-noi18n', ''); const e = el('button', 'op-btn op-btn-g', 'Remove'); e.type = 'button'; e.onclick = async () => { try { await addDM({ kind: 'shopListEnd', chatId: '__abuse__', sender: meName(), lid: x.lid, ms: Date.now() }); localLists[x.lid] = Object.assign({}, x, { ended: true }); lSnap = null; paintLive(); paint(true); } catch (er) { say(er.message, false); } }; r.append(t, e); live.appendChild(r); });
+      l.forEach((x) => { const r = el('div', 'op-arow'); const t = el('span', 'op-arow-t', text(x.item) + ' for ' + text(x.pay) + ' · ' + (x.sec && x.sec !== 'pets' ? x.sec + ' · ' : '') + (x.until - Date.now() > 1e11 ? 'until you remove it' : 'ends in ' + fmtLeft(x.until - Date.now()))); t.setAttribute('data-noi18n', ''); const e = el('button', 'op-btn op-btn-g', 'Remove'); e.type = 'button'; e.onclick = async () => { try { await addDM({ kind: 'shopListEnd', chatId: '__abuse__', sender: meName(), lid: x.lid, ms: Date.now() }); localLists[x.lid] = Object.assign({}, x, { ended: true }); lSnap = null; paintLive(); paint(true); } catch (er) { say(er.message, false); } }; r.append(t, e); live.appendChild(r); });
     };
     go.onclick = async () => {
       const it = cleanThing(item.get(), SELL), py = cleanThing(pay.get(), PAY);
@@ -31855,19 +32474,123 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
       if (!py) return say('Pick what they pay or give (and how many).', false);
       const ms = ((Math.max(0, Math.floor(Number(h.value) || 0)) * 60) + Math.max(0, Math.floor(Number(mi.value) || 0))) * 60000;
       if (!(ms > 0)) return say('Set how long it stays in the Store.', false);
-      const doc = { kind: 'shopList', chatId: '__abuse__', sender: meName(), lid: newId(), item: it, pay: py, note: note.value.trim().slice(0, 200), limit: Number(lim.value) || 0, until: Date.now() + ms, ms: Date.now() };
+      const doc = { kind: 'shopList', chatId: '__abuse__', sender: meName(), lid: newId(), item: it, pay: py, note: note.value.trim().slice(0, 200), limit: Number(lim.value) || 0, until: Date.now() + ms, sec: secSel.value, ms: Date.now() };
       try {
         await addDM(doc);
-        localLists[doc.lid] = { lid: doc.lid, item: it, pay: py, note: doc.note, until: doc.until, limit: doc.limit, ms: doc.ms };
+        localLists[doc.lid] = { lid: doc.lid, item: it, pay: py, note: doc.note, until: doc.until, limit: doc.limit, ms: doc.ms, sec: doc.sec };
         if (cb.checked) await addDM({ kind: 'abuseMsg', chatId: '__abuse__', sender: meName(), text: doc.note ? doc.note + ' (' + text(it) + ' for ' + text(py) + ' in the Store!)' : text(it) + ' is in the Store for ' + text(py) + '! Go get it!', createdMs: Date.now() });
         lSnap = null; say('Done! ' + text(it) + ' is in the Store now.', true); paintLive(); paint(true);
       } catch (e) { say('Could not save: ' + (e.message || e), false); }
     };
-    sec.append(l1, item, l2, pay, note, tr, lim, ann, go, res, el('p', 'op-sm', 'In the Store now:'), live);
+    sec.append(l1, item, l2, pay, note, secSel, tr, lim, ann, go, res, el('p', 'op-sm', 'In the Store now:'), live);
     const mega = document.getElementById('odDvAdmin') || document.getElementById('odMegaSec');
     if (mega && mega.parentNode === wrap) wrap.insertBefore(sec, mega.nextSibling); else wrap.insertBefore(sec, wrap.firstChild);
     paintLive(); const iv = setInterval(() => { if (!sec.isConnected) return clearInterval(iv); paintLive(); }, 5000);
   }
+  /* ---------- the owner edits the Store right inside it: add an item to any section, remove anything ---------- */
+  const localHides = {};
+  let editOn = false;
+  function isHidden(key) { const a = (read().hides || {})[key], b = localHides[key]; const h = b && (!a || b.ms >= a.ms) ? b : a; return !!(h && h.on); }
+  function shopCards(grid) {
+    const out = [];
+    Array.from(grid.children).forEach((c) => {
+      const cat = c.dataset && c.dataset.cat; if (!cat || c.tagName === 'H3' || c.id === 'odShopOwnerBar') return;
+      if (c.id === 'storePetCards' || c.id === 'storeProfileCards' || c.id === 'storePinCards') { Array.from(c.children).forEach((k) => { if (k.nodeType === 1 && !k.classList.contains('op-petbar')) out.push([cat, k]); }); return; }
+      if (c.id === 'odFeatured') { c.querySelectorAll('.od-feat-grid > *').forEach((k) => out.push([cat, k])); return; }
+      out.push([cat, c]);
+    });
+    return out;
+  }
+  function cardKey(cat, c) {
+    const cls = Array.from(c.classList).find((k) => /^od-[a-z]+card$/.test(k) && k !== 'od-sl-card');
+    let t = c.id || cls || '';
+    if (!t) { const h = c.querySelector('h4, h3, h5, .font-display, b, strong'); t = String((h && h.textContent.trim()) ? h.textContent : (c.getAttribute('title') || c.getAttribute('aria-label') || c.textContent)).replace(/\s+/g, ' ').trim().slice(0, 60); }
+    return t ? (cat + '|' + t).slice(0, 140) : null;
+  }
+  async function setHide(key, on) {
+    if (!owner(meName())) return;
+    const ms = Date.now(); localHides[key] = { on: on, ms: ms }; applyShop();
+    try { await addDM({ kind: 'shopHide', chatId: '__abuse__', sender: meName(), key: key, on: on, ms: ms }); }
+    catch (e) { delete localHides[key]; applyShop(); }
+  }
+  async function endListing(lid) {
+    if (!owner(meName())) return;
+    try { await addDM({ kind: 'shopListEnd', chatId: '__abuse__', sender: meName(), lid: lid, ms: Date.now() }); localLists[lid] = Object.assign({}, localLists[lid] || read().lists[lid] || {}, { lid: lid, ended: true }); lSnap = null; paint(true); } catch (e) {}
+  }
+  function ownerBar(grid, own) {
+    let bar = document.getElementById('odShopOwnerBar');
+    if (!own) { if (bar) bar.remove(); editOn = false; document.getElementById('storeModal').classList.remove('od-shopedit'); return; }
+    if (!bar) {
+      const top = grid.querySelector(':scope > .od-top'); if (!top) return;
+      bar = el('div', 'od-shop-owner col-span-full'); bar.id = 'odShopOwnerBar';
+      const lab = el('span', 'od-so-l'); lab.innerHTML = '<i class="fa-solid fa-crown"></i> Owner tools';
+      const add = el('button', 'od-so-btn add', '+ Add an item'); add.type = 'button'; add.onclick = () => openAdd(grid.dataset.tab || 'pets');
+      const ed = el('button', 'od-so-btn ed', 'Remove items'); ed.type = 'button'; ed.onclick = () => { editOn = !editOn; applyShop(); };
+      bar.append(lab, add, ed); grid.insertBefore(bar, top.nextSibling);
+    }
+    bar.querySelector('.ed').textContent = editOn ? 'Done removing' : 'Remove items';
+    bar.querySelector('.ed').classList.toggle('on', editOn);
+    document.getElementById('storeModal').classList.toggle('od-shopedit', editOn);
+  }
+  function applyShop() {
+    const sm = document.getElementById('storeModal'); if (!sm || sm.classList.contains('hidden')) return;
+    const grid = sm.firstElementChild; if (!grid || !grid.querySelector(':scope > .od-top')) return;
+    const own = owner(meName());
+    ownerBar(grid, own);
+    shopCards(grid).forEach(([cat, c]) => {
+      const lid = c.classList.contains('od-sl-card') ? c.dataset.lid : '';
+      const key = lid ? null : cardKey(cat, c); if (!lid && !key) return;
+      const h = key ? isHidden(key) : false;
+      c.classList.toggle('od-shop-gone', h);
+      let x = c.querySelector(':scope > .od-shop-x');
+      if (own && editOn) {
+        if (!x) { x = el('button', 'od-shop-x'); x.type = 'button'; c.appendChild(x); c.classList.add('od-shop-ec'); }
+        x.textContent = lid ? 'End listing' : h ? 'Put back' : 'Remove'; x.classList.toggle('back', h);
+        x.onclick = (e) => { e.preventDefault(); e.stopPropagation(); if (lid) endListing(lid); else setHide(key, !h); };
+      } else if (x) { x.remove(); c.classList.remove('od-shop-ec'); }
+    });
+  }
+  window.odApplyShopEdits = applyShop;
+  setInterval(() => { try { applyShop(); } catch (e) {} }, 900);
+  function openAdd(sec) {
+    if (!owner(meName())) return;
+    const old = document.getElementById('odShopAdd'); if (old) old.remove();
+    const ov = el('div', 'od-sa-ov'); ov.id = 'odShopAdd';
+    const box = el('div', 'od-sa-box'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Add an item to the Store');
+    const x = el('button', 'od-sa-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = () => ov.remove();
+    const secSel = el('select', 'op-input'); SECS.forEach(([k, n]) => { const o = el('option', null, n); o.value = k; secSel.appendChild(o); }); secSel.value = secOk(sec);
+    const item = picker(SELL, { k: 'egg', n: 1, egg: 'lucky:xd72' });
+    const pay = picker(PAY, { k: 'rb', n: 1000000 });
+    const note = el('input', 'op-input'); note.placeholder = 'Message on the card (optional)'; note.maxLength = 200;
+    const ever = el('label', 'op-sm od-sl-ann'); const evc = el('input'); evc.type = 'checkbox'; evc.checked = true; ever.append(evc, document.createTextNode(' Keep it in the Store until I remove it'));
+    const tr = el('div', 'od-sl-time'); const h = el('input', 'op-input'); h.type = 'number'; h.min = '0'; h.value = '24'; const mi = el('input', 'op-input'); mi.type = 'number'; mi.min = '0'; mi.value = '0';
+    tr.append(h, el('span', 'op-sm', 'hours'), mi, el('span', 'op-sm', 'minutes'));
+    const syncT = () => { tr.style.display = evc.checked ? 'none' : ''; }; evc.onchange = syncT; syncT();
+    const lim = el('select', 'op-input'); [['0', 'Everyone can buy it as many times as they want'], ['1', 'Each player can buy it 1 time'], ['3', 'Each player can buy it 3 times'], ['10', 'Each player can buy it 10 times']].forEach(([v, t]) => { const o = el('option', null, t); o.value = v; lim.appendChild(o); });
+    const go = el('button', 'od-so-btn add od-sa-go', 'Put it in the Store'); go.type = 'button';
+    const res = el('p', 'text-sm font-bold');
+    go.onclick = async () => {
+      const it = cleanThing(item.get(), SELL), py = cleanThing(pay.get(), PAY);
+      if (!it) { res.textContent = 'Pick the item (and how many).'; res.style.color = '#f87171'; return; }
+      if (!py) { res.textContent = 'Pick the price (and how much).'; res.style.color = '#f87171'; return; }
+      const ms = evc.checked ? 3650 * 864e5 : ((Math.max(0, Math.floor(Number(h.value) || 0)) * 60) + Math.max(0, Math.floor(Number(mi.value) || 0))) * 60000;
+      if (!(ms > 0)) { res.textContent = 'Set how long it stays in the Store.'; res.style.color = '#f87171'; return; }
+      const doc = { kind: 'shopList', chatId: '__abuse__', sender: meName(), lid: newId(), item: it, pay: py, note: note.value.trim().slice(0, 200), limit: Number(lim.value) || 0, until: Date.now() + ms, sec: secSel.value, ms: Date.now() };
+      go.disabled = true;
+      try {
+        await addDM(doc);
+        localLists[doc.lid] = { lid: doc.lid, item: it, pay: py, note: doc.note, until: doc.until, limit: doc.limit, ms: doc.ms, sec: doc.sec };
+        lSnap = null; paint(true); ov.remove();
+        if (window.odStoreTab) window.odStoreTab(doc.sec);
+      } catch (e) { res.textContent = 'Could not save: ' + (e.message || e); res.style.color = '#f87171'; go.disabled = false; }
+    };
+    const row = (t, n) => { const d = el('div', 'od-sa-row'); d.append(el('p', 'od-sa-l', t), n); return d; };
+    box.append(x, el('h3', 'od-sa-h', 'Add an item to the Store'), row('Section of the Store', secSel), row('What they get', item), row('Price (what they pay or give)', pay), row('Message', note), row('How long', ever), tr, row('Limit', lim), go, res);
+    ov.appendChild(box); ov.onclick = (e) => { if (e.target === ov) ov.remove(); };
+    document.body.appendChild(ov);
+  }
+  window.odOpenShopAdd = openAdd;
+
   (function hook() {
     if (typeof window.openAbusePanel !== 'function') return setTimeout(hook, 700);
     if (window.openAbusePanel.__odShop) return;
@@ -32288,7 +33011,7 @@ html:not(.dark) .od-cs-item:hover,html:not(.dark) .od-cs-item.on{background:#f1f
 </style>
 <script id="od-build">
 /* which version of the game this device is running (shown at the bottom of Settings) */
-window.OD_BUILD = '2026-12-15 mirror 2';
+window.OD_BUILD = '2026-12-16 dogs 1';
 (function () {
   function add() {
     const panel = document.querySelector('#settings-modal > div'); if (!panel || document.getElementById('odBuild')) return;
