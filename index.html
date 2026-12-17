@@ -6945,6 +6945,398 @@ html:not(.dark) .od-own-row{background:#f8fafc;border-color:#e2e8f0}
 </style>
 </head>
 <body class="bg-slate-950 dark:bg-slate-950 text-slate-100 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+<div id="odMathMode" aria-label="Dog Care Learning Center">
+<style>
+html.od-locked,html.od-locked body{overflow:hidden!important}
+html.od-locked body>*:not(#odMathMode):not(.mc-xpfloat):not(.mc-levelup),html.od-locked body>*:not(#odMathMode):not(.mc-xpfloat):not(.mc-levelup) *{visibility:hidden!important}
+#odMathMode{position:fixed;inset:0;z-index:2147483600;overflow-y:auto;overflow-x:hidden;background:radial-gradient(circle at 85% -10%,rgba(249,115,22,.16),transparent 45%),radial-gradient(circle at 0 100%,rgba(139,92,246,.12),transparent 45%),#020617;color:#e2e8f0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;transition:opacity .4s ease}
+html:not(.dark) #odMathMode{background:radial-gradient(circle at 85% -10%,rgba(249,115,22,.14),transparent 45%),#f1f5f9;color:#0f172a}
+#odMathMode.out{opacity:0;pointer-events:none}
+html:not(.od-locked) #odMathMode{display:none}
+#odMathMode .mm-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,4vw,40px);background:rgba(2,6,23,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(249,115,22,.25)}
+html:not(.dark) #odMathMode .mm-head{background:rgba(255,255,255,.88)}
+#odMathMode .mm-brand{display:flex;align-items:center;gap:12px}
+#odMathMode .mm-logo{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ea580c,#f59e0b);color:#fff;font-size:20px;box-shadow:0 10px 24px -10px rgba(234,88,12,.8)}
+#odMathMode .mm-name{font:800 22px/1 Outfit,sans-serif;letter-spacing:-.01em}#odMathMode .mm-name span{color:#f97316}
+#odMathMode .mm-tag{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f97316;margin-top:4px}
+#odMathMode .mm-calcbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:14px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,#334155,#1e293b);border:1px solid rgba(148,163,184,.35);transition:transform .15s,filter .2s;cursor:pointer}
+#odMathMode .mm-calcbtn:hover{transform:translateY(-2px);filter:brightness(1.15)}#odMathMode .mm-calcbtn i{color:#fb923c}
+#odMathMode .mm-main{max-width:1280px;margin:0 auto;padding:22px clamp(12px,3vw,32px) 60px}
+#odMathMode .mm-main.show-math #page-math{display:block!important}
+#odMathMode .mm-foot{text-align:center;font-size:12px;color:#64748b;padding:0 0 30px}
+/* calculator */
+#mmCalc{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.72);backdrop-filter:blur(6px)}
+#mmCalc.hidden{display:none!important}
+#mmCalc .oc-box{position:relative;width:min(340px,100%);padding:20px 18px 18px;border-radius:32px;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;animation:mmPop .3s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes mmPop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+#mmCalc .oc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#mmCalc .oc-title{font-size:13px;font-weight:600;color:#8e8e93}
+#mmCalc .oc-x{width:30px;height:30px;border-radius:50%;background:#2c2c2e;color:#aeaeb2;font-size:14px;border:0;cursor:pointer;aspect-ratio:auto}
+#mmCalc .oc-exp{min-height:22px;text-align:right;color:#8e8e93;font-size:18px;padding:0 8px;white-space:nowrap;overflow:hidden}
+#mmCalc .oc-disp{text-align:right;font-weight:300;font-size:64px;line-height:1.1;padding:0 6px 12px;white-space:nowrap;overflow:hidden;letter-spacing:-.02em}
+#mmCalc .oc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+#mmCalc .oc-keys button{appearance:none;border:0;border-radius:999px;aspect-ratio:1/1;font-size:28px;color:#fff;background:#333;cursor:pointer;transition:filter .12s,background .2s,color .2s;font-family:inherit;padding:0;display:flex;align-items:center;justify-content:center}
+#mmCalc .oc-keys button:active{filter:brightness(1.6)}
+#mmCalc .fn{background:#a5a5a5!important;color:#000!important;font-size:22px!important;font-weight:500}
+#mmCalc .op{background:#ff9f0a!important;font-size:32px!important}#mmCalc .op.on{background:#fff!important;color:#ff9f0a!important}
+#mmCalc .zero{grid-column:span 2;aspect-ratio:auto!important;justify-content:flex-start!important;padding-left:26px!important}
+</style>
+<header class="mm-head">
+<div class="mm-brand"><span class="mm-logo od-facelogo"><img src="od-d8bd53faae.png" alt=""></span><div><div class="mm-name">Dog Care <span>Learning</span> Center</div><div class="mm-tag">Dog care · Puppy mills · Math</div></div></div>
+<button type="button" class="mm-calcbtn" id="mmCalcBtn"><i class="fa-solid fa-calculator"></i><span>Calculator</span></button>
+</header>
+<main class="mm-main" id="mmMain">
+<style>
+#odMathMode .mm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+#odMathMode .mm-tab{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;color:#cbd5e1;background:rgba(30,41,59,.7);border:1px solid rgba(148,163,184,.25);transition:background .2s,color .2s,transform .15s}
+html:not(.dark) #odMathMode .mm-tab{color:#334155;background:#fff}
+#odMathMode .mm-tab:hover{transform:translateY(-1px)}
+#odMathMode .mm-tab.on{color:#fff;background:linear-gradient(135deg,#ea580c,#f59e0b);border-color:transparent;box-shadow:0 10px 24px -12px rgba(234,88,12,.9)}
+#odMathMode .mm-main:not(.show-math) #page-math{display:none!important}
+#odMathMode .mm-main.show-math .dc-pane{display:none!important}
+#odMathMode .dc-pane.hidden{display:none!important}
+.dc-hero{position:relative;overflow:hidden;border-radius:28px;padding:clamp(22px,4vw,44px);background:radial-gradient(700px 300px at 95% -20%,rgba(253,224,71,.35),transparent 60%),linear-gradient(120deg,#9a3412,#ea580c 50%,#f59e0b);color:#fff;margin-bottom:22px;box-shadow:0 30px 60px -30px rgba(234,88,12,.8)}
+.dc-hero.dark{background:radial-gradient(700px 300px at 95% -20%,rgba(244,63,94,.35),transparent 60%),linear-gradient(120deg,#1e1b4b,#4c1d95 55%,#7f1d1d)}
+.dc-hero .dc-kick{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.9}
+.dc-hero h2{font:900 clamp(28px,4.6vw,46px)/1.05 Outfit,sans-serif;margin:8px 0 10px;letter-spacing:-.02em}
+.dc-hero p{max-width:720px;font-size:15px;line-height:1.6;opacity:.95;margin:0}
+.dc-hero .dc-big{position:absolute;right:-20px;bottom:-40px;font-size:200px;opacity:.13;transform:rotate(-14deg)}
+.dc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.dc-card{border-radius:22px;padding:20px 20px 18px;background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.18);box-shadow:0 18px 40px -26px rgba(0,0,0,.8)}
+html:not(.dark) .dc-card{background:#fff;border-color:#e2e8f0}
+.dc-card h3{display:flex;align-items:center;gap:10px;font:800 18px/1.2 Outfit,sans-serif;margin:0 0 10px}
+.dc-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-size:16px;color:#fff;flex:none;background:var(--c,#ea580c)}
+.dc-card ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;color:#cbd5e1}
+html:not(.dark) .dc-card ul,html:not(.dark) .dc-card p{color:#334155}
+.dc-card li{margin:3px 0}.dc-card li b{color:#fdba74}
+html:not(.dark) .dc-card li b{color:#c2410c}
+.dc-card p{font-size:14px;line-height:1.6;color:#cbd5e1;margin:0 0 6px}
+.dc-wide{grid-column:1/-1}
+.dc-goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.dc-goal{position:relative;overflow:hidden;border-radius:22px;padding:22px 20px;background:rgba(15,23,42,.78);border:2px solid var(--c);display:flex;flex-direction:column;gap:6px}
+html:not(.dark) .dc-goal{background:#fff}
+.dc-goal b{font:800 20px Outfit,sans-serif;text-transform:capitalize}.dc-goal p{font-size:14px;opacity:.85}
+.dc-gnum{position:absolute;right:14px;top:-6px;font:900 86px/1 Outfit,sans-serif;color:var(--c);opacity:.25}
+.dc-gic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--c);color:#fff;font-size:22px}
+.dc-warn{border-color:rgba(244,63,94,.45);background:linear-gradient(180deg,rgba(127,29,29,.35),rgba(15,23,42,.8))}
+html:not(.dark) .dc-warn{background:#fff1f2;border-color:#fecdd3}
+.dc-good{border-color:rgba(34,197,94,.4);background:linear-gradient(180deg,rgba(20,83,45,.35),rgba(15,23,42,.8))}
+html:not(.dark) .dc-good{background:#f0fdf4;border-color:#bbf7d0}
+.dc-sec{font:800 20px Outfit,sans-serif;margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+.dc-sec i{color:#f97316}
+.dc-cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.dc-cmp{grid-template-columns:1fr}}
+.dc-quiz{display:flex;flex-direction:column;gap:10px}
+.dc-q{border-radius:16px;padding:14px 16px;background:rgba(30,41,59,.7);border:1px solid rgba(148,163,184,.2)}
+html:not(.dark) .dc-q{background:#f8fafc}
+.dc-q p{font-weight:700;margin:0 0 10px;color:inherit}
+.dc-q .dc-btns{display:flex;gap:8px}
+.dc-q button{padding:8px 16px;border-radius:999px;font-weight:800;font-size:13px;border:1px solid rgba(148,163,184,.35);background:transparent;color:inherit;cursor:pointer}
+.dc-q button.right{background:#16a34a;border-color:#16a34a;color:#fff}.dc-q button.wrong{background:#e11d48;border-color:#e11d48;color:#fff}
+.dc-q .dc-why{display:none;font-size:13px;margin-top:8px;color:#94a3b8}.dc-q.done .dc-why{display:block}
+</style>
+<div class="mm-tabs" role="tablist">
+<button type="button" class="mm-tab on" data-tab="care"><i class="fa-solid fa-paw"></i>Caring for Dogs</button>
+<button type="button" class="mm-tab" data-tab="mills"><i class="fa-solid fa-triangle-exclamation"></i>Puppy Mills</button>
+<button type="button" class="mm-tab" data-tab="goal"><i class="fa-solid fa-bullseye"></i>Our Goal</button>
+<button type="button" class="mm-tab" data-tab="math"><i class="fa-solid fa-square-root-variable"></i>Math Practice</button>
+</div>
+
+<section class="dc-pane" data-pane="care">
+<div class="dc-hero"><i class="fa-solid fa-dog dc-big"></i>
+<div class="dc-kick">Dog Care Guide</div>
+<h2>How to take great care of a dog</h2>
+<p>A dog depends on you for everything: food, safety, exercise, health and love. Here is what every dog needs to live a happy, healthy life.</p></div>
+<div class="dc-grid">
+<div class="dc-card"><h3><span class="dc-ic" style="--c:#ea580c"><i class="fa-solid fa-bowl-food"></i></span>Food and water</h3><ul>
+<li>Feed a good dog food made for your dog's <b>age and size</b> (puppy, adult or senior).</li>
+<li>Puppies eat 3 to 4 small meals a day. Most adult dogs eat 2 meals a day.</li>
+<li>Measure the food so your dog doesn't get overweight.</li>
+<li>Always keep <b>fresh, clean water</b> out.</li>
+<li>Treats are fine, but only a small part of what they eat each day.</li></ul></div>
+<div class="dc-card dc-warn"><h3><span class="dc-ic" style="--c:#e11d48"><i class="fa-solid fa-ban"></i></span>Foods that are poisonous to dogs</h3><ul>
+<li><b>Chocolate</b> (dark chocolate is the worst)</li>
+<li><b>Grapes and raisins</b>, which can hurt their kidneys</li>
+<li><b>Onions and garlic</b></li>
+<li><b>Xylitol</b>, a sweetener in sugar-free gum, candy and some peanut butter</li>
+<li>Macadamia nuts, alcohol and caffeine</li>
+<li>Cooked bones, which can splinter</li></ul>
+<p>If your dog eats one of these, call a vet right away.</p></div>
+<div class="dc-card"><h3><span class="dc-ic" style="--c:#16a34a"><i class="fa-solid fa-person-walking"></i></span>Exercise and play</h3><ul>
+<li>Every dog needs a <b>walk or playtime every day</b>. Young and high-energy breeds need more.</li>
+<li>Games like fetch, tug and puzzle toys keep their brain busy too.</li>
+<li>A bored dog may chew, dig or bark a lot. Exercise helps.</li>
+<li>On hot days, put the back of your hand on the pavement. If it is too hot for you, it is too hot for their paws.</li></ul></div>
+<div class="dc-card"><h3><span class="dc-ic" style="--c:#0ea5e9"><i class="fa-solid fa-stethoscope"></i></span>Vet care</h3><ul>
+<li>Visit the vet for a <b>checkup at least once a year</b>.</li>
+<li>Keep up with <b>vaccines</b> like rabies, distemper and parvo.</li>
+<li>Use flea, tick and heartworm prevention.</li>
+<li>Spaying or neutering helps stop unwanted puppies.</li>
+<li>Call a vet if your dog stops eating, keeps throwing up, has trouble breathing or seems very tired.</li></ul></div>
+<div class="dc-card"><h3><span class="dc-ic" style="--c:#8b5cf6"><i class="fa-solid fa-soap"></i></span>Grooming and teeth</h3><ul>
+<li>Brush their fur often. Long-haired dogs need it almost every day.</li>
+<li>Trim their nails so they don't get too long.</li>
+<li>Brush their teeth with <b>dog toothpaste only</b>. Human toothpaste can make them sick.</li>
+<li>Give a bath when they are dirty, and check their ears and paws.</li></ul></div>
+<div class="dc-card"><h3><span class="dc-ic" style="--c:#f59e0b"><i class="fa-solid fa-graduation-cap"></i></span>Training and kindness</h3><ul>
+<li>Reward good behavior with <b>treats, praise and play</b>.</li>
+<li>Never hit or yell at a dog. It makes them scared, not good.</li>
+<li>Use the same words and rules every time so your dog learns fast.</li>
+<li>Let puppies meet lots of people, sounds and friendly dogs so they grow up confident.</li></ul></div>
+<div class="dc-card"><h3><span class="dc-ic" style="--c:#14b8a6"><i class="fa-solid fa-shield-dog"></i></span>Safety</h3><ul>
+<li>Your dog should wear an <b>ID tag</b> and have a <b>microchip</b> in case they get lost.</li>
+<li>Use a leash near roads.</li>
+<li><b>Never leave a dog in a hot car</b>, not even for a few minutes. Cars get dangerously hot very fast.</li>
+<li>Keep medicine, cleaning products and trash where your dog can't reach them.</li></ul></div>
+<div class="dc-card"><h3><span class="dc-ic" style="--c:#f43f5e"><i class="fa-solid fa-heart"></i></span>Love and company</h3><ul>
+<li>Dogs are pack animals. They get lonely and sad when left alone all day.</li>
+<li>Give them a soft bed, toys and a quiet place to rest.</li>
+<li>Spend time with them every day: cuddles, walks and games.</li>
+<li>A dog can live 10 to 15 years or more. Getting one is a promise for their whole life.</li></ul></div>
+</div>
+</section>
+
+<section class="dc-pane hidden" data-pane="goal">
+<div class="dc-hero"><i class="fa-solid fa-bullseye dc-big"></i>
+<div class="dc-kick">What we're working for</div>
+<h2>Our Goal</h2>
+<p>We want to help dogs and the people who love them. Here is what we are aiming for:</p></div>
+<div class="dc-goals">
+<div class="dc-goal" style="--c:#ea580c"><span class="dc-gnum">4</span><span class="dc-gic"><i class="fa-solid fa-dog"></i></span><b>dogs saved</b><p>Four dogs rescued from bad places and given a safe, happy life.</p></div>
+<div class="dc-goal" style="--c:#2563eb"><span class="dc-gnum">3</span><span class="dc-gic"><i class="fa-solid fa-person-walking-with-cane"></i></span><b>guide dogs donated</b><p>Three guide dogs given to people who need help getting around.</p></div>
+<div class="dc-goal" style="--c:#16a34a"><span class="dc-gnum">2</span><span class="dc-gic"><i class="fa-solid fa-hand-holding-heart"></i></span><b>people saved</b><p>Two people helped and kept safe with the help of dogs.</p></div>
+<div class="dc-goal" style="--c:#db2777"><span class="dc-gnum">1</span><span class="dc-gic"><i class="fa-solid fa-house-chimney-heart"></i></span><b>home for dogs</b><p>One home where dogs without a family can live and be cared for.</p></div>
+</div>
+</section>
+
+<section class="dc-pane hidden" data-pane="mills">
+<div class="dc-hero dark"><i class="fa-solid fa-triangle-exclamation dc-big"></i>
+<div class="dc-kick">Learn the truth</div>
+<h2>Puppy mills: why they are so bad</h2>
+<p>A puppy mill is a dog breeding business that cares about making money, not about the dogs. Dogs are kept in crowded, dirty cages and bred over and over so the owners can sell as many puppies as possible.</p></div>
+<div class="dc-grid">
+<div class="dc-card dc-warn"><h3><span class="dc-ic" style="--c:#e11d48"><i class="fa-solid fa-dungeon"></i></span>Life inside a puppy mill</h3><ul>
+<li>Dogs live in small <b>wire cages</b>, often stacked on top of each other.</li>
+<li>Many never get to walk on grass, play or go for a walk.</li>
+<li>Cages are often dirty, too hot in summer and too cold in winter.</li>
+<li>They get very little or no vet care, grooming or love.</li></ul></div>
+<div class="dc-card dc-warn"><h3><span class="dc-ic" style="--c:#be123c"><i class="fa-solid fa-venus"></i></span>The mother dogs</h3><ul>
+<li>Mother dogs are bred <b>again and again</b>, with almost no rest in between.</li>
+<li>They often spend their whole lives in a cage.</li>
+<li>When they can't have puppies anymore, many are thrown away, sold off or worse.</li></ul></div>
+<div class="dc-card dc-warn"><h3><span class="dc-ic" style="--c:#9f1239"><i class="fa-solid fa-virus"></i></span>The puppies</h3><ul>
+<li>Puppies are often taken from their mom <b>too young</b>.</li>
+<li>Many are sick with things like parvo, kennel cough or worms when they are sold.</li>
+<li>Careless breeding can cause problems they are born with, like bad hips or heart problems.</li>
+<li>Because they never met people or other dogs, many grow up scared or anxious.</li></ul></div>
+<div class="dc-card"><h3><span class="dc-ic" style="--c:#f59e0b"><i class="fa-solid fa-store"></i></span>Where the puppies end up</h3><ul>
+<li>Many <b>pet stores</b> that sell puppies get them from puppy mills.</li>
+<li>Websites and online ads with cute photos that ship puppies to you.</li>
+<li>Flea markets, parking lots and roadside sales.</li>
+<li>A seller saying "licensed breeder" doesn't prove the dogs are treated well.</li></ul></div>
+</div>
+<div class="dc-sec"><i class="fa-solid fa-flag"></i>Red flags: signs a seller may be a puppy mill</div>
+<div class="dc-grid">
+<div class="dc-card dc-warn dc-wide"><ul>
+<li>They <b>won't let you visit</b> or see where the dogs live.</li>
+<li>You can't meet the puppy's <b>mom</b>.</li>
+<li>They want to meet in a parking lot or ship the puppy without you ever seeing it.</li>
+<li>They always have lots of puppies, often many different breeds.</li>
+<li>They want to sell a puppy younger than 8 weeks old.</li>
+<li>They have no vet records, or they don't ask you any questions about your home.</li></ul></div>
+</div>
+<div class="dc-sec"><i class="fa-solid fa-hand-holding-heart"></i>How you can help stop puppy mills</div>
+<div class="dc-cmp">
+<div class="dc-card dc-good"><h3><span class="dc-ic" style="--c:#16a34a"><i class="fa-solid fa-house-chimney-heart"></i></span>Adopt, don't shop</h3><ul>
+<li>Adopt from an <b>animal shelter or rescue</b>. They have puppies, grown dogs and even purebreds.</li>
+<li>Every adopted dog is a life saved and one less dollar for puppy mills.</li>
+<li>Shelter dogs usually already have vaccines and are spayed or neutered.</li></ul></div>
+<div class="dc-card dc-good"><h3><span class="dc-ic" style="--c:#0d9488"><i class="fa-solid fa-circle-check"></i></span>If your family buys a puppy</h3><ul>
+<li>Only buy from a <b>responsible breeder</b> you can visit in person.</li>
+<li>Meet the mom and see that the dogs are clean, healthy and happy.</li>
+<li>A good breeder asks you lots of questions and will take the dog back if needed.</li>
+<li>Don't buy puppies from pet stores or from ads that ship puppies sight unseen.</li></ul></div>
+</div>
+<div class="dc-card" style="margin-top:16px"><h3><span class="dc-ic" style="--c:#6366f1"><i class="fa-solid fa-bullhorn"></i></span>Spread the word</h3>
+<p>Tell your friends and family about puppy mills. Many people buy from pet stores or online without knowing where the puppies came from. Some cities and states have already made laws stopping pet stores from selling puppy mill dogs. When fewer people buy these puppies, fewer dogs have to suffer.</p></div>
+<div class="dc-sec"><i class="fa-solid fa-circle-question"></i>Quick check: true or false?</div>
+<div class="dc-quiz" id="dcQuiz">
+<div class="dc-q" data-a="f"><p>A puppy from a pet store is always from a good, caring breeder.</p><div class="dc-btns"><button type="button" data-v="t">True</button><button type="button" data-v="f">False</button></div><p class="dc-why">False. Many pet store puppies come from puppy mills.</p></div>
+<div class="dc-q" data-a="t"><p>You should be able to meet a puppy's mom before getting the puppy.</p><div class="dc-btns"><button type="button" data-v="t">True</button><button type="button" data-v="f">False</button></div><p class="dc-why">True. A good breeder is happy to show you the mom and where the dogs live.</p></div>
+<div class="dc-q" data-a="f"><p>Chocolate is a safe treat for dogs.</p><div class="dc-btns"><button type="button" data-v="t">True</button><button type="button" data-v="f">False</button></div><p class="dc-why">False. Chocolate is poisonous to dogs.</p></div>
+<div class="dc-q" data-a="t"><p>Shelters and rescues have puppies and even purebred dogs.</p><div class="dc-btns"><button type="button" data-v="t">True</button><button type="button" data-v="f">False</button></div><p class="dc-why">True. Adopting is a great way to find a dog and fight puppy mills.</p></div>
+</div>
+</section>
+
+</main>
+<p class="mm-foot">Dog Care Learning Center · Adopt, don't shop!</p>
+<div id="mmCalc" class="hidden" role="dialog" aria-label="Calculator">
+<div class="oc-box">
+<div class="oc-top"><span class="oc-title">Calculator</span><button type="button" class="oc-x" id="mmCalcX" aria-label="Close">&#10005;</button></div>
+<div class="oc-exp" id="ocExp"></div>
+<div class="oc-disp" id="ocDisp">0</div>
+<div class="oc-keys">
+<button class="fn" data-k="clear" id="ocClear">AC</button><button class="fn" data-k="neg">&#177;</button><button class="fn" data-k="pct">%</button><button class="op" data-k="/">&#247;</button>
+<button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="*">&#215;</button>
+<button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="-">&#8722;</button>
+<button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="+">+</button>
+<button class="zero" data-k="0">0</button><button data-k=".">.</button><button class="op" data-k="=">=</button>
+</div>
+</div>
+</div>
+</div>
+<script id="od-math-mode">
+(function () {
+  var root = document.getElementById('odMathMode'); if (!root) return;
+  var H = 2225039093, locked = true; window.__odLocked = true;
+  document.documentElement.classList.add('od-locked');
+  /* the browser tab shows the name of the dog care page */
+  var realTitle = document.title, icons = [].slice.call(document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]')), realIcons = icons.map(function (l) { return l.getAttribute('href'); });
+  var mathIcon = 'od-bf2a045200.png';
+  function disguise() { if (!locked) return; if (document.title !== 'Dog Care Learning Center') document.title = 'Dog Care Learning Center'; icons.forEach(function (l) { if (l.getAttribute('href') !== mathIcon) l.setAttribute('href', mathIcon); }); }
+  disguise();
+  var tObs = new MutationObserver(disguise); tObs.observe(document.head || document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['href'] });
+  /* no site sounds or music while on the math website */
+  var origPlay = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { if (locked) return Promise.reject(new Error('locked')); return origPlay.apply(this, arguments); };
+  if (window.odAudio) { var oa = window.odAudio; window.odAudio = function () { var c = oa.apply(this, arguments); try { if (locked) c.suspend(); else if (c.state === 'suspended') c.resume(); } catch (e) {} return c; }; }
+
+  /* put the Math Learning Center on the page */
+  var home = null;
+  function mount() {
+    var pm = document.getElementById('page-math'); if (!pm || !locked) return;
+    if (!home) home = { parent: pm.parentNode, next: pm.nextSibling };
+    document.getElementById('mmMain').appendChild(pm);
+    pm.classList.remove('hidden');
+    try { if (window.ODMath && window.ODMath.go) window.ODMath.go({ v: 'dash' }); } catch (e) { console.log(e); }
+    wireTabs();
+  }
+  var wired = false;
+  function wireTabs() {
+    if (wired) return; wired = true;
+    var main = document.getElementById('mmMain');
+    [].forEach.call(root.querySelectorAll('.mm-tab'), function (b) {
+      b.onclick = function () {
+        var t = b.getAttribute('data-tab');
+        [].forEach.call(root.querySelectorAll('.mm-tab'), function (x) { x.classList.toggle('on', x === b); });
+        [].forEach.call(root.querySelectorAll('.dc-pane'), function (p) { p.classList.toggle('hidden', p.getAttribute('data-pane') !== t); });
+        main.classList.toggle('show-math', t === 'math');
+        if (t === 'math') { try { window.ODMath.go({ v: 'dash' }); } catch (e) {} }
+        root.scrollTop = 0;
+      };
+    });
+    [].forEach.call(root.querySelectorAll('.dc-q'), function (q) {
+      [].forEach.call(q.querySelectorAll('button'), function (b) {
+        b.onclick = function () { if (q.classList.contains('done')) return; q.classList.add('done'); b.classList.add(b.getAttribute('data-v') === q.getAttribute('data-a') ? 'right' : 'wrong'); if (b.getAttribute('data-v') !== q.getAttribute('data-a')) q.querySelector('[data-v="' + q.getAttribute('data-a') + '"]').classList.add('right'); };
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(mount, 0); }); else setTimeout(mount, 0);
+
+  /* calculator */
+  var calc = document.getElementById('mmCalc'), disp = document.getElementById('ocDisp'), exp = document.getElementById('ocExp'), clr = document.getElementById('ocClear');
+  var cur = '0', fresh = true, acc = null, op = null, waiting = false, lastOp = null, lastVal = null, typed = '', isResult = false;
+  var SYM = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+  function openCalc() { calc.classList.remove('hidden'); }
+  function closeCalc() { calc.classList.add('hidden'); }
+  document.getElementById('mmCalcBtn').onclick = openCalc;
+  document.getElementById('mmCalcX').onclick = closeCalc;
+  calc.addEventListener('click', function (e) { if (e.target === calc) closeCalc(); });
+  function fmt(v) {
+    if (!isFinite(v)) return 'Error';
+    var a = Math.abs(v);
+    if (a !== 0 && (a >= 1e9 || a < 1e-8)) return v.toExponential(4).replace('+', '');
+    var p = String(parseFloat(v.toPrecision(9))).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return p.join('.');
+  }
+  function show() {
+    var s;
+    if (cur === 'Error') s = 'Error';
+    else if (isResult) s = fmt(parseFloat(cur));
+    else { var neg = cur.charAt(0) === '-', body = neg ? cur.slice(1) : cur, ip = body.split('.'); var ii = ip[0] || '0'; if (!(ii.length > 1 && ii.charAt(0) === '0')) ii = ii.replace(/\B(?=(\d{3})+(?!\d))/g, ','); s = (neg ? '-' : '') + ii + (ip.length > 1 ? '.' + ip[1] : ''); }
+    disp.textContent = s.replace('-', '−');
+    var len = disp.textContent.length; disp.style.fontSize = len > 8 ? Math.max(28, 64 - (len - 8) * 6) + 'px' : '';
+    clr.textContent = (!fresh || acc !== null) ? 'C' : 'AC';
+    [].forEach.call(calc.querySelectorAll('.op'), function (b) { b.classList.toggle('on', waiting && op === b.getAttribute('data-k')); });
+    exp.textContent = acc !== null && op ? fmt(acc) + ' ' + SYM[op] : '';
+  }
+  function calcOp(a, o, b) { if (o === '+') return a + b; if (o === '-') return a - b; if (o === '*') return a * b; if (o === '/') return b === 0 ? NaN : a / b; return b; }
+  function val() { return parseFloat(cur) || 0; }
+  function setResult(r) { cur = isFinite(r) ? String(parseFloat(r.toPrecision(12))) : 'Error'; isResult = true; fresh = true; }
+  function hash(s) { var h = 2166136261 >>> 0; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; }
+  function press(k) {
+    if (cur === 'Error' && k !== 'clear') { cur = '0'; fresh = true; acc = null; op = null; waiting = false; isResult = false; }
+    if (/^[0-9]$/.test(k)) {
+      typed += k; if (typed.length > 12) typed = typed.slice(-12);
+      if (fresh) { cur = k; fresh = false; } else if (cur.replace(/[-.]/g, '').length < 12) cur += k;
+      waiting = false; isResult = false;
+    } else if (k === '.') {
+      typed = '';
+      if (fresh) { cur = '0.'; fresh = false; } else if (cur.indexOf('.') < 0) cur += '.';
+      waiting = false; isResult = false;
+    } else if (k === 'clear') {
+      typed = '';
+      if (!fresh) { cur = '0'; fresh = true; } else { cur = '0'; acc = null; op = null; lastOp = null; }
+      waiting = false; isResult = false;
+    } else if (k === 'back') {
+      if (!fresh && !isResult) { cur = cur.length > 1 && cur !== '-0' ? cur.slice(0, -1) : '0'; if (cur === '-' ) cur = '0'; if (cur === '0') fresh = true; typed = typed.slice(0, -1); }
+    } else if (k === 'neg') {
+      typed = ''; cur = cur.charAt(0) === '-' ? cur.slice(1) : '-' + cur; fresh = false; waiting = false;
+    } else if (k === 'pct') {
+      typed = ''; var v = val(); setResult(acc !== null && (op === '+' || op === '-') ? acc * v / 100 : v / 100); waiting = false;
+    } else if (k === '=') {
+      var t = typed; typed = '';
+      if (!op && t.length && hash(t) === H) { unlock(); return; }
+      if (op) { var b = waiting ? acc : val(); var r = calcOp(acc, op, b); lastOp = op; lastVal = b; acc = null; op = null; waiting = false; setResult(r); }
+      else if (lastOp) setResult(calcOp(val(), lastOp, lastVal));
+    } else if (SYM[k]) {
+      typed = '';
+      if (op && !waiting) setResult(calcOp(acc, op, val()));
+      acc = cur === 'Error' ? null : val(); op = cur === 'Error' ? null : k; waiting = true; fresh = true;
+    }
+    show();
+  }
+  calc.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button[data-k]'); if (b && locked) press(b.getAttribute('data-k')); });
+  var KEYS = { Enter: '=', '=': '=', Escape: 'clear', Delete: 'clear', Backspace: 'back', x: '*', X: '*', '%': 'pct', '+': '+', '-': '-', '*': '*', '/': '/', '.': '.', ',': '.' };
+  window.addEventListener('keydown', function (e) {
+    if (!locked) return;
+    var inMath = root.contains(e.target);
+    var typing = e.target && e.target.closest && e.target.closest('input,textarea,select');
+    if (!calc.classList.contains('hidden') && !typing) {
+      e.stopImmediatePropagation();
+      if (e.key === 'Escape' && fresh && acc === null && cur === '0' && !isResult) { closeCalc(); return; }
+      var k = /^[0-9]$/.test(e.key) ? e.key : KEYS[e.key];
+      if (k && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); press(k); }
+      return;
+    }
+    if (!inMath) e.stopImmediatePropagation();
+  }, true);
+  function block(e) { if (locked) e.stopImmediatePropagation(); }
+  ['pointerdown', 'mousedown', 'touchstart'].forEach(function (t) { window.addEventListener(t, block, { capture: true, passive: true }); });
+  window.addEventListener('click', function (e) { if (locked && !root.contains(e.target) && !(e.target.closest && e.target.closest('.mc-levelup'))) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+
+  /* the secret code takes you to everything else */
+  function unlock() {
+    locked = false; window.__odLocked = false;
+    tObs.disconnect();
+    document.title = realTitle; icons.forEach(function (l, i) { if (realIcons[i] != null) l.setAttribute('href', realIcons[i]); });
+    HTMLMediaElement.prototype.play = origPlay;
+    try { if (window.odAudio) { var c = window.odAudio(); if (c && c.state === 'suspended') c.resume(); } } catch (e) {}
+    closeCalc();
+    var pm = document.getElementById('page-math');
+    if (pm && home) { pm.classList.add('hidden'); home.parent.insertBefore(pm, home.next && home.next.parentNode === home.parent ? home.next : null); }
+    root.classList.add('out');
+    document.documentElement.classList.remove('od-locked');
+    try { if (window.navigateTo) window.navigateTo('home'); } catch (e) {}
+    window.scrollTo(0, 0);
+    setTimeout(function () { root.remove(); try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 420);
+  }
+  show();
+})();
+</script>
+
+
+
     <!-- TOP NAVIGATION BAR -->
     <header class="sticky top-0 z-40 w-full glass-panel border-b border-slate-200 dark:border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 py-2 flex items-center justify-between gap-2 flex-wrap">
@@ -17704,11 +18096,11 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (!q) res = res.slice(0, 9);
       const addPlayers = (names) => { const have = new Set(res.filter((x) => x.player).map((x) => x.label.toLowerCase())); names.filter((n) => n && n.toLowerCase().indexOf(q) >= 0 && !have.has(n.toLowerCase())).slice(0, 5 - have.size).forEach((n) => res.splice(res.findIndex((x) => x.group === 'Web') >= 0 ? res.findIndex((x) => x.group === 'Web') : res.length, 0, { label: n, icon: 'fa-user', color: '148,163,184', act: () => openProfileCard(n), group: 'Players', player: true })); };
       if (q) addPlayers(knownPlayers());
-      if (q) {   /* search the web with Google: opens inside Orange Dog */
+      if (q) {   /* search the web with Google: results open in a new tab */
         const raw = inp.value.trim();
-        const web = (t) => () => { if (window.odWebGo) window.odWebGo(t); };
-        if (/^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(raw)) res.push({ label: 'Open ' + raw.replace(/^https?:\/\//i, '') , icon: 'fa-arrow-up-right-from-square', color: '56,189,248', act: web(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw), group: 'Web', raw: true });
-        res.push({ label: 'Search Google for "' + raw + '"', icon: 'fa-globe', color: '66,133,244', act: web(raw), group: 'Web', raw: true });
+        const web = (u) => () => { try { window.open(u, '_blank', 'noopener'); } catch (e) {} };
+        if (/^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(raw)) res.push({ label: 'Open ' + raw.replace(/^https?:\/\//i, '') + ' in a new tab', icon: 'fa-arrow-up-right-from-square', color: '56,189,248', act: web(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw), group: 'Web', raw: true });
+        res.push({ label: 'Search Google for "' + raw + '"', icon: 'fa-globe', color: '66,133,244', act: web('https://www.google.com/search?q=' + encodeURIComponent(raw)), group: 'Web', raw: true });
       }
       sRes = res; sIdx = Math.min(sIdx, Math.max(0, res.length - 1)); if (!q) sIdx = 0; paint();
       if (q && !(playerCache && Date.now() - playerAt < 120000)) {
@@ -24399,11 +24791,11 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   }
   window.odLuckyPets = luckyPets;
 
-  /* ---------- the egg: 65% a random Common pet · 2% a random Legendary · 0.1% its pet · 32.9% empty ---------- */
+  /* ---------- the egg: 65% a random Common pet · 2% a random Mythical · 0.1% its pet · 32.9% empty ---------- */
   const PRICES = { 1: 2000000, 5: 10000000, 10: 19000000, 100: 190000000 };
   window.LUCKY_PRICES = PRICES;
   const commons = () => Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Common' && !PETS()[k].adminOnly && !PETS()[k].noBot);
-  const legends = () => Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Legendary' && !PETS()[k].adminOnly && !PETS()[k].noBot);
+  const mythics = () => Object.keys(PETS()).filter((k) => PETS()[k].rarity === 'Mythical' && !PETS()[k].adminOnly && !PETS()[k].noBot);
   /* the egg's own pet: Secret 0.001%, Seasons / Exotic / Limited 0.01%, everything else 0.1% */
   const featPct = (t) => { const r = (PETS()[t] || {}).rarity; return r === 'Secret' ? 0.001 : (r === 'Seasons' || r === 'Exotic' || r === 'Limited') ? 0.01 : 0.1; };
   const emptyPct = (t) => Math.round((33 - featPct(t)) * 1000) / 1000;
@@ -24411,7 +24803,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   function roll(type) {
     const r = Math.random() * 100, f = featPct(type);
     if (r < f) return type;
-    if (r < f + 2) return pick(legends());
+    if (r < f + 2) return pick(mythics());
     if (r < f + 67) return pick(commons());
     return null;
   }
@@ -24460,7 +24852,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       li.appendChild(el('b', null, pc)); ul.appendChild(li);
     };
     row(qm('#94a3b8'), 'A random Common pet', 'Common', '65%');
-    row(qm('#f59e0b'), 'A random Legendary pet', 'Legendary', '2%');
+    row(qm('#c026d3'), 'A random Mythical pet', 'Mythical', '2%');
     row(window.petSvg(type, 30), P[type].name, P[type].rarity, featPct(type) + '%');
     const e = el('li', 'op-odds-empty'); e.append(el('span', 'op-odds-n', 'Empty egg'), el('b', null, emptyPct(type) + '%')); ul.appendChild(e);
     return ul;
@@ -24498,7 +24890,7 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
   };
   window.addEventListener('load', () => {
     const W = window.odBuyWrap; if (!W || window.buyLuckyEggs.__rbx) return;
-    W('buyLuckyEggs', (count) => (meLow() && cur ? { item: (count || 1) + ' ' + eggName(cur) + ((count || 1) > 1 ? 's' : ''), price: PRICES[count] || PRICES[1], html: luckySvg(cur, 120), sub: '65% a random Common pet, 2% a random Legendary, ' + featPct(cur) + '% ' + ((PETS()[cur] || {}).name || 'its pet') + '!', resultId: 'petResult', after: () => { if (window.showHatch && (window.lastHatch || []).length) window.showHatch(window.lastHatch, window.lastHatchEgg, eggName(cur)); } } : null));
+    W('buyLuckyEggs', (count) => (meLow() && cur ? { item: (count || 1) + ' ' + eggName(cur) + ((count || 1) > 1 ? 's' : ''), price: PRICES[count] || PRICES[1], html: luckySvg(cur, 120), sub: '65% a random Common pet, 2% a random Mythical, ' + featPct(cur) + '% ' + ((PETS()[cur] || {}).name || 'its pet') + '!', resultId: 'petResult', after: () => { if (window.showHatch && (window.lastHatch || []).length) window.showHatch(window.lastHatch, window.lastHatchEgg, eggName(cur)); } } : null));
     window.buyLuckyEggs.__rbx = true;
   });
 })();
@@ -32764,6 +33156,13 @@ window.OD_BUILD = '2026-12-16 no new dogs';
 #odWebSearch .ows-logo{font-size:clamp(46px,9vw,92px);font-weight:700;letter-spacing:-2px;margin:2vh 0 28px;text-shadow:0 4px 24px rgba(0,0,0,.35);user-select:none}
 #odWebSearch .ows-logo span:nth-child(1){color:#fb923c}#odWebSearch .ows-logo span:nth-child(2){color:#fde68a}#odWebSearch .ows-logo span:nth-child(3){color:#fff}
 #odWebSearch .ows-box{width:min(720px,100%);border-radius:28px;background:#fff;box-shadow:0 6px 28px rgba(0,0,0,.3);padding:6px 14px;color:#202124}
+#odWebSearch .ows-box .gsc-control-cse{padding:0!important;border:0!important;background:transparent!important}
+#odWebSearch .ows-box form.gsc-search-box,#odWebSearch .ows-box table.gsc-search-box{margin:0!important}
+#odWebSearch .ows-box .gsc-input-box{border:0!important;background:transparent!important}
+#odWebSearch .ows-box input.gsc-input{font-size:17px!important;background:transparent!important}
+#odWebSearch .ows-box .gsc-search-button-v2{border-radius:999px!important;padding:10px 16px!important;background:#fb923c!important;border-color:#fb923c!important}
+#odWebSearch .ows-box .gsc-results-wrapper-visible{color:#202124}
+#odWebSearch .ows-load{padding:14px 10px;color:#5f6368;font-size:15px}
 #odWebSearch .ows-fb{display:flex;align-items:center;gap:8px}#odWebSearch .ows-fb input{flex:1;min-width:0;height:44px;border:0;outline:none;background:transparent;font-size:17px;color:#202124;padding:0 8px}#odWebSearch .ows-fb button{width:44px;height:44px;border:0;border-radius:50%;background:#fb923c;color:#fff;font-size:16px;cursor:pointer}
 #odWebSearch .ows-cuts{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 10px;width:min(720px,100%);margin-top:40px}
 #odWebSearch .ows-cut{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:112px;padding:10px 4px;border:0;border-radius:14px;background:none;color:#fff;cursor:pointer;font:inherit}
@@ -32781,121 +33180,44 @@ window.OD_BUILD = '2026-12-16 no new dogs';
 #odWebSearch .ows-form button{padding:9px 16px;border-radius:999px;border:0;font-size:14px;font-weight:600;cursor:pointer}
 #odWebSearch .ows-form .ok{background:#fb923c;color:#1f2430}#odWebSearch .ows-form .no{background:transparent;color:#cbd5e1}
 #odWebSearch .ows-form p{margin:0 0 10px;font-size:12px;color:#cbd5e1}
+/* Google puts its search results in a popup; keep it above this page */
 .olb-sq.olb-srch{width:auto;gap:8px;padding:0 14px;font-size:1rem}.olb-srch b{font-weight:900;letter-spacing:.5px;text-shadow:0 2px 0 #0b1220}@media (max-width:900px){.olb-srch b{display:none}.olb-sq.olb-srch{padding:0;width:64px}}
-#odWebSearch .ows-read{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;background:#fff;color:#202124}
-#odWebSearch .ows-rb{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#1f2430;color:#fff}#odWebSearch .ows-rb b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
-#odWebSearch .ows-rb button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#fb923c;color:#1f2430;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
-#odWebSearch .ows-rb .rs,#odWebSearch .ows-rb .bk{background:#374151;color:#fff}
-#odWebSearch .ows-af{flex:1;min-width:0;display:flex;gap:8px}#odWebSearch .ows-af input{flex:1;min-width:0;height:40px;padding:0 16px;border:0;border-radius:999px;outline:none;background:#fff;color:#202124;font-size:15px}#odWebSearch .ows-af input:focus{box-shadow:0 0 0 3px #fb923c}
-#odWebSearch .ows-tip{padding:5px 14px;background:#fff7ed;color:#7c2d12;font-size:12px;text-align:center}
-#odWebSearch .ows-view{flex:1;min-height:0;display:flex}#odWebSearch .ows-view iframe{flex:1;width:100%;border:0;background:#fff}
-#odWebSearch .ows-px{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#374151;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer}#odWebSearch .ows-px.on{background:#16a34a;color:#fff}
-#odWebSearch .ows-card a{display:inline-block;padding:12px 22px;border-radius:999px;background:#374151;color:#fff;font-weight:700;text-decoration:none;margin-bottom:8px}
-#odWebSearch .ows-card{margin:auto;padding:28px;max-width:420px;text-align:center}#odWebSearch .ows-card h3{margin:0 0 8px;font-size:22px;font-weight:700}#odWebSearch .ows-card p{margin:0 0 18px;color:#4d5156}#odWebSearch .ows-card button{padding:12px 22px;border:0;border-radius:999px;background:#fb923c;color:#1f2430;font:inherit;font-weight:700;cursor:pointer}
+.gsc-results-wrapper-overlay{z-index:2147483600!important}.gsc-modal-background-image{z-index:2147483500!important}
 </style>
 <script id="od-websearch">
-/* Search button in the lobby: opens a "new tab" style page. Google results and websites open inside this page in a frame.
-   Websites that do not allow being shown in a frame get a card with an Open in a new tab button. */
+/* Search button in the lobby: opens a "new tab" style page with the owner's Google Programmable Search box.
+   Results come from Google and links open the real sites the normal way. */
 (function () {
   'use strict';
+  const CX = 'b626159f5fc4b45bc';
   const KEY = 'od_ws_v1';
   const BGS = ['linear-gradient(135deg,#ff9a56 0%,#ff6a3d 35%,#8b5cf6 100%)', 'linear-gradient(135deg,#0f172a,#1e3a8a 50%,#0ea5e9)', 'linear-gradient(135deg,#14532d,#16a34a 50%,#a3e635)', 'linear-gradient(135deg,#831843,#db2777 50%,#fbcfe8)', 'linear-gradient(135deg,#1f2937,#374151 50%,#6b7280)'];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && Array.isArray(v.cuts)) return v; } catch (e) {} return { bg: 0, cuts: [{ n: 'Google', u: 'https://www.google.com' }, { n: 'YouTube', u: 'https://www.youtube.com' }, { n: 'Wikipedia', u: 'https://www.wikipedia.org' }] }; };
   const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
-  let st = load(), page = null;
+  let st = load(), page = null, cseAsked = false;
 
-  const newTab = (u) => { try { window.open(u, '_blank', 'noopener'); } catch (e) {} };
-  /* igu=1 is the version of Google that may be shown inside another website; safe=active is SafeSearch */
-  const gUrl = (q) => q ? 'https://www.google.com/search?igu=1&safe=active&q=' + encodeURIComponent(q) : 'https://www.google.com/webhp?igu=1&safe=active';
-  /* sites that tell the browser to never show them inside another website: they get a card with an Open button instead of a broken page */
-  const NOFRAME = ['reddit.com', 'youtube.com', 'instagram.com', 'facebook.com', 'tiktok.com', 'x.com', 'twitter.com', 'discord.com', 'roblox.com', 'github.com', 'netflix.com', 'amazon.com', 'amazon.co.jp', 'twitch.tv', 'pinterest.com', 'linkedin.com', 'spotify.com', 'google.com', 'chatgpt.com', 'openai.com', 'claude.ai', 'microsoft.com', 'live.com', 'apple.com', 'stackoverflow.com', 'paypal.com', 'whatsapp.com', 'disneyplus.com', 'duckduckgo.com', 'yahoo.com'];
-  const inList = (h) => NOFRAME.some((d) => h === d || h.endsWith('.' + d));
-  /* a web address, or null when the text is something to search for */
-  function asUrl(t) {
-    t = String(t || '').trim();
-    if (!/^https?:\/\/\S+$/i.test(t) && !/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(:\d+)?([\/?#]\S*)?$/i.test(t)) return null;
-    try { const u = new URL(/^https?:\/\//i.test(t) ? t : 'https://' + t); return u.hostname.indexOf('.') > 0 ? u : null; } catch (e) { return null; }
+  function loadCse(box) {
+    if (window.google && google.search && google.search.cse && google.search.cse.element) {
+      try { google.search.cse.element.render({ div: box, tag: 'search', gname: 'odws' }); } catch (e) {}
+      return;
+    }
+    if (cseAsked) return; cseAsked = true;
+    window.__gcse = { parsetags: 'explicit', callback: () => { try { google.search.cse.element.render({ div: box, tag: 'search', gname: 'odws' }); } catch (e) {} } };
+    const s = document.createElement('script'); s.async = true; s.src = 'https://cse.google.com/cse.js?cx=' + CX;
+    s.onerror = () => { cseAsked = false; fallback(box); };
+    setTimeout(() => { if (!box.querySelector('input.gsc-input')) { cseAsked = false; fallback(box); } }, 9000);
+    document.head.appendChild(s);
   }
-  /* what to show for an address: { src } for the frame, or { card } when the site does not allow it */
-  function plan(u) {
-    const h = u.hostname.toLowerCase().replace(/^(www|m)\./, '');
-    if (u.hostname === location.hostname) return { card: 'You are already on this website.' };
-    if (u.protocol === 'http:') u.protocol = 'https:';
-    if (h === 'google.com') {
-      if (u.pathname === '/' || u.pathname === '/webhp') return { src: gUrl('') };
-      if (u.pathname === '/search') { u.searchParams.set('igu', '1'); u.searchParams.set('safe', 'active'); return { src: u.href }; }
-    }
-    let v = '';
-    if (h === 'youtu.be') v = u.pathname.slice(1);
-    else if (h === 'youtube.com') v = u.pathname === '/watch' ? u.searchParams.get('v') : (u.pathname.match(/^\/(?:shorts|embed|live)\/([^\/]+)/) || [])[1];
-    if (v && /^[\w-]{6,20}$/.test(v)) return { src: 'https://www.youtube-nocookie.com/embed/' + v };
-    if (inList(h)) return { card: h + ' does not let other websites show it inside their page.' };
-    return { src: u.href };
+  /* if Google's box can't load, a plain search bar that opens Google results in a new tab */
+  function fallback(box) {
+    if (box.querySelector('input.gsc-input') || box.querySelector('.ows-fb')) return;
+    const wrap = box.closest('.ows-cse'); const ld = wrap && wrap.querySelector('.ows-load'); if (ld) ld.remove();
+    const f = document.createElement('form'); f.className = 'ows-fb';
+    f.innerHTML = '<input name="q" placeholder="Search the web" autocomplete="off" aria-label="Search the web"><button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>';
+    f.onsubmit = (e) => { e.preventDefault(); const q = f.q.value.trim(); if (q) { try { window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener'); } catch (er) {} } };
+    box.innerHTML = ''; box.appendChild(f); setTimeout(() => { try { f.q.focus(); } catch (e) {} }, 30);
   }
-  /* private proxy: od-proxy.js running on this computer. It is off until you turn it on. */
-  const PX = 'localhost:8787';
-  const pxUrl = (href) => { const u = new URL(href); return u.port || /^[\d.]+$/.test(u.hostname) || u.hostname === location.hostname ? null : 'http://' + u.hostname + '.' + PX + u.pathname + u.search + u.hash; };
-  async function pxAlive() { const c = new AbortController(), t = setTimeout(() => c.abort(), 20000); try { const r = await fetch('http://' + PX + '/ping', { signal: c.signal }); return (await r.text()) === 'od-proxy'; } catch (e) { return false; } finally { clearTimeout(t); } }
-  function paintPx() { page.querySelectorAll('.ows-px').forEach((b) => { b.textContent = st.px ? 'Proxy on' : 'Proxy off'; b.classList.toggle('on', !!st.px); }); }
-  function setPx(v) { st.px = v; save(st); paintPx(); if (page.querySelector('.ows-read')) go(lastT); }
-  window.addEventListener('message', (e) => {
-    const f = page && page.querySelector('.ows-view iframe'), d = e.data;
-    if (!f || e.source !== f.contentWindow || !e.origin.endsWith('.' + PX) || !d || d.odProxy !== 1 || !/^https:\/\//.test(d.url)) return;
-    const i = page.querySelector('.ows-af input'); if (document.activeElement !== i) i.value = d.url; cur = d.url;
-  });
-  let cur = '', lastQ = '', lastT = '', goNo = 0;
-  /* go: text from the search box, an address or a shortcut */
-  function go(text) {
-    text = String(text || '').trim(); lastT = text;
-    const u = asUrl(text), no = ++goNo;
-    if (st.px) {
-      if (!u) lastQ = text;
-      const real = u ? u.href : 'https://www.google.com/search?safe=active&q=' + encodeURIComponent(text), px = pxUrl(text ? real : 'https://www.google.com/');
-      if (px) {
-        show(text, { wait: 1 }, real);
-        pxAlive().then((ok) => { if (no === goNo && page.querySelector('.ows-read')) show(text, ok ? { src: px } : { setup: 1 }, real); });
-        return;
-      }
-    }
-    if (u) show(u.href, plan(u), u.href); else { lastQ = text; show(text, { src: gUrl(text) }, gUrl(text)); }
-  }
-  function show(label, p, url) {
-    let d = page.querySelector('.ows-read');
-    if (!d) {
-      d = document.createElement('div'); d.className = 'ows-read';
-      d.innerHTML = '<div class="ows-rb"><button type="button" class="bk">Back</button><button type="button" class="rs">Results</button><form class="ows-af"><input name="a" data-noi18n placeholder="Search Google or type a website" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2000" aria-label="Search Google or type a website"><button type="submit">Go</button></form><button type="button" class="ows-px"></button><button type="button" class="nt">New tab</button></div><div class="ows-tip">Page not loading? Some websites block being shown here. Press Results to go back, then right-click or hold the link to open it in a new tab.</div><div class="ows-view"></div>';
-      d.querySelector('.bk').onclick = closeRead;
-      d.querySelector('.rs').onclick = () => go(lastQ);
-      d.querySelector('.nt').onclick = () => newTab(cur);
-      d.querySelector('.ows-af').onsubmit = (e) => { e.preventDefault(); const t = e.target.a.value.trim(); if (t) go(t); };
-      d.querySelector('.ows-px').onclick = () => setPx(!st.px);
-      page.appendChild(d); paintPx();
-    }
-    cur = url; d.querySelector('.ows-af input').value = label;
-    const view = d.querySelector('.ows-view'); view.innerHTML = '';
-    d.querySelector('.ows-tip').style.display = p.src && !st.px ? '' : 'none';
-    if (p.wait || p.setup) {
-      const c = document.createElement('div'); c.className = 'ows-card';
-      c.innerHTML = p.wait ? '<h3>Connecting to the proxy...</h3><p>If your browser asks to let this site reach apps on this device, press Allow.</p>'
-        : '<h3>The proxy is not running</h3><p>1. Install Node.js from nodejs.org<br>2. Download od-proxy.js<br>3. In that folder, run: <b>node od-proxy.js</b><br>4. Press Try again</p><a href="od-proxy.js" download="od-proxy.js">Download od-proxy.js</a> <button type="button">Try again</button>';
-      const b = c.querySelector('button'); if (b) b.onclick = () => go(lastT);
-      view.appendChild(c); return;
-    }
-    if (p.card) {
-      const c = document.createElement('div'); c.className = 'ows-card';
-      c.innerHTML = '<h3>This website cannot open in here</h3><p></p><button type="button">Open in a new tab</button>';
-      c.querySelector('p').textContent = p.card; c.querySelector('button').onclick = () => newTab(url);
-      if (pxUrl(url)) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Use the proxy'; b.onclick = () => setPx(true); c.append(' ', b); }
-      view.appendChild(c); return;
-    }
-    /* the sandbox stops a website from taking over the whole Orange Dog tab */
-    const f = document.createElement('iframe');
-    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
-    f.allow = 'fullscreen; encrypted-media; picture-in-picture; local-network-access; loopback-network'; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.title = label || 'Google'; f.src = p.src; view.appendChild(f);
-  }
-  function closeRead() { const d = page && page.querySelector('.ows-read'); if (d) d.remove(); return !!d; }
   function paintBg() { page.style.background = BGS[st.bg % BGS.length]; }
   function paintCuts() {
     const wrap = page.querySelector('.ows-cuts'); wrap.innerHTML = '';
@@ -32906,7 +33228,7 @@ window.OD_BUILD = '2026-12-16 no new dogs';
       if (host) { const img = new Image(); img.alt = ''; img.onload = () => { const ic = b.querySelector('.ows-cic'); ic.textContent = ''; ic.appendChild(img); }; img.src = 'https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(host); }
       b.onclick = (e) => {
         if (e.target.classList.contains('ows-del')) { st.cuts.splice(i, 1); save(st); paintCuts(); return; }
-        go(c.u);
+        try { window.open(c.u, '_blank', 'noopener'); } catch (er) {}
       };
       wrap.appendChild(b);
     });
@@ -32932,23 +33254,24 @@ window.OD_BUILD = '2026-12-16 no new dogs';
   }
   function build() {
     page = document.createElement('div'); page.id = 'odWebSearch'; page.className = 'hidden';
-    page.innerHTML = '<div class="ows-bar"><button type="button" class="ows-px"></button><button type="button" class="ows-ib ows-bgb" title="Change background" aria-label="Change background"><i class="fa-solid fa-palette"></i></button><button type="button" class="ows-ib ows-x" title="Close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>'
-      + '<div class="ows-main"><div class="ows-logo"><span>Orange</span> <span>Dog</span> <span>Search</span></div><div class="ows-box"><form class="ows-fb"><input name="q" placeholder="Search Google or type a website" autocomplete="off" autocapitalize="off" maxlength="2000" aria-label="Search Google or type a website"><button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></form></div><div class="ows-cuts"></div></div>';
-    page.querySelector('.ows-px').onclick = () => setPx(!st.px); paintPx();
+    page.innerHTML = '<div class="ows-bar"><button type="button" class="ows-ib ows-bgb" title="Change background" aria-label="Change background"><i class="fa-solid fa-palette"></i></button><button type="button" class="ows-ib ows-x" title="Close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>'
+      + '<div class="ows-main"><div class="ows-logo"><span>Orange</span> <span>Dog</span> <span>Search</span></div><div class="ows-box"><div class="ows-cse"><div class="ows-load">Loading search...</div></div></div><div class="ows-cuts"></div></div>';
     page.querySelector('.ows-x').onclick = close;
-    page.querySelector('.ows-fb').onsubmit = (e) => { e.preventDefault(); go(e.target.q.value); };
     page.querySelector('.ows-bgb').onclick = () => { st.bg = (st.bg + 1) % BGS.length; save(st); paintBg(); };
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && page && !page.classList.contains('hidden')) { if (!closeRead()) close(); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && page && !page.classList.contains('hidden') && !document.querySelector('.gsc-results-wrapper-visible')) close(); });
     document.body.appendChild(page);
   }
   function open() {
     if (!page) build();
     paintBg(); paintCuts(); page.classList.remove('hidden');
-    setTimeout(() => { try { page.querySelector('.ows-fb input').focus(); } catch (e) {} }, 50);
+    const box = page.querySelector('.ows-cse');
+    if (!box.querySelector('.gsc-control-cse')) { box.innerHTML = '<div class="ows-load">Loading search...</div>'; const inner = document.createElement('div'); inner.className = 'ows-cse-in'; box.appendChild(inner); loadCse(inner); }
+    setTimeout(() => { const i = page.querySelector('input.gsc-input'); if (i) { const ld = page.querySelector('.ows-load'); if (ld) ld.remove(); try { i.focus(); } catch (e) {} } }, 400);
   }
-  function close() { if (page) { page.classList.add('hidden'); closeRead(); const f = page.querySelector('.ows-form'); if (f) f.remove(); } }
+  function close() { if (page) { page.classList.add('hidden'); const f = page.querySelector('.ows-form'); if (f) f.remove(); } }
   window.odOpenWebSearch = open;
-  window.odWebGo = (t) => { open(); go(t); };
+  /* hide "Loading search..." once Google's box shows up */
+  new MutationObserver(() => { if (page) { const ld = page.querySelector('.ows-load'); if (ld && page.querySelector('.gsc-control-cse')) ld.remove(); } }).observe(document.documentElement, { childList: true, subtree: true });
 
   /* the SEARCH button in the lobby top bar, next to Settings */
   const ICON = '<svg viewBox="0 0 64 64" width="30" height="30"><circle cx="27" cy="27" r="16" fill="#38bdf8" stroke="#0b1220" stroke-width="5"/><circle cx="27" cy="27" r="9" fill="#e0f2fe"/><path d="M39 39 L54 54" stroke="#0b1220" stroke-width="11" stroke-linecap="round"/><path d="M39 39 L54 54" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/></svg>';
