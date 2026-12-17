@@ -33336,13 +33336,6 @@ window.OD_BUILD = '2026-12-16 no new dogs';
 #odWebSearch .ows-logo{font-size:clamp(46px,9vw,92px);font-weight:700;letter-spacing:-2px;margin:2vh 0 28px;text-shadow:0 4px 24px rgba(0,0,0,.35);user-select:none}
 #odWebSearch .ows-logo span:nth-child(1){color:#fb923c}#odWebSearch .ows-logo span:nth-child(2){color:#fde68a}#odWebSearch .ows-logo span:nth-child(3){color:#fff}
 #odWebSearch .ows-box{width:min(720px,100%);border-radius:28px;background:#fff;box-shadow:0 6px 28px rgba(0,0,0,.3);padding:6px 14px;color:#202124}
-#odWebSearch .ows-box .gsc-control-cse{padding:0!important;border:0!important;background:transparent!important}
-#odWebSearch .ows-box form.gsc-search-box,#odWebSearch .ows-box table.gsc-search-box{margin:0!important}
-#odWebSearch .ows-box .gsc-input-box{border:0!important;background:transparent!important}
-#odWebSearch .ows-box input.gsc-input{font-size:17px!important;background:transparent!important}
-#odWebSearch .ows-box .gsc-search-button-v2{border-radius:999px!important;padding:10px 16px!important;background:#fb923c!important;border-color:#fb923c!important}
-#odWebSearch .ows-box .gsc-results-wrapper-visible{color:#202124}
-#odWebSearch .ows-load{padding:14px 10px;color:#5f6368;font-size:15px}
 #odWebSearch .ows-fb{display:flex;align-items:center;gap:8px}#odWebSearch .ows-fb input{flex:1;min-width:0;height:44px;border:0;outline:none;background:transparent;font-size:17px;color:#202124;padding:0 8px}#odWebSearch .ows-fb button{width:44px;height:44px;border:0;border-radius:50%;background:#fb923c;color:#fff;font-size:16px;cursor:pointer}
 #odWebSearch .ows-cuts{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 10px;width:min(720px,100%);margin-top:40px}
 #odWebSearch .ows-cut{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:112px;padding:10px 4px;border:0;border-radius:14px;background:none;color:#fff;cursor:pointer;font:inherit}
@@ -33360,44 +33353,67 @@ window.OD_BUILD = '2026-12-16 no new dogs';
 #odWebSearch .ows-form button{padding:9px 16px;border-radius:999px;border:0;font-size:14px;font-weight:600;cursor:pointer}
 #odWebSearch .ows-form .ok{background:#fb923c;color:#1f2430}#odWebSearch .ows-form .no{background:transparent;color:#cbd5e1}
 #odWebSearch .ows-form p{margin:0 0 10px;font-size:12px;color:#cbd5e1}
-/* Google puts its search results in a popup; keep it above this page */
 .olb-sq.olb-srch{width:auto;gap:8px;padding:0 14px;font-size:1rem}.olb-srch b{font-weight:900;letter-spacing:.5px;text-shadow:0 2px 0 #0b1220}@media (max-width:900px){.olb-srch b{display:none}.olb-sq.olb-srch{padding:0;width:64px}}
-.gsc-results-wrapper-overlay{z-index:2147483600!important}.gsc-modal-background-image{z-index:2147483500!important}
+#odWebSearch .ows-res{width:min(720px,100%);margin-top:18px;display:flex;flex-direction:column;gap:10px}#odWebSearch .ows-res:empty{display:none}
+#odWebSearch .ows-r{display:flex;gap:14px;align-items:flex-start;width:100%;padding:14px 16px;border:0;border-radius:16px;background:#fff;color:#202124;text-align:left;font:inherit;cursor:pointer;box-shadow:0 3px 14px rgba(0,0,0,.22)}
+#odWebSearch .ows-r:hover{background:#fff7ed}#odWebSearch .ows-r img{flex:none;width:72px;height:72px;object-fit:cover;border-radius:10px}
+#odWebSearch .ows-r b{display:block;font-size:18px;color:#1a0dab;margin-bottom:4px}#odWebSearch .ows-r span{display:block;font-size:14px;line-height:1.45;color:#4d5156}#odWebSearch .ows-r div{min-width:0;flex:1}
+#odWebSearch .ows-msg{margin:0;padding:12px 16px;border-radius:14px;background:rgba(0,0,0,.4);font-size:15px}
+#odWebSearch .ows-more{align-self:center;padding:12px 20px;border:0;border-radius:999px;background:#fb923c;color:#1f2430;font:inherit;font-weight:700;cursor:pointer}
+#odWebSearch.has-res .ows-logo{font-size:40px;letter-spacing:-1px;margin:0 0 14px}#odWebSearch.has-res .ows-main{padding-top:0}#odWebSearch.has-res .ows-cuts{display:none}
+#odWebSearch .ows-read{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;background:#fff;color:#202124}
+#odWebSearch .ows-rb{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#1f2430;color:#fff}#odWebSearch .ows-rb b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+#odWebSearch .ows-rb button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#fb923c;color:#1f2430;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+#odWebSearch .ows-read iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}
 </style>
 <script id="od-websearch">
-/* Search button in the lobby: opens a "new tab" style page with the owner's Google Programmable Search box.
-   Results come from Google and links open the real sites the normal way. */
+/* Search button in the lobby: opens a "new tab" style page. Results come from Wikipedia's official search and articles open
+   inside this page. Wikipedia allows being shown in a frame; most other sites do not, so they open in a new tab. */
 (function () {
   'use strict';
-  const CX = 'b626159f5fc4b45bc';
   const KEY = 'od_ws_v1';
   const BGS = ['linear-gradient(135deg,#ff9a56 0%,#ff6a3d 35%,#8b5cf6 100%)', 'linear-gradient(135deg,#0f172a,#1e3a8a 50%,#0ea5e9)', 'linear-gradient(135deg,#14532d,#16a34a 50%,#a3e635)', 'linear-gradient(135deg,#831843,#db2777 50%,#fbcfe8)', 'linear-gradient(135deg,#1f2937,#374151 50%,#6b7280)'];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && Array.isArray(v.cuts)) return v; } catch (e) {} return { bg: 0, cuts: [{ n: 'Google', u: 'https://www.google.com' }, { n: 'YouTube', u: 'https://www.youtube.com' }, { n: 'Wikipedia', u: 'https://www.wikipedia.org' }] }; };
   const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
-  let st = load(), page = null, cseAsked = false;
+  let st = load(), page = null, askNo = 0;
 
-  function loadCse(box) {
-    if (window.google && google.search && google.search.cse && google.search.cse.element) {
-      try { google.search.cse.element.render({ div: box, tag: 'search', gname: 'odws' }); } catch (e) {}
-      return;
-    }
-    if (cseAsked) return; cseAsked = true;
-    window.__gcse = { parsetags: 'explicit', callback: () => { try { google.search.cse.element.render({ div: box, tag: 'search', gname: 'odws' }); } catch (e) {} } };
-    const s = document.createElement('script'); s.async = true; s.src = 'https://cse.google.com/cse.js?cx=' + CX;
-    s.onerror = () => { cseAsked = false; fallback(box); };
-    setTimeout(() => { if (!box.querySelector('input.gsc-input')) { cseAsked = false; fallback(box); } }, 9000);
-    document.head.appendChild(s);
+  const newTab = (u) => { try { window.open(u, '_blank', 'noopener'); } catch (e) {} };
+  const webUrl = (q) => 'https://duckduckgo.com/?kp=1&q=' + encodeURIComponent(q);   /* kp=1: strict safe search */
+  async function search(q) {
+    const no = ++askNo, box = page.querySelector('.ows-res');
+    if (!q) { box.innerHTML = ''; page.classList.remove('has-res'); return; }
+    page.classList.add('has-res'); box.innerHTML = '<p class="ows-msg">Searching...</p>';
+    let list = null;
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 12000);
+    try {
+      const r = await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=search&gsrlimit=10&prop=extracts%7Cpageimages%7Cinfo&exintro=1&explaintext=1&exsentences=2&exlimit=10&piprop=thumbnail&pithumbsize=160&pilimit=10&inprop=url&gsrsearch=' + encodeURIComponent(q), { signal: ctl.signal });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json(); if (j.error) throw new Error(j.error.info);
+      list = ((j.query && j.query.pages) || []).sort((a, b) => a.index - b.index);
+    } catch (e) {}
+    clearTimeout(timer);
+    if (no !== askNo) return;   /* a newer search has started */
+    box.innerHTML = '';
+    if (!list || !list.length) { const m = document.createElement('p'); m.className = 'ows-msg'; m.textContent = list ? 'Nothing found for "' + q + '".' : 'Search could not load. Check your internet and try again.'; box.appendChild(m); }
+    (list || []).forEach((it) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ows-r'; b.setAttribute('data-noi18n', '');
+      b.innerHTML = (it.thumbnail ? '<img alt="" loading="lazy" src="' + esc(it.thumbnail.source) + '">' : '') + '<div><b>' + esc(it.title) + '</b><span>' + esc(it.extract || '') + '</span></div>';
+      b.onclick = () => read(it.title, it.fullurl); box.appendChild(b);
+    });
+    const more = document.createElement('button'); more.type = 'button'; more.className = 'ows-more'; more.textContent = 'Search the whole web (new tab)';
+    more.onclick = () => newTab(webUrl(q)); box.appendChild(more);
   }
-  /* if Google's box can't load, a plain search bar that opens Google results in a new tab */
-  function fallback(box) {
-    if (box.querySelector('input.gsc-input') || box.querySelector('.ows-fb')) return;
-    const wrap = box.closest('.ows-cse'); const ld = wrap && wrap.querySelector('.ows-load'); if (ld) ld.remove();
-    const f = document.createElement('form'); f.className = 'ows-fb';
-    f.innerHTML = '<input name="q" placeholder="Search the web" autocomplete="off" aria-label="Search the web"><button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>';
-    f.onsubmit = (e) => { e.preventDefault(); const q = f.q.value.trim(); if (q) { try { window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener'); } catch (er) {} } };
-    box.innerHTML = ''; box.appendChild(f); setTimeout(() => { try { f.q.focus(); } catch (e) {} }, 30);
+  function read(title, url) {
+    closeRead();
+    const d = document.createElement('div'); d.className = 'ows-read';
+    d.innerHTML = '<div class="ows-rb"><button type="button" class="bk">Back</button><b data-noi18n></b><button type="button" class="nt">New tab</button></div><iframe sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>';
+    d.querySelector('b').textContent = title;
+    d.querySelector('.bk').onclick = closeRead; d.querySelector('.nt').onclick = () => newTab(url);
+    const f = d.querySelector('iframe'); f.title = title; f.src = url;
+    page.appendChild(d);
   }
+  function closeRead() { const d = page && page.querySelector('.ows-read'); if (d) d.remove(); return !!d; }
   function paintBg() { page.style.background = BGS[st.bg % BGS.length]; }
   function paintCuts() {
     const wrap = page.querySelector('.ows-cuts'); wrap.innerHTML = '';
@@ -33435,23 +33451,20 @@ window.OD_BUILD = '2026-12-16 no new dogs';
   function build() {
     page = document.createElement('div'); page.id = 'odWebSearch'; page.className = 'hidden';
     page.innerHTML = '<div class="ows-bar"><button type="button" class="ows-ib ows-bgb" title="Change background" aria-label="Change background"><i class="fa-solid fa-palette"></i></button><button type="button" class="ows-ib ows-x" title="Close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>'
-      + '<div class="ows-main"><div class="ows-logo"><span>Orange</span> <span>Dog</span> <span>Search</span></div><div class="ows-box"><div class="ows-cse"><div class="ows-load">Loading search...</div></div></div><div class="ows-cuts"></div></div>';
+      + '<div class="ows-main"><div class="ows-logo"><span>Orange</span> <span>Dog</span> <span>Search</span></div><div class="ows-box"><form class="ows-fb"><input name="q" placeholder="Search" autocomplete="off" maxlength="200" aria-label="Search"><button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></form></div><div class="ows-res"></div><div class="ows-cuts"></div></div>';
     page.querySelector('.ows-x').onclick = close;
+    page.querySelector('.ows-fb').onsubmit = (e) => { e.preventDefault(); search(e.target.q.value.trim()); };
     page.querySelector('.ows-bgb').onclick = () => { st.bg = (st.bg + 1) % BGS.length; save(st); paintBg(); };
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && page && !page.classList.contains('hidden') && !document.querySelector('.gsc-results-wrapper-visible')) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && page && !page.classList.contains('hidden')) { if (!closeRead()) close(); } });
     document.body.appendChild(page);
   }
   function open() {
     if (!page) build();
     paintBg(); paintCuts(); page.classList.remove('hidden');
-    const box = page.querySelector('.ows-cse');
-    if (!box.querySelector('.gsc-control-cse')) { box.innerHTML = '<div class="ows-load">Loading search...</div>'; const inner = document.createElement('div'); inner.className = 'ows-cse-in'; box.appendChild(inner); loadCse(inner); }
-    setTimeout(() => { const i = page.querySelector('input.gsc-input'); if (i) { const ld = page.querySelector('.ows-load'); if (ld) ld.remove(); try { i.focus(); } catch (e) {} } }, 400);
+    setTimeout(() => { try { page.querySelector('.ows-fb input').focus(); } catch (e) {} }, 50);
   }
-  function close() { if (page) { page.classList.add('hidden'); const f = page.querySelector('.ows-form'); if (f) f.remove(); } }
+  function close() { if (page) { page.classList.add('hidden'); closeRead(); const f = page.querySelector('.ows-form'); if (f) f.remove(); } }
   window.odOpenWebSearch = open;
-  /* hide "Loading search..." once Google's box shows up */
-  new MutationObserver(() => { if (page) { const ld = page.querySelector('.ows-load'); if (ld && page.querySelector('.gsc-control-cse')) ld.remove(); } }).observe(document.documentElement, { childList: true, subtree: true });
 
   /* the SEARCH button in the lobby top bar, next to Settings */
   const ICON = '<svg viewBox="0 0 64 64" width="30" height="30"><circle cx="27" cy="27" r="16" fill="#38bdf8" stroke="#0b1220" stroke-width="5"/><circle cx="27" cy="27" r="9" fill="#e0f2fe"/><path d="M39 39 L54 54" stroke="#0b1220" stroke-width="11" stroke-linecap="round"/><path d="M39 39 L54 54" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/></svg>';
