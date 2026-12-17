@@ -32789,6 +32789,8 @@ window.OD_BUILD = '2026-12-16 no new dogs';
 #odWebSearch .ows-af{flex:1;min-width:0;display:flex;gap:8px}#odWebSearch .ows-af input{flex:1;min-width:0;height:40px;padding:0 16px;border:0;border-radius:999px;outline:none;background:#fff;color:#202124;font-size:15px}#odWebSearch .ows-af input:focus{box-shadow:0 0 0 3px #fb923c}
 #odWebSearch .ows-tip{padding:5px 14px;background:#fff7ed;color:#7c2d12;font-size:12px;text-align:center}
 #odWebSearch .ows-view{flex:1;min-height:0;display:flex}#odWebSearch .ows-view iframe{flex:1;width:100%;border:0;background:#fff}
+#odWebSearch .ows-px{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#374151;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer}#odWebSearch .ows-px.on{background:#16a34a;color:#fff}
+#odWebSearch .ows-card a{display:inline-block;padding:12px 22px;border-radius:999px;background:#374151;color:#fff;font-weight:700;text-decoration:none;margin-bottom:8px}
 #odWebSearch .ows-card{margin:auto;padding:28px;max-width:420px;text-align:center}#odWebSearch .ows-card h3{margin:0 0 8px;font-size:22px;font-weight:700}#odWebSearch .ows-card p{margin:0 0 18px;color:#4d5156}#odWebSearch .ows-card button{padding:12px 22px;border:0;border-radius:999px;background:#fb923c;color:#1f2430;font:inherit;font-weight:700;cursor:pointer}
 </style>
 <script id="od-websearch">
@@ -32831,37 +32833,66 @@ window.OD_BUILD = '2026-12-16 no new dogs';
     if (inList(h)) return { card: h + ' does not let other websites show it inside their page.' };
     return { src: u.href };
   }
-  let cur = '', lastQ = '';
+  /* private proxy: od-proxy.js running on this computer. It is off until you turn it on. */
+  const PX = 'localhost:8787';
+  const pxUrl = (href) => { const u = new URL(href); return u.port || /^[\d.]+$/.test(u.hostname) || u.hostname === location.hostname ? null : 'http://' + u.hostname + '.' + PX + u.pathname + u.search + u.hash; };
+  async function pxAlive() { const c = new AbortController(), t = setTimeout(() => c.abort(), 20000); try { const r = await fetch('http://' + PX + '/ping', { signal: c.signal }); return (await r.text()) === 'od-proxy'; } catch (e) { return false; } finally { clearTimeout(t); } }
+  function paintPx() { page.querySelectorAll('.ows-px').forEach((b) => { b.textContent = st.px ? 'Proxy on' : 'Proxy off'; b.classList.toggle('on', !!st.px); }); }
+  function setPx(v) { st.px = v; save(st); paintPx(); if (page.querySelector('.ows-read')) go(lastT); }
+  window.addEventListener('message', (e) => {
+    const f = page && page.querySelector('.ows-view iframe'), d = e.data;
+    if (!f || e.source !== f.contentWindow || !e.origin.endsWith('.' + PX) || !d || d.odProxy !== 1 || !/^https:\/\//.test(d.url)) return;
+    const i = page.querySelector('.ows-af input'); if (document.activeElement !== i) i.value = d.url; cur = d.url;
+  });
+  let cur = '', lastQ = '', lastT = '', goNo = 0;
   /* go: text from the search box, an address or a shortcut */
   function go(text) {
-    text = String(text || '').trim();
-    const u = asUrl(text);
+    text = String(text || '').trim(); lastT = text;
+    const u = asUrl(text), no = ++goNo;
+    if (st.px) {
+      if (!u) lastQ = text;
+      const real = u ? u.href : 'https://www.google.com/search?safe=active&q=' + encodeURIComponent(text), px = pxUrl(text ? real : 'https://www.google.com/');
+      if (px) {
+        show(text, { wait: 1 }, real);
+        pxAlive().then((ok) => { if (no === goNo && page.querySelector('.ows-read')) show(text, ok ? { src: px } : { setup: 1 }, real); });
+        return;
+      }
+    }
     if (u) show(u.href, plan(u), u.href); else { lastQ = text; show(text, { src: gUrl(text) }, gUrl(text)); }
   }
   function show(label, p, url) {
     let d = page.querySelector('.ows-read');
     if (!d) {
       d = document.createElement('div'); d.className = 'ows-read';
-      d.innerHTML = '<div class="ows-rb"><button type="button" class="bk">Back</button><button type="button" class="rs">Results</button><form class="ows-af"><input name="a" data-noi18n placeholder="Search Google or type a website" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2000" aria-label="Search Google or type a website"><button type="submit">Go</button></form><button type="button" class="nt">New tab</button></div><div class="ows-tip">Page not loading? Some websites block being shown here. Press Results to go back, then right-click or hold the link to open it in a new tab.</div><div class="ows-view"></div>';
+      d.innerHTML = '<div class="ows-rb"><button type="button" class="bk">Back</button><button type="button" class="rs">Results</button><form class="ows-af"><input name="a" data-noi18n placeholder="Search Google or type a website" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2000" aria-label="Search Google or type a website"><button type="submit">Go</button></form><button type="button" class="ows-px"></button><button type="button" class="nt">New tab</button></div><div class="ows-tip">Page not loading? Some websites block being shown here. Press Results to go back, then right-click or hold the link to open it in a new tab.</div><div class="ows-view"></div>';
       d.querySelector('.bk').onclick = closeRead;
       d.querySelector('.rs').onclick = () => go(lastQ);
       d.querySelector('.nt').onclick = () => newTab(cur);
       d.querySelector('.ows-af').onsubmit = (e) => { e.preventDefault(); const t = e.target.a.value.trim(); if (t) go(t); };
-      page.appendChild(d);
+      d.querySelector('.ows-px').onclick = () => setPx(!st.px);
+      page.appendChild(d); paintPx();
     }
     cur = url; d.querySelector('.ows-af input').value = label;
     const view = d.querySelector('.ows-view'); view.innerHTML = '';
-    d.querySelector('.ows-tip').style.display = p.card ? 'none' : '';
+    d.querySelector('.ows-tip').style.display = p.src && !st.px ? '' : 'none';
+    if (p.wait || p.setup) {
+      const c = document.createElement('div'); c.className = 'ows-card';
+      c.innerHTML = p.wait ? '<h3>Connecting to the proxy...</h3><p>If your browser asks to let this site reach apps on this device, press Allow.</p>'
+        : '<h3>The proxy is not running</h3><p>1. Install Node.js from nodejs.org<br>2. Download od-proxy.js<br>3. In that folder, run: <b>node od-proxy.js</b><br>4. Press Try again</p><a href="od-proxy.js" download="od-proxy.js">Download od-proxy.js</a> <button type="button">Try again</button>';
+      const b = c.querySelector('button'); if (b) b.onclick = () => go(lastT);
+      view.appendChild(c); return;
+    }
     if (p.card) {
       const c = document.createElement('div'); c.className = 'ows-card';
       c.innerHTML = '<h3>This website cannot open in here</h3><p></p><button type="button">Open in a new tab</button>';
       c.querySelector('p').textContent = p.card; c.querySelector('button').onclick = () => newTab(url);
+      if (pxUrl(url)) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Use the proxy'; b.onclick = () => setPx(true); c.append(' ', b); }
       view.appendChild(c); return;
     }
     /* the sandbox stops a website from taking over the whole Orange Dog tab */
     const f = document.createElement('iframe');
     f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
-    f.allow = 'fullscreen; encrypted-media; picture-in-picture'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allow = 'fullscreen; encrypted-media; picture-in-picture; local-network-access; loopback-network'; f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.title = label || 'Google'; f.src = p.src; view.appendChild(f);
   }
   function closeRead() { const d = page && page.querySelector('.ows-read'); if (d) d.remove(); return !!d; }
@@ -32901,8 +32932,9 @@ window.OD_BUILD = '2026-12-16 no new dogs';
   }
   function build() {
     page = document.createElement('div'); page.id = 'odWebSearch'; page.className = 'hidden';
-    page.innerHTML = '<div class="ows-bar"><button type="button" class="ows-ib ows-bgb" title="Change background" aria-label="Change background"><i class="fa-solid fa-palette"></i></button><button type="button" class="ows-ib ows-x" title="Close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>'
+    page.innerHTML = '<div class="ows-bar"><button type="button" class="ows-px"></button><button type="button" class="ows-ib ows-bgb" title="Change background" aria-label="Change background"><i class="fa-solid fa-palette"></i></button><button type="button" class="ows-ib ows-x" title="Close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>'
       + '<div class="ows-main"><div class="ows-logo"><span>Orange</span> <span>Dog</span> <span>Search</span></div><div class="ows-box"><form class="ows-fb"><input name="q" placeholder="Search Google or type a website" autocomplete="off" autocapitalize="off" maxlength="2000" aria-label="Search Google or type a website"><button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></form></div><div class="ows-cuts"></div></div>';
+    page.querySelector('.ows-px').onclick = () => setPx(!st.px); paintPx();
     page.querySelector('.ows-x').onclick = close;
     page.querySelector('.ows-fb').onsubmit = (e) => { e.preventDefault(); go(e.target.q.value); };
     page.querySelector('.ows-bgb').onclick = () => { st.bg = (st.bg + 1) % BGS.length; save(st); paintBg(); };
