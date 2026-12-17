@@ -17704,11 +17704,11 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       if (!q) res = res.slice(0, 9);
       const addPlayers = (names) => { const have = new Set(res.filter((x) => x.player).map((x) => x.label.toLowerCase())); names.filter((n) => n && n.toLowerCase().indexOf(q) >= 0 && !have.has(n.toLowerCase())).slice(0, 5 - have.size).forEach((n) => res.splice(res.findIndex((x) => x.group === 'Web') >= 0 ? res.findIndex((x) => x.group === 'Web') : res.length, 0, { label: n, icon: 'fa-user', color: '148,163,184', act: () => openProfileCard(n), group: 'Players', player: true })); };
       if (q) addPlayers(knownPlayers());
-      if (q) {   /* search the web with Google: results open in a new tab */
+      if (q) {   /* search the web with Google: opens inside Orange Dog */
         const raw = inp.value.trim();
-        const web = (u) => () => { try { window.open(u, '_blank', 'noopener'); } catch (e) {} };
-        if (/^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(raw)) res.push({ label: 'Open ' + raw.replace(/^https?:\/\//i, '') + ' in a new tab', icon: 'fa-arrow-up-right-from-square', color: '56,189,248', act: web(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw), group: 'Web', raw: true });
-        res.push({ label: 'Search Google for "' + raw + '"', icon: 'fa-globe', color: '66,133,244', act: web('https://www.google.com/search?q=' + encodeURIComponent(raw)), group: 'Web', raw: true });
+        const web = (t) => () => { if (window.odWebGo) window.odWebGo(t); };
+        if (/^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(raw)) res.push({ label: 'Open ' + raw.replace(/^https?:\/\//i, '') , icon: 'fa-arrow-up-right-from-square', color: '56,189,248', act: web(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw), group: 'Web', raw: true });
+        res.push({ label: 'Search Google for "' + raw + '"', icon: 'fa-globe', color: '66,133,244', act: web(raw), group: 'Web', raw: true });
       }
       sRes = res; sIdx = Math.min(sIdx, Math.max(0, res.length - 1)); if (!q) sIdx = 0; paint();
       if (q && !(playerCache && Date.now() - playerAt < 120000)) {
@@ -32782,21 +32782,18 @@ window.OD_BUILD = '2026-12-16 no new dogs';
 #odWebSearch .ows-form .ok{background:#fb923c;color:#1f2430}#odWebSearch .ows-form .no{background:transparent;color:#cbd5e1}
 #odWebSearch .ows-form p{margin:0 0 10px;font-size:12px;color:#cbd5e1}
 .olb-sq.olb-srch{width:auto;gap:8px;padding:0 14px;font-size:1rem}.olb-srch b{font-weight:900;letter-spacing:.5px;text-shadow:0 2px 0 #0b1220}@media (max-width:900px){.olb-srch b{display:none}.olb-sq.olb-srch{padding:0;width:64px}}
-#odWebSearch .ows-res{width:min(720px,100%);margin-top:18px;display:flex;flex-direction:column;gap:10px}#odWebSearch .ows-res:empty{display:none}
-#odWebSearch .ows-r{display:flex;gap:14px;align-items:flex-start;width:100%;padding:14px 16px;border:0;border-radius:16px;background:#fff;color:#202124;text-align:left;font:inherit;cursor:pointer;box-shadow:0 3px 14px rgba(0,0,0,.22)}
-#odWebSearch .ows-r:hover{background:#fff7ed}#odWebSearch .ows-r img{flex:none;width:72px;height:72px;object-fit:cover;border-radius:10px}
-#odWebSearch .ows-r b{display:block;font-size:18px;color:#1a0dab;margin-bottom:4px}#odWebSearch .ows-r span{display:block;font-size:14px;line-height:1.45;color:#4d5156}#odWebSearch .ows-r div{min-width:0;flex:1}
-#odWebSearch .ows-msg{margin:0;padding:12px 16px;border-radius:14px;background:rgba(0,0,0,.4);font-size:15px}
-#odWebSearch .ows-more{align-self:center;padding:12px 20px;border:0;border-radius:999px;background:#fb923c;color:#1f2430;font:inherit;font-weight:700;cursor:pointer}
-#odWebSearch.has-res .ows-logo{font-size:40px;letter-spacing:-1px;margin:0 0 14px}#odWebSearch.has-res .ows-main{padding-top:0}#odWebSearch.has-res .ows-cuts{display:none}
 #odWebSearch .ows-read{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;background:#fff;color:#202124}
 #odWebSearch .ows-rb{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#1f2430;color:#fff}#odWebSearch .ows-rb b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
 #odWebSearch .ows-rb button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#fb923c;color:#1f2430;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
-#odWebSearch .ows-read iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}
+#odWebSearch .ows-rb .rs,#odWebSearch .ows-rb .bk{background:#374151;color:#fff}
+#odWebSearch .ows-af{flex:1;min-width:0;display:flex;gap:8px}#odWebSearch .ows-af input{flex:1;min-width:0;height:40px;padding:0 16px;border:0;border-radius:999px;outline:none;background:#fff;color:#202124;font-size:15px}#odWebSearch .ows-af input:focus{box-shadow:0 0 0 3px #fb923c}
+#odWebSearch .ows-tip{padding:5px 14px;background:#fff7ed;color:#7c2d12;font-size:12px;text-align:center}
+#odWebSearch .ows-view{flex:1;min-height:0;display:flex}#odWebSearch .ows-view iframe{flex:1;width:100%;border:0;background:#fff}
+#odWebSearch .ows-card{margin:auto;padding:28px;max-width:420px;text-align:center}#odWebSearch .ows-card h3{margin:0 0 8px;font-size:22px;font-weight:700}#odWebSearch .ows-card p{margin:0 0 18px;color:#4d5156}#odWebSearch .ows-card button{padding:12px 22px;border:0;border-radius:999px;background:#fb923c;color:#1f2430;font:inherit;font-weight:700;cursor:pointer}
 </style>
 <script id="od-websearch">
-/* Search button in the lobby: opens a "new tab" style page. Results come from Wikipedia's official search and articles open
-   inside this page. Wikipedia allows being shown in a frame; most other sites do not, so they open in a new tab. */
+/* Search button in the lobby: opens a "new tab" style page. Google results and websites open inside this page in a frame.
+   Websites that do not allow being shown in a frame get a card with an Open in a new tab button. */
 (function () {
   'use strict';
   const KEY = 'od_ws_v1';
@@ -32804,42 +32801,68 @@ window.OD_BUILD = '2026-12-16 no new dogs';
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && Array.isArray(v.cuts)) return v; } catch (e) {} return { bg: 0, cuts: [{ n: 'Google', u: 'https://www.google.com' }, { n: 'YouTube', u: 'https://www.youtube.com' }, { n: 'Wikipedia', u: 'https://www.wikipedia.org' }] }; };
   const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
-  let st = load(), page = null, askNo = 0;
+  let st = load(), page = null;
 
   const newTab = (u) => { try { window.open(u, '_blank', 'noopener'); } catch (e) {} };
-  const webUrl = (q) => 'https://duckduckgo.com/?kp=1&q=' + encodeURIComponent(q);   /* kp=1: strict safe search */
-  async function search(q) {
-    const no = ++askNo, box = page.querySelector('.ows-res');
-    if (!q) { box.innerHTML = ''; page.classList.remove('has-res'); return; }
-    page.classList.add('has-res'); box.innerHTML = '<p class="ows-msg">Searching...</p>';
-    let list = null;
-    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 12000);
-    try {
-      const r = await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=search&gsrlimit=10&prop=extracts%7Cpageimages%7Cinfo&exintro=1&explaintext=1&exsentences=2&exlimit=10&piprop=thumbnail&pithumbsize=160&pilimit=10&inprop=url&gsrsearch=' + encodeURIComponent(q), { signal: ctl.signal });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const j = await r.json(); if (j.error) throw new Error(j.error.info);
-      list = ((j.query && j.query.pages) || []).sort((a, b) => a.index - b.index);
-    } catch (e) {}
-    clearTimeout(timer);
-    if (no !== askNo) return;   /* a newer search has started */
-    box.innerHTML = '';
-    if (!list || !list.length) { const m = document.createElement('p'); m.className = 'ows-msg'; m.textContent = list ? 'Nothing found for "' + q + '".' : 'Search could not load. Check your internet and try again.'; box.appendChild(m); }
-    (list || []).forEach((it) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'ows-r'; b.setAttribute('data-noi18n', '');
-      b.innerHTML = (it.thumbnail ? '<img alt="" loading="lazy" src="' + esc(it.thumbnail.source) + '">' : '') + '<div><b>' + esc(it.title) + '</b><span>' + esc(it.extract || '') + '</span></div>';
-      b.onclick = () => read(it.title, it.fullurl); box.appendChild(b);
-    });
-    const more = document.createElement('button'); more.type = 'button'; more.className = 'ows-more'; more.textContent = 'Search the whole web (new tab)';
-    more.onclick = () => newTab(webUrl(q)); box.appendChild(more);
+  /* igu=1 is the version of Google that may be shown inside another website; safe=active is SafeSearch */
+  const gUrl = (q) => q ? 'https://www.google.com/search?igu=1&safe=active&q=' + encodeURIComponent(q) : 'https://www.google.com/webhp?igu=1&safe=active';
+  /* sites that tell the browser to never show them inside another website: they get a card with an Open button instead of a broken page */
+  const NOFRAME = ['reddit.com', 'youtube.com', 'instagram.com', 'facebook.com', 'tiktok.com', 'x.com', 'twitter.com', 'discord.com', 'roblox.com', 'github.com', 'netflix.com', 'amazon.com', 'amazon.co.jp', 'twitch.tv', 'pinterest.com', 'linkedin.com', 'spotify.com', 'google.com', 'chatgpt.com', 'openai.com', 'claude.ai', 'microsoft.com', 'live.com', 'apple.com', 'stackoverflow.com', 'paypal.com', 'whatsapp.com', 'disneyplus.com', 'duckduckgo.com', 'yahoo.com'];
+  const inList = (h) => NOFRAME.some((d) => h === d || h.endsWith('.' + d));
+  /* a web address, or null when the text is something to search for */
+  function asUrl(t) {
+    t = String(t || '').trim();
+    if (!/^https?:\/\/\S+$/i.test(t) && !/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(:\d+)?([\/?#]\S*)?$/i.test(t)) return null;
+    try { const u = new URL(/^https?:\/\//i.test(t) ? t : 'https://' + t); return u.hostname.indexOf('.') > 0 ? u : null; } catch (e) { return null; }
   }
-  function read(title, url) {
-    closeRead();
-    const d = document.createElement('div'); d.className = 'ows-read';
-    d.innerHTML = '<div class="ows-rb"><button type="button" class="bk">Back</button><b data-noi18n></b><button type="button" class="nt">New tab</button></div><iframe sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>';
-    d.querySelector('b').textContent = title;
-    d.querySelector('.bk').onclick = closeRead; d.querySelector('.nt').onclick = () => newTab(url);
-    const f = d.querySelector('iframe'); f.title = title; f.src = url;
-    page.appendChild(d);
+  /* what to show for an address: { src } for the frame, or { card } when the site does not allow it */
+  function plan(u) {
+    const h = u.hostname.toLowerCase().replace(/^(www|m)\./, '');
+    if (u.hostname === location.hostname) return { card: 'You are already on this website.' };
+    if (u.protocol === 'http:') u.protocol = 'https:';
+    if (h === 'google.com') {
+      if (u.pathname === '/' || u.pathname === '/webhp') return { src: gUrl('') };
+      if (u.pathname === '/search') { u.searchParams.set('igu', '1'); u.searchParams.set('safe', 'active'); return { src: u.href }; }
+    }
+    let v = '';
+    if (h === 'youtu.be') v = u.pathname.slice(1);
+    else if (h === 'youtube.com') v = u.pathname === '/watch' ? u.searchParams.get('v') : (u.pathname.match(/^\/(?:shorts|embed|live)\/([^\/]+)/) || [])[1];
+    if (v && /^[\w-]{6,20}$/.test(v)) return { src: 'https://www.youtube-nocookie.com/embed/' + v };
+    if (inList(h)) return { card: h + ' does not let other websites show it inside their page.' };
+    return { src: u.href };
+  }
+  let cur = '', lastQ = '';
+  /* go: text from the search box, an address or a shortcut */
+  function go(text) {
+    text = String(text || '').trim();
+    const u = asUrl(text);
+    if (u) show(u.href, plan(u), u.href); else { lastQ = text; show(text, { src: gUrl(text) }, gUrl(text)); }
+  }
+  function show(label, p, url) {
+    let d = page.querySelector('.ows-read');
+    if (!d) {
+      d = document.createElement('div'); d.className = 'ows-read';
+      d.innerHTML = '<div class="ows-rb"><button type="button" class="bk">Back</button><button type="button" class="rs">Results</button><form class="ows-af"><input name="a" data-noi18n placeholder="Search Google or type a website" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2000" aria-label="Search Google or type a website"><button type="submit">Go</button></form><button type="button" class="nt">New tab</button></div><div class="ows-tip">Page not loading? Some websites block being shown here. Press Results to go back, then right-click or hold the link to open it in a new tab.</div><div class="ows-view"></div>';
+      d.querySelector('.bk').onclick = closeRead;
+      d.querySelector('.rs').onclick = () => go(lastQ);
+      d.querySelector('.nt').onclick = () => newTab(cur);
+      d.querySelector('.ows-af').onsubmit = (e) => { e.preventDefault(); const t = e.target.a.value.trim(); if (t) go(t); };
+      page.appendChild(d);
+    }
+    cur = url; d.querySelector('.ows-af input').value = label;
+    const view = d.querySelector('.ows-view'); view.innerHTML = '';
+    d.querySelector('.ows-tip').style.display = p.card ? 'none' : '';
+    if (p.card) {
+      const c = document.createElement('div'); c.className = 'ows-card';
+      c.innerHTML = '<h3>This website cannot open in here</h3><p></p><button type="button">Open in a new tab</button>';
+      c.querySelector('p').textContent = p.card; c.querySelector('button').onclick = () => newTab(url);
+      view.appendChild(c); return;
+    }
+    /* the sandbox stops a website from taking over the whole Orange Dog tab */
+    const f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
+    f.allow = 'fullscreen; encrypted-media; picture-in-picture'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.title = label || 'Google'; f.src = p.src; view.appendChild(f);
   }
   function closeRead() { const d = page && page.querySelector('.ows-read'); if (d) d.remove(); return !!d; }
   function paintBg() { page.style.background = BGS[st.bg % BGS.length]; }
@@ -32852,7 +32875,7 @@ window.OD_BUILD = '2026-12-16 no new dogs';
       if (host) { const img = new Image(); img.alt = ''; img.onload = () => { const ic = b.querySelector('.ows-cic'); ic.textContent = ''; ic.appendChild(img); }; img.src = 'https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(host); }
       b.onclick = (e) => {
         if (e.target.classList.contains('ows-del')) { st.cuts.splice(i, 1); save(st); paintCuts(); return; }
-        try { window.open(c.u, '_blank', 'noopener'); } catch (er) {}
+        go(c.u);
       };
       wrap.appendChild(b);
     });
@@ -32879,9 +32902,9 @@ window.OD_BUILD = '2026-12-16 no new dogs';
   function build() {
     page = document.createElement('div'); page.id = 'odWebSearch'; page.className = 'hidden';
     page.innerHTML = '<div class="ows-bar"><button type="button" class="ows-ib ows-bgb" title="Change background" aria-label="Change background"><i class="fa-solid fa-palette"></i></button><button type="button" class="ows-ib ows-x" title="Close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>'
-      + '<div class="ows-main"><div class="ows-logo"><span>Orange</span> <span>Dog</span> <span>Search</span></div><div class="ows-box"><form class="ows-fb"><input name="q" placeholder="Search" autocomplete="off" maxlength="200" aria-label="Search"><button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></form></div><div class="ows-res"></div><div class="ows-cuts"></div></div>';
+      + '<div class="ows-main"><div class="ows-logo"><span>Orange</span> <span>Dog</span> <span>Search</span></div><div class="ows-box"><form class="ows-fb"><input name="q" placeholder="Search Google or type a website" autocomplete="off" autocapitalize="off" maxlength="2000" aria-label="Search Google or type a website"><button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></form></div><div class="ows-cuts"></div></div>';
     page.querySelector('.ows-x').onclick = close;
-    page.querySelector('.ows-fb').onsubmit = (e) => { e.preventDefault(); search(e.target.q.value.trim()); };
+    page.querySelector('.ows-fb').onsubmit = (e) => { e.preventDefault(); go(e.target.q.value); };
     page.querySelector('.ows-bgb').onclick = () => { st.bg = (st.bg + 1) % BGS.length; save(st); paintBg(); };
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && page && !page.classList.contains('hidden')) { if (!closeRead()) close(); } });
     document.body.appendChild(page);
@@ -32893,6 +32916,7 @@ window.OD_BUILD = '2026-12-16 no new dogs';
   }
   function close() { if (page) { page.classList.add('hidden'); closeRead(); const f = page.querySelector('.ows-form'); if (f) f.remove(); } }
   window.odOpenWebSearch = open;
+  window.odWebGo = (t) => { open(); go(t); };
 
   /* the SEARCH button in the lobby top bar, next to Settings */
   const ICON = '<svg viewBox="0 0 64 64" width="30" height="30"><circle cx="27" cy="27" r="16" fill="#38bdf8" stroke="#0b1220" stroke-width="5"/><circle cx="27" cy="27" r="9" fill="#e0f2fe"/><path d="M39 39 L54 54" stroke="#0b1220" stroke-width="11" stroke-linecap="round"/><path d="M39 39 L54 54" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/></svg>';
