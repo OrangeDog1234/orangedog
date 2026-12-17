@@ -33324,5 +33324,147 @@ window.OD_BUILD = '2026-12-16 no new dogs';
 })();
 </script>
 <script id="od-lazy">(function(){var L={"OD_NOM": "od-f080656ece.txt", "OD_RING": "od-2c85591c89.txt", "OD_RUSH_SND": "od-1531c3dcb2.txt", "OD_SQUID": "od-6394bf79c2.txt", "OD_HUSS": "od-ec3474eed2.txt"};function go(){Object.keys(L).forEach(function(k){fetch(L[k]).then(function(r){return r.ok?r.text():""}).then(function(t){if(t)window[k]=t.trim();}).catch(function(){});});}if(document.readyState!=="loading")setTimeout(go,1500);else addEventListener("DOMContentLoaded",function(){setTimeout(go,1500);});})();</script>
+<style id="od-websearch-css">
+#odWebSearch{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#1f2430 center/cover no-repeat;color:#fff;font-family:Roboto,"Segoe UI",Helvetica,Arial,sans-serif;animation:odwsIn .18s ease-out}
+#odWebSearch.hidden{display:none}
+@keyframes odwsIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+#odWebSearch::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.05) 40%,rgba(0,0,0,.3));pointer-events:none}
+#odWebSearch .ows-bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:14px 18px}
+#odWebSearch .ows-ib{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:17px;cursor:pointer}
+#odWebSearch .ows-ib:hover{background:rgba(0,0,0,.55)}
+#odWebSearch .ows-main{position:relative;z-index:1;flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:6vh 16px 40px}
+#odWebSearch .ows-logo{font-size:clamp(46px,9vw,92px);font-weight:700;letter-spacing:-2px;margin:2vh 0 28px;text-shadow:0 4px 24px rgba(0,0,0,.35);user-select:none}
+#odWebSearch .ows-logo span:nth-child(1){color:#fb923c}#odWebSearch .ows-logo span:nth-child(2){color:#fde68a}#odWebSearch .ows-logo span:nth-child(3){color:#fff}
+#odWebSearch .ows-box{width:min(720px,100%);border-radius:28px;background:#fff;box-shadow:0 6px 28px rgba(0,0,0,.3);padding:6px 14px;color:#202124}
+#odWebSearch .ows-box .gsc-control-cse{padding:0!important;border:0!important;background:transparent!important}
+#odWebSearch .ows-box form.gsc-search-box,#odWebSearch .ows-box table.gsc-search-box{margin:0!important}
+#odWebSearch .ows-box .gsc-input-box{border:0!important;background:transparent!important}
+#odWebSearch .ows-box input.gsc-input{font-size:17px!important;background:transparent!important}
+#odWebSearch .ows-box .gsc-search-button-v2{border-radius:999px!important;padding:10px 16px!important;background:#fb923c!important;border-color:#fb923c!important}
+#odWebSearch .ows-box .gsc-results-wrapper-visible{color:#202124}
+#odWebSearch .ows-load{padding:14px 10px;color:#5f6368;font-size:15px}
+#odWebSearch .ows-fb{display:flex;align-items:center;gap:8px}#odWebSearch .ows-fb input{flex:1;min-width:0;height:44px;border:0;outline:none;background:transparent;font-size:17px;color:#202124;padding:0 8px}#odWebSearch .ows-fb button{width:44px;height:44px;border:0;border-radius:50%;background:#fb923c;color:#fff;font-size:16px;cursor:pointer}
+#odWebSearch .ows-cuts{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 10px;width:min(720px,100%);margin-top:40px}
+#odWebSearch .ows-cut{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:112px;padding:10px 4px;border:0;border-radius:14px;background:none;color:#fff;cursor:pointer;font:inherit}
+#odWebSearch .ows-cut:hover{background:rgba(0,0,0,.25)}
+#odWebSearch .ows-cic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#202124;font-size:20px;font-weight:700;color:#fff;overflow:hidden}
+#odWebSearch .ows-cic img{width:26px;height:26px}
+#odWebSearch .ows-cut small{max-width:100%;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#odWebSearch .ows-del{position:absolute;right:14px;top:4px;display:none;width:22px;height:22px;border-radius:50%;border:0;background:#202124;color:#fff;font-size:12px;cursor:pointer}
+#odWebSearch .ows-cut:hover .ows-del{display:grid;place-items:center}
+#odWebSearch .ows-form{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:min(380px,92vw);padding:20px;border-radius:16px;background:#2b2f3a;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#odWebSearch .ows-form h4{margin:0 0 12px;font-size:18px;font-weight:500}
+#odWebSearch .ows-form input{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px solid #4b5262;background:#1f2430;color:#fff;font-size:15px;outline:none}
+#odWebSearch .ows-form input:focus{border-color:#fb923c}
+#odWebSearch .ows-form .ows-row{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+#odWebSearch .ows-form button{padding:9px 16px;border-radius:999px;border:0;font-size:14px;font-weight:600;cursor:pointer}
+#odWebSearch .ows-form .ok{background:#fb923c;color:#1f2430}#odWebSearch .ows-form .no{background:transparent;color:#cbd5e1}
+#odWebSearch .ows-form p{margin:0 0 10px;font-size:12px;color:#cbd5e1}
+/* Google puts its search results in a popup; keep it above this page */
+.olb-sq.olb-srch{width:auto;gap:8px;padding:0 14px;font-size:1rem}.olb-srch b{font-weight:900;letter-spacing:.5px;text-shadow:0 2px 0 #0b1220}@media (max-width:900px){.olb-srch b{display:none}.olb-sq.olb-srch{padding:0;width:64px}}
+.gsc-results-wrapper-overlay{z-index:2147483600!important}.gsc-modal-background-image{z-index:2147483500!important}
+</style>
+<script id="od-websearch">
+/* Search button in the lobby: opens a "new tab" style page with the owner's Google Programmable Search box.
+   Results come from Google and links open the real sites the normal way. */
+(function () {
+  'use strict';
+  const CX = 'b626159f5fc4b45bc';
+  const KEY = 'od_ws_v1';
+  const BGS = ['linear-gradient(135deg,#ff9a56 0%,#ff6a3d 35%,#8b5cf6 100%)', 'linear-gradient(135deg,#0f172a,#1e3a8a 50%,#0ea5e9)', 'linear-gradient(135deg,#14532d,#16a34a 50%,#a3e635)', 'linear-gradient(135deg,#831843,#db2777 50%,#fbcfe8)', 'linear-gradient(135deg,#1f2937,#374151 50%,#6b7280)'];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && Array.isArray(v.cuts)) return v; } catch (e) {} return { bg: 0, cuts: [{ n: 'Google', u: 'https://www.google.com' }, { n: 'YouTube', u: 'https://www.youtube.com' }, { n: 'Wikipedia', u: 'https://www.wikipedia.org' }] }; };
+  const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
+  let st = load(), page = null, cseAsked = false;
+
+  function loadCse(box) {
+    if (window.google && google.search && google.search.cse && google.search.cse.element) {
+      try { google.search.cse.element.render({ div: box, tag: 'search', gname: 'odws' }); } catch (e) {}
+      return;
+    }
+    if (cseAsked) return; cseAsked = true;
+    window.__gcse = { parsetags: 'explicit', callback: () => { try { google.search.cse.element.render({ div: box, tag: 'search', gname: 'odws' }); } catch (e) {} } };
+    const s = document.createElement('script'); s.async = true; s.src = 'https://cse.google.com/cse.js?cx=' + CX;
+    s.onerror = () => { cseAsked = false; fallback(box); };
+    setTimeout(() => { if (!box.querySelector('input.gsc-input')) { cseAsked = false; fallback(box); } }, 9000);
+    document.head.appendChild(s);
+  }
+  /* if Google's box can't load, a plain search bar that opens Google results in a new tab */
+  function fallback(box) {
+    if (box.querySelector('input.gsc-input') || box.querySelector('.ows-fb')) return;
+    const wrap = box.closest('.ows-cse'); const ld = wrap && wrap.querySelector('.ows-load'); if (ld) ld.remove();
+    const f = document.createElement('form'); f.className = 'ows-fb';
+    f.innerHTML = '<input name="q" placeholder="Search the web" autocomplete="off" aria-label="Search the web"><button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>';
+    f.onsubmit = (e) => { e.preventDefault(); const q = f.q.value.trim(); if (q) { try { window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener'); } catch (er) {} } };
+    box.innerHTML = ''; box.appendChild(f); setTimeout(() => { try { f.q.focus(); } catch (e) {} }, 30);
+  }
+  function paintBg() { page.style.background = BGS[st.bg % BGS.length]; }
+  function paintCuts() {
+    const wrap = page.querySelector('.ows-cuts'); wrap.innerHTML = '';
+    st.cuts.forEach((c, i) => {
+      let host = ''; try { host = new URL(c.u).hostname; } catch (e) {}
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ows-cut';
+      b.innerHTML = '<span class="ows-cic">' + esc((c.n || host || '?').charAt(0).toUpperCase()) + '</span><small>' + esc(c.n || host) + '</small><span class="ows-del" role="button" aria-label="Remove shortcut">x</span>';
+      if (host) { const img = new Image(); img.alt = ''; img.onload = () => { const ic = b.querySelector('.ows-cic'); ic.textContent = ''; ic.appendChild(img); }; img.src = 'https://www.google.com/s2/favicons?sz=64&domain=' + encodeURIComponent(host); }
+      b.onclick = (e) => {
+        if (e.target.classList.contains('ows-del')) { st.cuts.splice(i, 1); save(st); paintCuts(); return; }
+        try { window.open(c.u, '_blank', 'noopener'); } catch (er) {}
+      };
+      wrap.appendChild(b);
+    });
+    if (st.cuts.length < 10) {
+      const add = document.createElement('button'); add.type = 'button'; add.className = 'ows-cut';
+      add.innerHTML = '<span class="ows-cic">+</span><small>Add shortcut</small>'; add.onclick = addForm; wrap.appendChild(add);
+    }
+  }
+  function addForm() {
+    if (page.querySelector('.ows-form')) return;
+    const f = document.createElement('form'); f.className = 'ows-form';
+    f.innerHTML = '<h4>Add shortcut</h4><input name="n" placeholder="Name" maxlength="30" autocomplete="off"><input name="u" placeholder="Website, like example.com" maxlength="300" autocomplete="off"><p class="ows-err"></p><div class="ows-row"><button type="button" class="no">Cancel</button><button type="submit" class="ok">Done</button></div>';
+    f.querySelector('.no').onclick = () => f.remove();
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      let u = f.u.value.trim(); const n = f.n.value.trim();
+      if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
+      let ok = false; try { const x = new URL(u); ok = /^https?:$/.test(x.protocol) && x.hostname.indexOf('.') > 0; } catch (er) {}
+      if (!ok) { f.querySelector('.ows-err').textContent = 'That does not look like a website address.'; return; }
+      st.cuts.push({ n: n || new URL(u).hostname.replace(/^www\./, ''), u: u }); save(st); f.remove(); paintCuts();
+    };
+    page.appendChild(f); setTimeout(() => f.n.focus(), 30);
+  }
+  function build() {
+    page = document.createElement('div'); page.id = 'odWebSearch'; page.className = 'hidden';
+    page.innerHTML = '<div class="ows-bar"><button type="button" class="ows-ib ows-bgb" title="Change background" aria-label="Change background"><i class="fa-solid fa-palette"></i></button><button type="button" class="ows-ib ows-x" title="Close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>'
+      + '<div class="ows-main"><div class="ows-logo"><span>Orange</span> <span>Dog</span> <span>Search</span></div><div class="ows-box"><div class="ows-cse"><div class="ows-load">Loading search...</div></div></div><div class="ows-cuts"></div></div>';
+    page.querySelector('.ows-x').onclick = close;
+    page.querySelector('.ows-bgb').onclick = () => { st.bg = (st.bg + 1) % BGS.length; save(st); paintBg(); };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && page && !page.classList.contains('hidden') && !document.querySelector('.gsc-results-wrapper-visible')) close(); });
+    document.body.appendChild(page);
+  }
+  function open() {
+    if (!page) build();
+    paintBg(); paintCuts(); page.classList.remove('hidden');
+    const box = page.querySelector('.ows-cse');
+    if (!box.querySelector('.gsc-control-cse')) { box.innerHTML = '<div class="ows-load">Loading search...</div>'; const inner = document.createElement('div'); inner.className = 'ows-cse-in'; box.appendChild(inner); loadCse(inner); }
+    setTimeout(() => { const i = page.querySelector('input.gsc-input'); if (i) { const ld = page.querySelector('.ows-load'); if (ld) ld.remove(); try { i.focus(); } catch (e) {} } }, 400);
+  }
+  function close() { if (page) { page.classList.add('hidden'); const f = page.querySelector('.ows-form'); if (f) f.remove(); } }
+  window.odOpenWebSearch = open;
+  /* hide "Loading search..." once Google's box shows up */
+  new MutationObserver(() => { if (page) { const ld = page.querySelector('.ows-load'); if (ld && page.querySelector('.gsc-control-cse')) ld.remove(); } }).observe(document.documentElement, { childList: true, subtree: true });
+
+  /* the SEARCH button in the lobby top bar, next to Settings */
+  const ICON = '<svg viewBox="0 0 64 64" width="30" height="30"><circle cx="27" cy="27" r="16" fill="#38bdf8" stroke="#0b1220" stroke-width="5"/><circle cx="27" cy="27" r="9" fill="#e0f2fe"/><path d="M39 39 L54 54" stroke="#0b1220" stroke-width="11" stroke-linecap="round"/><path d="M39 39 L54 54" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/></svg>';
+  function addBtn() {
+    const L = document.querySelector('.olb'); if (!L || L.querySelector('.olb-srch')) return;
+    const set = L.querySelector('.olb-top .olb-set'); if (!set) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'olb-sq olb-srch'; b.setAttribute('aria-label', 'Search');
+    b.innerHTML = ICON + '<b>SEARCH</b>';
+    b.onclick = (e) => { e.stopPropagation(); open(); };
+    set.parentNode.insertBefore(b, set);
+  }
+  setInterval(addBtn, 1500); addBtn();
+})();
+</script>
 </body>
 </html>
