@@ -3900,6 +3900,10 @@ html.dark .op-search input{color:#fff}
 .op-sres{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:90;max-height:min(70vh,460px);overflow:auto;padding:8px;border-radius:16px;background:#111a2e;border:1px solid #22304d;box-shadow:0 24px 60px -18px rgba(0,0,0,.8);animation:odPop .2s cubic-bezier(.2,.8,.2,1)}
 html:not(.dark) .op-sres{background:#fff;border-color:#e2e8f0}
 .op-sres.hidden{display:none}
+.olb-menubox .op-search{flex-wrap:wrap;height:auto;min-height:46px;margin:0 0 14px;padding:0 12px;background:#0b1220;border:3px solid #0b1220;color:#fff}
+.olb-menubox .op-search>i{line-height:40px}
+.olb-menubox .op-search input{height:40px;color:#fff;font-size:15px}
+.olb-menubox .op-sres{position:static;flex-basis:100%;margin:0 -12px;max-height:46vh;border-radius:0 0 12px 12px;box-shadow:none;animation:none}
 .op-s-g{font-size:11px;font-weight:800;color:#64748b;padding:8px 10px 4px}
 .op-s-item{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:11px;text-align:left;font-weight:700;font-size:14px;color:#e2e8f0}
 html:not(.dark) .op-s-item{color:#0f172a}
@@ -7532,7 +7536,7 @@ html:not(.dark) .dc-q{background:#f8fafc}
 
             <!-- TOP TOOLS: SEARCH, TRADING, ADMIN ABUSE -->
             <div id="topTools" class="op-top">
-                <div class="op-search"><i class="fa-solid fa-magnifying-glass"></i><input id="siteSearch" type="text" placeholder="Search pages, games, players..." autocomplete="off" aria-label="Search the website"><div id="siteSearchRes" class="op-sres hidden"></div></div>
+                <div class="op-search"><i class="fa-solid fa-magnifying-glass"></i><input id="siteSearch" type="text" placeholder="Search pages, players or Google..." autocomplete="off" aria-label="Search the website"><div id="siteSearchRes" class="op-sres hidden"></div></div>
                 <button id="playersTopBtn" onclick="openPlayersModal()" class="op-topbtn op-tb-players" title="Players"><i class="fa-solid fa-users"></i><span>Players</span></button>
                 <button id="indexTopBtn" onclick="openPetIndex()" class="op-topbtn op-tb-index" title="Pet Index"><i class="fa-solid fa-book-open"></i><span>Index</span></button>
                 <button id="tradeTopBtn" onclick="openTradeModal()" class="op-topbtn op-tb-trade" title="Trading"><i class="fa-solid fa-right-left"></i><span>Trading</span></button>
@@ -18270,8 +18274,14 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
       const items = searchItems();
       let res = items.filter((it) => { if (!q) return true; const hay = (it.label + ' ' + tr(it.label) + ' ' + it.kw + ' ' + it.group).toLowerCase(); return q.split(/\s+/).every((w) => hay.indexOf(w) >= 0); });
       if (!q) res = res.slice(0, 9);
-      const addPlayers = (names) => { const have = new Set(res.filter((x) => x.player).map((x) => x.label.toLowerCase())); names.filter((n) => n && n.toLowerCase().indexOf(q) >= 0 && !have.has(n.toLowerCase())).slice(0, 5 - have.size).forEach((n) => res.push({ label: n, icon: 'fa-user', color: '148,163,184', act: () => openProfileCard(n), group: 'Players', player: true })); };
+      const addPlayers = (names) => { const have = new Set(res.filter((x) => x.player).map((x) => x.label.toLowerCase())); names.filter((n) => n && n.toLowerCase().indexOf(q) >= 0 && !have.has(n.toLowerCase())).slice(0, 5 - have.size).forEach((n) => res.splice(res.findIndex((x) => x.group === 'Web') >= 0 ? res.findIndex((x) => x.group === 'Web') : res.length, 0, { label: n, icon: 'fa-user', color: '148,163,184', act: () => openProfileCard(n), group: 'Players', player: true })); };
       if (q) addPlayers(knownPlayers());
+      if (q) {   /* search the web with Google: results open in a new tab */
+        const raw = inp.value.trim();
+        const web = (u) => () => { try { window.open(u, '_blank', 'noopener'); } catch (e) {} };
+        if (/^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(raw)) res.push({ label: 'Open ' + raw.replace(/^https?:\/\//i, '') + ' in a new tab', icon: 'fa-arrow-up-right-from-square', color: '56,189,248', act: web(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw), group: 'Web', raw: true });
+        res.push({ label: 'Search Google for "' + raw + '"', icon: 'fa-globe', color: '66,133,244', act: web('https://www.google.com/search?q=' + encodeURIComponent(raw)), group: 'Web', raw: true });
+      }
       sRes = res; sIdx = Math.min(sIdx, Math.max(0, res.length - 1)); if (!q) sIdx = 0; paint();
       if (q && !(playerCache && Date.now() - playerAt < 120000)) {
         const before = res.length; addPlayers(await loadPlayers());
@@ -18287,13 +18297,13 @@ window.MYTH2 = {"956": {"eff": ["inward"], "pk": "star", "pc": ["#ffffff", "#c4b
         if (it.group !== lastG) { box.appendChild(el('p', 'op-s-g', it.group)); lastG = it.group; }
         const r = el('button', 'op-s-item' + (i === sIdx ? ' on' : '')); r.type = 'button'; r.style.setProperty('--sc', it.color);
         const ic = el('span', 'op-s-ic'); ic.innerHTML = '<i class="fa-solid ' + it.icon + '"></i>';
-        const t = el('span', 'op-s-t', it.label); if (it.player) t.setAttribute('data-noi18n', '');
+        const t = el('span', 'op-s-t', it.label); if (it.player || it.raw) t.setAttribute('data-noi18n', '');
         r.append(ic, t); r.onmousedown = (e) => { e.preventDefault(); pick(i); }; r.onmouseenter = () => { sIdx = i; box.querySelectorAll('.op-s-item').forEach((b, k) => b.classList.toggle('on', k === sIdx)); };
         box.appendChild(r);
       });
       box.classList.remove('hidden');
     };
-    const pick = (i) => { const it = sRes[i]; if (!it) return; close(); inp.value = ''; inp.blur(); try { document.querySelectorAll('.fixed.inset-0:not(.hidden)').forEach((mm) => { if (mm.id && /Modal$|tradeHub|invModal|sellModal|abuseModal/.test(mm.id)) mm.classList.add('hidden'); }); } catch (e) {} it.act(); };
+    const pick = (i) => { const it = sRes[i]; if (!it) return; close(); inp.value = ''; inp.blur(); try { document.querySelectorAll('.fixed.inset-0:not(.hidden)').forEach((mm) => { if (mm.id && /Modal$|tradeHub|invModal|sellModal|abuseModal/.test(mm.id)) mm.classList.add('hidden'); }); if (document.getElementById('odMenu') && window.odCloseMenu) window.odCloseMenu(); } catch (e) {} it.act(); };
     inp.addEventListener('input', run); inp.addEventListener('focus', run);
     inp.addEventListener('blur', () => setTimeout(close, 120));
     inp.addEventListener('keydown', (e) => {
@@ -27419,9 +27429,15 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
   }
   window.odOpenModes = openModes;
   function openMenu() {
+    if (document.getElementById('odMenu') && window.odCloseMenu) window.odCloseMenu();
     let o = document.getElementById('odMenu'); if (o) o.remove();
     o = el('div', 'olb-ov'); o.id = 'odMenu';
     const box = el('div', 'olb-menubox'); box.appendChild(el('h3', null, 'MENU'));
+    /* the search bar (pages, players, and Google) sits at the top of the menu; it goes back to its place when the menu closes */
+    const tools = document.getElementById('topTools'), srch = window.__odSrch || (window.__odSrch = tools && tools.querySelector('.op-search'));
+    if (srch) box.appendChild(srch);
+    const closeM = () => { if (srch && tools && srch.parentNode !== tools) tools.insertBefore(srch, tools.firstChild); o.remove(); };
+    window.odCloseMenu = closeM;
     const g = el('div', 'olb-menu-g');
     const SKIP = /^(home|lobby)$/i;
     const src = Array.from(document.querySelectorAll('#topTools > button, #fx-dock button'));
@@ -27434,12 +27450,12 @@ html.dark .od-luckycard .od-lucky-sel{background:#1e293b;color:#f8fafc;border-co
       if (!label || SKIP.test(label) || seen.has(label)) return; seen.add(label);
       const ic = b.querySelector('i'); const it = el('button', 'olb-mi' + (b.classList.contains('od-new') ? ' new' : '')); it.type = 'button';
       it.innerHTML = '<i class="' + (ic ? ic.className.replace(/text-\S+|animate-\S+/g, '') : 'fa-solid fa-circle') + '"></i><span></span>'; it.querySelector('span').textContent = label;
-      it.onclick = () => { o.remove(); b.click(); };
+      it.onclick = () => { closeM(); b.click(); };
       g.appendChild(it);
     });
     box.appendChild(g);
-    const x = el('button', 'olb-ov-x'); x.type = 'button'; x.innerHTML = '<i class="fa-solid fa-xmark"></i>'; x.onclick = () => o.remove(); box.appendChild(x);
-    o.appendChild(box); o.addEventListener('click', (e) => { if (e.target === o) o.remove(); });
+    const x = el('button', 'olb-ov-x'); x.type = 'button'; x.innerHTML = '<i class="fa-solid fa-xmark"></i>'; x.onclick = () => closeM(); box.appendChild(x);
+    o.appendChild(box); o.addEventListener('click', (e) => { if (e.target === o) closeM(); });
     document.body.appendChild(o);
   }
 
